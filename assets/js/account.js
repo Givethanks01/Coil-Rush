@@ -33,7 +33,7 @@
     view.querySelectorAll('#lang button').forEach(function (b) { b.onclick = function () { u.lang = b.getAttribute('data-l'); MM.store.save(); MM.render(); ui.toast(u.lang === 'pcm' ? 'Na Pidgin we dey now!' : 'Language set to English'); }; });
     view.querySelector('#nm').onchange = function () { u.name = this.value || 'Demo User'; me.name = u.name; MM.store.save(); ui.toast('Name updated'); };
     view.querySelector('#loc').onclick = function () { MM.pickLocation(); };
-    view.querySelector('#reset').onclick = function () { if (confirm('Reset all demo data?')) { MM.store.reset(); location.hash = '#/'; location.reload(); } };
+    view.querySelector('#reset').onclick = function () { ui.ask('Reset all demo data? Your ads, chats, orders and garage will be cleared.', 'Reset demo', function () { MM.store.reset(); ui.toast('Demo data reset'); MM.go('#/'); }); };
     var vp = view.querySelector('#vp'); if (vp) vp.onclick = function () { MM.verifyPhone(MM.render); };
     var vn = view.querySelector('#vn'); if (vn) vn.onclick = verifyNin;
     var vc = view.querySelector('#vc'); if (vc) vc.onclick = verifyCac;

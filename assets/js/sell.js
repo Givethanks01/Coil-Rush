@@ -98,7 +98,7 @@
       '<div id="wz-body"></div></div>';
     var body = view.querySelector('#wz-body');
     view.querySelector('#wz-back').onclick = function () {
-      if (d.step <= 2) { if (confirm('Discard this ad?')) { draft = null; MM.render(); } return; }
+      if (d.step <= 2) { ui.ask('Discard this ad? Your details and photos will be lost.', 'Discard', function () { draft = null; MM.render(); }); return; }
       d.step--; drawWizard(view);
     };
     ({ 2: stepDetails, 3: stepPhotos, 4: stepPrice, 5: stepPublish })[d.step](body, view);
@@ -442,7 +442,7 @@
           '<button class="icon-btn" data-del="' + l.id + '" aria-label="Delete">' + icon('trash') + '</button></div></div>';
       }).join('') + '</div>' : ui.empty('tag', 'No ads yet', 'Post your first ad. It\'s free.', '<a class="btn" href="#/sell?new=1">' + t('post_ad') + '</a>');
       b.querySelectorAll('[data-sold]').forEach(function (x) { x.onclick = function () { var l = MM.store.listing(x.getAttribute('data-sold')); l.status = 'sold'; MM.store.save(); ui.toast('Marked as sold. Congrats!'); MM.render(); }; });
-      b.querySelectorAll('[data-del]').forEach(function (x) { x.onclick = function () { if (!confirm('Delete this ad permanently?')) return; st.listings = st.listings.filter(function (l) { return l.id !== x.getAttribute('data-del'); }); MM.store.save(); MM.render(); }; });
+      b.querySelectorAll('[data-del]').forEach(function (x) { x.onclick = function () { ui.ask('Delete this ad permanently?', 'Delete ad', function () { st.listings = st.listings.filter(function (l) { return l.id !== x.getAttribute('data-del'); }); MM.store.save(); ui.toast('Ad deleted'); MM.render(); }); }; });
       b.querySelectorAll('[data-price]').forEach(function (x) {
         x.onclick = function () {
           var l = MM.store.listing(x.getAttribute('data-price'));

@@ -129,7 +129,7 @@ window.MM = window.MM || {};
     var qi = raw.indexOf('?');
     var path = qi >= 0 ? raw.slice(0, qi) : raw;
     var query = MM.parseQuery(qi >= 0 ? raw.slice(qi + 1) : '');
-    if (!path) path = '/';
+    if (!path || path.charAt(0) !== '/') path = '/';
     var view = document.getElementById('view');
     for (var i = 0; i < routes.length; i++) {
       var m = path.match(routes[i].re);

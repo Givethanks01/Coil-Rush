@@ -188,7 +188,7 @@
       };
     });
     v.querySelectorAll('[data-rm]').forEach(function (b) {
-      b.onclick = function () { var l = MM.store.listing(b.getAttribute('data-rm')); if (!confirm('Remove "' + l.title + '"?')) return; l.status = 'removed'; log('Removed ' + l.id); commit('Listing removed'); };
+      b.onclick = function () { var l = MM.store.listing(b.getAttribute('data-rm')); ui.ask('Remove "' + l.title + '" from the marketplace?', 'Remove', function () { l.status = 'removed'; log('Removed ' + l.id); commit('Listing removed'); }); };
     });
   };
 
@@ -222,10 +222,11 @@
     v.querySelectorAll('[data-sus]').forEach(function (b) {
       b.onclick = function () {
         var r = find(b.getAttribute('data-sus')); var l = MM.store.listing(r.listingId); var s = MM.store.seller(l.sellerId);
-        if (s.id === 'ME' && !confirm('This is the demo user. Suspend anyway?')) return;
+        ui.ask('Suspend ' + (s.shopName || s.name) + (s.id === 'ME' ? ' (the demo user)' : '') + ' and remove all their ads?', 'Suspend seller', function () {
         s.status = 'suspended'; st.listings.forEach(function (x) { if (x.sellerId === s.id && x.status === 'active') x.status = 'removed'; });
         r.status = 'closed'; r.resolution = 'seller suspended, all ads removed';
         log('Suspended seller ' + (s.shopName || s.name)); commit('Seller suspended and all ads removed');
+        });
       };
     });
   };
@@ -341,7 +342,7 @@
     v.querySelector('#st').onchange = function () { location.hash = link({ type: this.value }); };
     v.querySelector('#ss').onchange = function () { location.hash = link({ state: this.value }); };
     v.querySelector('#sq').onchange = function () { location.hash = link({ q: this.value }); };
-    v.querySelectorAll('[data-susp]').forEach(function (b) { b.onclick = function () { var s = MM.store.seller(b.getAttribute('data-susp')); if (!confirm('Suspend ' + (s.shopName || s.name) + '? Their ads will be hidden.')) return; s.status = 'suspended'; log('Suspended ' + (s.shopName || s.name)); commit('Seller suspended'); }; });
+    v.querySelectorAll('[data-susp]').forEach(function (b) { b.onclick = function () { var s = MM.store.seller(b.getAttribute('data-susp')); ui.ask('Suspend ' + (s.shopName || s.name) + '? Their ads will be hidden.', 'Suspend', function () { s.status = 'suspended'; log('Suspended ' + (s.shopName || s.name)); commit('Seller suspended'); }); }; });
     v.querySelectorAll('[data-rein]').forEach(function (b) { b.onclick = function () { var s = MM.store.seller(b.getAttribute('data-rein')); s.status = 'active'; log('Reinstated ' + (s.shopName || s.name)); commit('Seller reinstated'); }; });
   };
 

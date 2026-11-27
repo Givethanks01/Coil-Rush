@@ -137,6 +137,15 @@ MM.ui = (function () {
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
+  /* In-page confirmation (native confirm() is unavailable in some embeds). */
+  function ask(message, yesLabel, onYes, danger) {
+    modal({
+      title: 'Please confirm', body: '<p>' + esc(message) + '</p>',
+      foot: '<button class="btn ghost" data-close>Cancel</button><button class="btn ' + (danger === false ? '' : 'danger') + '" id="ask-yes">' + esc(yesLabel || 'Yes') + '</button>',
+      onOpen: function (w) { w.querySelector('#ask-yes').onclick = function () { close(); onYes(); }; }
+    });
+  }
+
   /* ---------- badges & cards ---------- */
   function sellerBadges(s, compact) {
     var v = s.verified || {}, out = [];
@@ -240,7 +249,7 @@ MM.ui = (function () {
 
   return {
     icon: icon, esc: esc, naira: naira, nairaShort: nairaShort, ago: ago, km: km, img: img,
-    toast: toast, modal: modal, close: close, card: card, avatar: avatar, stars: stars,
+    toast: toast, modal: modal, close: close, ask: ask, card: card, avatar: avatar, stars: stars,
     trustRing: trustRing, sellerBadges: sellerBadges, empty: empty, shortCond: shortCond,
     lgaOptions: lgaOptions, stateOptions: stateOptions, compress: compress, boostTag: boostTag
   };
