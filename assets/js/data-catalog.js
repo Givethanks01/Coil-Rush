@@ -34,95 +34,134 @@ MM.CAT = (function () {
   };
   function photo(group, i, w) { var g = PH[group] || PH.sedanDark; return U(g[(i || 0) % g.length], w); }
 
-  /* Makes & models popular in Lagos/Ogun/Oyo. ref = typical price (₦) for a 2015 foreign-used unit.
+  /* Makes & models popular in Lagos/Ogun/Oyo.
+   *
+   * PRICES (simple rule): `p` = typical Lagos asking price in ₦ MILLIONS for a clean
+   * Tokunbo (foreign-used) unit of that model year, researched from Nigerian listings
+   * and price guides in late 2026 (Carlots, Autochek, CheckPrice, Cars.ng, Jiji, Sellatease,
+   * Monderides and Lagos dealer price lists). Years in between are interpolated.
+   *   Nigerian-used = 70% of Tokunbo.   Brand new = `n` (dealer price, ₦m), only where sold new.
+   *   local: true = assembled in Nigeria (no Tokunbo); `p` is then the used price.
+   * Asking prices move with the dollar rate; refresh this table every quarter.
    * tyre = common OEM tyre size (used by My Garage to match tyres). */
   var MAKES = [
     { make: 'Toyota', models: [
-      { m: 'Corolla', body: 'Sedan', ref: 13.5e6, y: [2005, 2022], eng: ['1.8L 4-cyl'], tyre: '205/55 R16', ph: 'toyotaSedan' },
-      { m: 'Camry', body: 'Sedan', ref: 17e6, y: [2007, 2023], eng: ['2.5L 4-cyl', '3.5L V6'], tyre: '215/55 R17', ph: 'toyotaSedan' },
-      { m: 'Avalon', body: 'Sedan', ref: 21e6, y: [2008, 2021], eng: ['3.5L V6'], tyre: '215/55 R17', ph: 'toyotaSedan' },
-      { m: 'Venza', body: 'Crossover', ref: 18e6, y: [2009, 2016], eng: ['2.7L 4-cyl', '3.5L V6'], tyre: '245/50 R20', ph: 'toyotaSuv' },
-      { m: 'RAV4', body: 'SUV', ref: 20e6, y: [2008, 2023], eng: ['2.5L 4-cyl'], tyre: '225/65 R17', ph: 'toyotaSuv' },
-      { m: 'Highlander', body: 'SUV', ref: 28e6, y: [2008, 2022], eng: ['3.5L V6'], tyre: '245/60 R18', ph: 'toyotaSuv' },
-      { m: 'Sienna', body: 'Minivan', ref: 19e6, y: [2006, 2021], eng: ['3.5L V6'], tyre: '235/60 R17', ph: 'toyotaSuv' },
-      { m: 'Hilux', body: 'Pickup', ref: 32e6, y: [2010, 2024], eng: ['2.7L 4-cyl', '2.8L Diesel'], tyre: '265/65 R17', ph: 'toyotaSuv' },
-      { m: 'Land Cruiser Prado', body: 'SUV', ref: 55e6, y: [2010, 2023], eng: ['4.0L V6'], tyre: '265/60 R18', ph: 'toyotaSuv' },
-      { m: '4Runner', body: 'SUV', ref: 33e6, y: [2010, 2023], eng: ['4.0L V6'], tyre: '265/70 R17', ph: 'toyotaSuv' }
+      { m: 'Corolla', body: 'Sedan', y: [2005, 2026], eng: ['1.8L 4-cyl'], tyre: '205/55 R16', ph: 'toyotaSedan', p: { 2006: 8.8, 2010: 10.8, 2012: 12.5, 2014: 13.5, 2018: 16.8, 2020: 18, 2022: 22 }, n: 40 },
+      { m: 'Camry', body: 'Sedan', y: [2007, 2026], eng: ['2.5L 4-cyl', '3.5L V6'], tyre: '215/55 R17', ph: 'toyotaSedan', p: { 2008: 9.5, 2010: 10.5, 2012: 13, 2014: 15, 2016: 18, 2018: 27, 2020: 29, 2022: 38 }, n: 50 },
+      { m: 'Avalon', body: 'Sedan', y: [2008, 2022], eng: ['3.5L V6'], tyre: '215/55 R17', ph: 'toyotaSedan', p: { 2008: 9, 2012: 15, 2016: 24, 2019: 38 } },
+      { m: 'Venza', body: 'Crossover', y: [2009, 2016], eng: ['2.7L 4-cyl', '3.5L V6'], tyre: '245/50 R20', ph: 'toyotaSuv', p: { 2009: 15.5, 2010: 17.5, 2012: 21, 2015: 25 } },
+      { m: 'RAV4', body: 'SUV', y: [2008, 2026], eng: ['2.5L 4-cyl'], tyre: '225/65 R17', ph: 'toyotaSuv', p: { 2008: 9, 2012: 13, 2016: 20, 2019: 32, 2022: 45 }, n: 60 },
+      { m: 'Highlander', body: 'SUV', y: [2007, 2026], eng: ['3.5L V6'], tyre: '245/60 R18', ph: 'toyotaSuv', p: { 2007: 12.3, 2008: 15, 2011: 21, 2014: 29.5, 2017: 38, 2020: 55 }, n: 85 },
+      { m: 'Sienna', body: 'Minivan', y: [2006, 2022], eng: ['3.5L V6'], tyre: '235/60 R17', ph: 'toyotaSuv', p: { 2007: 10, 2010: 15, 2013: 20, 2016: 23, 2019: 34 } },
+      { m: 'Hilux', body: 'Pickup', y: [2010, 2026], eng: ['2.7L 4-cyl', '2.8L Diesel'], tyre: '265/65 R17', ph: 'toyotaSuv', p: { 2012: 18, 2016: 28, 2020: 40, 2023: 55 }, n: 65 },
+      { m: 'Land Cruiser Prado', body: 'SUV', y: [2010, 2026], eng: ['4.0L V6', '2.4L Turbo'], tyre: '265/60 R18', ph: 'toyotaSuv', p: { 2010: 28, 2014: 40, 2018: 60, 2022: 90 }, n: 112 },
+      { m: '4Runner', body: 'SUV', y: [2010, 2024], eng: ['4.0L V6'], tyre: '265/70 R17', ph: 'toyotaSuv', p: { 2010: 18, 2014: 28, 2018: 42, 2021: 60 } }
     ] },
     { make: 'Lexus', models: [
-      { m: 'RX 350', body: 'SUV', ref: 33e6, y: [2007, 2022], eng: ['3.5L V6'], tyre: '235/55 R20', ph: 'toyotaSuv' },
-      { m: 'ES 350', body: 'Sedan', ref: 25e6, y: [2007, 2022], eng: ['3.5L V6'], tyre: '215/55 R17', ph: 'sedanDark' },
-      { m: 'GX 460', body: 'SUV', ref: 48e6, y: [2010, 2022], eng: ['4.6L V8'], tyre: '265/60 R18', ph: 'toyotaSuv' },
-      { m: 'LX 570', body: 'SUV', ref: 95e6, y: [2008, 2021], eng: ['5.7L V8'], tyre: '285/50 R20', ph: 'rangeRover' },
-      { m: 'IS 250', body: 'Sedan', ref: 16e6, y: [2006, 2015], eng: ['2.5L V6'], tyre: '225/45 R17', ph: 'sedanDark' }
+      { m: 'RX 350', body: 'SUV', y: [2007, 2026], eng: ['3.5L V6'], tyre: '235/55 R20', ph: 'toyotaSuv', p: { 2008: 11, 2011: 15, 2013: 22.5, 2016: 36, 2018: 40, 2020: 50, 2022: 70 }, n: 95 },
+      { m: 'ES 350', body: 'Sedan', y: [2007, 2026], eng: ['3.5L V6'], tyre: '215/55 R17', ph: 'sedanDark', p: { 2008: 9, 2012: 14, 2016: 24, 2019: 35, 2022: 50 }, n: 85 },
+      { m: 'GX 460', body: 'SUV', y: [2010, 2023], eng: ['4.6L V8'], tyre: '265/60 R18', ph: 'toyotaSuv', p: { 2010: 25, 2014: 38, 2018: 55, 2021: 75 } },
+      { m: 'LX 570', body: 'SUV', y: [2008, 2021], eng: ['5.7L V8'], tyre: '285/50 R20', ph: 'rangeRover', p: { 2008: 40, 2013: 65, 2016: 95, 2020: 150 } },
+      { m: 'IS 250', body: 'Sedan', y: [2006, 2015], eng: ['2.5L V6'], tyre: '225/45 R17', ph: 'sedanDark', p: { 2007: 7, 2010: 9, 2014: 13 } }
     ] },
     { make: 'Honda', models: [
-      { m: 'Accord', body: 'Sedan', ref: 15e6, y: [2003, 2022], eng: ['2.4L 4-cyl', '3.5L V6'], tyre: '225/50 R17', ph: 'sedanDark' },
-      { m: 'Civic', body: 'Sedan', ref: 12e6, y: [2006, 2022], eng: ['1.8L 4-cyl', '2.0L 4-cyl'], tyre: '215/55 R16', ph: 'sedanDark' },
-      { m: 'CR-V', body: 'SUV', ref: 18e6, y: [2007, 2022], eng: ['2.4L 4-cyl'], tyre: '225/65 R17', ph: 'toyotaSuv' },
-      { m: 'Pilot', body: 'SUV', ref: 22e6, y: [2009, 2022], eng: ['3.5L V6'], tyre: '245/60 R18', ph: 'fordSuv' },
-      { m: 'Odyssey', body: 'Minivan', ref: 17e6, y: [2008, 2020], eng: ['3.5L V6'], tyre: '235/65 R17', ph: 'fordSuv' }
+      { m: 'Accord', body: 'Sedan', y: [2003, 2026], eng: ['2.4L 4-cyl', '3.5L V6', '1.5L Turbo'], tyre: '225/50 R17', ph: 'sedanDark', p: { 2005: 5, 2008: 7, 2010: 8.5, 2013: 11, 2016: 15, 2018: 21, 2020: 26 }, n: 55 },
+      { m: 'Civic', body: 'Sedan', y: [2006, 2026], eng: ['1.8L 4-cyl', '2.0L 4-cyl'], tyre: '215/55 R16', ph: 'sedanDark', p: { 2008: 6, 2012: 8, 2016: 13, 2019: 18 } },
+      { m: 'CR-V', body: 'SUV', y: [2007, 2026], eng: ['2.4L 4-cyl', '1.5L Turbo'], tyre: '225/65 R17', ph: 'toyotaSuv', p: { 2008: 7.5, 2012: 11, 2016: 17, 2019: 25 }, n: 58 },
+      { m: 'Pilot', body: 'SUV', y: [2009, 2024], eng: ['3.5L V6'], tyre: '245/60 R18', ph: 'fordSuv', p: { 2009: 9, 2012: 13, 2016: 21, 2019: 30 } },
+      { m: 'Odyssey', body: 'Minivan', y: [2008, 2022], eng: ['3.5L V6'], tyre: '235/65 R17', ph: 'fordSuv', p: { 2008: 8, 2011: 11, 2015: 17, 2018: 24 } }
+    ] },
+    { make: 'Acura', models: [
+      { m: 'MDX', body: 'SUV', y: [2007, 2024], eng: ['3.7L V6', '3.5L V6'], tyre: '255/55 R18', ph: 'fordSuv', p: { 2008: 10, 2011: 12.5, 2014: 18, 2017: 26, 2020: 38 } },
+      { m: 'RDX', body: 'SUV', y: [2010, 2024], eng: ['2.3L Turbo', '3.5L V6', '2.0L Turbo'], tyre: '235/60 R18', ph: 'nissanSuv', p: { 2010: 9, 2013: 12, 2016: 16, 2019: 26 } },
+      { m: 'TL', body: 'Sedan', y: [2004, 2014], eng: ['3.2L V6', '3.5L V6'], tyre: '235/45 R17', ph: 'sedanDark', p: { 2006: 5.5, 2009: 7.5, 2013: 10 } },
+      { m: 'TLX', body: 'Sedan', y: [2015, 2024], eng: ['2.4L 4-cyl', '2.0L Turbo'], tyre: '225/55 R17', ph: 'sedanDark', p: { 2015: 12, 2018: 18, 2021: 28 } }
     ] },
     { make: 'Mercedes-Benz', models: [
-      { m: 'C300', body: 'Sedan', ref: 24e6, y: [2008, 2022], eng: ['2.0L Turbo', '3.0L V6'], tyre: '225/45 R18', ph: 'mercSedan' },
-      { m: 'E350', body: 'Sedan', ref: 30e6, y: [2010, 2020], eng: ['3.5L V6'], tyre: '245/45 R18', ph: 'mercSedan' },
-      { m: 'GLK 350', body: 'SUV', ref: 20e6, y: [2010, 2015], eng: ['3.5L V6'], tyre: '235/50 R19', ph: 'mercSuv' },
-      { m: 'GLE 350', body: 'SUV', ref: 45e6, y: [2016, 2023], eng: ['3.5L V6', '2.0L Turbo'], tyre: '255/50 R19', ph: 'mercSuv' },
-      { m: 'ML 350', body: 'SUV', ref: 26e6, y: [2006, 2015], eng: ['3.5L V6'], tyre: '255/55 R18', ph: 'mercSuv' }
+      { m: 'C300', body: 'Sedan', y: [2008, 2026], eng: ['3.0L V6', '2.0L Turbo'], tyre: '225/45 R18', ph: 'mercSedan', p: { 2008: 6.5, 2012: 9.5, 2015: 15, 2018: 27, 2020: 35, 2022: 48 } },
+      { m: 'E350', body: 'Sedan', y: [2010, 2020], eng: ['3.5L V6'], tyre: '245/45 R18', ph: 'mercSedan', p: { 2010: 10, 2013: 15, 2016: 25, 2019: 38 } },
+      { m: 'GLK 350', body: 'SUV', y: [2010, 2015], eng: ['3.5L V6'], tyre: '235/50 R19', ph: 'mercSuv', p: { 2010: 10, 2013: 15, 2015: 18 } },
+      { m: 'GLE 350', body: 'SUV', y: [2016, 2026], eng: ['3.5L V6', '2.0L Turbo'], tyre: '255/50 R19', ph: 'mercSuv', p: { 2016: 38, 2017: 42, 2018: 46, 2020: 80, 2022: 110 } },
+      { m: 'ML 350', body: 'SUV', y: [2006, 2015], eng: ['3.5L V6'], tyre: '255/55 R18', ph: 'mercSuv', p: { 2008: 8, 2012: 14, 2015: 22 } }
     ] },
     { make: 'Hyundai', models: [
-      { m: 'Elantra', body: 'Sedan', ref: 11e6, y: [2008, 2023], eng: ['1.8L 4-cyl', '2.0L 4-cyl'], tyre: '205/55 R16', ph: 'sedanDark' },
-      { m: 'Sonata', body: 'Sedan', ref: 13e6, y: [2008, 2022], eng: ['2.4L 4-cyl'], tyre: '215/55 R17', ph: 'sedanDark' },
-      { m: 'Santa Fe', body: 'SUV', ref: 18e6, y: [2008, 2022], eng: ['2.4L 4-cyl', '3.3L V6'], tyre: '235/60 R18', ph: 'fordSuv' },
-      { m: 'Tucson', body: 'SUV', ref: 15e6, y: [2008, 2023], eng: ['2.0L 4-cyl'], tyre: '225/60 R17', ph: 'nissanSuv' }
+      { m: 'Elantra', body: 'Sedan', y: [2008, 2026], eng: ['1.8L 4-cyl', '2.0L 4-cyl'], tyre: '205/55 R16', ph: 'sedanDark', p: { 2010: 5.5, 2014: 7.5, 2017: 10, 2020: 15 }, n: 38 },
+      { m: 'Sonata', body: 'Sedan', y: [2008, 2024], eng: ['2.4L 4-cyl'], tyre: '215/55 R17', ph: 'sedanDark', p: { 2010: 5.5, 2012: 7, 2015: 9.5, 2019: 15 } },
+      { m: 'Santa Fe', body: 'SUV', y: [2008, 2026], eng: ['2.4L 4-cyl', '3.3L V6'], tyre: '235/60 R18', ph: 'fordSuv', p: { 2010: 7.5, 2013: 14.8, 2017: 19, 2020: 28 }, n: 62 },
+      { m: 'Tucson', body: 'SUV', y: [2008, 2026], eng: ['2.0L 4-cyl'], tyre: '225/60 R17', ph: 'nissanSuv', p: { 2011: 6.5, 2015: 10, 2019: 17 }, n: 48 }
     ] },
     { make: 'Kia', models: [
-      { m: 'Rio', body: 'Hatchback', ref: 8e6, y: [2010, 2022], eng: ['1.6L 4-cyl'], tyre: '185/65 R15', ph: 'vw' },
-      { m: 'Optima', body: 'Sedan', ref: 12e6, y: [2011, 2020], eng: ['2.4L 4-cyl'], tyre: '215/55 R17', ph: 'sedanDark' },
-      { m: 'Sorento', body: 'SUV', ref: 17e6, y: [2010, 2022], eng: ['2.4L 4-cyl', '3.3L V6'], tyre: '235/60 R18', ph: 'fordSuv' },
-      { m: 'Sportage', body: 'SUV', ref: 14e6, y: [2011, 2023], eng: ['2.4L 4-cyl'], tyre: '225/60 R17', ph: 'nissanSuv' }
+      { m: 'Rio', body: 'Hatchback', y: [2010, 2024], eng: ['1.6L 4-cyl'], tyre: '185/65 R15', ph: 'vw', p: { 2012: 4.5, 2016: 6.5, 2019: 9 }, n: 25 },
+      { m: 'Optima', body: 'Sedan', y: [2011, 2020], eng: ['2.4L 4-cyl'], tyre: '215/55 R17', ph: 'sedanDark', p: { 2012: 6.5, 2015: 9, 2018: 13 } },
+      { m: 'Sorento', body: 'SUV', y: [2010, 2026], eng: ['2.4L 4-cyl', '3.3L V6'], tyre: '235/60 R18', ph: 'fordSuv', p: { 2011: 7, 2014: 10, 2018: 15, 2021: 24 }, n: 60 },
+      { m: 'Sportage', body: 'SUV', y: [2011, 2026], eng: ['2.4L 4-cyl', '2.0L 4-cyl'], tyre: '225/60 R17', ph: 'nissanSuv', p: { 2012: 6.5, 2016: 10, 2019: 15 }, n: 45 }
     ] },
     { make: 'Ford', models: [
-      { m: 'Explorer', body: 'SUV', ref: 24e6, y: [2011, 2022], eng: ['3.5L V6', '2.3L EcoBoost'], tyre: '245/60 R18', ph: 'fordSuv' },
-      { m: 'Edge', body: 'SUV', ref: 17e6, y: [2010, 2021], eng: ['3.5L V6'], tyre: '245/60 R18', ph: 'fordSuv' },
-      { m: 'Escape', body: 'SUV', ref: 12e6, y: [2010, 2021], eng: ['2.5L 4-cyl', '1.6L EcoBoost'], tyre: '235/55 R17', ph: 'fordSuv' },
-      { m: 'Mustang', body: 'Coupe', ref: 30e6, y: [2010, 2022], eng: ['5.0L V8', '2.3L EcoBoost'], tyre: '255/40 R19', ph: 'muscle' }
+      { m: 'Explorer', body: 'SUV', y: [2011, 2024], eng: ['3.5L V6', '2.3L EcoBoost'], tyre: '245/60 R18', ph: 'fordSuv', p: { 2012: 11, 2016: 18, 2018: 21, 2020: 30 } },
+      { m: 'Edge', body: 'SUV', y: [2010, 2022], eng: ['3.5L V6', '2.0L EcoBoost'], tyre: '245/60 R18', ph: 'fordSuv', p: { 2011: 8, 2015: 12, 2018: 17 } },
+      { m: 'Escape', body: 'SUV', y: [2010, 2022], eng: ['2.5L 4-cyl', '1.6L EcoBoost'], tyre: '235/55 R17', ph: 'fordSuv', p: { 2010: 5, 2014: 8, 2018: 12 } },
+      { m: 'Mustang', body: 'Coupe', y: [2010, 2023], eng: ['5.0L V8', '2.3L EcoBoost'], tyre: '255/40 R19', ph: 'muscle', p: { 2012: 14, 2016: 22, 2019: 32 } }
     ] },
     { make: 'Nissan', models: [
-      { m: 'Altima', body: 'Sedan', ref: 11e6, y: [2008, 2021], eng: ['2.5L 4-cyl'], tyre: '215/55 R17', ph: 'sedanDark' },
-      { m: 'Pathfinder', body: 'SUV', ref: 19e6, y: [2008, 2021], eng: ['3.5L V6'], tyre: '235/65 R18', ph: 'nissanSuv' },
-      { m: 'Rogue', body: 'SUV', ref: 14e6, y: [2010, 2022], eng: ['2.5L 4-cyl'], tyre: '225/65 R17', ph: 'nissanSuv' },
-      { m: 'Juke', body: 'Crossover', ref: 10e6, y: [2011, 2019], eng: ['1.6L Turbo'], tyre: '215/55 R17', ph: 'nissanSuv' }
+      { m: 'Altima', body: 'Sedan', y: [2008, 2024], eng: ['2.5L 4-cyl'], tyre: '215/55 R17', ph: 'sedanDark', p: { 2008: 5, 2012: 7.3, 2016: 11, 2019: 15 } },
+      { m: 'Pathfinder', body: 'SUV', y: [2008, 2024], eng: ['3.5L V6'], tyre: '235/65 R18', ph: 'nissanSuv', p: { 2008: 7, 2014: 12.5, 2017: 17, 2020: 25 } },
+      { m: 'Rogue', body: 'SUV', y: [2010, 2026], eng: ['2.5L 4-cyl'], tyre: '225/65 R17', ph: 'nissanSuv', p: { 2010: 6, 2014: 9.5, 2017: 13, 2020: 19 }, n: 30 },
+      { m: 'Juke', body: 'Crossover', y: [2011, 2019], eng: ['1.6L Turbo'], tyre: '215/55 R17', ph: 'nissanSuv', p: { 2012: 6, 2016: 8.5 } }
     ] },
     { make: 'BMW', models: [
-      { m: '3 Series', body: 'Sedan', ref: 22e6, y: [2008, 2022], eng: ['2.0L Turbo'], tyre: '225/45 R18', ph: 'bmw' },
-      { m: '5 Series', body: 'Sedan', ref: 28e6, y: [2010, 2022], eng: ['2.0L Turbo', '3.0L 6-cyl'], tyre: '245/45 R18', ph: 'bmw' },
-      { m: 'X5', body: 'SUV', ref: 38e6, y: [2008, 2022], eng: ['3.0L 6-cyl'], tyre: '255/50 R19', ph: 'bmw' }
+      { m: '3 Series', body: 'Sedan', y: [2008, 2024], eng: ['2.0L Turbo'], tyre: '225/45 R18', ph: 'bmw', p: { 2010: 7, 2014: 11, 2018: 20, 2021: 32 } },
+      { m: '5 Series', body: 'Sedan', y: [2010, 2024], eng: ['2.0L Turbo', '3.0L 6-cyl'], tyre: '245/45 R18', ph: 'bmw', p: { 2011: 9, 2015: 15, 2019: 30 } },
+      { m: 'X5', body: 'SUV', y: [2008, 2024], eng: ['3.0L 6-cyl'], tyre: '255/50 R19', ph: 'bmw', p: { 2008: 9, 2012: 15, 2016: 26, 2020: 50 } }
     ] },
     { make: 'Land Rover', models: [
-      { m: 'Range Rover Sport', body: 'SUV', ref: 70e6, y: [2010, 2022], eng: ['3.0L V6 S/C', '5.0L V8'], tyre: '275/45 R21', ph: 'rangeRover' },
-      { m: 'Range Rover Evoque', body: 'SUV', ref: 35e6, y: [2012, 2022], eng: ['2.0L Turbo'], tyre: '235/55 R19', ph: 'rangeRover' }
+      { m: 'Range Rover Sport', body: 'SUV', y: [2008, 2024], eng: ['3.0L V6 S/C', '5.0L V8'], tyre: '275/45 R21', ph: 'rangeRover', p: { 2008: 9, 2012: 25, 2015: 45.5, 2018: 70, 2021: 120 } },
+      { m: 'Range Rover Evoque', body: 'SUV', y: [2012, 2024], eng: ['2.0L Turbo'], tyre: '235/55 R19', ph: 'rangeRover', p: { 2012: 12, 2016: 20, 2020: 38 } }
     ] },
     { make: 'Audi', models: [
-      { m: 'A4', body: 'Sedan', ref: 17e6, y: [2008, 2021], eng: ['2.0L TFSI'], tyre: '225/50 R17', ph: 'audi' },
-      { m: 'Q5', body: 'SUV', ref: 24e6, y: [2010, 2022], eng: ['2.0L TFSI'], tyre: '235/60 R18', ph: 'audi' },
-      { m: 'Q7', body: 'SUV', ref: 33e6, y: [2009, 2022], eng: ['3.0L TFSI'], tyre: '255/55 R19', ph: 'audi' }
+      { m: 'A4', body: 'Sedan', y: [2008, 2022], eng: ['2.0L TFSI'], tyre: '225/50 R17', ph: 'audi', p: { 2010: 6, 2014: 9, 2018: 16 } },
+      { m: 'Q5', body: 'SUV', y: [2010, 2023], eng: ['2.0L TFSI'], tyre: '235/60 R18', ph: 'audi', p: { 2010: 8, 2014: 13, 2018: 22 } },
+      { m: 'Q7', body: 'SUV', y: [2009, 2023], eng: ['3.0L TFSI'], tyre: '255/55 R19', ph: 'audi', p: { 2010: 10, 2015: 20, 2018: 32 } }
     ] },
     { make: 'Volkswagen', models: [
-      { m: 'Golf', body: 'Hatchback', ref: 10e6, y: [2006, 2021], eng: ['1.4L TSI', '2.0L'], tyre: '205/55 R16', ph: 'vw' },
-      { m: 'Passat', body: 'Sedan', ref: 11e6, y: [2008, 2021], eng: ['1.8L TSI', '2.5L'], tyre: '215/55 R17', ph: 'vw' },
-      { m: 'Touareg', body: 'SUV', ref: 25e6, y: [2008, 2020], eng: ['3.6L V6'], tyre: '255/55 R18', ph: 'audi' }
+      { m: 'Golf', body: 'Hatchback', y: [2006, 2021], eng: ['1.4L TSI', '2.0L'], tyre: '205/55 R16', ph: 'vw', p: { 2008: 4.5, 2014: 7, 2018: 11 } },
+      { m: 'Passat', body: 'Sedan', y: [2008, 2021], eng: ['1.8L TSI', '2.5L'], tyre: '215/55 R17', ph: 'vw', p: { 2010: 5, 2014: 7.5, 2018: 11 } },
+      { m: 'Touareg', body: 'SUV', y: [2008, 2020], eng: ['3.6L V6'], tyre: '255/55 R18', ph: 'audi', p: { 2010: 9, 2014: 15, 2018: 24 } }
     ] },
     { make: 'Peugeot', models: [
-      { m: '406', body: 'Sedan', ref: 4.5e6, y: [2000, 2004], eng: ['2.0L 4-cyl'], tyre: '195/65 R15', ph: 'sedanDark' },
-      { m: '508', body: 'Sedan', ref: 14e6, y: [2012, 2022], eng: ['1.6L Turbo'], tyre: '215/55 R17', ph: 'sedanDark' },
-      { m: '3008', body: 'SUV', ref: 17e6, y: [2012, 2023], eng: ['1.6L Turbo'], tyre: '225/55 R18', ph: 'nissanSuv' }
+      { m: '406', body: 'Sedan', y: [1999, 2004], eng: ['2.0L 4-cyl'], tyre: '195/65 R15', ph: 'sedanDark', local: true, p: { 2000: 2.8, 2004: 3.5 } },
+      { m: '508', body: 'Sedan', y: [2012, 2026], eng: ['1.6L Turbo'], tyre: '215/55 R17', ph: 'sedanDark', p: { 2013: 7, 2016: 10, 2020: 17 }, n: 32 },
+      { m: '3008', body: 'SUV', y: [2012, 2026], eng: ['1.6L Turbo'], tyre: '225/55 R18', ph: 'nissanSuv', p: { 2012: 6, 2017: 13, 2021: 22 }, n: 36 }
     ] },
     { make: 'Innoson', models: [
-      { m: 'IVM G5', body: 'SUV', ref: 18e6, y: [2017, 2025], eng: ['1.5L Turbo'], tyre: '225/60 R17', ph: 'nissanSuv' },
-      { m: 'IVM Ikenga', body: 'SUV', ref: 22e6, y: [2019, 2025], eng: ['2.0L 4-cyl'], tyre: '235/60 R17', ph: 'fordSuv' }
+      { m: 'IVM G5', body: 'SUV', y: [2017, 2026], eng: ['1.5L Turbo'], tyre: '225/60 R17', ph: 'nissanSuv', local: true, p: { 2018: 8, 2022: 14 }, n: 25 },
+      { m: 'IVM Ikenga', body: 'SUV', y: [2019, 2026], eng: ['2.0L 4-cyl'], tyre: '235/60 R17', ph: 'fordSuv', local: true, p: { 2020: 14, 2023: 20 }, n: 32 }
     ] }
   ];
+
+  /* ₦ price for a model, year and condition. Returns null when that combination isn't sold. */
+  function carPrice(md, year, cond) {
+    if (!md || !md.p) return null;
+    if (cond === 'brand_new') return md.n ? md.n * 1e6 : null;
+    var ys = Object.keys(md.p).map(Number).sort(function (a, b) { return a - b; });
+    var first = ys[0], last = ys[ys.length - 1], v;
+    if (year <= first) v = md.p[first] * Math.pow(0.93, first - year);
+    else if (year >= last) v = md.p[last] * Math.pow(1.08, year - last);
+    else {
+      for (var i = 0; i < ys.length - 1; i++) {
+        if (year >= ys[i] && year <= ys[i + 1]) { v = md.p[ys[i]] + (md.p[ys[i + 1]] - md.p[ys[i]]) * (year - ys[i]) / (ys[i + 1] - ys[i]); break; }
+      }
+    }
+    v *= 1e6;
+    if (cond === 'nigerian_used' && !md.local) v *= 0.7;
+    if (cond === 'foreign_used' && md.local) return null;
+    return v;
+  }
+  function round(n) { return n >= 1e6 ? Math.round(n / 50000) * 50000 : Math.round(n / 5000) * 5000; }
+  /* Typical asking range shown to buyers & sellers: ±10% around the guide price. */
+  function priceGuide(make, model, year, cond) {
+    var v = carPrice(modelIndex[make + '|' + model], +year, cond);
+    return v ? { low: round(v * 0.9), mid: round(v), high: round(v * 1.1) } : null;
+  }
 
   var modelIndex = {};
   MAKES.forEach(function (mk) { mk.models.forEach(function (md) { md.make = mk.make; modelIndex[mk.make + '|' + md.m] = md; }); });
@@ -273,6 +312,7 @@ MM.CAT = (function () {
     photo: photo, PH: PH, unsplash: U,
     makes: MAKES,
     model: function (make, m) { return modelIndex[make + '|' + m]; },
+    carPrice: carPrice, priceGuide: priceGuide,
     allModels: function () { return Object.keys(modelIndex).map(function (k) { return modelIndex[k]; }); },
     conditions: CONDITIONS,
     partCats: PART_CATS, accCats: ACC_CATS,

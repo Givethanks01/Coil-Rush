@@ -122,12 +122,19 @@
         '</div>' : '') +
       '</div>';
 
+    function guideLine() {
+      if (l.type !== 'car') return '';
+      var g = MM.CAT.priceGuide(l.make, l.model, l.year, l.condition);
+      if (!g) return '';
+      var verdict = l.price < g.low ? ['good', 'Good price'] : l.price > g.high ? ['high', 'Above typical'] : ['fair', 'Fair price'];
+      return '<div class="pguide ' + verdict[0] + '"><span class="pg-tag">' + verdict[1] + '</span><span>Typical ' + esc(ui.shortCond(l.condition)) + ' ' + l.year + ' ' + esc(l.model) + ': <b>' + ui.nairaShort(g.low) + ' – ' + ui.nairaShort(g.high) + '</b></span></div>';
+    }
     function priceBlock() {
       var lg = MM.LOC.lga(l.state, l.lga);
       return '<div class="d-price">' + ui.naira(l.price) + (l.negotiable ? '<span class="neg">Negotiable</span>' : '<span class="neg">Fixed</span>') + '</div>' +
         '<h1 class="d-title">' + esc(l.title) + '</h1>' +
         '<div class="d-meta">' + icon('pin') + '<a href="#/loc/' + l.state + '/' + l.lga + '">' + esc(MM.LOC.label(l.state, l.lga, l.area)) + '</a><span>·</span><span>' + ui.ago(l.createdAt) + '</span></div>' +
-        '<div class="d-chips"><span class="tag cond">' + esc(MM.CAT.condLabel(l.condition)) + '</span>' + (l.safePay ? '<span class="tag sp">' + icon('lock') + 'Safe Pay</span>' : '') + (l.delivery.dispatch ? '<span class="tag">' + icon('truck') + 'Delivery</span>' : '') + (s.verified.nin ? '<span class="tag ok">' + icon('badge') + 'Verified seller</span>' : '') + '</div>';
+        '<div class="d-chips"><span class="tag cond">' + esc(MM.CAT.condLabel(l.condition)) + '</span>' + (l.safePay ? '<span class="tag sp">' + icon('lock') + 'Safe Pay</span>' : '') + (l.delivery.dispatch ? '<span class="tag">' + icon('truck') + 'Delivery</span>' : '') + (s.verified.nin ? '<span class="tag ok">' + icon('badge') + 'Verified seller</span>' : '') + '</div>' + guideLine();
     }
 
     // gallery

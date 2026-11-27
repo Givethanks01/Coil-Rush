@@ -279,10 +279,11 @@
     var similar = MM.store.state.listings.filter(function (l) {
       return l.status === 'active' && l.type === d.type && (d.type === 'car' ? l.make === d.make && l.model === d.model && Math.abs(l.year - d.year) <= 2 : l.category === d.category && l.item === d.item);
     }).map(function (l) { return l.price; }).sort(function (a, b) { return a - b; });
-    var hint = similar.length >= 2 ? 'Similar ' + (d.type === 'car' ? d.make + ' ' + d.model + 's' : 'items') + ' on MotoMart: <b>' + ui.naira(similar[Math.floor(similar.length * 0.2)]) + ' – ' + ui.naira(similar[Math.floor(similar.length * 0.8)]) + '</b> (' + similar.length + ' ads)' : 'Not enough similar ads yet for a price guide.';
+    var guide = d.type === 'car' ? MM.CAT.priceGuide(d.make, d.model, d.year, d.condition) : null;
+    var hint = guide ? 'MotoMart price guide for a ' + esc(MM.CAT.condLabel(d.condition)) + ' ' + d.year + ' ' + esc(d.model) + ': <b>' + ui.naira(guide.low) + ' – ' + ui.naira(guide.high) + '</b>. Cars priced in this range sell fastest.' : similar.length >= 2 ? 'Similar ' + (d.type === 'car' ? d.make + ' ' + d.model + 's' : 'items') + ' on MotoMart: <b>' + ui.naira(similar[Math.floor(similar.length * 0.2)]) + ' – ' + ui.naira(similar[Math.floor(similar.length * 0.8)]) + '</b> (' + similar.length + ' ads)' : 'Not enough similar ads yet for a price guide.';
     var lga = MM.LOC.lga(d.state, d.lga);
     var u = S().user;
-    body.innerHTML = '<section class="box"><h3>' + t('price') + '</h3><div class="price-in"><span>₦</span><input id="f-price" type="number" inputmode="numeric" placeholder="0" value="' + esc(d.price || '') + '"></div>' +
+    body.innerHTML = '<section class="box"><h3>' + t('price') + '</h3><div class="price-in"><span>₦</span><input id="f-price" type="number" inputmode="numeric" placeholder="' + (guide ? guide.mid : 0) + '" value="' + esc(d.price || '') + '"></div>' +
       '<p class="muted sm">' + icon('chart', 'sm') + hint + '</p><label class="switch"><input type="checkbox" id="f-neg"' + (d.negotiable ? ' checked' : '') + '><span></span>Price is negotiable</label></section>' +
       '<section class="box"><h3>' + t('description') + '</h3><textarea id="f-desc" rows="5" placeholder="Condition, history, what\'s included…">' + esc(d.description || '') + '</textarea><button class="link-btn" id="gen" type="button">' + icon('bolt') + 'Write it for me</button></section>' +
       '<section class="box form-grid"><h3 class="full">' + t('location') + '</h3>' +

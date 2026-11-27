@@ -5,7 +5,7 @@ window.MM = window.MM || {};
 
 MM.store = (function () {
   var KEY = 'motomart_v1';
-  var VERSION = 4;
+  var VERSION = 5;
   var listeners = [];
 
   /* ---------- deterministic random ---------- */
@@ -113,14 +113,15 @@ MM.store = (function () {
         var mk = pick(MM.CAT.makes);
         var md = pick(mk.models);
         var cond = pick(['foreign_used', 'foreign_used', 'foreign_used', 'nigerian_used', 'nigerian_used', 'brand_new']);
-        var year = cond === 'brand_new' ? Math.max(md.y[0], Math.min(md.y[1], int(2023, 2025)))
-          : int(Math.max(md.y[0], 2005), md.y[1]);
-        if (cond === 'brand_new' && md.y[1] < 2023) { cond = 'foreign_used'; year = int(Math.max(md.y[0], md.y[1] - 6), md.y[1]); }
+        if (cond === 'brand_new' && !md.n) cond = 'foreign_used';
+        if (cond === 'foreign_used' && md.local) cond = 'nigerian_used';
+        var anchors = Object.keys(md.p).map(Number);
+        var lo = Math.max(md.y[0], Math.min.apply(null, anchors) - 1);
+        var hi = Math.min(md.y[1], Math.max.apply(null, anchors) + 1, 2024);
+        var year = cond === 'brand_new' ? int(2025, 2026) : int(lo, Math.max(lo, hi));
+        if (cond === 'nigerian_used' && !md.local) year = Math.min(year, int(lo, Math.max(lo, hi - 3)));
         var age = 2026 - year;
-        var price = md.ref * Math.pow(1.075, year - 2015);
-        if (cond === 'nigerian_used') price *= 0.72;
-        if (cond === 'brand_new') price *= 1.35;
-        price *= 0.9 + R() * 0.2;
+        var price = MM.CAT.carPrice(md, year, cond) * (0.92 + R() * 0.16);
         var mileage = cond === 'brand_new' ? int(0, 50) : int(Math.max(18000, age * 9000), age * 21000 + 25000);
         var engine = pick(md.eng);
         var color = pick(MM.CAT.colors);

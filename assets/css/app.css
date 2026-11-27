@@ -351,6 +351,12 @@ legend { font-weight: 700; font-size: 13px; color: var(--muted); text-transform:
 .d-chips .tag { background: var(--surface2); font-size: 12px; padding: 4px 9px; }
 .d-chips .tag.sp { background: var(--gold-bg); }
 .d-chips .tag.ok { background: var(--blue-bg); color: var(--blue); }
+.pguide { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.pguide b { color: var(--text); }
+.pg-tag { padding: 3px 9px; border-radius: 7px; font-weight: 700; font-size: 12px; }
+.pguide.good .pg-tag { background: var(--ok-bg); color: var(--ok); }
+.pguide.fair .pg-tag { background: var(--blue-bg); color: var(--blue); }
+.pguide.high .pg-tag { background: rgba(240, 166, 64, .12); color: var(--warn); }
 .fit-box { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); margin-bottom: 12px; }
 .fit-box > .ic { width: 28px; height: 28px; color: var(--gold); }
 .fit-box div { flex: 1; }
