@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3a">
+<title>Ilera — health first-answer companion</title>
+<meta name="claude:search" content="A mobile health first-answer companion app with a glassy iOS-style interface. People describe symptoms in English, Pidgin or Yoruba, answer danger-sign questions, and get a triage level: home care, see a pharmacist, see a doctor today, or go to hospital now. Includes a family symptom diary with a doctor summary, emergency numbers, nearby care links and a demo teleconsult and family plan. Similar to a symptom checker or nurse triage line.">
+<style>
+/* VOICE  calm, clinical, kind: a nurse at the door, not a hospital form.
+   IDEA   a triage card in a glass case: each answer is one coloured level on a 4-step ladder.
+   PICTURE the live check itself; the result hero + ladder is the drawn object.
+   COLOUR deep teal dusk ground with warm coral light; level colours green/blue/amber/red carry meaning only.
+   TYPE   system SF Pro stack (it IS the iOS look), 34 large titles, 17 body. LAYOUT phone column, floating glass tab bar. */
+:root{color-scheme:light dark;
+ --bg1:light-dark(#ffd9c7,#0b1f24);--bg2:light-dark(#9fe3d6,#0f3d3a);--bg3:light-dark(#ffb4a1,#3a1f2b);--bg4:light-dark(#d9f0ff,#08161f);
+ --ink:light-dark(#0b1416,#f2f7f7);--sub:light-dark(#4a5a5d,#a9bcbf);
+ --glass:light-dark(rgba(255,255,255,.52),rgba(28,38,42,.50));--glass2:light-dark(rgba(255,255,255,.72),rgba(40,52,56,.72));
+ --edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.09));
+ --accent:#ff6a3d;--teal:#0f8f83;--l0:#1f9d55;--l1:#0a84ff;--l2:#f28c00;--l3:#ff3b30;
+ --r:26px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.45 var(--font);overflow-x:clip;background:var(--bg4);
+ background-image:radial-gradient(60% 45% at 10% 5%,var(--bg1),transparent 70%),radial-gradient(55% 50% at 95% 20%,var(--bg2),transparent 70%),radial-gradient(70% 50% at 20% 95%,var(--bg3),transparent 70%),radial-gradient(60% 60% at 90% 90%,var(--bg2),transparent 70%);background-attachment:fixed}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:14px}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 120px)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 10px 30px rgba(0,30,30,.10);border-radius:var(--r)}
+.card{padding:18px;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.top h1{font-size:34px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;flex:1}
+.sub{color:var(--sub);font-size:15px}
+.small{font-size:13px;color:var(--sub)}
+h2{font-size:22px;line-height:1.15;margin:22px 4px 8px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 8px;font-weight:650}
+.circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pill{height:44px;padding:0 16px;border-radius:22px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.btn{min-height:50px;padding:0 20px;border-radius:25px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;width:100%}
+.prim{background:linear-gradient(180deg,#ff8257,var(--accent));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(255,106,61,.35)}
+.prim:active,.glass:active{transform:scale(.985)}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.grow{flex:1}
+textarea,input[type=text],input[type=number],select{width:100%;font-size:16px;border:1px solid var(--line);background:var(--glass2);border-radius:16px;padding:12px 14px}
+textarea{min-height:84px;resize:vertical}
+svg.lucide{width:22px;height:22px;stroke-width:2;flex:none}
+.scrollx{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.scrollx>*{scroll-snap-align:start;flex:none}
+.av{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;font-size:13px;text-align:center}
+.av b{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--teal),#13b3a2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);border:3px solid transparent}
+.av.on b{border-color:var(--accent)}
+.av span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{padding:14px;border-radius:20px;text-align:left;display:flex;gap:10px;align-items:center;min-height:64px;font-weight:600;font-size:15px;line-height:1.25}
+.tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(15,143,131,.14);color:var(--teal);flex:none}
+.tile.on{background:rgba(255,106,61,.18);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.tile.on .ic{background:var(--accent);color:#fff}
+.flag{display:flex;gap:12px;align-items:center;padding:14px;border-radius:20px;width:100%;text-align:left;margin-bottom:8px;font-weight:600;font-size:15px}
+.flag .ic{color:var(--l3)}
+.flag.on{background:rgba(255,59,48,.16);box-shadow:inset 0 0 0 2px var(--l3)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:10px 14px;border-radius:18px;background:var(--glass2);border:1px solid var(--line);font-size:15px;min-height:44px}
+.seg button.on{background:var(--ink);color:var(--bg4)}
+/* tab bar */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:10px;align-items:center;z-index:20;width:min(448px,calc(100% - 32px))}
+.sheet-open .tabbar{display:none}
+.tabs{display:flex;flex:1;padding:5px;border-radius:34px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;padding:8px 2px;border-radius:28px;color:var(--sub)}
+.tabs button.on{color:var(--accent);background:var(--glass2)}
+.sos{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#ff7b72,var(--l3));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(255,59,48,.45)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:40;display:none;background:rgba(0,0,0,.22)}
+.ov.show{display:block;animation:fade .2s}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:94%;overflow:auto;border-radius:34px 34px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);background:var(--glass2);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);border:1px solid var(--edge);animation:up .32s cubic-bezier(.2,.9,.25,1)}
+.sheet.full{top:calc(env(safe-area-inset-top) + 10px)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.shead{display:flex;align-items:center;gap:10px;position:sticky;top:-10px;padding:8px 0;z-index:2}
+.shead h2{margin:0;flex:1;font-size:20px}
+.dots{display:flex;gap:6px;justify-content:center;margin:2px 0 12px}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s}
+.dots i.on{width:22px;background:var(--accent)}
+/* result */
+.hero{color:#fff;padding:22px;border-radius:30px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 40px rgba(0,0,0,.18)}
+.hero:after{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16)}
+.hero .big{font-size:32px;line-height:1.05;font-weight:800;margin:10px 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero .ic{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.hero .ic svg{width:30px;height:30px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 4px}
+.ladder div{height:10px;border-radius:5px;opacity:.28}
+.ladder div.on{opacity:1;height:14px;margin-top:-2px;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.ladl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:11px;color:var(--sub);text-align:center}
+ul.steps{margin:0;padding:0;list-style:none}
+ul.steps li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+ul.steps li:first-child{border-top:0}
+ul.steps li:before{content:"";flex:none;width:8px;height:8px;border-radius:4px;margin-top:9px;background:var(--teal)}
+ul.warn li:before{background:var(--l3)}
+.lv{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:650;color:#fff;white-space:nowrap}
+.entry{display:flex;gap:12px;padding:14px;border-radius:20px;margin-bottom:10px}
+.entry .when{font-size:13px;color:var(--sub);width:54px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:150px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.toast{white-space:nowrap;max-width:calc(100% - 32px);position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:60;padding:12px 18px;border-radius:22px;font-weight:600;font-size:15px;display:none;gap:14px;align-items:center}
+.toast.show{display:flex;animation:fade .2s}
+.toast button{color:var(--accent);font-weight:700}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--teal)}
+.tel{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;text-decoration:none;color:inherit;margin-bottom:8px}
+.tel b{font-size:22px;margin-left:auto}
+.plan{padding:18px;border-radius:24px;margin-bottom:12px}
+.plan.best{box-shadow:inset 0 0 0 2px var(--accent)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;background:rgba(255,106,61,.16);color:var(--accent)}
+.code{font:700 28px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-align:center;padding:16px;border-radius:18px;background:var(--glass2);border:1px dashed var(--teal)}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:900px){.app{padding-top:40px}}
+</style>
+</head>
+<body>
+<main class="app" id="app"><h1 style="font:800 34px var(--font)">Ilera</h1><p>Loading your health companion…</p></main>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast glass" id="toast" role="status"></div>
+<script>
+/* Ilera triage engine — safety-first, deterministic, explainable.
+ * Same rules as ios/Ilera/Triage/TriageEngine.swift. Keep them in step.
+ * input: { ageM, pregnant, redFlags:[id], symptoms:[id], days, severity(1-3), temp(°C|null) }
+ * output: { level(0-3), levelKey, reasons:[key], flags:[id] }
+ */
+(function (root) {
+  function holds(c, x) {
+    if (c.minAgeM != null && !(x.ageM >= c.minAgeM)) return false;
+    if (c.maxAgeM != null && !(x.ageM <= c.maxAgeM)) return false;
+    if (c.minDays != null && !(x.days >= c.minDays)) return false;
+    if (c.minSeverity != null && !(x.severity >= c.minSeverity)) return false;
+    if (c.minTemp != null && !(x.temp != null && x.temp >= c.minTemp)) return false;
+    if (c.pregnant != null && !!x.pregnant !== c.pregnant) return false;
+    if (c.with != null && !(x.symptoms || []).includes(c.with)) return false;
+    if (c.minSymptoms != null && !((x.symptoms || []).length >= c.minSymptoms)) return false;
+    return true;
+  }
+
+  function evaluate(kb, x) {
+    x = Object.assign({ ageM: 360, pregnant: false, redFlags: [], symptoms: [], days: 0, severity: 1, temp: null }, x);
+    const hits = []; // {level, why}
+    if (x.redFlags.length) hits.push({ level: 3, why: 'r_redflag' });
+    for (const id of x.symptoms) {
+      const s = kb.symptoms.find(s => s.id === id);
+      if (!s) continue;
+      hits.push({ level: s.base, why: s.baseWhy });
+      for (const r of s.rules) if (holds(r.if, x)) hits.push({ level: r.level, why: r.why });
+    }
+    for (const r of kb.globalRules) if (holds(r.if, x)) hits.push({ level: r.level, why: r.why });
+    const level = hits.reduce((m, h) => Math.max(m, h.level), 0);
+    // Explain with the reasons that set the final level, strongest first, no duplicates.
+    const reasons = [...new Set(hits.filter(h => h.level === level).map(h => h.why))];
+    return { level, levelKey: kb.levels[level].key, reasons, flags: x.redFlags.slice() };
+  }
+
+  function norm(s) {
+    return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/[^a-z0-9.\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  // Free text in English, Pidgin or Yoruba (with or without tone marks) -> pre-filled check.
+  function parse(kb, text) {
+    const t = ' ' + norm(text) + ' ';
+    const symptoms = [];
+    for (const s of kb.symptoms) {
+      const kws = [].concat(s.kw.en, s.kw.pcm, s.kw.yo).map(norm).filter(k => k.length > 2);
+      if (kws.some(k => t.includes(' ' + k + ' ') || t.includes(' ' + k) && k.length > 4)) symptoms.push(s.id);
+    }
+    let days = null;
+    const d = t.match(/(\d+)\s*(day|days|dey|ojo|week|weeks|wk|ose)/);
+    const d2 = !d && t.match(/\b(ojo|ose)\s*(\d+)/);
+    if (d) days = /w|ose/.test(d[2]) ? +d[1] * 7 : +d[1];
+    else if (d2) days = d2[1] === 'ose' ? +d2[2] * 7 : +d2[2];
+    if (/\b(yesterday|ana)\b/.test(t)) days = days ?? 1;
+    if (/\b(today|this morning|lonii|today today)\b/.test(t)) days = days ?? 0;
+    let temp = null;
+    const m = t.match(/\b(3[5-9]|4[0-2])(\.\d)?\s*(c|deg|degrees)?\b/);
+    if (m && (m[3] || m[2])) temp = parseFloat(m[1] + (m[2] || ''));
+    const child = /\b(son|daughter|baby|child|kid|pikin|omo|omo mi|my boy|my girl)\b/.test(t);
+    const elder = /\b(mum|mom|mother|dad|father|grandma|grandpa|mama|papa|baba|iya|grandmother|grandfather)\b/.test(t);
+    return { symptoms, days, temp, hint: child ? 'child' : elder ? 'elder' : null };
+  }
+
+  function bucketDays(n) { if (n == null) return null; return n >= 14 ? 14 : n >= 7 ? 7 : n >= 3 ? 3 : n; }
+
+  const api = { evaluate, parse, holds, norm, bucketDays };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.IleraEngine = api;
+})(this);
+
+</script>
+<script>
+{
+const KB = {"version":"1.0.0","note":"Safety-first rules engine. Danger signs are always asked first and always win. Levels: 0 home care, 1 pharmacist, 2 doctor today, 3 hospital now. Content follows WHO IMCI danger signs and common primary-care guidance; it must be reviewed and signed off by the medical partner before launch. Yoruba and Pidgin text needs native-speaker review.","levels":[{"id":0,"key":"home","color":"#1f9d55","sf":"house.fill","icon":"house"},{"id":1,"key":"pharmacist","color":"#0a84ff","sf":"cross.case.fill","icon":"pill"},{"id":2,"key":"doctor","color":"#ff9f0a","sf":"stethoscope","icon":"stethoscope"},{"id":3,"key":"hospital","color":"#ff3b30","sf":"light.beacon.max.fill","icon":"siren"}],"levelText":{"home":{"title":{"en":"Home care","pcm":"Care am for house","yo":"Ìtọ́jú nílé"},"summary":{"en":"This sounds safe to look after at home for now. Keep watching for danger signs.","pcm":"E be like say you fit take care of am for house for now. Dey watch for danger sign.","yo":"Ó dàbí pé ẹ lè tọ́jú èyí nílé fún báyìí. Ẹ máa ṣọ́ àwọn àmì ewu."}},"pharmacist":{"title":{"en":"See a pharmacist","pcm":"Go see pharmacist","yo":"Lọ rí apòògùn"},"summary":{"en":"Visit a licensed pharmacist today for a test or the right medicine. Tell them every symptom.","pcm":"Go see correct pharmacist today make dem test you or give you correct medicine. Tell dem everything wey dey do you.","yo":"Ẹ lọ rí apòògùn tí ó ní ìwé àṣẹ lónìí fún àyẹ̀wò tàbí òògùn tó tọ́. Ẹ sọ gbogbo àmì àìsàn fún wọn."}},"doctor":{"title":{"en":"See a doctor today","pcm":"See doctor today","yo":"Rí dókítà lónìí"},"summary":{"en":"A doctor should check this within 24 hours, at a clinic or by teleconsult. Don't wait it out.","pcm":"Make doctor check am before 24 hours, for clinic or for phone/video. No just siddon dey wait.","yo":"Dókítà gbọ́dọ̀ yẹ èyí wò láàárín wákàtí mẹ́rìnlélógún, ní ilé ìwòsàn tàbí lórí fóònù. Ẹ má ṣe dúró dè é."}},"hospital":{"title":{"en":"Go to hospital now","pcm":"Go hospital now now","yo":"Lọ sí ilé ìwòsàn báyìí"},"summary":{"en":"This could be an emergency. Go to the nearest hospital now or call emergency services. Don't wait.","pcm":"This one fit be emergency. Go the hospital wey near you now now or call emergency. No wait at all.","yo":"Èyí lè jẹ́ pàjáwìrì. Ẹ lọ sí ilé ìwòsàn tó súnmọ́ yín báyìí tàbí kí ẹ pe iṣẹ́ pàjáwìrì. Ẹ má ṣe dúró."}}},"watchFor":{"en":["Struggling to breathe or breathing very fast","Very sleepy, confused or hard to wake","Fits (convulsions)","Can't drink, or vomits everything","Getting worse instead of better"],"pcm":["E dey hard am to breathe or e dey breathe too fast","E dey sleep too much, e no sabi where e dey, or e hard to wake","Jerking (convulsion)","E no fit drink anything, or everything e chop e dey vomit","E dey worse instead of to better"],"yo":["Ìṣòro mímí tàbí mímí kíákíá jù","Oorun pọ̀ jù, ìdàrúdàpọ̀ ọkàn, tàbí ó ṣòro láti jí","Gìrì (ìfàsẹ́yìn ara)","Kò lè mu nǹkan, tàbí ó ń bì gbogbo nǹkan","Ó ń burú sí i dípò kí ó dára"]},"redFlags":[{"id":"rf_breath","sf":"lungs.fill","icon":"wind","name":{"en":"Struggling to breathe, very fast breathing or blue lips","pcm":"E dey hard to breathe, e dey breathe too fast, or lips don turn blue","yo":"Ìṣòro mímí, mímí kíákíá jù, tàbí ètè tó ń di búlúù"}},{"id":"rf_unconscious","sf":"zzz","icon":"moon","name":{"en":"Very sleepy, confused or hard to wake","pcm":"E dey sleep anyhow, e dey confuse, or e hard to wake","yo":"Oorun pọ̀ jù, ọkàn dàrú, tàbí ó ṣòro láti jí"}},{"id":"rf_convulsion","sf":"bolt.fill","icon":"zap","name":{"en":"Fits or convulsions","pcm":"Jerking or convulsion","yo":"Gìrì tàbí ara tó ń gbọ̀n"}},{"id":"rf_nodrink","sf":"drop.degreesign.slash","icon":"glass-water","name":{"en":"Can't drink or breastfeed, or vomits everything","pcm":"E no fit drink or suck breast, or everything e chop e dey vomit","yo":"Kò lè mu omi tàbí ọmú, tàbí ó ń bì gbogbo nǹkan"}},{"id":"rf_chest","sf":"heart.fill","icon":"heart-pulse","name":{"en":"Chest pain or tight pressure in the chest","pcm":"Chest dey pain or e dey squeeze","yo":"Ìrora àyà tàbí àyà tó ń há"}},{"id":"rf_stroke","sf":"face.dashed","icon":"brain","name":{"en":"Face drooping, arm weakness or slurred speech","pcm":"Face don bend, hand no get power, or talk don scatter","yo":"Ojú tó wọ́, apá tí kò lágbára, tàbí ọ̀rọ̀ tí kò yé"}},{"id":"rf_bleeding","sf":"drop.fill","icon":"droplet","name":{"en":"Heavy bleeding that won't stop","pcm":"Blood wey dey commot plenty and e no gree stop","yo":"Ẹ̀jẹ̀ púpọ̀ tí kò dúró"}},{"id":"rf_neck","sf":"allergens","icon":"shield-alert","name":{"en":"Stiff neck with fever, or a rash that doesn't fade when pressed","pcm":"Neck don stiff with fever, or rash wey no dey fade when you press am","yo":"Ọrùn líle pẹ̀lú ibà, tàbí èéwo tí kò parẹ́ tí a bá tẹ̀ ẹ́"}},{"id":"rf_dehydration","sf":"humidity","icon":"droplets","name":{"en":"No urine for 8 hours, sunken eyes or very dry mouth","pcm":"E never piss for 8 hours, eye don sink, or mouth don dry well well","yo":"Kò tọ̀ fún wákàtí mẹ́jọ, ojú tó jìn, tàbí ẹnu tó gbẹ púpọ̀"}},{"id":"rf_bloodstool","sf":"exclamationmark.triangle.fill","icon":"triangle-alert","name":{"en":"Blood in vomit or stool, or black stool","pcm":"Blood for vomit or for shit, or shit don black","yo":"Ẹ̀jẹ̀ nínú èébì tàbí ìgbẹ́, tàbí ìgbẹ́ dúdú"}},{"id":"rf_severepain","sf":"bolt.heart.fill","icon":"flame","name":{"en":"Sudden, worst-ever headache or belly pain","pcm":"Headache or belle pain wey come sudden and e worse pass anything","yo":"Orí fífọ́ tàbí inú rírun òjijì tó burú jù lọ"}},{"id":"rf_poison","sf":"flask.fill","icon":"flask-conical","name":{"en":"Swallowed poison or chemicals, or a snakebite","pcm":"E don swallow poison or chemical, or snake bite am","yo":"Ó gbé májèlé tàbí kẹ́míkà mì, tàbí ejò bù ú jẹ"}},{"id":"rf_selfharm","sf":"hand.raised.fill","icon":"hand-heart","name":{"en":"Thoughts of hurting themself","pcm":"E dey think to harm imself","yo":"Èrò láti ṣe ara rẹ̀ léṣe"}},{"id":"rf_pregnancy","sf":"figure.and.child.holdinghands","icon":"baby","show":{"pregnant":true},"name":{"en":"Pregnant with bleeding, bad headache, swelling or baby moving less","pcm":"Belle woman wey dey bleed, strong headache, body dey swell, or pikin no dey move well","yo":"Aboyún tó ń ṣẹ̀jẹ̀, orí fífọ́ líle, ara wíwú, tàbí ọmọ inú tí kò rìn dáadáa"}},{"id":"rf_jaundice","sf":"eye.fill","icon":"eye","show":{"maxAgeM":3},"name":{"en":"Newborn with yellow skin or eyes","pcm":"New born pikin wey skin or eye don yellow","yo":"Ọmọ tuntun tí ara tàbí ojú rẹ̀ pọ́n"}}],"reasons":{"r_redflag":{"en":"A danger sign was reported.","pcm":"Danger sign dey.","yo":"Àmì ewu wà."},"r_hightemp":{"en":"Temperature of 40 °C or more is dangerous.","pcm":"Temperature wey reach 40 °C or pass am dey dangerous.","yo":"Ìwọ̀n ooru ara 40 °C tàbí jù bẹ́ẹ̀ lọ léwu."},"r_temp395":{"en":"Temperature is very high (39.5 °C or more).","pcm":"Temperature high well well (39.5 °C or pass).","yo":"Ooru ara ga púpọ̀ (39.5 °C tàbí jù bẹ́ẹ̀ lọ)."},"r_baby_fever":{"en":"Any fever in a baby under 3 months needs a hospital.","pcm":"Any fever for pikin wey never reach 3 months suppose go hospital.","yo":"Ibà èyíkéyìí lára ọmọ tí kò tíì pé oṣù mẹ́ta nílò ilé ìwòsàn."},"r_malaria_test":{"en":"In malaria areas, every fever should be tested (rapid test) before treatment.","pcm":"For place wey malaria plenty, make dem test every fever before you take medicine.","yo":"Ní agbègbè ibà, a gbọ́dọ̀ ṣe àyẹ̀wò gbogbo ibà kí a tó lo òògùn."},"r_child_under5":{"en":"Children under 5 get sick fast, so they need a doctor sooner.","pcm":"Pikin wey never reach 5 years fit sick quick, so dem need doctor sharp sharp.","yo":"Ọmọ tí kò tíì pé ọdún márùn-ún máa ń ṣàìsàn kíákíá, wọ́n nílò dókítà ní kùtùkùtù."},"r_infant":{"en":"Young babies need a doctor sooner.","pcm":"Small pikin need doctor quick.","yo":"Ọmọ kékeré nílò dókítà kíákíá."},"r_elderly":{"en":"Older adults (65+) can get seriously ill faster.","pcm":"Old people (65+) fit sick serious quick.","yo":"Àgbàlagbà (65+) lè ṣàìsàn líle kíákíá."},"r_pregnant":{"en":"Pregnancy needs extra care. A doctor or midwife should check.","pcm":"Belle woman need extra care. Make doctor or midwife check am.","yo":"Oyún nílò ìtọ́jú àfikún. Kí dókítà tàbí agbẹ̀bí yẹ̀ ẹ́ wò."},"r_long":{"en":"It has lasted longer than expected.","pcm":"E don last pass as e suppose be.","yo":"Ó ti pẹ́ ju bí ó ti yẹ lọ."},"r_severe":{"en":"It is severe and stopping normal activities.","pcm":"E strong well well and e no let am do anything.","yo":"Ó le gidigidi, kò jẹ́ kí ó ṣe nǹkan kan."},"r_cough_tb":{"en":"A cough for 2 weeks or more should be tested for TB.","pcm":"Cough wey don pass 2 weeks, make dem test am for TB.","yo":"Ikọ́ tó ti pé ọ̀sẹ̀ méjì tàbí jù bẹ́ẹ̀ lọ nílò àyẹ̀wò TB."},"r_with_fever":{"en":"Together with fever, this may be an infection that needs treatment.","pcm":"As e join with fever, e fit be infection wey need treatment.","yo":"Pẹ̀lú ibà, ó lè jẹ́ àkóràn tó nílò ìtọ́jú."},"r_prescription":{"en":"This usually needs a test and prescription medicine.","pcm":"This one usually need test and prescription medicine.","yo":"Èyí sábà máa ń nílò àyẹ̀wò àti òògùn ìwé dókítà."},"r_rabies":{"en":"Animal bites can spread rabies. Vaccines must start quickly.","pcm":"Animal bite fit bring rabies. Dem must start injection quick.","yo":"Jíjẹ ẹranko lè mú àrùn ìgbóná (rabies) wá. Abẹ́rẹ́ àjẹsára gbọ́dọ̀ bẹ̀rẹ̀ kíákíá."},"r_emergency_sym":{"en":"This symptom can be an emergency.","pcm":"This kind sickness fit be emergency.","yo":"Àmì àìsàn yìí lè jẹ́ pàjáwìrì."},"r_mental":{"en":"Talking to a doctor or counsellor helps. You don't have to manage alone.","pcm":"To talk to doctor or counsellor go help. You no need carry am alone.","yo":"Bíbá dókítà tàbí olùdámọ̀ràn sọ̀rọ̀ máa ṣe ìrànlọ́wọ́. O kò ní láti dá a nìkan gbé."},"r_many":{"en":"Several symptoms together should be checked by a doctor.","pcm":"Plenty sickness sign together, make doctor check am.","yo":"Àmì àìsàn púpọ̀ papọ̀ nílò àyẹ̀wò dókítà."},"r_mild":{"en":"Symptoms are mild and recent.","pcm":"E never too strong and e just start.","yo":"Àmì àìsàn kò le, ó sì ṣẹ̀ṣẹ̀ bẹ̀rẹ̀."}},"globalRules":[{"if":{"minTemp":40},"level":3,"why":"r_hightemp"},{"if":{"maxAgeM":2,"minTemp":38},"level":3,"why":"r_baby_fever"},{"if":{"minTemp":39.5},"level":2,"why":"r_temp395"},{"if":{"minAgeM":780,"minSeverity":3},"level":2,"why":"r_elderly"},{"if":{"pregnant":true,"minSeverity":2},"level":2,"why":"r_pregnant"},{"if":{"minSymptoms":4},"level":2,"why":"r_many"}],"symptoms":[{"id":"fever","sf":"thermometer.medium","icon":"thermometer","base":1,"baseWhy":"r_malaria_test","asksTemp":true,"name":{"en":"Fever / hot body","pcm":"Body dey hot","yo":"Ibà / ara gbígbóná"},"kw":{"en":["fever","hot body","temperature","chills","malaria","shivering"],"pcm":["body dey hot","body hot","body dey burn","malaria","feva","cold dey catch"],"yo":["iba","ara gbona","ara mi gbona","ara mi n gbona"]},"rules":[{"if":{"maxAgeM":2},"level":3,"why":"r_baby_fever"},{"if":{"maxAgeM":59,"minDays":2},"level":2,"why":"r_child_under5"},{"if":{"minDays":3},"level":2,"why":"r_long"},{"if":{"minAgeM":780},"level":2,"why":"r_elderly"},{"if":{"pregnant":true},"level":2,"why":"r_pregnant"}],"care":{"en":["Get a malaria rapid test today before taking any antimalarial.","Drink plenty of fluids and rest in light clothing.","Paracetamol can bring the fever down. Follow the pack dose for age or weight. Never give aspirin to children."],"pcm":["Do malaria test today before you take any malaria medicine.","Drink plenty water, rest, wear light cloth.","Paracetamol fit bring the fever down. Follow the dose wey dey the pack for the age. No give pikin aspirin at all."],"yo":["Ẹ ṣe àyẹ̀wò ibà kíákíá lónìí kí ẹ tó lo òògùn ibà kankan.","Ẹ mu omi púpọ̀, ẹ sinmi, ẹ wọ aṣọ fúyẹ́.","Paracetamol lè dín ibà kù. Ẹ tẹ̀lé ìwọ̀n tó wà lórí páálí fún ọjọ́ orí. Ẹ má fún ọmọdé ní aspirin rárá."]}},{"id":"cough","sf":"wind","icon":"wind","base":0,"baseWhy":"r_mild","name":{"en":"Cough","pcm":"Cough","yo":"Ikọ́"},"kw":{"en":["cough","coughing","phlegm","sputum"],"pcm":["cough","i dey cough","catarrh for chest"],"yo":["iko","ikọ","mo n iko","ikọ́"]},"rules":[{"if":{"minDays":14},"level":2,"why":"r_cough_tb"},{"if":{"maxAgeM":11,"minDays":2},"level":2,"why":"r_infant"},{"if":{"minSeverity":3},"level":2,"why":"r_severe"},{"if":{"minAgeM":780,"minDays":3},"level":2,"why":"r_elderly"},{"if":{"with":"fever"},"level":1,"why":"r_with_fever"}],"care":{"en":["Warm drinks with honey can soothe a cough (no honey under 1 year).","Rest and keep away from smoke.","Watch for fast or difficult breathing, especially in children."],"pcm":["Warm drink with honey fit calm the cough (no give pikin wey never reach 1 year honey).","Rest well and comot from smoke.","Watch if e dey breathe fast or e hard am to breathe, mostly for pikin."],"yo":["Ohun mímu gbígbóná pẹ̀lú oyin lè dín ikọ́ kù (ẹ má fún ọmọ tí kò pé ọdún kan ní oyin).","Ẹ sinmi, ẹ yẹra fún èéfín.","Ẹ ṣọ́ mímí kíákíá tàbí ìṣòro mímí, pàápàá lára ọmọdé."]}},{"id":"breathing","sf":"lungs.fill","icon":"activity","base":3,"baseWhy":"r_emergency_sym","name":{"en":"Hard or fast breathing","pcm":"E hard to breathe","yo":"Ìṣòro mímí"},"kw":{"en":["breathe","breathing","breathless","short of breath","wheezing","asthma"],"pcm":["i no fit breathe","breath dey cut","breathe hard","asthma"],"yo":["mimi","ko le mi","emi kuru","emi mi n kuru"]},"rules":[],"care":{"en":["Sit upright and stay calm while you get to a hospital.","If they have an asthma inhaler, use it as prescribed on the way."],"pcm":["Siddon straight, calm down as una dey go hospital.","If e get asthma inhaler, make e use am as doctor talk as una dey go."],"yo":["Ẹ jókòó ní títọ́, ẹ farabalẹ̀ bí ẹ ti ń lọ sí ilé ìwòsàn.","Bí ó bá ní ẹ̀rọ asthma (inhaler), kí ó lò ó bí dókítà ti sọ lójú ọ̀nà."]}},{"id":"throat","sf":"mouth","icon":"mic-off","base":0,"baseWhy":"r_mild","name":{"en":"Sore throat","pcm":"Throat dey pain","yo":"Ọ̀fun dídùn"},"kw":{"en":["sore throat","throat","tonsil","swallow"],"pcm":["throat dey pain","throat","i no fit swallow"],"yo":["ofun","ofun n dun mi"]},"rules":[{"if":{"minDays":3},"level":1,"why":"r_long"},{"if":{"minSeverity":3},"level":2,"why":"r_severe"},{"if":{"with":"fever","maxAgeM":59},"level":2,"why":"r_child_under5"}],"care":{"en":["Gargle warm salty water a few times a day.","Warm drinks and soft food help.","Most sore throats get better in a week."],"pcm":["Gargle warm water wey get salt small times for day.","Drink warm thing, chop soft food.","Most throat pain go better inside one week."],"yo":["Ẹ fi omi gbígbóná oníyọ̀ ṣan ọ̀fun ní ìgbà díẹ̀ lójúmọ́.","Ohun mímu gbígbóná àti oúnjẹ rírọ̀ ń ṣe ìrànlọ́wọ́.","Ọ̀pọ̀ ọ̀fun dídùn máa ń sàn láàárín ọ̀sẹ̀ kan."]}},{"id":"headache","sf":"brain.head.profile","icon":"brain","base":0,"baseWhy":"r_mild","name":{"en":"Headache","pcm":"Head dey pain","yo":"Orí fífọ́"},"kw":{"en":["headache","head pain","migraine","head ache"],"pcm":["head dey pain","head dey turn","headache"],"yo":["ori fifo","ori n fo mi","ori dun"]},"rules":[{"if":{"minDays":3},"level":2,"why":"r_long"},{"if":{"minSeverity":3},"level":2,"why":"r_severe"},{"if":{"pregnant":true},"level":2,"why":"r_pregnant"},{"if":{"with":"fever"},"level":1,"why":"r_malaria_test"}],"care":{"en":["Drink water, rest in a quiet, dark room.","Paracetamol at the pack dose can help.","Check blood pressure at a pharmacy if headaches keep coming back."],"pcm":["Drink water, rest for quiet room wey no too get light.","Paracetamol as the pack talk fit help.","If headache dey always come back, go check BP for pharmacy."],"yo":["Ẹ mu omi, ẹ sinmi nínú yàrá tó parọ́rọ́ tí kò mọ́lẹ̀ jù.","Paracetamol ní ìwọ̀n páálí lè ṣe ìrànlọ́wọ́.","Ẹ ṣàyẹ̀wò ẹ̀jẹ̀ ríru (BP) ní ilé òògùn bí orí fífọ́ bá ń padà wá."]}},{"id":"diarrhoea","sf":"toilet","icon":"droplets","base":0,"baseWhy":"r_mild","name":{"en":"Diarrhoea / watery stool","pcm":"Running stomach","yo":"Ìgbẹ́ gbuuru"},"kw":{"en":["diarrhoea","diarrhea","watery stool","loose stool","running stomach"],"pcm":["running stomach","i dey purge","purge","stooling","i dey shit"],"yo":["igbe gbuuru","gbuuru"]},"rules":[{"if":{"maxAgeM":5},"level":2,"why":"r_infant"},{"if":{"maxAgeM":59,"minDays":2},"level":2,"why":"r_child_under5"},{"if":{"minDays":3},"level":2,"why":"r_long"},{"if":{"minAgeM":780},"level":1,"why":"r_elderly"},{"if":{"with":"fever"},"level":1,"why":"r_with_fever"},{"if":{"minSeverity":3},"level":2,"why":"r_severe"}],"care":{"en":["Give ORS (oral rehydration solution) after every loose stool. Keep breastfeeding babies.","Children: zinc tablets for 10 to 14 days help. Ask the pharmacist.","Wash hands with soap and drink safe water."],"pcm":["Give ORS after every running stomach. Make pikin wey dey suck breast continue.","For pikin: zinc tablet for 10 to 14 days dey help. Ask pharmacist.","Wash hand with soap, drink clean water."],"yo":["Ẹ fún un ní ORS lẹ́yìn ìgbẹ́ gbuuru kọ̀ọ̀kan. Ẹ máa fún ọmọ lọ́mú nìṣó.","Fún ọmọdé: òògùn zinc fún ọjọ́ 10 sí 14 ń ṣe ìrànlọ́wọ́. Ẹ béèrè lọ́wọ́ apòògùn.","Ẹ fi ọṣẹ fọ ọwọ́, ẹ mu omi tó mọ́."]}},{"id":"vomiting","sf":"exclamationmark.bubble","icon":"circle-alert","base":0,"baseWhy":"r_mild","name":{"en":"Vomiting","pcm":"Vomiting","yo":"Èébì"},"kw":{"en":["vomit","vomiting","throwing up","nausea","sick to stomach"],"pcm":["i dey vomit","vomit","throw up","belle dey turn"],"yo":["eebi","mo n bi","bibi","inu n ru"]},"rules":[{"if":{"maxAgeM":11},"level":2,"why":"r_infant"},{"if":{"minDays":2},"level":2,"why":"r_long"},{"if":{"pregnant":true,"minSeverity":2},"level":2,"why":"r_pregnant"},{"if":{"with":"fever"},"level":1,"why":"r_with_fever"}],"care":{"en":["Take small sips of ORS or water every few minutes.","Rest the stomach for an hour, then try light food.","Go to hospital if they can't keep any fluid down."],"pcm":["Dey take ORS or water small small every few minutes.","Allow belle rest for one hour, then try light food.","If water no dey stay at all, go hospital."],"yo":["Ẹ máa mu ORS tàbí omi díẹ̀díẹ̀ ní ìṣẹ́jú díẹ̀ kọ̀ọ̀kan.","Ẹ jẹ́ kí inú sinmi fún wákàtí kan, lẹ́yìn náà ẹ jẹ oúnjẹ fúyẹ́.","Bí kò bá lè mú omi dúró rárá, ẹ lọ sí ilé ìwòsàn."]}},{"id":"belly","sf":"figure.core.training","icon":"circle-dot","base":0,"baseWhy":"r_mild","name":{"en":"Stomach pain","pcm":"Belle dey pain","yo":"Inú rírun"},"kw":{"en":["stomach pain","belly","abdominal","stomach ache","cramps","ulcer"],"pcm":["belle dey pain","belle pain","stomach dey pain","ulcer"],"yo":["inu rirun","inu n run mi","inu dun","ikun"]},"rules":[{"if":{"minDays":2},"level":2,"why":"r_long"},{"if":{"minSeverity":3},"level":2,"why":"r_severe"},{"if":{"pregnant":true},"level":2,"why":"r_pregnant"},{"if":{"minAgeM":780,"minSeverity":2},"level":2,"why":"r_elderly"}],"care":{"en":["Rest and sip water. Eat small, plain meals.","Avoid painkillers like ibuprofen or diclofenac on an empty stomach.","Go to hospital if pain becomes severe or settles on the lower right side."],"pcm":["Rest, dey drink water small small. Chop small plain food.","No take painkiller like ibuprofen or diclofenac when belle empty.","If the pain strong well well or e settle for right side for down, go hospital."],"yo":["Ẹ sinmi, ẹ máa mu omi díẹ̀díẹ̀. Ẹ jẹ oúnjẹ kékeré tí kò ní ata.","Ẹ má lo òògùn ìrora bíi ibuprofen tàbí diclofenac nígbà tí inú bá ṣófo.","Bí ìrora bá le tàbí tó bá dúró sí apá ọ̀tún nísàlẹ̀, ẹ lọ sí ilé ìwòsàn."]}},{"id":"rash","sf":"allergens","icon":"sparkles","base":1,"baseWhy":"r_mild","name":{"en":"Rash or itchy skin","pcm":"Rash or body dey scratch","yo":"Èéwo / ara yíyún"},"kw":{"en":["rash","itch","itchy","spots","skin","hives","pimples"],"pcm":["rash","body dey scratch me","scratch","skin"],"yo":["eewo","ara n yun mi","yun mi"]},"rules":[{"if":{"with":"fever"},"level":2,"why":"r_with_fever"},{"if":{"maxAgeM":2},"level":2,"why":"r_infant"},{"if":{"minDays":7},"level":2,"why":"r_long"}],"care":{"en":["Keep the skin clean and dry. Avoid new soaps or creams.","A pharmacist can suggest an antihistamine or calamine for itching.","Don't use bleaching or steroid creams without advice."],"pcm":["Keep the skin clean and dry. No use new soap or cream.","Pharmacist fit give you antihistamine or calamine for the scratch.","No rub bleaching or steroid cream if nobody advise you."],"yo":["Ẹ jẹ́ kí ara mọ́ kí ó sì gbẹ. Ẹ yẹra fún ọṣẹ tàbí ìpara tuntun.","Apòògùn lè dámọ̀ràn antihistamine tàbí calamine fún yíyún.","Ẹ má lo ìpara ìfọ́ra tàbí steroid láìsí ìmọ̀ràn."]}},{"id":"urine","sf":"drop.triangle","icon":"flask-round","base":2,"baseWhy":"r_prescription","name":{"en":"Burning when passing urine","pcm":"Piss dey burn","yo":"Ìtọ̀ tó ń jóni"},"kw":{"en":["urine","burning","pee","uti","urinating"],"pcm":["piss dey burn","when i piss","piss"],"yo":["ito","ito n jo mi","toto"]},"rules":[],"care":{"en":["Drink plenty of water.","A urine test confirms the infection. Don't start leftover antibiotics.","Pregnant women and older adults should be seen the same day."],"pcm":["Drink plenty water.","Urine test go show if na infection. No take antibiotics wey remain from before.","Belle woman and old people suppose see doctor that same day."],"yo":["Ẹ mu omi púpọ̀.","Àyẹ̀wò ìtọ̀ ni yóò fi àkóràn hàn. Ẹ má lo àjẹkù òògùn apakòkòrò.","Aboyún àti àgbàlagbà gbọ́dọ̀ rí dókítà lọ́jọ́ kan náà."]}},{"id":"weakness","sf":"bed.double.fill","icon":"bed","base":1,"baseWhy":"r_malaria_test","name":{"en":"Body aches and tiredness","pcm":"Body dey pain me, I weak","yo":"Ara ríro àti àárẹ̀"},"kw":{"en":["body aches","tired","weak","weakness","body pain","joint pain","fatigue"],"pcm":["body dey pain me","i weak","body weak","i no get power"],"yo":["ara riro","ara n ro mi","are mu mi","ailera"]},"rules":[{"if":{"minDays":3},"level":2,"why":"r_long"},{"if":{"minAgeM":780},"level":2,"why":"r_elderly"}],"care":{"en":["Rest, eat well and drink fluids.","If there's any fever, get a malaria test.","Weakness lasting more than a few days needs a doctor."],"pcm":["Rest, chop well, drink water.","If fever dey, do malaria test.","If the weakness pass few days, see doctor."],"yo":["Ẹ sinmi, ẹ jẹun dáadáa, ẹ mu omi.","Bí ibà bá wà, ẹ ṣe àyẹ̀wò ibà.","Àárẹ̀ tó ju ọjọ́ díẹ̀ lọ nílò dókítà."]}},{"id":"cold","sf":"cloud.drizzle.fill","icon":"cloud-drizzle","base":0,"baseWhy":"r_mild","name":{"en":"Runny or blocked nose","pcm":"Catarrh","yo":"Òtútù / imú dídí"},"kw":{"en":["runny nose","cold","blocked nose","sneezing","flu","catarrh"],"pcm":["catarrh","nose dey run","sneeze","flu"],"yo":["imu didi","otutu","sin mi","imu n san"]},"rules":[{"if":{"maxAgeM":2},"level":2,"why":"r_infant"},{"if":{"minDays":10},"level":1,"why":"r_long"}],"care":{"en":["Rest and drink warm fluids.","Salt-water nose drops help babies feed.","Antibiotics don't help a common cold."],"pcm":["Rest, drink warm thing.","Salt water nose drop go help pikin suck breast well.","Antibiotics no dey cure ordinary catarrh."],"yo":["Ẹ sinmi, ẹ mu ohun mímu gbígbóná.","Omi iyọ̀ sí imú ń ran ọmọ lọ́wọ́ láti mu ọmú.","Òògùn apakòkòrò kì í wo òtútù lásán."]}},{"id":"ear","sf":"ear","icon":"ear","base":1,"baseWhy":"r_mild","name":{"en":"Ear pain","pcm":"Ear dey pain","yo":"Etí dídùn"},"kw":{"en":["ear","earache","ear pain","ear discharge"],"pcm":["ear dey pain","ear"],"yo":["eti","eti n dun mi"]},"rules":[{"if":{"maxAgeM":23},"level":2,"why":"r_infant"},{"if":{"minDays":3},"level":2,"why":"r_long"},{"if":{"with":"fever"},"level":2,"why":"r_with_fever"}],"care":{"en":["Paracetamol at the pack dose for pain.","Don't put oil, herbs or objects in the ear.","Pus or fluid from the ear needs a doctor."],"pcm":["Paracetamol as pack talk for the pain.","No put oil, agbo or anything inside ear.","If pus or water dey comot from ear, see doctor."],"yo":["Paracetamol ní ìwọ̀n páálí fún ìrora.","Ẹ má fi epo, egbòogi tàbí nǹkan kankan sí etí.","Ọyún tàbí omi tó ń jáde láti etí nílò dókítà."]}},{"id":"eye","sf":"eye","icon":"eye","base":1,"baseWhy":"r_mild","name":{"en":"Red or painful eye","pcm":"Eye dey red or pain","yo":"Ojú pípọ́n / ojú dídùn"},"kw":{"en":["eye","red eye","apollo","conjunctivitis","eye pain"],"pcm":["apollo","eye dey red","eye dey pain"],"yo":["oju","oju n dun mi","oju pupa"]},"rules":[{"if":{"maxAgeM":1},"level":2,"why":"r_infant"},{"if":{"minSeverity":3},"level":2,"why":"r_severe"},{"if":{"minDays":4},"level":2,"why":"r_long"}],"care":{"en":["Wash hands often. Don't share towels.","Clean the eye gently with boiled, cooled water.","Never put urine, breast milk or herbs in the eye."],"pcm":["Dey wash hand. No share towel.","Clean the eye softly with water wey you don boil and allow to cool.","No put piss, breast milk or agbo inside eye at all."],"yo":["Ẹ máa fọ ọwọ́. Ẹ má pín aṣọ ìnura lò.","Ẹ fi omi tí a sè tí ó ti tutù nu ojú jẹ́ẹ́jẹ́ẹ́.","Ẹ má fi ìtọ̀, wàrà ọmú tàbí egbòogi sí ojú rárá."]}},{"id":"chest","sf":"heart.fill","icon":"heart-pulse","base":3,"baseWhy":"r_emergency_sym","name":{"en":"Chest pain","pcm":"Chest dey pain","yo":"Àyà dídùn"},"kw":{"en":["chest pain","chest","heart","palpitations"],"pcm":["chest dey pain","heart dey beat","chest"],"yo":["aya n dun mi","aya dun","inu aya"]},"rules":[],"care":{"en":["Stop all activity and sit down.","Get to a hospital now. Don't drive yourself."],"pcm":["Stop everything, siddon.","Go hospital now now. No drive yourself."],"yo":["Ẹ dá gbogbo iṣẹ́ dúró, ẹ jókòó.","Ẹ lọ sí ilé ìwòsàn báyìí. Ẹ má wa ọkọ̀ fúnra yín."]}},{"id":"dizzy","sf":"figure.fall","icon":"rotate-cw","base":1,"baseWhy":"r_mild","name":{"en":"Dizziness or fainting","pcm":"Head dey turn / faint","yo":"Òòyì / dídákú"},"kw":{"en":["dizzy","dizziness","faint","fainted","lightheaded","blood pressure"],"pcm":["head dey turn","faint","i fall","bp"],"yo":["ooyi","oyi n ko mi","daku"]},"rules":[{"if":{"minSeverity":3},"level":2,"why":"r_severe"},{"if":{"minAgeM":780},"level":2,"why":"r_elderly"},{"if":{"pregnant":true},"level":2,"why":"r_pregnant"}],"care":{"en":["Sit or lie down until it passes. Get up slowly.","Drink water and eat something.","Check blood pressure and blood sugar at a pharmacy."],"pcm":["Siddon or lie down till e pass. Stand up slowly.","Drink water, chop something.","Check BP and sugar for pharmacy."],"yo":["Ẹ jókòó tàbí dùbúlẹ̀ títí yóò fi kọjá. Ẹ dìde díẹ̀díẹ̀.","Ẹ mu omi, ẹ jẹ nǹkan.","Ẹ ṣàyẹ̀wò ẹ̀jẹ̀ ríru àti ṣúgà ní ilé òògùn."]}},{"id":"injury","sf":"bandage.fill","icon":"bandage","base":0,"baseWhy":"r_mild","name":{"en":"Cut, burn or injury","pcm":"Wound, burn or injury","yo":"Ọgbẹ́, iná jó, tàbí ìfarapa"},"kw":{"en":["cut","wound","burn","injury","fall","sprain","fracture","accident"],"pcm":["wound","fire burn","i wound","accident","i fall"],"yo":["ogbe","ina jo","farapa","egungun"]},"rules":[{"if":{"minSeverity":2},"level":2,"why":"r_severe"},{"if":{"minSeverity":3},"level":3,"why":"r_severe"}],"care":{"en":["Cuts: press firmly with a clean cloth, then wash with clean water.","Burns: cool under running water for 20 minutes. No oil, toothpaste or egg.","Deep wounds may need stitches and a tetanus shot."],"pcm":["Wound: press am well with clean cloth, then wash with clean water.","Fire burn: pour running water on am for 20 minutes. No rub oil, toothpaste or egg.","Deep wound fit need stitch and tetanus injection."],"yo":["Ọgbẹ́: ẹ fi aṣọ tó mọ́ tẹ̀ ẹ́ dáadáa, lẹ́yìn náà ẹ fi omi mímọ́ fọ̀ ọ́.","Iná jó: ẹ fi omi tó ń ṣàn sí i fún ìṣẹ́jú 20. Ẹ má fi epo, ọṣẹ ìfọyín tàbí ẹyin sí i.","Ọgbẹ́ jíjìn lè nílò ìrán àti abẹ́rẹ́ tetanus."]}},{"id":"bite","sf":"pawprint.fill","icon":"dog","base":2,"baseWhy":"r_rabies","name":{"en":"Animal bite","pcm":"Animal bite","yo":"Ẹranko bù jẹ"},"kw":{"en":["bite","dog bite","animal bite","scratch from dog"],"pcm":["dog bite me","bite"],"yo":["aja bu mi je","bu je"]},"rules":[],"care":{"en":["Wash the bite with soap and running water for 15 minutes.","See a doctor today about rabies vaccine and tetanus."],"pcm":["Wash the bite with soap and running water for 15 minutes.","See doctor today for rabies injection and tetanus."],"yo":["Ẹ fi ọṣẹ àti omi tó ń ṣàn fọ ojú ọgbẹ́ náà fún ìṣẹ́jú 15.","Ẹ rí dókítà lónìí nípa abẹ́rẹ́ rabies àti tetanus."]}},{"id":"tooth","sf":"mouth.fill","icon":"smile","base":1,"baseWhy":"r_mild","name":{"en":"Toothache","pcm":"Tooth dey pain","yo":"Eyín dídùn"},"kw":{"en":["tooth","toothache","teeth","gum"],"pcm":["tooth dey pain","teeth"],"yo":["eyin n dun mi","eyin dun"]},"rules":[{"if":{"with":"fever"},"level":2,"why":"r_with_fever"},{"if":{"minDays":3},"level":2,"why":"r_long"}],"care":{"en":["Rinse with warm salty water.","A pharmacist can advise on pain relief.","Facial swelling needs a dentist or doctor soon."],"pcm":["Rinse mouth with warm salt water.","Pharmacist fit advise you on painkiller.","If face don swell, see dentist or doctor quick."],"yo":["Ẹ fi omi gbígbóná oníyọ̀ ṣan ẹnu.","Apòògùn lè dámọ̀ràn òògùn ìrora.","Ojú wíwú nílò onísègùn eyín tàbí dókítà kíákíá."]}},{"id":"mood","sf":"cloud.rain.fill","icon":"cloud-rain","base":2,"baseWhy":"r_mental","name":{"en":"Feeling low, anxious or can't sleep","pcm":"Mind no settle, I dey worry, no fit sleep","yo":"Ìbànújẹ́, àníyàn, tàbí àìlèsùn"},"kw":{"en":["sad","depressed","anxious","anxiety","stress","can't sleep","insomnia","worried"],"pcm":["mind no settle","i dey worry","i no fit sleep","wahala"],"yo":["ibanuje","aniyan","ko le sun","ironu"]},"rules":[],"care":{"en":["Talk to someone you trust today.","Keep a regular sleep time and limit alcohol.","If you have thoughts of harming yourself, go to a hospital now or call emergency services."],"pcm":["Talk to person wey you trust today.","Dey sleep the same time every day, reduce drink.","If you dey think to harm yourself, go hospital now or call emergency."],"yo":["Ẹ bá ẹnì kan tí ẹ fọkàn tán sọ̀rọ̀ lónìí.","Ẹ máa sùn ní àkókò kan náà, ẹ dín ọtí kù.","Bí ẹ bá ní èrò láti ṣe ara yín léṣe, ẹ lọ sí ilé ìwòsàn báyìí tàbí kí ẹ pe pàjáwìrì."]}}],"emergencyNumbers":[{"country":"NG","name":"Nigeria","numbers":[{"label":"National emergency","n":"112"},{"label":"Lagos emergency","n":"767"}],"currency":"₦"},{"country":"GH","name":"Ghana","numbers":[{"label":"Emergency","n":"112"},{"label":"Ambulance","n":"193"}],"currency":"GH₵"},{"country":"KE","name":"Kenya","numbers":[{"label":"Emergency","n":"999"},{"label":"Emergency (mobile)","n":"112"}],"currency":"KSh"},{"country":"ZA","name":"South Africa","numbers":[{"label":"Ambulance","n":"10177"},{"label":"Mobile emergency","n":"112"}],"currency":"R"},{"country":"IN","name":"India","numbers":[{"label":"Emergency","n":"112"},{"label":"Ambulance","n":"108"}],"currency":"₹"},{"country":"PK","name":"Pakistan","numbers":[{"label":"Rescue","n":"1122"},{"label":"Ambulance (Edhi)","n":"115"}],"currency":"Rs"},{"country":"BD","name":"Bangladesh","numbers":[{"label":"National emergency","n":"999"}],"currency":"৳"}]};
+const S = {"app_name":{"en":"Ilera","pcm":"Ilera","yo":"Ìlera"},"tagline":{"en":"Your first answer when someone feels sick","pcm":"First answer when sickness catch person","yo":"Ìdáhùn àkọ́kọ́ nígbà tí ara kò bá yá"},"tab_check":{"en":"Check","pcm":"Check","yo":"Àyẹ̀wò"},"tab_diary":{"en":"Diary","pcm":"Diary","yo":"Ìwé-ìrántí"},"tab_care":{"en":"Care","pcm":"Care","yo":"Ìtọ́jú"},"tab_family":{"en":"Family","pcm":"Family","yo":"Ẹbí"},"greeting":{"en":"How is everyone feeling?","pcm":"How una body dey?","yo":"Báwo ni ara gbogbo yín?"},"ask_placeholder":{"en":"Describe it in your own words…","pcm":"Talk how e dey do am…","yo":"Ṣàlàyé rẹ̀ ní ọ̀rọ̀ ara rẹ…"},"ask_go":{"en":"Start check","pcm":"Start check","yo":"Bẹ̀rẹ̀ àyẹ̀wò"},"ask_examples":{"en":"e.g. “my son has had a fever and cough for 2 days”","pcm":"e.g. “my pikin body dey hot and e dey cough since 2 days”","yo":"àpẹẹrẹ: “ọmọ mi ní ibà àti ikọ́ fún ọjọ́ méjì”"},"who_is_sick":{"en":"Who is sick?","pcm":"Who dey sick?","yo":"Ta ló ń ṣàìsàn?"},"danger_title":{"en":"Any of these right now?","pcm":"Any of these dey happen now?","yo":"Ṣé èyíkéyìí nínú ìwọ̀nyí ń ṣẹlẹ̀ báyìí?"},"danger_sub":{"en":"Danger signs come first. Tap any that apply.","pcm":"Danger sign first. Touch anyone wey dey.","yo":"Àwọn àmì ewu ló kọ́kọ́. Tẹ èyí tó bá wà."},"none_of_these":{"en":"None of these","pcm":"None of dem","yo":"Kò sí èyíkéyìí"},"symptoms_title":{"en":"What's happening?","pcm":"Wetin dey happen?","yo":"Kí ló ń ṣẹlẹ̀?"},"symptoms_sub":{"en":"Pick all that apply.","pcm":"Pick everything wey dey.","yo":"Yan gbogbo èyí tó bá wà."},"details_title":{"en":"A few details","pcm":"Small details","yo":"Àlàyé díẹ̀"},"days":{"en":"How long?","pcm":"How long e don be?","yo":"Ó ti pẹ́ tó?"},"d_today":{"en":"Today","pcm":"Today","yo":"Lónìí"},"d_1":{"en":"1 day","pcm":"1 day","yo":"Ọjọ́ 1"},"d_2":{"en":"2 days","pcm":"2 days","yo":"Ọjọ́ 2"},"d_3":{"en":"3–6 days","pcm":"3–6 days","yo":"Ọjọ́ 3–6"},"d_7":{"en":"1–2 weeks","pcm":"1–2 weeks","yo":"Ọ̀sẹ̀ 1–2"},"d_14":{"en":"2+ weeks","pcm":"Pass 2 weeks","yo":"Ju ọ̀sẹ̀ 2 lọ"},"severity":{"en":"How bad is it?","pcm":"How e strong reach?","yo":"Báwo ló ṣe le tó?"},"sev_1":{"en":"Mild","pcm":"Small","yo":"Díẹ̀"},"sev_1_sub":{"en":"Can do normal things","pcm":"E fit still do im things","yo":"Ó ṣì ń ṣe nǹkan déédéé"},"sev_2":{"en":"Moderate","pcm":"Medium","yo":"Àárín"},"sev_2_sub":{"en":"Hard to do normal things","pcm":"E hard am to do im things","yo":"Ó ṣòro láti ṣe nǹkan"},"sev_3":{"en":"Severe","pcm":"Strong well well","yo":"Líle"},"sev_3_sub":{"en":"Can't do normal things","pcm":"E no fit do anything","yo":"Kò lè ṣe nǹkan kan"},"temp":{"en":"Temperature (if measured)","pcm":"Temperature (if you check am)","yo":"Ìwọ̀n ooru ara (bí ẹ bá wọ̀n ọ́n)"},"temp_unknown":{"en":"Not measured","pcm":"I never check","yo":"N kò wọ̀n ọ́n"},"notes":{"en":"Anything else? (medicines taken, etc.)","pcm":"Anything again? (medicine wey e don take…)","yo":"Nǹkan mìíràn? (òògùn tí a ti lò…)"},"see_result":{"en":"See advice","pcm":"See advice","yo":"Wo ìmọ̀ràn"},"next":{"en":"Next","pcm":"Next","yo":"Tẹ̀síwájú"},"back":{"en":"Back","pcm":"Back","yo":"Padà"},"done":{"en":"Done","pcm":"Done","yo":"Ó ti parí"},"cancel":{"en":"Cancel","pcm":"Cancel","yo":"Fagilé"},"save":{"en":"Save","pcm":"Save","yo":"Fipamọ́"},"why":{"en":"Why this advice","pcm":"Why we talk am","yo":"Ìdí ìmọ̀ràn yìí"},"what_to_do":{"en":"What to do now","pcm":"Wetin to do now","yo":"Ohun tí ẹ máa ṣe báyìí"},"watch_for":{"en":"Go to hospital at once if","pcm":"Go hospital sharp sharp if","yo":"Ẹ lọ sí ilé ìwòsàn lẹ́sẹ̀kẹsẹ̀ bí"},"saved_diary":{"en":"Saved to diary","pcm":"E don enter diary","yo":"A ti fi pamọ́ sínú ìwé-ìrántí"},"save_diary":{"en":"Save to diary","pcm":"Save for diary","yo":"Fi pamọ́ sínú ìwé-ìrántí"},"read_aloud":{"en":"Read aloud","pcm":"Read am loud","yo":"Kà á sókè"},"call_emergency":{"en":"Call emergency","pcm":"Call emergency","yo":"Pe pàjáwìrì"},"find_hospital":{"en":"Nearest hospital","pcm":"Hospital wey near","yo":"Ilé ìwòsàn tó súnmọ́"},"find_pharmacy":{"en":"Nearest pharmacy","pcm":"Pharmacy wey near","yo":"Ilé òògùn tó súnmọ́"},"find_clinic":{"en":"Nearest clinic","pcm":"Clinic wey near","yo":"Ilé ìwòsàn kékeré tó súnmọ́"},"talk_doctor":{"en":"Talk to a doctor","pcm":"Talk to doctor","yo":"Bá dókítà sọ̀rọ̀"},"new_check":{"en":"New check","pcm":"New check","yo":"Àyẹ̀wò tuntun"},"disclaimer":{"en":"Ilera gives general guidance, not a diagnosis. It does not replace a doctor. If you are worried, get care.","pcm":"Ilera dey give general advice, e no be diagnosis. E no fit replace doctor. If you dey worry, go find care.","yo":"Ìlera ń fúnni ní ìmọ̀ràn gbogbogbò, kì í ṣe ìdánilójú àìsàn. Kò rọ́pò dókítà. Bí ọkàn yín kò bá balẹ̀, ẹ wá ìtọ́jú."},"consent_title":{"en":"Before you start","pcm":"Before you start","yo":"Kí ẹ tó bẹ̀rẹ̀"},"consent_ok":{"en":"I understand","pcm":"I don understand","yo":"Ó yé mi"},"emergency":{"en":"Emergency","pcm":"Emergency","yo":"Pàjáwìrì"},"diary_title":{"en":"Symptom diary","pcm":"Sickness diary","yo":"Ìwé-ìrántí àìsàn"},"diary_empty":{"en":"No entries yet. Run a check or add a note, and it shows up here for the doctor.","pcm":"Nothing dey here yet. Do check or add note, e go show here for doctor.","yo":"Kò sí nǹkan kan síbí. Ṣe àyẹ̀wò tàbí kọ àkọsílẹ̀, yóò hàn níbí fún dókítà."},"add_entry":{"en":"Add entry","pcm":"Add entry","yo":"Fi àkọsílẹ̀ kún un"},"entry_note":{"en":"Note","pcm":"Note","yo":"Àkọsílẹ̀"},"entry_meds":{"en":"Medicine given","pcm":"Medicine wey e take","yo":"Òògùn tí a fún un"},"doctor_report":{"en":"Doctor summary","pcm":"Summary for doctor","yo":"Àkópọ̀ fún dókítà"},"copy":{"en":"Copy","pcm":"Copy","yo":"Ṣe ẹ̀dà"},"copied":{"en":"Copied","pcm":"E don copy","yo":"A ti ṣe ẹ̀dà"},"share":{"en":"Share","pcm":"Share","yo":"Pín"},"delete":{"en":"Delete","pcm":"Delete","yo":"Pa rẹ́"},"temp_trend":{"en":"Temperature, last 14 days","pcm":"Temperature for last 14 days","yo":"Ooru ara, ọjọ́ 14 sẹ́yìn"},"care_title":{"en":"Get care","pcm":"Find care","yo":"Wá ìtọ́jú"},"nearby":{"en":"Near you","pcm":"Near you","yo":"Nítòsí yín"},"telemed":{"en":"Teleconsult","pcm":"Doctor for phone","yo":"Dókítà lórí fóònù"},"telemed_sub":{"en":"Video or phone call with a licensed doctor, usually within 30 minutes.","pcm":"Video or phone call with correct doctor, usually inside 30 minutes.","yo":"Ìpè fídíò tàbí fóònù pẹ̀lú dókítà tó ní ìwé àṣẹ, láàárín ìṣẹ́jú 30 lọ́pọ̀ ìgbà."},"book":{"en":"Book","pcm":"Book","yo":"Ṣètò"},"pay_book":{"en":"Pay & book","pcm":"Pay & book","yo":"Sanwó kí o ṣètò"},"booked":{"en":"Request sent","pcm":"Request don go","yo":"A ti fi ìbéèrè ránṣẹ́"},"demo_note":{"en":"Demo: sample slots and prices. Real doctors appear once medical partners are onboard.","pcm":"Demo: na sample time and price. Real doctors go show when medical partners join.","yo":"Àpẹẹrẹ ni: àkókò àti iye owó àpẹẹrẹ. Àwọn dókítà gidi yóò hàn nígbà tí àwọn alábàáṣiṣẹ́pọ̀ bá dé."},"pharmacy_ref":{"en":"Pharmacy referral","pcm":"Pharmacy referral","yo":"Ìtọ́kasí ilé òògùn"},"pharmacy_ref_sub":{"en":"Show this code at a partner pharmacy to get your check summary and a discount.","pcm":"Show this code for partner pharmacy make dem see your check and give you discount.","yo":"Fi kóòdù yìí han ní ilé òògùn alábàáṣiṣẹ́pọ̀ láti rí àkópọ̀ àyẹ̀wò àti ẹ̀dínwó."},"family_title":{"en":"Family","pcm":"Family","yo":"Ẹbí"},"add_person":{"en":"Add person","pcm":"Add person","yo":"Fi ènìyàn kún un"},"name":{"en":"Name","pcm":"Name","yo":"Orúkọ"},"age":{"en":"Age","pcm":"Age","yo":"Ọjọ́ orí"},"years":{"en":"years","pcm":"years","yo":"ọdún"},"months":{"en":"months","pcm":"months","yo":"oṣù"},"pregnant":{"en":"Pregnant","pcm":"Get belle","yo":"Aboyún"},"conditions":{"en":"Long-term conditions / allergies","pcm":"Sickness wey e get before / allergy","yo":"Àìsàn pípẹ́ / ẹ̀hun"},"plans_title":{"en":"Ilera Family","pcm":"Ilera Family","yo":"Ìlera Ẹbí"},"plan_free":{"en":"Free","pcm":"Free","yo":"Ọ̀fẹ́"},"plan_family":{"en":"Family","pcm":"Family","yo":"Ẹbí"},"per_month":{"en":"/month","pcm":"/month","yo":"/oṣù"},"upgrade":{"en":"Upgrade","pcm":"Upgrade","yo":"Gbéga"},"current_plan":{"en":"Current plan","pcm":"Your plan now","yo":"Ètò yín lọ́wọ́lọ́wọ́"},"settings":{"en":"Settings","pcm":"Settings","yo":"Ètò"},"language":{"en":"Language","pcm":"Language","yo":"Èdè"},"country":{"en":"Country","pcm":"Country","yo":"Orílẹ̀-èdè"},"clear_data":{"en":"Delete all data on this device","pcm":"Delete everything for this phone","yo":"Pa gbogbo dátà rẹ́ lórí ẹ̀rọ yìí"},"privacy":{"en":"Your health data stays on this device unless you share it.","pcm":"Your health info dey only for this phone unless you share am.","yo":"Dátà ìlera yín wà lórí ẹ̀rọ yìí nìkan àyàfi tí ẹ bá pín in."},"translation_note":{"en":"Pidgin and Yoruba translations are being reviewed by native speakers.","pcm":"Native speakers still dey check the Pidgin and Yoruba.","yo":"Àwọn tó gbọ́ èdè náà ń ṣàyẹ̀wò ìtumọ̀ Pidgin àti Yorùbá."},"me":{"en":"Me","pcm":"Me","yo":"Èmi"},"result_for":{"en":"Advice for","pcm":"Advice for","yo":"Ìmọ̀ràn fún"},"recent":{"en":"Recent checks","pcm":"Last checks","yo":"Àyẹ̀wò àìpẹ́"},"matched":{"en":"We picked up","pcm":"We catch","yo":"A rí"}};
+const E = window.IleraEngine;
+const KEY = 'ilera.v1';
+const LEVEL_COLORS = ['var(--l0)','var(--l1)','var(--l2)','var(--l3)'];
+const LANGS = [['en','English'],['pcm','Pidgin'],['yo','Yorùbá']];
+const DAYS = [[0,'d_today'],[1,'d_1'],[2,'d_2'],[3,'d_3'],[7,'d_7'],[14,'d_14']];
+const QUICK = ['fever','cough','diarrhoea','vomiting','headache','belly','rash','breathing'];
+const uid = () => Math.random().toString(36).slice(2, 10);
+const defaults = () => ({ lang: 'en', country: 'NG', consent: false, plan: 'free',
+  profiles: [{ id: 'me', name: '', ageM: 360, pregnant: false, cond: '' }], entries: [], bookings: [], active: 'me' });
+let st;
+try { st = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { st = defaults(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let tab = (location.hash || '#check').slice(1); if (!['check','diary','care','family'].includes(tab)) tab = 'check';
+let flow = null, lastResult = null, diaryFilter = 'all';
+
+const t = k => (S[k] && (S[k][st.lang] || S[k].en)) || k;
+const L = o => (o && (o[st.lang] || o.en)) || '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS = {"activity":"\u003cpath d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />","baby":"\u003cpath d=\"M9 12h.01\" /> \u003cpath d=\"M15 12h.01\" /> \u003cpath d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> \u003cpath d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" />","bandage":"\u003cpath d=\"M10 10.01h.01\" /> \u003cpath d=\"M10 14.01h.01\" /> \u003cpath d=\"M14 10.01h.01\" /> \u003cpath d=\"M14 14.01h.01\" /> \u003cpath d=\"M18 6v11.5\" /> \u003cpath d=\"M6 6v12\" /> \u003crect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\" />","bed":"\u003cpath d=\"M2 4v16\" /> \u003cpath d=\"M2 8h18a2 2 0 0 1 2 2v10\" /> \u003cpath d=\"M2 17h20\" /> \u003cpath d=\"M6 8v9\" />","brain":"\u003cpath d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /> \u003cpath d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\" /> \u003cpath d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\" /> \u003cpath d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\" /> \u003cpath d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /> \u003cpath d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /> \u003cpath d=\"M19.938 10.5a4 4 0 0 1 .585.396\" /> \u003cpath d=\"M6 18a4 4 0 0 1-1.967-.516\" /> \u003cpath d=\"M19.967 17.484A4 4 0 0 1 18 18\" />","building-2":"\u003cpath d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> \u003cpath d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> \u003cpath d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> \u003cpath d=\"M10 6h4\" /> \u003cpath d=\"M10 10h4\" /> \u003cpath d=\"M10 14h4\" /> \u003cpath d=\"M10 18h4\" />","check":"\u003cpath d=\"M20 6 9 17l-5-5\" />","chevron-left":"\u003cpath d=\"m15 18-6-6 6-6\" />","chevron-right":"\u003cpath d=\"m9 18 6-6-6-6\" />","circle-alert":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cline x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /> \u003cline x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" />","circle-dot":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003ccircle cx=\"12\" cy=\"12\" r=\"1\" />","cloud-drizzle":"\u003cpath d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> \u003cpath d=\"M8 19v1\" /> \u003cpath d=\"M8 14v1\" /> \u003cpath d=\"M16 19v1\" /> \u003cpath d=\"M16 14v1\" /> \u003cpath d=\"M12 21v1\" /> \u003cpath d=\"M12 16v1\" />","cloud-rain":"\u003cpath d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> \u003cpath d=\"M16 14v6\" /> \u003cpath d=\"M8 14v6\" /> \u003cpath d=\"M12 16v6\" />","copy":"\u003crect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> \u003cpath d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />","crown":"\u003cpath d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /> \u003cpath d=\"M5 21h14\" />","dog":"\u003cpath d=\"M11.25 16.25h1.5L12 17z\" /> \u003cpath d=\"M16 14v.5\" /> \u003cpath d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\" /> \u003cpath d=\"M8 14v.5\" /> \u003cpath d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\" />","droplet":"\u003cpath d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\" />","droplets":"\u003cpath d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\" /> \u003cpath d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" />","ear":"\u003cpath d=\"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0\" /> \u003cpath d=\"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4\" />","eye":"\u003cpath d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> \u003ccircle cx=\"12\" cy=\"12\" r=\"3\" />","file-text":"\u003cpath d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> \u003cpath d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> \u003cpath d=\"M10 9H8\" /> \u003cpath d=\"M16 13H8\" /> \u003cpath d=\"M16 17H8\" />","flame":"\u003cpath d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />","flask-conical":"\u003cpath d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2\" /> \u003cpath d=\"M8.5 2h7\" /> \u003cpath d=\"M7 16h10\" />","flask-round":"\u003cpath d=\"M10 2v7.31\" /> \u003cpath d=\"M14 9.3V1.99\" /> \u003cpath d=\"M8.5 2h7\" /> \u003cpath d=\"M14 9.3a6.5 6.5 0 1 1-4 0\" /> \u003cpath d=\"M5.52 16h12.96\" />","glass-water":"\u003cpath d=\"M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z\" /> \u003cpath d=\"M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0\" />","hand-heart":"\u003cpath d=\"M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> \u003cpath d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> \u003cpath d=\"m2 15 6 6\" /> \u003cpath d=\"M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z\" />","heart-pulse":"\u003cpath d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> \u003cpath d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />","hospital":"\u003cpath d=\"M12 6v4\" /> \u003cpath d=\"M14 14h-4\" /> \u003cpath d=\"M14 18h-4\" /> \u003cpath d=\"M14 8h-4\" /> \u003cpath d=\"M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2\" /> \u003cpath d=\"M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18\" />","house":"\u003cpath d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> \u003cpath d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","languages":"\u003cpath d=\"m5 8 6 6\" /> \u003cpath d=\"m4 14 6-6 2-3\" /> \u003cpath d=\"M2 5h12\" /> \u003cpath d=\"M7 2h1\" /> \u003cpath d=\"m22 22-5-10-5 10\" /> \u003cpath d=\"M14 18h6\" />","map-pin":"\u003cpath d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> \u003ccircle cx=\"12\" cy=\"10\" r=\"3\" />","mic-off":"\u003cline x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\" /> \u003cpath d=\"M18.89 13.23A7.12 7.12 0 0 0 19 12v-2\" /> \u003cpath d=\"M5 10v2a7 7 0 0 0 12 5\" /> \u003cpath d=\"M15 9.34V5a3 3 0 0 0-5.68-1.33\" /> \u003cpath d=\"M9 9v3a3 3 0 0 0 5.12 2.12\" /> \u003cline x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />","moon":"\u003cpath d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\" />","notebook-pen":"\u003cpath d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> \u003cpath d=\"M2 6h4\" /> \u003cpath d=\"M2 10h4\" /> \u003cpath d=\"M2 14h4\" /> \u003cpath d=\"M2 18h4\" /> \u003cpath d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />","pencil":"\u003cpath d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> \u003cpath d=\"m15 5 4 4\" />","phone":"\u003cpath d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" />","pill":"\u003cpath d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\" /> \u003cpath d=\"m8.5 8.5 7 7\" />","plus":"\u003cpath d=\"M5 12h14\" /> \u003cpath d=\"M12 5v14\" />","rotate-ccw":"\u003cpath d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> \u003cpath d=\"M3 3v5h5\" />","rotate-cw":"\u003cpath d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\" /> \u003cpath d=\"M21 3v5h-5\" />","settings":"\u003cpath d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> \u003ccircle cx=\"12\" cy=\"12\" r=\"3\" />","share-2":"\u003ccircle cx=\"18\" cy=\"5\" r=\"3\" /> \u003ccircle cx=\"6\" cy=\"12\" r=\"3\" /> \u003ccircle cx=\"18\" cy=\"19\" r=\"3\" /> \u003cline x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> \u003cline x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","shield-alert":"\u003cpath d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> \u003cpath d=\"M12 8v4\" /> \u003cpath d=\"M12 16h.01\" />","siren":"\u003cpath d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> \u003cpath d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> \u003cpath d=\"M21 12h1\" /> \u003cpath d=\"M18.5 4.5 18 5\" /> \u003cpath d=\"M2 12h1\" /> \u003cpath d=\"M12 2v1\" /> \u003cpath d=\"m4.929 4.929.707.707\" /> \u003cpath d=\"M12 12v6\" />","smile":"\u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cpath d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> \u003cline x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> \u003cline x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />","sparkles":"\u003cpath d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> \u003cpath d=\"M20 3v4\" /> \u003cpath d=\"M22 5h-4\" /> \u003cpath d=\"M4 17v2\" /> \u003cpath d=\"M5 18H3\" />","stethoscope":"\u003cpath d=\"M11 2v2\" /> \u003cpath d=\"M5 2v2\" /> \u003cpath d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> \u003cpath d=\"M8 15a6 6 0 0 0 12 0v-3\" /> \u003ccircle cx=\"20\" cy=\"10\" r=\"2\" />","thermometer":"\u003cpath d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\" />","ticket":"\u003cpath d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> \u003cpath d=\"M13 5v2\" /> \u003cpath d=\"M13 17v2\" /> \u003cpath d=\"M13 11v2\" />","trash-2":"\u003cpath d=\"M3 6h18\" /> \u003cpath d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> \u003cpath d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> \u003cline x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> \u003cline x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />","triangle-alert":"\u003cpath d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> \u003cpath d=\"M12 9v4\" /> \u003cpath d=\"M12 17h.01\" />","user":"\u003cpath d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> \u003ccircle cx=\"12\" cy=\"7\" r=\"4\" />","user-plus":"\u003cpath d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> \u003ccircle cx=\"9\" cy=\"7\" r=\"4\" /> \u003cline x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> \u003cline x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","users":"\u003cpath d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> \u003ccircle cx=\"9\" cy=\"7\" r=\"4\" /> \u003cpath d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> \u003cpath d=\"M16 3.13a4 4 0 0 1 0 7.75\" />","video":"\u003cpath d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" /> \u003crect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" />","volume-2":"\u003cpath d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> \u003cpath d=\"M16 9a5 5 0 0 1 0 6\" /> \u003cpath d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />","wind":"\u003cpath d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> \u003cpath d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> \u003cpath d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" />","x":"\u003cpath d=\"M18 6 6 18\" /> \u003cpath d=\"m6 6 12 12\" />","zap":"\u003cpath d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />"};
+const ic = n => ICONS[n] ? `<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>` : '';
+const icons = () => {};
+const $ = s => document.querySelector(s);
+const prof = id => st.profiles.find(p => p.id === id) || st.profiles[0];
+const pname = p => p.name || t('me');
+const ageText = m => m < 24 ? `${m} ${t('months')}` : `${Math.floor(m / 12)} ${t('years')}`;
+const sym = id => KB.symptoms.find(s => s.id === id);
+const flagOf = id => KB.redFlags.find(f => f.id === id);
+const country = () => KB.emergencyNumbers.find(c => c.country === st.country) || KB.emergencyNumbers[0];
+const levelTitle = l => L(KB.levelText[KB.levels[l].key].title);
+const fmtTime = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const fmtDay = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' near me');
+const lvPill = l => `<span class="lv" style="background:${LEVEL_COLORS[l]}">${ic(KB.levels[l].icon)}${esc(levelTitle(l))}</span>`;
+
+function toast(msg, undo) {
+  const el = $('#toast');
+  el.innerHTML = `<span>${esc(msg)}</span>` + (undo ? `<button id="undo">Undo</button>` : '');
+  el.classList.add('show');
+  if (undo) $('#undo').onclick = () => { undo(); el.classList.remove('show'); };
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+/* ---------- tab bar ---------- */
+function renderTabs() {
+  const tabs = [['check','stethoscope'],['diary','notebook-pen'],['care','map-pin'],['family','users']];
+  $('#tabbar').innerHTML = `<div class="tabs glass">${tabs.map(([k, i]) =>
+    `<button data-tab="${k}" class="${tab === k ? 'on' : ''}" aria-current="${tab === k}">${ic(i)}${esc(t('tab_' + k))}</button>`).join('')}</div>
+    <button class="sos" id="sos" aria-label="${esc(t('emergency'))}">${ic('siren')}</button>`;
+}
+
+/* ---------- views ---------- */
+function header(title) {
+  return `<div class="top"><h1>${esc(title)}</h1>
+    <button class="pill glass" data-act="lang" aria-label="${esc(t('language'))}">${ic('languages')}${esc(LANGS.find(l => l[0] === st.lang)[1])}</button>
+    <button class="circ glass" data-act="settings" aria-label="${esc(t('settings'))}">${ic('settings')}</button></div>`;
+}
+
+function viewCheck() {
+  const recent = st.entries.filter(e => e.type === 'check').slice(-3).reverse();
+  return header(t('app_name')) + `<p class="sub" style="margin:0 4px">${esc(t('tagline'))}</p>
+  <section class="glass card">
+    <h3>${esc(t('greeting'))}</h3>
+    <label class="small" for="ask">${esc(t('ask_examples'))}</label>
+    <textarea id="ask" placeholder="${esc(t('ask_placeholder'))}" style="margin:8px 0 12px"></textarea>
+    <button class="btn prim" data-act="ask">${ic('sparkles')}${esc(t('ask_go'))}</button>
+  </section>
+  <h2>${esc(t('who_is_sick'))}</h2>
+  <div class="scrollx">${st.profiles.map(p => `<button class="av ${st.active === p.id ? 'on' : ''}" data-pick="${p.id}"><b>${esc(pname(p)[0].toUpperCase())}</b><span>${esc(pname(p))}</span></button>`).join('')}
+    <button class="av" data-act="addPerson"><b style="background:var(--glass2);color:var(--ink)">${ic('plus')}</b><span>${esc(t('add_person'))}</span></button></div>
+  <h2>${esc(t('symptoms_title'))}</h2>
+  <div class="grid">${QUICK.map(id => { const s = sym(id); return `<button class="tile glass" data-quick="${id}"><span class="ic">${ic(s.icon)}</span>${esc(L(s.name))}</button>`; }).join('')}</div>
+  ${recent.length ? `<h2>${esc(t('recent'))}</h2>` + recent.map(entryRow).join('') : ''}
+  <p class="small" style="margin:20px 6px">${esc(t('disclaimer'))}</p>`;
+}
+
+function entryRow(e) {
+  const p = prof(e.pid);
+  const syms = (e.symptoms || []).map(id => L(sym(id)?.name)).join(', ');
+  const flags = (e.flags || []).map(id => L(flagOf(id)?.name)).join(', ');
+  return `<div class="entry glass"><div class="when">${fmtTime(e.ts)}<br>${esc(fmtDay(e.ts).split(',')[0])}</div><div class="grow">
+    <div class="row wrap" style="gap:6px;margin-bottom:4px"><b>${esc(pname(p))}</b>${e.level != null ? lvPill(e.level) : ''}</div>
+    ${flags ? `<div style="color:var(--l3);font-size:15px">${esc(flags)}</div>` : ''}
+    ${syms ? `<div style="font-size:15px">${esc(syms)}</div>` : ''}
+    <div class="small">${[e.temp != null ? `<span class="num">${e.temp.toFixed(1)} °C</span>` : '', e.meds ? esc(t('entry_meds')) + ': ' + esc(e.meds) : '', e.note ? esc(e.note) : ''].filter(Boolean).join(' · ')}</div>
+  </div><button class="circ" data-del="${e.id}" aria-label="${esc(t('delete'))}">${ic('trash-2')}</button></div>`;
+}
+
+function viewDiary() {
+  const list = st.entries.filter(e => diaryFilter === 'all' || e.pid === diaryFilter).slice().reverse();
+  const byDay = {};
+  list.forEach(e => (byDay[fmtDay(e.ts)] ||= []).push(e));
+  return header(t('diary_title')) + `
+  <div class="scrollx" style="margin-top:8px">${[['all', 'All'], ...st.profiles.map(p => [p.id, pname(p)])].map(([id, n]) =>
+    `<button class="pill glass" style="${diaryFilter === id ? 'background:var(--ink);color:var(--bg4)' : ''}" data-filter="${id}">${esc(n)}</button>`).join('')}</div>
+  <div class="row" style="margin:6px 0 4px"><button class="btn glass" data-act="addEntry">${ic('plus')}${esc(t('add_entry'))}</button>
+  <button class="btn prim" data-act="report">${ic('file-text')}${esc(t('doctor_report'))}</button></div>
+  <section class="glass card"><h3>${esc(t('temp_trend'))}</h3><div class="fig" id="chart"><svg></svg></div></section>
+  ${list.length ? Object.entries(byDay).map(([d, es]) => `<h2 style="font-size:17px">${esc(d)}</h2>` + es.map(entryRow).join('')).join('')
+    : `<section class="glass card" style="text-align:center"><p class="sub">${esc(t('diary_empty'))}</p></section>`}`;
+}
+
+function drawChart() {
+  const fig = $('#chart'); if (!fig) return;
+  const s = fig.querySelector('svg');
+  const draw = () => {
+    const W = fig.clientWidth, H = fig.clientHeight; if (W < 80 || H < 60) return; const now = Date.now(), span = 14 * 864e5;
+    const pts = st.entries.filter(e => e.temp != null && now - e.ts < span && (diaryFilter === 'all' || e.pid === diaryFilter)).sort((a, b) => a.ts - b.ts);
+    const lo = 35.5, hi = 41, x = ts => 30 + (W - 40) * (1 - (now - ts) / span), y = v => 10 + (H - 30) * (1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo));
+    let g = [38, 39, 40].map(v => `<line x1="30" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="0" y="${y(v) + 4}" font-size="11" fill="currentColor" fill-opacity=".55">${v}</text>`).join('');
+    g += `<rect x="30" y="${y(41)}" width="${W - 36}" height="${y(38) - y(41)}" fill="#ff3b30" fill-opacity=".07"/>`;
+    if (!pts.length) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".55">${esc(t('temp_unknown'))}</text>`;
+    else g += `<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p => x(p.ts) + ',' + y(p.temp)).join(' ')}"/>` +
+      pts.map(p => `<circle cx="${x(p.ts)}" cy="${y(p.temp)}" r="4.5" fill="${p.temp >= 38 ? '#ff3b30' : 'var(--teal)'}" stroke="#fff" stroke-width="1.5"><title>${p.temp.toFixed(1)} °C</title></circle>`).join('');
+    g += `<text x="30" y="${H - 4}" font-size="11" fill="currentColor" fill-opacity=".55">-14d</text><text x="${W - 6}" y="${H - 4}" font-size="11" text-anchor="end" fill="currentColor" fill-opacity=".55">${esc(t('d_today'))}</text>`;
+    s.innerHTML = g;
+  };
+  drawChart.ro?.disconnect(); drawChart.ro = new ResizeObserver(draw); drawChart.ro.observe(fig);
+}
+
+function viewCare() {
+  const c = country(), last = st.entries.filter(e => e.type === 'check').slice(-1)[0];
+  return header(t('care_title')) + `
+  <section class="glass card"><div class="row" style="margin-bottom:10px"><h3 class="grow" style="margin:0">${esc(t('emergency'))} · ${esc(c.name)}</h3><button class="small" data-act="settings">${esc(t('country'))}</button></div>
+    ${c.numbers.map(n => `<a class="tel glass" href="tel:${n.n}" style="background:rgba(255,59,48,.12)">${ic('phone')}<span>${esc(n.label)}</span><b class="num">${n.n}</b></a>`).join('')}</section>
+  <h2>${esc(t('nearby'))}</h2>
+  <div class="grid">
+    ${[['find_hospital','hospital','hospital emergency'],['find_clinic','building-2','clinic'],['find_pharmacy','pill','pharmacy']].map(([k, i, q]) =>
+      `<a class="tile glass" style="text-decoration:none;color:inherit" href="${maps(q)}" target="_blank" rel="noopener"><span class="ic">${ic(i)}</span>${esc(t(k))}</a>`).join('')}
+    <button class="tile glass" data-act="pharmRef"><span class="ic">${ic('ticket')}</span>${esc(t('pharmacy_ref'))}</button>
+  </div>
+  <section class="glass card"><div class="row"><span class="circ" style="background:rgba(242,140,0,.16);color:var(--l2)">${ic('video')}</span><div class="grow"><h3 style="margin:0">${esc(t('telemed'))}</h3><div class="small">${esc(t('telemed_sub'))}</div></div></div>
+    <button class="btn prim" style="margin-top:14px" data-act="book">${ic('stethoscope')}${esc(t('talk_doctor'))}</button>
+    ${st.bookings.length ? `<p class="small">${st.bookings.length} × ${esc(t('booked'))}</p>` : ''}</section>
+  <section class="glass card"><div class="row"><span class="circ" style="background:rgba(255,106,61,.16);color:var(--accent)">${ic('crown')}</span><div class="grow"><h3 style="margin:0">${esc(t('plans_title'))}</h3><div class="small">${esc(t('current_plan'))}: ${esc(t(st.plan === 'family' ? 'plan_family' : 'plan_free'))}</div></div><button class="pill glass" data-act="plans">${esc(t('upgrade'))}</button></div></section>
+  ${last ? `<p class="small" style="margin:0 6px">${esc(t('recent'))}: ${lvPill(last.level)}</p>` : ''}`;
+}
+
+function viewFamily() {
+  const lim = st.plan === 'family' ? 8 : 2;
+  return header(t('family_title')) + st.profiles.map(p => {
+    const n = st.entries.filter(e => e.pid === p.id).length;
+    return `<section class="glass card row"><div class="av" style="width:64px"><b>${esc(pname(p)[0].toUpperCase())}</b></div>
+      <div class="grow"><h3 style="margin:0">${esc(pname(p))}</h3><div class="small">${esc(ageText(p.ageM))}${p.pregnant ? ' · ' + esc(t('pregnant')) : ''} · ${n} ${esc(t('tab_diary').toLowerCase())}</div>
+      ${p.cond ? `<div class="small">${esc(p.cond)}</div>` : ''}</div>
+      <button class="circ glass" data-edit="${p.id}" aria-label="Edit">${ic('pencil')}</button></section>`;
+  }).join('') + `<button class="btn glass" data-act="addPerson">${ic('user-plus')}${esc(t('add_person'))} <span class="small">(${st.profiles.length}/${lim})</span></button>
+  <p class="small" style="margin:16px 6px">${esc(t('privacy'))}</p>`;
+}
+
+function render() {
+  const v = { check: viewCheck, diary: viewDiary, care: viewCare, family: viewFamily }[tab];
+  document.documentElement.lang = st.lang === 'yo' ? 'yo' : 'en';
+  $('#app').innerHTML = v();
+  renderTabs(); icons();
+  if (tab === 'diary') drawChart();
+  if (!st.consent) openConsent();
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html, full) {
+  const sh = $('#sheet');
+  sh.className = 'sheet' + (full ? ' full' : '');
+  sh.innerHTML = `<div class="grab"></div>` + html;
+  $('#ov').classList.add('show'); document.body.classList.add('sheet-open'); icons();
+  sh.scrollTop = 0;
+  const f = sh.querySelector('[autofocus]'); if (f) f.focus();
+}
+function closeSheet() { $('#ov').classList.remove('show'); document.body.classList.remove('sheet-open'); flow = null; }
+const shead = (title, extra = '') => `<div class="shead"><h2>${esc(title)}</h2>${extra}<button class="circ glass" data-act="close" aria-label="${esc(t('cancel'))}">${ic('x')}</button></div>`;
+
+function openConsent() {
+  openSheet(`<div style="text-align:center;padding:10px 4px">
+    <div class="circ" style="width:76px;height:76px;margin:10px auto;background:linear-gradient(135deg,var(--accent),#ffb199);color:#fff;border-radius:24px">${ic('heart-pulse')}</div>
+    <h2 style="font-size:28px;margin:10px 0">${esc(t('app_name'))}</h2><p class="sub">${esc(t('tagline'))}</p></div>
+    <div class="seg" style="justify-content:center;margin:8px 0 16px">${LANGS.map(([k, n]) => `<button class="${st.lang === k ? 'on' : ''}" data-lang="${k}">${n}</button>`).join('')}</div>
+    <section class="glass card"><h3>${esc(t('consent_title'))}</h3><p style="margin:0 0 8px">${esc(t('disclaimer'))}</p>
+    <p class="small" style="margin:0">${esc(t('privacy'))}</p></section>
+    <section class="glass card" style="background:rgba(255,59,48,.1)"><b>${esc(t('emergency'))}:</b> ${country().numbers.map(n => `<span class="num">${esc(n.label)} ${n.n}</span>`).join(' · ')}</section>
+    <button class="btn prim" data-act="consent">${esc(t('consent_ok'))}</button>`, true);
+}
+
+function openFlow(pre = {}) {
+  flow = Object.assign({ step: 0, pid: st.active, flags: [], symptoms: [], days: 0, sev: 1, temp: null, note: '' }, pre);
+  renderFlow();
+}
+function renderFlow() {
+  const f = flow, p = prof(f.pid), steps = 4;
+  const flags = KB.redFlags.filter(r => !r.show || (r.show.pregnant && p.pregnant) || (r.show.maxAgeM != null && p.ageM <= r.show.maxAgeM));
+  let body = '';
+  if (f.step === 0) body = `<h2>${esc(t('who_is_sick'))}</h2><div class="grid">${st.profiles.map(q =>
+    `<button class="tile glass ${f.pid === q.id ? 'on' : ''}" data-fp="${q.id}"><span class="ic">${ic(q.ageM < 60 ? 'baby' : 'user')}</span><span>${esc(pname(q))}<br><span class="small">${esc(ageText(q.ageM))}</span></span></button>`).join('')}</div>
+    <button class="btn glass" style="margin-top:12px" data-act="addPerson">${ic('user-plus')}${esc(t('add_person'))}</button>`;
+  if (f.step === 1) body = `<h2>${esc(t('danger_title'))}</h2><p class="sub" style="margin:0 4px 12px">${esc(t('danger_sub'))}</p>` +
+    flags.map(r => `<button class="flag glass ${f.flags.includes(r.id) ? 'on' : ''}" data-flag="${r.id}" aria-pressed="${f.flags.includes(r.id)}"><span class="ic">${ic(r.icon)}</span>${esc(L(r.name))}</button>`).join('');
+  if (f.step === 2) body = `<h2>${esc(t('symptoms_title'))}</h2><p class="sub" style="margin:0 4px 12px">${esc(t('symptoms_sub'))}</p><div class="grid">` +
+    KB.symptoms.map(s => `<button class="tile glass ${f.symptoms.includes(s.id) ? 'on' : ''}" data-sym="${s.id}" aria-pressed="${f.symptoms.includes(s.id)}"><span class="ic">${ic(s.icon)}</span>${esc(L(s.name))}</button>`).join('') + `</div>`;
+  if (f.step === 3) body = `<h2>${esc(t('details_title'))}</h2>
+    <section class="glass card"><h3>${esc(t('days'))}</h3><div class="seg">${DAYS.map(([d, k]) => `<button class="${f.days === d ? 'on' : ''}" data-days="${d}">${esc(t(k))}</button>`).join('')}</div></section>
+    <section class="glass card"><h3>${esc(t('severity'))}</h3><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1, 2, 3].map(n =>
+      `<button class="tile glass ${f.sev === n ? 'on' : ''}" style="flex-direction:column;align-items:flex-start;gap:2px" data-sev="${n}">${esc(t('sev_' + n))}<span class="small" style="font-weight:400">${esc(t('sev_' + n + '_sub'))}</span></button>`).join('')}</div></section>
+    <section class="glass card"><h3>${esc(t('temp'))}</h3><div class="seg">${[null, 37.5, 38, 38.5, 39, 39.5, 40].map(v =>
+      `<button class="${f.temp === v ? 'on' : ''} num" data-temp="${v}">${v == null ? esc(t('temp_unknown')) : v.toFixed(1) + (v === 40 ? '+' : '') + ' °C'}</button>`).join('')}</div>
+      <input type="number" step="0.1" min="34" max="43" inputmode="decimal" id="tempIn" placeholder="37.0" value="${f.temp ?? ''}" style="margin-top:10px" aria-label="°C"></section>
+    <section class="glass card"><h3><label for="noteIn">${esc(t('notes'))}</label></h3><textarea id="noteIn">${esc(f.note)}</textarea></section>`;
+  const canNext = f.step !== 2 || f.symptoms.length || f.flags.length;
+  const nextLabel = f.step === 1 && !f.flags.length ? t('none_of_these') : f.step === 3 || (f.step === 1 && f.flags.length) ? t('see_result') : t('next');
+  openSheet(shead(t('new_check') + ' · ' + pname(p), f.step ? `<button class="circ glass" data-act="fback" aria-label="${esc(t('back'))}">${ic('chevron-left')}</button>` : '') +
+    `<div class="dots">${Array.from({ length: steps }, (_, i) => `<i class="${i === f.step ? 'on' : ''}"></i>`).join('')}</div>` + body +
+    `<div style="position:sticky;bottom:-24px;padding:14px 0 6px"><button class="btn prim" data-act="fnext" ${canNext ? '' : 'disabled style="opacity:.5"'}>${esc(nextLabel)}${ic('chevron-right')}</button></div>`, true);
+}
+
+function finishFlow() {
+  const f = flow, p = prof(f.pid);
+  const r = E.evaluate(KB, { ageM: p.ageM, pregnant: p.pregnant, redFlags: f.flags, symptoms: f.symptoms, days: f.days, severity: f.sev, temp: f.temp });
+  const entry = { id: uid(), type: 'check', pid: p.id, ts: Date.now(), symptoms: f.symptoms, flags: f.flags, days: f.days, sev: f.sev, temp: f.temp, note: f.note, level: r.level, reasons: r.reasons };
+  st.entries.push(entry); st.active = p.id; save();
+  lastResult = { r, entry, p };
+  showResult(); render();
+  toast(t('saved_diary'), () => { st.entries = st.entries.filter(e => e.id !== entry.id); save(); render(); });
+}
+
+function resultText() {
+  const { r, entry, p } = lastResult, lt = KB.levelText[r.levelKey];
+  const care = careSteps(entry);
+  return `${t('result_for')} ${pname(p)}: ${L(lt.title)}\n${L(lt.summary)}\n\n${t('why')}:\n` + r.reasons.map(k => '- ' + L(KB.reasons[k])).join('\n') +
+    (r.flags.length ? '\n' + r.flags.map(id => '! ' + L(flagOf(id).name)).join('\n') : '') +
+    `\n\n${t('what_to_do')}:\n` + care.map(c => '- ' + c).join('\n') + `\n\n${t('watch_for')}:\n` + L(KB.watchFor).map(w => '- ' + w).join('\n') + `\n\n${t('disclaimer')}`;
+}
+function careSteps(entry) {
+  const out = [];
+  entry.symptoms.forEach(id => (L(sym(id).care) || []).forEach(c => out.includes(c) || out.push(c)));
+  return out.slice(0, 9);
+}
+
+function showResult() {
+  const { r, entry, p } = lastResult, lt = KB.levelText[r.levelKey], col = LEVEL_COLORS[r.level], c = country();
+  const actions = {
+    3: `<a class="btn prim" style="background:var(--l3);text-decoration:none" href="tel:${c.numbers[0].n}">${ic('phone')}${esc(t('call_emergency'))} <span class="num">${c.numbers[0].n}</span></a>
+        <a class="btn glass" style="text-decoration:none;color:inherit" href="${maps('hospital emergency')}" target="_blank" rel="noopener">${ic('hospital')}${esc(t('find_hospital'))}</a>`,
+    2: `<button class="btn prim" data-act="book">${ic('video')}${esc(t('talk_doctor'))}</button>
+        <a class="btn glass" style="text-decoration:none;color:inherit" href="${maps('clinic')}" target="_blank" rel="noopener">${ic('building-2')}${esc(t('find_clinic'))}</a>`,
+    1: `<a class="btn prim" style="text-decoration:none" href="${maps('pharmacy')}" target="_blank" rel="noopener">${ic('pill')}${esc(t('find_pharmacy'))}</a>
+        <button class="btn glass" data-act="pharmRef">${ic('ticket')}${esc(t('pharmacy_ref'))}</button>`,
+    0: `<button class="btn glass" data-act="book">${ic('video')}${esc(t('talk_doctor'))}</button>`
+  }[r.level];
+  openSheet(shead(t('result_for') + ' ' + pname(p)) + `
+    <div class="hero" style="background:linear-gradient(150deg,${col},color-mix(in srgb,${col} 70%,#000))">
+      <div class="ic">${ic(KB.levels[r.level].icon)}</div>
+      <div class="big">${esc(L(lt.title))}</div><div style="font-size:17px;position:relative">${esc(L(lt.summary))}</div>
+      <div class="ladder">${KB.levels.map(l => `<div class="${l.id === r.level ? 'on' : ''}" style="background:#fff"></div>`).join('')}</div>
+    </div>
+    <div class="ladl" style="margin:8px 0 4px">${KB.levels.map(l => `<span style="${l.id === r.level ? 'color:var(--ink);font-weight:700' : ''}">${esc(levelTitle(l.id))}</span>`).join('')}</div>
+    <div style="display:grid;gap:10px;margin:16px 0">${actions}</div>
+    <section class="glass card"><h3>${esc(t('why'))}</h3><ul class="steps">${r.reasons.map(k => `<li>${esc(L(KB.reasons[k]))}</li>`).join('')}
+      ${r.flags.map(id => `<li style="color:var(--l3);font-weight:600">${esc(L(flagOf(id).name))}</li>`).join('')}</ul></section>
+    ${entry.symptoms.length ? `<section class="glass card"><h3>${esc(t('what_to_do'))}</h3><ul class="steps">${careSteps(entry).map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>` : ''}
+    <section class="glass card"><h3>${esc(t('watch_for'))}</h3><ul class="steps warn">${L(KB.watchFor).map(w => `<li>${esc(w)}</li>`).join('')}</ul></section>
+    <div class="row"><button class="btn glass" data-act="speak">${ic('volume-2')}${esc(t('read_aloud'))}</button><button class="btn glass" data-act="shareResult">${ic('share-2')}${esc(t('share'))}</button></div>
+    <button class="btn prim" style="margin-top:10px" data-act="newCheck">${ic('rotate-ccw')}${esc(t('new_check'))}</button>
+    <p class="small" style="margin-top:14px">${esc(t('disclaimer'))}</p>`, true);
+}
+
+function personSheet(id) {
+  const p = id ? prof(id) : { id: '', name: '', ageM: 120, pregnant: false, cond: '' };
+  openSheet(shead(id ? pname(p) : t('add_person')) + `
+    <form id="personForm"><section class="glass card"><label class="small" for="pn">${esc(t('name'))}</label><input type="text" id="pn" value="${esc(p.name)}" autocomplete="off" ${id ? '' : 'autofocus'}>
+    <div class="row" style="margin-top:12px"><div class="grow"><label class="small" for="py">${esc(t('age'))} (${esc(t('years'))})</label><input type="number" id="py" min="0" max="120" inputmode="numeric" value="${Math.floor(p.ageM / 12)}"></div>
+    <div class="grow"><label class="small" for="pm">+ ${esc(t('months'))}</label><input type="number" id="pm" min="0" max="11" inputmode="numeric" value="${p.ageM % 12}"></div></div>
+    <label class="row" style="margin-top:14px;min-height:44px"><input type="checkbox" id="pp" ${p.pregnant ? 'checked' : ''} style="width:22px;height:22px">${esc(t('pregnant'))}</label>
+    <label class="small" for="pc">${esc(t('conditions'))}</label><input type="text" id="pc" value="${esc(p.cond)}" placeholder="asthma, sickle cell, penicillin allergy…"></section>
+    <button class="btn prim" type="submit">${esc(t('save'))}</button>
+    ${id && st.profiles.length > 1 ? `<button class="btn" type="button" style="color:var(--l3);margin-top:8px" data-delperson="${id}">${esc(t('delete'))}</button>` : ''}</form>`);
+  $('#personForm').onsubmit = ev => {
+    ev.preventDefault();
+    const ageM = Math.max(0, Math.min(1440, (+$('#py').value || 0) * 12 + (+$('#pm').value || 0)));
+    const data = { name: $('#pn').value.trim().slice(0, 40), ageM, pregnant: $('#pp').checked, cond: $('#pc').value.trim().slice(0, 120) };
+    if (id) Object.assign(p, data); else { const np = { id: uid(), ...data }; st.profiles.push(np); st.active = np.id; if (flow) flow.pid = np.id; }
+    save(); render();
+    if (flow) renderFlow(); else closeSheet();
+  };
+}
+
+function entrySheet() {
+  openSheet(shead(t('add_entry')) + `<form id="entryForm"><section class="glass card">
+    <label class="small" for="ep">${esc(t('who_is_sick'))}</label><select id="ep">${st.profiles.map(p => `<option value="${p.id}" ${p.id === (diaryFilter !== 'all' ? diaryFilter : st.active) ? 'selected' : ''}>${esc(pname(p))}</option>`).join('')}</select>
+    <label class="small" for="et" style="display:block;margin-top:12px">°C</label><input type="number" id="et" step="0.1" min="34" max="43" inputmode="decimal" placeholder="37.0">
+    <label class="small" for="em" style="display:block;margin-top:12px">${esc(t('entry_meds'))}</label><input type="text" id="em" placeholder="Paracetamol 500 mg">
+    <label class="small" for="en" style="display:block;margin-top:12px">${esc(t('entry_note'))}</label><textarea id="en"></textarea></section>
+    <button class="btn prim" type="submit">${esc(t('save'))}</button></form>`);
+  $('#entryForm').onsubmit = ev => {
+    ev.preventDefault();
+    const temp = parseFloat($('#et').value);
+    const e = { id: uid(), type: 'note', pid: $('#ep').value, ts: Date.now(), temp: isFinite(temp) ? temp : null, meds: $('#em').value.trim().slice(0, 120), note: $('#en').value.trim().slice(0, 400) };
+    if (e.temp == null && !e.meds && !e.note) return;
+    st.entries.push(e); save(); closeSheet(); render(); toast(t('saved_diary'));
+  };
+}
+
+function reportText(pid) {
+  const p = prof(pid), es = st.entries.filter(e => e.pid === pid).sort((a, b) => a.ts - b.ts);
+  const lines = [`${t('doctor_report')} — ${pname(p)} (${ageText(p.ageM)}${p.pregnant ? ', ' + t('pregnant') : ''})`];
+  if (p.cond) lines.push(`${t('conditions')}: ${p.cond}`);
+  const temps = es.filter(e => e.temp != null).map(e => e.temp);
+  if (temps.length) lines.push(`Max temperature: ${Math.max(...temps).toFixed(1)} °C over ${temps.length} readings`);
+  lines.push('');
+  es.forEach(e => {
+    const bits = [];
+    if (e.flags?.length) bits.push('DANGER: ' + e.flags.map(id => flagOf(id).name.en).join('; '));
+    if (e.symptoms?.length) bits.push(e.symptoms.map(id => sym(id).name.en).join(', ') + (e.days != null ? ` (${e.days}d, severity ${e.sev}/3)` : ''));
+    if (e.temp != null) bits.push(e.temp.toFixed(1) + ' °C');
+    if (e.meds) bits.push('Meds: ' + e.meds);
+    if (e.note) bits.push('Note: ' + e.note);
+    if (e.level != null) bits.push('Ilera advice: ' + KB.levelText[KB.levels[e.level].key].title.en);
+    lines.push(`${new Date(e.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })} — ${bits.join(' | ')}`);
+  });
+  if (!es.length) lines.push(t('diary_empty'));
+  lines.push('', 'Generated by Ilera (guidance only, not a diagnosis).');
+  return lines.join('\n');
+}
+function reportSheet() {
+  const pid = diaryFilter !== 'all' ? diaryFilter : st.active;
+  openSheet(shead(t('doctor_report')) + `<div class="seg" style="margin-bottom:10px">${st.profiles.map(p => `<button class="${p.id === pid ? 'on' : ''}" data-rep="${p.id}">${esc(pname(p))}</button>`).join('')}</div>
+    <pre class="glass card" style="white-space:pre-wrap;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:50vh;overflow:auto" id="repText">${esc(reportText(pid))}</pre>
+    <div class="row"><button class="btn prim" data-act="copyRep">${ic('copy')}${esc(t('copy'))}</button><button class="btn glass" data-act="shareRep">${ic('share-2')}${esc(t('share'))}</button></div>`, true);
+}
+
+function bookSheet() {
+  const cur = country().currency, disc = st.plan === 'family' ? 0.8 : 1;
+  const opts = [['General practitioner', 3500, '15 min'], ['Children’s doctor (paediatrics)', 5000, '30 min'], ["Women's health / antenatal", 5000, '45 min'], ['Mental health counsellor', 6000, 'Today']];
+  openSheet(shead(t('telemed')) + `<p class="sub" style="margin:0 4px 12px">${esc(t('telemed_sub'))}</p>` +
+    opts.map(([n, price, wait], i) => `<section class="glass card row"><span class="circ" style="background:rgba(15,143,131,.14);color:var(--teal)">${ic('stethoscope')}</span>
+      <div class="grow"><h3 style="margin:0">${esc(n)}</h3><div class="small">Next: ${esc(wait)} · <span class="num">${cur}${Math.round(price * disc).toLocaleString()}</span>${disc < 1 ? ' <span class="tag">Family −20%</span>' : ''}</div></div>
+      <button class="pill glass" data-bookopt="${i}">${esc(t('book'))}</button></section>`).join('') +
+    `<p class="small">${esc(t('demo_note'))}</p>`);
+  $('#sheet').querySelectorAll('[data-bookopt]').forEach(b => b.onclick = () => {
+    const o = opts[+b.dataset.bookopt];
+    st.bookings.push({ id: uid(), kind: o[0], ts: Date.now(), pid: st.active, level: lastResult?.r.level ?? null }); save();
+    openSheet(shead(t('booked')) + `<section class="glass card" style="text-align:center"><div class="circ" style="margin:6px auto;background:var(--l0);color:#fff">${ic('check')}</div>
+      <h3>${esc(o[0])}</h3><p class="sub">${esc(pname(prof(st.active)))} · ${esc(t('doctor_report'))} attached</p><p class="small">${esc(t('demo_note'))}</p></section>
+      <button class="btn prim" data-act="close">${esc(t('done'))}</button>`);
+    render();
+  });
+}
+
+function pharmSheet() {
+  const last = st.entries.filter(e => e.type === 'check').slice(-1)[0];
+  const code = last ? 'ILR-' + last.id.slice(0, 4).toUpperCase() : null;
+  openSheet(shead(t('pharmacy_ref')) + `<p class="sub" style="margin:0 4px 12px">${esc(t('pharmacy_ref_sub'))}</p>` +
+    (code ? `<div class="code">${code}</div><p class="small" style="text-align:center">${esc(pname(prof(last.pid)))} · ${lvPill(last.level)}</p>` : `<section class="glass card"><p class="sub">${esc(t('diary_empty'))}</p></section>`) +
+    `<a class="btn prim" style="text-decoration:none;margin-top:12px" href="${maps('pharmacy')}" target="_blank" rel="noopener">${ic('map-pin')}${esc(t('find_pharmacy'))}</a><p class="small">${esc(t('demo_note'))}</p>`);
+}
+
+function plansSheet() {
+  const cur = country().currency;
+  const feat = (a) => `<ul class="steps">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  openSheet(shead(t('plans_title')) + `
+    <div class="plan glass ${st.plan === 'free' ? '' : ''}"><div class="row"><h3 class="grow" style="margin:0">${esc(t('plan_free'))}</h3>${st.plan === 'free' ? `<span class="tag">${esc(t('current_plan'))}</span>` : ''}</div>
+      ${feat(['Unlimited triage checks in 3 languages', 'Symptom diary + doctor summary', 'Up to 2 people', 'Emergency numbers and nearby care'])}</div>
+    <div class="plan glass best"><div class="row"><h3 class="grow" style="margin:0">${esc(t('plan_family'))}</h3><b class="num">${cur}1,500<span class="small">${esc(t('per_month'))}</span></b></div>
+      ${feat(['Up to 8 people: children, parents, grandparents', '20% off every teleconsult', 'Share diary with your doctor or HMO', 'Medicine and check-up reminders'])}
+      <button class="btn prim" data-act="upgrade" ${st.plan === 'family' ? 'disabled style="opacity:.5"' : ''}>${esc(st.plan === 'family' ? t('current_plan') : t('upgrade'))}</button></div>
+    <p class="small">${esc(t('demo_note'))} No payment is taken in this MVP.</p>`);
+}
+
+function settingsSheet() {
+  openSheet(shead(t('settings')) + `<section class="glass card"><h3>${esc(t('language'))}</h3><div class="seg">${LANGS.map(([k, n]) => `<button class="${st.lang === k ? 'on' : ''}" data-lang="${k}">${n}</button>`).join('')}</div>
+    <p class="small">${esc(t('translation_note'))}</p></section>
+    <section class="glass card"><h3><label for="cty">${esc(t('country'))}</label></h3><select id="cty">${KB.emergencyNumbers.map(c => `<option value="${c.country}" ${c.country === st.country ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></section>
+    <section class="glass card"><p style="margin-top:0">${esc(t('disclaimer'))}</p><p class="small" style="margin:0">${esc(t('privacy'))}</p></section>
+    <button class="btn" style="color:var(--l3)" data-act="wipe">${ic('trash-2')}${esc(t('clear_data'))}</button>
+    <p class="small" style="text-align:center">Ilera MVP · triage rules v${KB.version}</p>`);
+  $('#cty').onchange = e => { st.country = e.target.value; save(); render(); settingsSheet(); };
+}
+
+function sosSheet() {
+  const c = country();
+  openSheet(shead(t('emergency') + ' · ' + c.name) + c.numbers.map(n => `<a class="tel glass" href="tel:${n.n}" style="background:rgba(255,59,48,.14)">${ic('phone')}<span>${esc(n.label)}</span><b class="num">${n.n}</b></a>`).join('') +
+    `<a class="btn prim" style="text-decoration:none;background:var(--l3);margin:6px 0 14px" href="${maps('hospital emergency')}" target="_blank" rel="noopener">${ic('hospital')}${esc(t('find_hospital'))}</a>
+    <section class="glass card"><h3>${esc(t('watch_for'))}</h3><ul class="steps warn">${KB.redFlags.slice(0, 9).map(r => `<li>${esc(L(r.name))}</li>`).join('')}</ul></section>`);
+}
+
+function speak(text) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = st.lang === 'yo' ? 'yo-NG' : 'en-NG'; u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch (e) { toast('Speech not available'); }
+}
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch (e) { toast('Select the text to copy'); } }
+async function share(text) { try { if (navigator.share) { await navigator.share({ title: 'Ilera', text }); return; } } catch (e) {} copy(text); }
+
+/* ---------- events ---------- */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button,[data-tab]'); if (!b) return;
+  const d = b.dataset;
+  if (d.tab) { tab = d.tab; location.hash = tab; render(); scrollTo(0, 0); return; }
+  if (b.id === 'sos') return sosSheet();
+  if (d.pick) { st.active = d.pick; save(); render(); return; }
+  if (d.quick) return openFlow({ symptoms: [d.quick], step: st.profiles.length > 1 ? 0 : 1 });
+  if (d.del) { const old = st.entries.slice(); st.entries = st.entries.filter(e => e.id !== d.del); save(); render(); toast(t('delete'), () => { st.entries = old; save(); render(); }); return; }
+  if (d.filter) { diaryFilter = d.filter; render(); return; }
+  if (d.edit) return personSheet(d.edit);
+  if (d.delperson) { st.profiles = st.profiles.filter(p => p.id !== d.delperson); st.entries = st.entries.filter(e => e.pid !== d.delperson); if (!prof(st.active) || st.active === d.delperson) st.active = st.profiles[0].id; save(); closeSheet(); render(); return; }
+  if (d.lang) { st.lang = d.lang; save(); render(); if (!st.consent) return; settingsSheet(); return; }
+  if (d.rep) { $('#repText').textContent = reportText(d.rep); $('#sheet').querySelectorAll('[data-rep]').forEach(x => x.classList.toggle('on', x === b)); return; }
+  if (flow) {
+    if (d.fp) { flow.pid = d.fp; renderFlow(); return; }
+    if (d.flag) { const i = flow.flags.indexOf(d.flag); i < 0 ? flow.flags.push(d.flag) : flow.flags.splice(i, 1); renderFlow(); return; }
+    if (d.sym) { const i = flow.symptoms.indexOf(d.sym); i < 0 ? flow.symptoms.push(d.sym) : flow.symptoms.splice(i, 1); renderFlow(); return; }
+    if (d.days != null) { flow.days = +d.days; renderFlow(); return; }
+    if (d.sev) { flow.sev = +d.sev; renderFlow(); return; }
+    if (d.temp !== undefined) { flow.temp = d.temp === 'null' ? null : +d.temp; renderFlow(); return; }
+  }
+  const act = d.act; if (!act) return;
+  const A = {
+    close: closeSheet, settings: settingsSheet, addPerson: () => {
+      if (st.profiles.length >= (st.plan === 'family' ? 8 : 2)) return plansSheet();
+      if (flow) { const keep = flow; personSheet(); flow = keep; } else personSheet();
+    },
+    lang: () => { const i = LANGS.findIndex(l => l[0] === st.lang); st.lang = LANGS[(i + 1) % 3][0]; save(); render(); },
+    consent: () => { st.consent = true; save(); closeSheet(); render(); },
+    ask: () => {
+      const txt = $('#ask').value, pr = E.parse(KB, txt);
+      let pid = st.active;
+      if (pr.hint === 'child') pid = (st.profiles.find(p => p.ageM < 216) || prof(pid)).id;
+      if (pr.hint === 'elder') pid = (st.profiles.find(p => p.ageM >= 780) || prof(pid)).id;
+      openFlow({ pid, symptoms: pr.symptoms, days: E.bucketDays(pr.days) ?? 0, temp: pr.temp, note: txt.slice(0, 400), step: st.profiles.length > 1 ? 0 : 1 });
+      if (pr.symptoms.length) toast(t('matched') + ': ' + pr.symptoms.map(id => L(sym(id).name)).join(', '));
+    },
+    fback: () => { flow.step = Math.max(0, flow.step - 1); renderFlow(); },
+    fnext: () => {
+      if (flow.step === 3) {
+        const v = parseFloat($('#tempIn').value); flow.temp = isFinite(v) ? v : flow.temp; flow.note = $('#noteIn').value;
+        return finishFlow();
+      }
+      if (flow.step === 1 && flow.flags.length) return finishFlow();
+      if (flow.step === 2 && !flow.symptoms.length) return;
+      flow.step++; renderFlow();
+    },
+    addEntry: entrySheet, report: reportSheet, book: bookSheet, pharmRef: pharmSheet, plans: plansSheet,
+    upgrade: () => { st.plan = 'family'; save(); render(); plansSheet(); toast(t('plan_family') + ' ✓'); },
+    wipe: () => { if (b.dataset.sure) { try { localStorage.removeItem(KEY); } catch (e) {} st = defaults(); closeSheet(); render(); } else { b.dataset.sure = 1; b.textContent = t('clear_data') + ' — tap again to confirm'; } },
+    speak: () => speak(resultText()), shareResult: () => share(resultText()),
+    copyRep: () => copy($('#repText').textContent), shareRep: () => share($('#repText').textContent),
+    newCheck: () => { closeSheet(); tab = 'check'; render(); setTimeout(() => $('#ask')?.focus(), 50); }
+  };
+  A[act]?.();
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'tempIn' && flow) { const v = parseFloat(ev.target.value); flow.temp = isFinite(v) ? v : null; }
+  if (ev.target.id === 'noteIn' && flow) flow.note = ev.target.value;
+});
+$('#ov').addEventListener('click', ev => { if (ev.target.id === 'ov' && st.consent) closeSheet(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && st.consent && $('#ov').classList.contains('show')) closeSheet(); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['check','diary','care','family'].includes(h) && h !== tab) { tab = h; render(); } });
+render();
+}
+</script>
+</body>
+</html>

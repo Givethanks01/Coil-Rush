@@ -1,0 +1,101 @@
+# Ilera: a health first-answer companion
+
+When someone in the family feels sick, Ilera gives a fast, safe first answer in **English, Nigerian Pidgin or Yoruba**. The answer is one of four levels:
+
+| Level | Meaning | What the app offers next |
+|---|---|---|
+| 🟢 **Home care** | Safe to look after at home for now | Care steps, read aloud, what to watch for |
+| 🔵 **See a pharmacist** | A test (e.g. malaria RDT) or the right OTC medicine today | Nearest pharmacy, referral code / QR |
+| 🟠 **See a doctor today** | Needs a clinician within 24 h | Paid teleconsult, nearest clinic |
+| 🔴 **Go to hospital now** | Possible emergency | One-tap emergency call, nearest hospital |
+
+It's built for families in Nigeria, the rest of Africa and South Asia, especially **parents of young children and carers of elderly relatives**. Age and pregnancy are part of every check, so the same symptom triages differently for a 2-month-old, a pregnant woman or a grandparent.
+
+## What's in this folder
+
+```
+health-companion/
+├── shared/                 ← one source of truth, used by BOTH apps
+│   ├── triage-kb.json      symptoms, danger signs, rules, care advice, emergency numbers (3 languages)
+│   ├── strings.json        UI text (3 languages)
+│   └── engine.js           triage engine + free-text parser (web)
+├── mvp/
+│   ├── ilera-mvp.html      ← THE MVP: one self-contained file, works offline, open in any browser
+│   └── src/                template + inlined icon set (Lucide, ISC licence)
+├── ios/                    ← native iOS 26 app, SwiftUI + Liquid Glass
+│   ├── project.yml         XcodeGen spec (bundles shared/*.json into the app)
+│   ├── Ilera/              App, Core (engine, models), Design (glass system), Views
+│   └── IleraTests/         Swift Testing suite, mirrors the JS tests
+├── tests/engine.test.mjs   35 rule and language tests for the engine
+└── tools/build-mvp.mjs     rebuilds mvp/ilera-mvp.html from shared/ + src/
+```
+
+## 1. The MVP (web, one file)
+
+**Run it:** open `mvp/ilera-mvp.html` in any phone or desktop browser. There's no install, no server and no network needed. Data stays in that browser (localStorage).
+
+**Features**
+- **Ask in your own words.** "my pikin body dey hot and e dey purge", "Ara mi gbóná, orí ń fọ́ mi" or "my son has had a fever and cough for 2 days" pre-fill the check with the symptoms, duration, temperature and probable family member.
+- **Danger signs first.** WHO IMCI-style red flags are always asked before symptoms. Any red flag goes straight to "Go to hospital now". Pregnancy and newborn signs appear only when they apply.
+- **20 common symptoms** with age-, duration-, severity- and temperature-aware rules.
+- **Result screen:** level hero card and 4-step ladder, *why* (every rule that fired), *what to do now*, *go to hospital at once if…*, read-aloud for low-literacy users, share/copy.
+- **Family profiles** (age in years and months, pregnancy, long-term conditions and allergies).
+- **Symptom diary:** checks are saved automatically (with undo). You can also add notes such as temperature, medicine given or observations. There's a 14-day temperature chart and a **doctor summary** to copy or share.
+- **Care:** emergency numbers for 7 countries (NG, GH, KE, ZA, IN, PK, BD), nearest hospital, clinic and pharmacy links, pharmacy referral code, teleconsult booking, and a Family plan.
+- English / Pidgin / Yoruba switch everywhere, plus light/dark mode.
+
+**Rebuild after editing rules or text:** `node tools/build-mvp.mjs`. **Test the engine:** `node tests/engine.test.mjs`.
+
+## 2. The iOS app (SwiftUI, iOS 26 Liquid Glass)
+
+**Run it** (Mac with Xcode 26):
+```bash
+brew install xcodegen
+cd health-companion/ios
+xcodegen            # creates Ilera.xcodeproj
+open Ilera.xcodeproj  # pick your team under Signing, then Run (⌘R). Tests: ⌘U
+```
+
+**Design.** The app follows Apple's iOS 26 design language:
+- Real **Liquid Glass** everywhere: `glassEffect` cards and tiles, `.interactive()` glass that reacts to touch, `GlassEffectContainer` so neighbouring glass shapes blend, `.glass` / `.glassProminent` button styles, and Tint used only for meaning.
+- Floating glass **tab bar** that minimises on scroll (`tabBarMinimizeBehavior`). An **Emergency** accessory rides on it on every screen (`tabViewBottomAccessory`).
+- Glass toolbars with `ToolbarSpacer` groups, `Button(role: .close)`, and sheets with detents that get the system glass background.
+- A slowly breathing `MeshGradient` (coral dawn / deep teal) behind content. It stops when Reduce Motion is on.
+- SF Symbols with `symbolEffect`, haptics via `sensoryFeedback` (a warning haptic on "hospital now"), Dynamic Type, VoiceOver labels.
+- A Maps-style **nearby care** screen: full-bleed `Map`, glass category switcher, glass result cards with distance, Directions and Call.
+
+**Native extras beyond the MVP:** SwiftData storage on the device, MapKit search for real nearby hospitals, clinics and pharmacies, a Swift Charts temperature chart, a **PDF doctor summary** (A4, ShareLink), a **QR referral code** for pharmacies, and spoken advice with `AVSpeechSynthesizer`.
+
+> ⚠️ The Swift code was written against the iOS 26 SDK but **hasn't been compiled yet** (this was built on Linux, with no Xcode). Expect to fix a few small compiler errors on the first build. The triage engine logic is identical to the JS engine, which passes all tests.
+
+## Safety design
+
+1. **Deterministic rules, not a free-running chatbot, make the triage decision.** Every answer can be traced to named rules in `triage-kb.json`, and each rule is shown to the user as "Why this advice".
+2. **Danger signs always win** and are asked first.
+3. **The highest level wins.** Every symptom, age, pregnancy, duration, severity and temperature rule is checked, and the most cautious result is used.
+4. **High-risk groups escalate:** babies under 3 months with any fever, children under 5, adults 65+ and pregnancy.
+5. **No drug doses.** The app says "follow the pack dose for age", "no aspirin for children", "test for malaria before antimalarials" and "don't start leftover antibiotics".
+6. **Privacy:** health data stays on the device, with no account needed. Sharing is always a user action.
+
+An LLM layer should come **after** the medical partner signs off. It would rephrase answers and handle open questions, behind a backend with the API key (never in the app). The rules engine's level stays authoritative: the model can explain, but never downgrade.
+
+## Before launch (honest checklist)
+
+- [ ] **Clinical sign-off.** A medical partner must review every rule and care line in `triage-kb.json` and own its version. Run a validation study against nurse triage.
+- [ ] **Native-speaker review** of all Pidgin and Yoruba text (marked in-app as under review).
+- [ ] **Regulation:** NAFDAC/NHIA position on software as a medical device, NDPA 2023 data protection, and the equivalents in each market. Terms and medical disclaimer reviewed by counsel.
+- [ ] Confirm the **emergency numbers** with local authorities. Lagos uses 767/112; other states differ.
+- [ ] Replace the demo teleconsult slots and prices with real partners (licensed doctors, MDCN verification), and add payments (Paystack/Flutterwave on web, StoreKit for subscriptions on iOS).
+- [ ] Pharmacy referral backend: code lookup, partner list and fee tracking.
+- [ ] Android: the web MVP works now. For native, port `engine.js` logic and reuse the same JSON.
+
+## Business model (as built into the UI)
+
+- **Paid teleconsults:** the user pays per consult and Ilera takes a commission. The "see a doctor today" result leads straight to booking, with the diary summary attached.
+- **Pharmacy referrals:** a referral code / QR on "see a pharmacist" results. Partner pharmacies pay per referred customer.
+- **Family plan** (sample ₦1,500/month): up to 8 profiles, 20% off teleconsults, diary sharing, reminders. The free tier covers 2 people with unlimited checks.
+- **Later:** B2B for employers and HMOs, as a triage front door that reduces unnecessary hospital visits.
+
+## Evidence behind the problem (from the brief)
+
+WHO projects a shortage of 11.1 million health workers by 2030. Nigeria has about 3.9 doctors per 10,000 people, and 16,000 doctors left in seven years. More than 40 million people a day ask ChatGPT health questions, and 7 in 10 of those conversations happen outside clinic hours. Free general-purpose AI (ChatGPT Health, US, July 2026) is the main competitor. Ilera's edge is **local languages, local care pathways (malaria testing, pharmacies, emergency numbers), family profiles, and the doctor-ready diary**.

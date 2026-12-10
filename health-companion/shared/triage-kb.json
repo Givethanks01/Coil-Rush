@@ -1,0 +1,1889 @@
+{
+ "version": "1.0.0",
+ "note": "Safety-first rules engine. Danger signs are always asked first and always win. Levels: 0 home care, 1 pharmacist, 2 doctor today, 3 hospital now. Content follows WHO IMCI danger signs and common primary-care guidance; it must be reviewed and signed off by the medical partner before launch. Yoruba and Pidgin text needs native-speaker review.",
+ "levels": [
+  {
+   "id": 0,
+   "key": "home",
+   "color": "#1f9d55",
+   "sf": "house.fill",
+   "icon": "house"
+  },
+  {
+   "id": 1,
+   "key": "pharmacist",
+   "color": "#0a84ff",
+   "sf": "cross.case.fill",
+   "icon": "pill"
+  },
+  {
+   "id": 2,
+   "key": "doctor",
+   "color": "#ff9f0a",
+   "sf": "stethoscope",
+   "icon": "stethoscope"
+  },
+  {
+   "id": 3,
+   "key": "hospital",
+   "color": "#ff3b30",
+   "sf": "light.beacon.max.fill",
+   "icon": "siren"
+  }
+ ],
+ "levelText": {
+  "home": {
+   "title": {
+    "en": "Home care",
+    "pcm": "Care am for house",
+    "yo": "Ìtọ́jú nílé"
+   },
+   "summary": {
+    "en": "This sounds safe to look after at home for now. Keep watching for danger signs.",
+    "pcm": "E be like say you fit take care of am for house for now. Dey watch for danger sign.",
+    "yo": "Ó dàbí pé ẹ lè tọ́jú èyí nílé fún báyìí. Ẹ máa ṣọ́ àwọn àmì ewu."
+   }
+  },
+  "pharmacist": {
+   "title": {
+    "en": "See a pharmacist",
+    "pcm": "Go see pharmacist",
+    "yo": "Lọ rí apòògùn"
+   },
+   "summary": {
+    "en": "Visit a licensed pharmacist today for a test or the right medicine. Tell them every symptom.",
+    "pcm": "Go see correct pharmacist today make dem test you or give you correct medicine. Tell dem everything wey dey do you.",
+    "yo": "Ẹ lọ rí apòògùn tí ó ní ìwé àṣẹ lónìí fún àyẹ̀wò tàbí òògùn tó tọ́. Ẹ sọ gbogbo àmì àìsàn fún wọn."
+   }
+  },
+  "doctor": {
+   "title": {
+    "en": "See a doctor today",
+    "pcm": "See doctor today",
+    "yo": "Rí dókítà lónìí"
+   },
+   "summary": {
+    "en": "A doctor should check this within 24 hours, at a clinic or by teleconsult. Don't wait it out.",
+    "pcm": "Make doctor check am before 24 hours, for clinic or for phone/video. No just siddon dey wait.",
+    "yo": "Dókítà gbọ́dọ̀ yẹ èyí wò láàárín wákàtí mẹ́rìnlélógún, ní ilé ìwòsàn tàbí lórí fóònù. Ẹ má ṣe dúró dè é."
+   }
+  },
+  "hospital": {
+   "title": {
+    "en": "Go to hospital now",
+    "pcm": "Go hospital now now",
+    "yo": "Lọ sí ilé ìwòsàn báyìí"
+   },
+   "summary": {
+    "en": "This could be an emergency. Go to the nearest hospital now or call emergency services. Don't wait.",
+    "pcm": "This one fit be emergency. Go the hospital wey near you now now or call emergency. No wait at all.",
+    "yo": "Èyí lè jẹ́ pàjáwìrì. Ẹ lọ sí ilé ìwòsàn tó súnmọ́ yín báyìí tàbí kí ẹ pe iṣẹ́ pàjáwìrì. Ẹ má ṣe dúró."
+   }
+  }
+ },
+ "watchFor": {
+  "en": [
+   "Struggling to breathe or breathing very fast",
+   "Very sleepy, confused or hard to wake",
+   "Fits (convulsions)",
+   "Can't drink, or vomits everything",
+   "Getting worse instead of better"
+  ],
+  "pcm": [
+   "E dey hard am to breathe or e dey breathe too fast",
+   "E dey sleep too much, e no sabi where e dey, or e hard to wake",
+   "Jerking (convulsion)",
+   "E no fit drink anything, or everything e chop e dey vomit",
+   "E dey worse instead of to better"
+  ],
+  "yo": [
+   "Ìṣòro mímí tàbí mímí kíákíá jù",
+   "Oorun pọ̀ jù, ìdàrúdàpọ̀ ọkàn, tàbí ó ṣòro láti jí",
+   "Gìrì (ìfàsẹ́yìn ara)",
+   "Kò lè mu nǹkan, tàbí ó ń bì gbogbo nǹkan",
+   "Ó ń burú sí i dípò kí ó dára"
+  ]
+ },
+ "redFlags": [
+  {
+   "id": "rf_breath",
+   "sf": "lungs.fill",
+   "icon": "wind",
+   "name": {
+    "en": "Struggling to breathe, very fast breathing or blue lips",
+    "pcm": "E dey hard to breathe, e dey breathe too fast, or lips don turn blue",
+    "yo": "Ìṣòro mímí, mímí kíákíá jù, tàbí ètè tó ń di búlúù"
+   }
+  },
+  {
+   "id": "rf_unconscious",
+   "sf": "zzz",
+   "icon": "moon",
+   "name": {
+    "en": "Very sleepy, confused or hard to wake",
+    "pcm": "E dey sleep anyhow, e dey confuse, or e hard to wake",
+    "yo": "Oorun pọ̀ jù, ọkàn dàrú, tàbí ó ṣòro láti jí"
+   }
+  },
+  {
+   "id": "rf_convulsion",
+   "sf": "bolt.fill",
+   "icon": "zap",
+   "name": {
+    "en": "Fits or convulsions",
+    "pcm": "Jerking or convulsion",
+    "yo": "Gìrì tàbí ara tó ń gbọ̀n"
+   }
+  },
+  {
+   "id": "rf_nodrink",
+   "sf": "drop.degreesign.slash",
+   "icon": "glass-water",
+   "name": {
+    "en": "Can't drink or breastfeed, or vomits everything",
+    "pcm": "E no fit drink or suck breast, or everything e chop e dey vomit",
+    "yo": "Kò lè mu omi tàbí ọmú, tàbí ó ń bì gbogbo nǹkan"
+   }
+  },
+  {
+   "id": "rf_chest",
+   "sf": "heart.fill",
+   "icon": "heart-pulse",
+   "name": {
+    "en": "Chest pain or tight pressure in the chest",
+    "pcm": "Chest dey pain or e dey squeeze",
+    "yo": "Ìrora àyà tàbí àyà tó ń há"
+   }
+  },
+  {
+   "id": "rf_stroke",
+   "sf": "face.dashed",
+   "icon": "brain",
+   "name": {
+    "en": "Face drooping, arm weakness or slurred speech",
+    "pcm": "Face don bend, hand no get power, or talk don scatter",
+    "yo": "Ojú tó wọ́, apá tí kò lágbára, tàbí ọ̀rọ̀ tí kò yé"
+   }
+  },
+  {
+   "id": "rf_bleeding",
+   "sf": "drop.fill",
+   "icon": "droplet",
+   "name": {
+    "en": "Heavy bleeding that won't stop",
+    "pcm": "Blood wey dey commot plenty and e no gree stop",
+    "yo": "Ẹ̀jẹ̀ púpọ̀ tí kò dúró"
+   }
+  },
+  {
+   "id": "rf_neck",
+   "sf": "allergens",
+   "icon": "shield-alert",
+   "name": {
+    "en": "Stiff neck with fever, or a rash that doesn't fade when pressed",
+    "pcm": "Neck don stiff with fever, or rash wey no dey fade when you press am",
+    "yo": "Ọrùn líle pẹ̀lú ibà, tàbí èéwo tí kò parẹ́ tí a bá tẹ̀ ẹ́"
+   }
+  },
+  {
+   "id": "rf_dehydration",
+   "sf": "humidity",
+   "icon": "droplets",
+   "name": {
+    "en": "No urine for 8 hours, sunken eyes or very dry mouth",
+    "pcm": "E never piss for 8 hours, eye don sink, or mouth don dry well well",
+    "yo": "Kò tọ̀ fún wákàtí mẹ́jọ, ojú tó jìn, tàbí ẹnu tó gbẹ púpọ̀"
+   }
+  },
+  {
+   "id": "rf_bloodstool",
+   "sf": "exclamationmark.triangle.fill",
+   "icon": "triangle-alert",
+   "name": {
+    "en": "Blood in vomit or stool, or black stool",
+    "pcm": "Blood for vomit or for shit, or shit don black",
+    "yo": "Ẹ̀jẹ̀ nínú èébì tàbí ìgbẹ́, tàbí ìgbẹ́ dúdú"
+   }
+  },
+  {
+   "id": "rf_severepain",
+   "sf": "bolt.heart.fill",
+   "icon": "flame",
+   "name": {
+    "en": "Sudden, worst-ever headache or belly pain",
+    "pcm": "Headache or belle pain wey come sudden and e worse pass anything",
+    "yo": "Orí fífọ́ tàbí inú rírun òjijì tó burú jù lọ"
+   }
+  },
+  {
+   "id": "rf_poison",
+   "sf": "flask.fill",
+   "icon": "flask-conical",
+   "name": {
+    "en": "Swallowed poison or chemicals, or a snakebite",
+    "pcm": "E don swallow poison or chemical, or snake bite am",
+    "yo": "Ó gbé májèlé tàbí kẹ́míkà mì, tàbí ejò bù ú jẹ"
+   }
+  },
+  {
+   "id": "rf_selfharm",
+   "sf": "hand.raised.fill",
+   "icon": "hand-heart",
+   "name": {
+    "en": "Thoughts of hurting themself",
+    "pcm": "E dey think to harm imself",
+    "yo": "Èrò láti ṣe ara rẹ̀ léṣe"
+   }
+  },
+  {
+   "id": "rf_pregnancy",
+   "sf": "figure.and.child.holdinghands",
+   "icon": "baby",
+   "show": {
+    "pregnant": true
+   },
+   "name": {
+    "en": "Pregnant with bleeding, bad headache, swelling or baby moving less",
+    "pcm": "Belle woman wey dey bleed, strong headache, body dey swell, or pikin no dey move well",
+    "yo": "Aboyún tó ń ṣẹ̀jẹ̀, orí fífọ́ líle, ara wíwú, tàbí ọmọ inú tí kò rìn dáadáa"
+   }
+  },
+  {
+   "id": "rf_jaundice",
+   "sf": "eye.fill",
+   "icon": "eye",
+   "show": {
+    "maxAgeM": 3
+   },
+   "name": {
+    "en": "Newborn with yellow skin or eyes",
+    "pcm": "New born pikin wey skin or eye don yellow",
+    "yo": "Ọmọ tuntun tí ara tàbí ojú rẹ̀ pọ́n"
+   }
+  }
+ ],
+ "reasons": {
+  "r_redflag": {
+   "en": "A danger sign was reported.",
+   "pcm": "Danger sign dey.",
+   "yo": "Àmì ewu wà."
+  },
+  "r_hightemp": {
+   "en": "Temperature of 40 °C or more is dangerous.",
+   "pcm": "Temperature wey reach 40 °C or pass am dey dangerous.",
+   "yo": "Ìwọ̀n ooru ara 40 °C tàbí jù bẹ́ẹ̀ lọ léwu."
+  },
+  "r_temp395": {
+   "en": "Temperature is very high (39.5 °C or more).",
+   "pcm": "Temperature high well well (39.5 °C or pass).",
+   "yo": "Ooru ara ga púpọ̀ (39.5 °C tàbí jù bẹ́ẹ̀ lọ)."
+  },
+  "r_baby_fever": {
+   "en": "Any fever in a baby under 3 months needs a hospital.",
+   "pcm": "Any fever for pikin wey never reach 3 months suppose go hospital.",
+   "yo": "Ibà èyíkéyìí lára ọmọ tí kò tíì pé oṣù mẹ́ta nílò ilé ìwòsàn."
+  },
+  "r_malaria_test": {
+   "en": "In malaria areas, every fever should be tested (rapid test) before treatment.",
+   "pcm": "For place wey malaria plenty, make dem test every fever before you take medicine.",
+   "yo": "Ní agbègbè ibà, a gbọ́dọ̀ ṣe àyẹ̀wò gbogbo ibà kí a tó lo òògùn."
+  },
+  "r_child_under5": {
+   "en": "Children under 5 get sick fast, so they need a doctor sooner.",
+   "pcm": "Pikin wey never reach 5 years fit sick quick, so dem need doctor sharp sharp.",
+   "yo": "Ọmọ tí kò tíì pé ọdún márùn-ún máa ń ṣàìsàn kíákíá, wọ́n nílò dókítà ní kùtùkùtù."
+  },
+  "r_infant": {
+   "en": "Young babies need a doctor sooner.",
+   "pcm": "Small pikin need doctor quick.",
+   "yo": "Ọmọ kékeré nílò dókítà kíákíá."
+  },
+  "r_elderly": {
+   "en": "Older adults (65+) can get seriously ill faster.",
+   "pcm": "Old people (65+) fit sick serious quick.",
+   "yo": "Àgbàlagbà (65+) lè ṣàìsàn líle kíákíá."
+  },
+  "r_pregnant": {
+   "en": "Pregnancy needs extra care. A doctor or midwife should check.",
+   "pcm": "Belle woman need extra care. Make doctor or midwife check am.",
+   "yo": "Oyún nílò ìtọ́jú àfikún. Kí dókítà tàbí agbẹ̀bí yẹ̀ ẹ́ wò."
+  },
+  "r_long": {
+   "en": "It has lasted longer than expected.",
+   "pcm": "E don last pass as e suppose be.",
+   "yo": "Ó ti pẹ́ ju bí ó ti yẹ lọ."
+  },
+  "r_severe": {
+   "en": "It is severe and stopping normal activities.",
+   "pcm": "E strong well well and e no let am do anything.",
+   "yo": "Ó le gidigidi, kò jẹ́ kí ó ṣe nǹkan kan."
+  },
+  "r_cough_tb": {
+   "en": "A cough for 2 weeks or more should be tested for TB.",
+   "pcm": "Cough wey don pass 2 weeks, make dem test am for TB.",
+   "yo": "Ikọ́ tó ti pé ọ̀sẹ̀ méjì tàbí jù bẹ́ẹ̀ lọ nílò àyẹ̀wò TB."
+  },
+  "r_with_fever": {
+   "en": "Together with fever, this may be an infection that needs treatment.",
+   "pcm": "As e join with fever, e fit be infection wey need treatment.",
+   "yo": "Pẹ̀lú ibà, ó lè jẹ́ àkóràn tó nílò ìtọ́jú."
+  },
+  "r_prescription": {
+   "en": "This usually needs a test and prescription medicine.",
+   "pcm": "This one usually need test and prescription medicine.",
+   "yo": "Èyí sábà máa ń nílò àyẹ̀wò àti òògùn ìwé dókítà."
+  },
+  "r_rabies": {
+   "en": "Animal bites can spread rabies. Vaccines must start quickly.",
+   "pcm": "Animal bite fit bring rabies. Dem must start injection quick.",
+   "yo": "Jíjẹ ẹranko lè mú àrùn ìgbóná (rabies) wá. Abẹ́rẹ́ àjẹsára gbọ́dọ̀ bẹ̀rẹ̀ kíákíá."
+  },
+  "r_emergency_sym": {
+   "en": "This symptom can be an emergency.",
+   "pcm": "This kind sickness fit be emergency.",
+   "yo": "Àmì àìsàn yìí lè jẹ́ pàjáwìrì."
+  },
+  "r_mental": {
+   "en": "Talking to a doctor or counsellor helps. You don't have to manage alone.",
+   "pcm": "To talk to doctor or counsellor go help. You no need carry am alone.",
+   "yo": "Bíbá dókítà tàbí olùdámọ̀ràn sọ̀rọ̀ máa ṣe ìrànlọ́wọ́. O kò ní láti dá a nìkan gbé."
+  },
+  "r_many": {
+   "en": "Several symptoms together should be checked by a doctor.",
+   "pcm": "Plenty sickness sign together, make doctor check am.",
+   "yo": "Àmì àìsàn púpọ̀ papọ̀ nílò àyẹ̀wò dókítà."
+  },
+  "r_mild": {
+   "en": "Symptoms are mild and recent.",
+   "pcm": "E never too strong and e just start.",
+   "yo": "Àmì àìsàn kò le, ó sì ṣẹ̀ṣẹ̀ bẹ̀rẹ̀."
+  }
+ },
+ "globalRules": [
+  {
+   "if": {
+    "minTemp": 40
+   },
+   "level": 3,
+   "why": "r_hightemp"
+  },
+  {
+   "if": {
+    "maxAgeM": 2,
+    "minTemp": 38
+   },
+   "level": 3,
+   "why": "r_baby_fever"
+  },
+  {
+   "if": {
+    "minTemp": 39.5
+   },
+   "level": 2,
+   "why": "r_temp395"
+  },
+  {
+   "if": {
+    "minAgeM": 780,
+    "minSeverity": 3
+   },
+   "level": 2,
+   "why": "r_elderly"
+  },
+  {
+   "if": {
+    "pregnant": true,
+    "minSeverity": 2
+   },
+   "level": 2,
+   "why": "r_pregnant"
+  },
+  {
+   "if": {
+    "minSymptoms": 4
+   },
+   "level": 2,
+   "why": "r_many"
+  }
+ ],
+ "symptoms": [
+  {
+   "id": "fever",
+   "sf": "thermometer.medium",
+   "icon": "thermometer",
+   "base": 1,
+   "baseWhy": "r_malaria_test",
+   "asksTemp": true,
+   "name": {
+    "en": "Fever / hot body",
+    "pcm": "Body dey hot",
+    "yo": "Ibà / ara gbígbóná"
+   },
+   "kw": {
+    "en": [
+     "fever",
+     "hot body",
+     "temperature",
+     "chills",
+     "malaria",
+     "shivering"
+    ],
+    "pcm": [
+     "body dey hot",
+     "body hot",
+     "body dey burn",
+     "malaria",
+     "feva",
+     "cold dey catch"
+    ],
+    "yo": [
+     "iba",
+     "ara gbona",
+     "ara mi gbona",
+     "ara mi n gbona"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "maxAgeM": 2
+     },
+     "level": 3,
+     "why": "r_baby_fever"
+    },
+    {
+     "if": {
+      "maxAgeM": 59,
+      "minDays": 2
+     },
+     "level": 2,
+     "why": "r_child_under5"
+    },
+    {
+     "if": {
+      "minDays": 3
+     },
+     "level": 2,
+     "why": "r_long"
+    },
+    {
+     "if": {
+      "minAgeM": 780
+     },
+     "level": 2,
+     "why": "r_elderly"
+    },
+    {
+     "if": {
+      "pregnant": true
+     },
+     "level": 2,
+     "why": "r_pregnant"
+    }
+   ],
+   "care": {
+    "en": [
+     "Get a malaria rapid test today before taking any antimalarial.",
+     "Drink plenty of fluids and rest in light clothing.",
+     "Paracetamol can bring the fever down. Follow the pack dose for age or weight. Never give aspirin to children."
+    ],
+    "pcm": [
+     "Do malaria test today before you take any malaria medicine.",
+     "Drink plenty water, rest, wear light cloth.",
+     "Paracetamol fit bring the fever down. Follow the dose wey dey the pack for the age. No give pikin aspirin at all."
+    ],
+    "yo": [
+     "Ẹ ṣe àyẹ̀wò ibà kíákíá lónìí kí ẹ tó lo òògùn ibà kankan.",
+     "Ẹ mu omi púpọ̀, ẹ sinmi, ẹ wọ aṣọ fúyẹ́.",
+     "Paracetamol lè dín ibà kù. Ẹ tẹ̀lé ìwọ̀n tó wà lórí páálí fún ọjọ́ orí. Ẹ má fún ọmọdé ní aspirin rárá."
+    ]
+   }
+  },
+  {
+   "id": "cough",
+   "sf": "wind",
+   "icon": "wind",
+   "base": 0,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Cough",
+    "pcm": "Cough",
+    "yo": "Ikọ́"
+   },
+   "kw": {
+    "en": [
+     "cough",
+     "coughing",
+     "phlegm",
+     "sputum"
+    ],
+    "pcm": [
+     "cough",
+     "i dey cough",
+     "catarrh for chest"
+    ],
+    "yo": [
+     "iko",
+     "ikọ",
+     "mo n iko",
+     "ikọ́"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "minDays": 14
+     },
+     "level": 2,
+     "why": "r_cough_tb"
+    },
+    {
+     "if": {
+      "maxAgeM": 11,
+      "minDays": 2
+     },
+     "level": 2,
+     "why": "r_infant"
+    },
+    {
+     "if": {
+      "minSeverity": 3
+     },
+     "level": 2,
+     "why": "r_severe"
+    },
+    {
+     "if": {
+      "minAgeM": 780,
+      "minDays": 3
+     },
+     "level": 2,
+     "why": "r_elderly"
+    },
+    {
+     "if": {
+      "with": "fever"
+     },
+     "level": 1,
+     "why": "r_with_fever"
+    }
+   ],
+   "care": {
+    "en": [
+     "Warm drinks with honey can soothe a cough (no honey under 1 year).",
+     "Rest and keep away from smoke.",
+     "Watch for fast or difficult breathing, especially in children."
+    ],
+    "pcm": [
+     "Warm drink with honey fit calm the cough (no give pikin wey never reach 1 year honey).",
+     "Rest well and comot from smoke.",
+     "Watch if e dey breathe fast or e hard am to breathe, mostly for pikin."
+    ],
+    "yo": [
+     "Ohun mímu gbígbóná pẹ̀lú oyin lè dín ikọ́ kù (ẹ má fún ọmọ tí kò pé ọdún kan ní oyin).",
+     "Ẹ sinmi, ẹ yẹra fún èéfín.",
+     "Ẹ ṣọ́ mímí kíákíá tàbí ìṣòro mímí, pàápàá lára ọmọdé."
+    ]
+   }
+  },
+  {
+   "id": "breathing",
+   "sf": "lungs.fill",
+   "icon": "activity",
+   "base": 3,
+   "baseWhy": "r_emergency_sym",
+   "name": {
+    "en": "Hard or fast breathing",
+    "pcm": "E hard to breathe",
+    "yo": "Ìṣòro mímí"
+   },
+   "kw": {
+    "en": [
+     "breathe",
+     "breathing",
+     "breathless",
+     "short of breath",
+     "wheezing",
+     "asthma"
+    ],
+    "pcm": [
+     "i no fit breathe",
+     "breath dey cut",
+     "breathe hard",
+     "asthma"
+    ],
+    "yo": [
+     "mimi",
+     "ko le mi",
+     "emi kuru",
+     "emi mi n kuru"
+    ]
+   },
+   "rules": [],
+   "care": {
+    "en": [
+     "Sit upright and stay calm while you get to a hospital.",
+     "If they have an asthma inhaler, use it as prescribed on the way."
+    ],
+    "pcm": [
+     "Siddon straight, calm down as una dey go hospital.",
+     "If e get asthma inhaler, make e use am as doctor talk as una dey go."
+    ],
+    "yo": [
+     "Ẹ jókòó ní títọ́, ẹ farabalẹ̀ bí ẹ ti ń lọ sí ilé ìwòsàn.",
+     "Bí ó bá ní ẹ̀rọ asthma (inhaler), kí ó lò ó bí dókítà ti sọ lójú ọ̀nà."
+    ]
+   }
+  },
+  {
+   "id": "throat",
+   "sf": "mouth",
+   "icon": "mic-off",
+   "base": 0,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Sore throat",
+    "pcm": "Throat dey pain",
+    "yo": "Ọ̀fun dídùn"
+   },
+   "kw": {
+    "en": [
+     "sore throat",
+     "throat",
+     "tonsil",
+     "swallow"
+    ],
+    "pcm": [
+     "throat dey pain",
+     "throat",
+     "i no fit swallow"
+    ],
+    "yo": [
+     "ofun",
+     "ofun n dun mi"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "minDays": 3
+     },
+     "level": 1,
+     "why": "r_long"
+    },
+    {
+     "if": {
+      "minSeverity": 3
+     },
+     "level": 2,
+     "why": "r_severe"
+    },
+    {
+     "if": {
+      "with": "fever",
+      "maxAgeM": 59
+     },
+     "level": 2,
+     "why": "r_child_under5"
+    }
+   ],
+   "care": {
+    "en": [
+     "Gargle warm salty water a few times a day.",
+     "Warm drinks and soft food help.",
+     "Most sore throats get better in a week."
+    ],
+    "pcm": [
+     "Gargle warm water wey get salt small times for day.",
+     "Drink warm thing, chop soft food.",
+     "Most throat pain go better inside one week."
+    ],
+    "yo": [
+     "Ẹ fi omi gbígbóná oníyọ̀ ṣan ọ̀fun ní ìgbà díẹ̀ lójúmọ́.",
+     "Ohun mímu gbígbóná àti oúnjẹ rírọ̀ ń ṣe ìrànlọ́wọ́.",
+     "Ọ̀pọ̀ ọ̀fun dídùn máa ń sàn láàárín ọ̀sẹ̀ kan."
+    ]
+   }
+  },
+  {
+   "id": "headache",
+   "sf": "brain.head.profile",
+   "icon": "brain",
+   "base": 0,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Headache",
+    "pcm": "Head dey pain",
+    "yo": "Orí fífọ́"
+   },
+   "kw": {
+    "en": [
+     "headache",
+     "head pain",
+     "migraine",
+     "head ache"
+    ],
+    "pcm": [
+     "head dey pain",
+     "head dey turn",
+     "headache"
+    ],
+    "yo": [
+     "ori fifo",
+     "ori n fo mi",
+     "ori dun"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "minDays": 3
+     },
+     "level": 2,
+     "why": "r_long"
+    },
+    {
+     "if": {
+      "minSeverity": 3
+     },
+     "level": 2,
+     "why": "r_severe"
+    },
+    {
+     "if": {
+      "pregnant": true
+     },
+     "level": 2,
+     "why": "r_pregnant"
+    },
+    {
+     "if": {
+      "with": "fever"
+     },
+     "level": 1,
+     "why": "r_malaria_test"
+    }
+   ],
+   "care": {
+    "en": [
+     "Drink water, rest in a quiet, dark room.",
+     "Paracetamol at the pack dose can help.",
+     "Check blood pressure at a pharmacy if headaches keep coming back."
+    ],
+    "pcm": [
+     "Drink water, rest for quiet room wey no too get light.",
+     "Paracetamol as the pack talk fit help.",
+     "If headache dey always come back, go check BP for pharmacy."
+    ],
+    "yo": [
+     "Ẹ mu omi, ẹ sinmi nínú yàrá tó parọ́rọ́ tí kò mọ́lẹ̀ jù.",
+     "Paracetamol ní ìwọ̀n páálí lè ṣe ìrànlọ́wọ́.",
+     "Ẹ ṣàyẹ̀wò ẹ̀jẹ̀ ríru (BP) ní ilé òògùn bí orí fífọ́ bá ń padà wá."
+    ]
+   }
+  },
+  {
+   "id": "diarrhoea",
+   "sf": "toilet",
+   "icon": "droplets",
+   "base": 0,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Diarrhoea / watery stool",
+    "pcm": "Running stomach",
+    "yo": "Ìgbẹ́ gbuuru"
+   },
+   "kw": {
+    "en": [
+     "diarrhoea",
+     "diarrhea",
+     "watery stool",
+     "loose stool",
+     "running stomach"
+    ],
+    "pcm": [
+     "running stomach",
+     "i dey purge",
+     "purge",
+     "stooling",
+     "i dey shit"
+    ],
+    "yo": [
+     "igbe gbuuru",
+     "gbuuru"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "maxAgeM": 5
+     },
+     "level": 2,
+     "why": "r_infant"
+    },
+    {
+     "if": {
+      "maxAgeM": 59,
+      "minDays": 2
+     },
+     "level": 2,
+     "why": "r_child_under5"
+    },
+    {
+     "if": {
+      "minDays": 3
+     },
+     "level": 2,
+     "why": "r_long"
+    },
+    {
+     "if": {
+      "minAgeM": 780
+     },
+     "level": 1,
+     "why": "r_elderly"
+    },
+    {
+     "if": {
+      "with": "fever"
+     },
+     "level": 1,
+     "why": "r_with_fever"
+    },
+    {
+     "if": {
+      "minSeverity": 3
+     },
+     "level": 2,
+     "why": "r_severe"
+    }
+   ],
+   "care": {
+    "en": [
+     "Give ORS (oral rehydration solution) after every loose stool. Keep breastfeeding babies.",
+     "Children: zinc tablets for 10 to 14 days help. Ask the pharmacist.",
+     "Wash hands with soap and drink safe water."
+    ],
+    "pcm": [
+     "Give ORS after every running stomach. Make pikin wey dey suck breast continue.",
+     "For pikin: zinc tablet for 10 to 14 days dey help. Ask pharmacist.",
+     "Wash hand with soap, drink clean water."
+    ],
+    "yo": [
+     "Ẹ fún un ní ORS lẹ́yìn ìgbẹ́ gbuuru kọ̀ọ̀kan. Ẹ máa fún ọmọ lọ́mú nìṣó.",
+     "Fún ọmọdé: òògùn zinc fún ọjọ́ 10 sí 14 ń ṣe ìrànlọ́wọ́. Ẹ béèrè lọ́wọ́ apòògùn.",
+     "Ẹ fi ọṣẹ fọ ọwọ́, ẹ mu omi tó mọ́."
+    ]
+   }
+  },
+  {
+   "id": "vomiting",
+   "sf": "exclamationmark.bubble",
+   "icon": "circle-alert",
+   "base": 0,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Vomiting",
+    "pcm": "Vomiting",
+    "yo": "Èébì"
+   },
+   "kw": {
+    "en": [
+     "vomit",
+     "vomiting",
+     "throwing up",
+     "nausea",
+     "sick to stomach"
+    ],
+    "pcm": [
+     "i dey vomit",
+     "vomit",
+     "throw up",
+     "belle dey turn"
+    ],
+    "yo": [
+     "eebi",
+     "mo n bi",
+     "bibi",
+     "inu n ru"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "maxAgeM": 11
+     },
+     "level": 2,
+     "why": "r_infant"
+    },
+    {
+     "if": {
+      "minDays": 2
+     },
+     "level": 2,
+     "why": "r_long"
+    },
+    {
+     "if": {
+      "pregnant": true,
+      "minSeverity": 2
+     },
+     "level": 2,
+     "why": "r_pregnant"
+    },
+    {
+     "if": {
+      "with": "fever"
+     },
+     "level": 1,
+     "why": "r_with_fever"
+    }
+   ],
+   "care": {
+    "en": [
+     "Take small sips of ORS or water every few minutes.",
+     "Rest the stomach for an hour, then try light food.",
+     "Go to hospital if they can't keep any fluid down."
+    ],
+    "pcm": [
+     "Dey take ORS or water small small every few minutes.",
+     "Allow belle rest for one hour, then try light food.",
+     "If water no dey stay at all, go hospital."
+    ],
+    "yo": [
+     "Ẹ máa mu ORS tàbí omi díẹ̀díẹ̀ ní ìṣẹ́jú díẹ̀ kọ̀ọ̀kan.",
+     "Ẹ jẹ́ kí inú sinmi fún wákàtí kan, lẹ́yìn náà ẹ jẹ oúnjẹ fúyẹ́.",
+     "Bí kò bá lè mú omi dúró rárá, ẹ lọ sí ilé ìwòsàn."
+    ]
+   }
+  },
+  {
+   "id": "belly",
+   "sf": "figure.core.training",
+   "icon": "circle-dot",
+   "base": 0,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Stomach pain",
+    "pcm": "Belle dey pain",
+    "yo": "Inú rírun"
+   },
+   "kw": {
+    "en": [
+     "stomach pain",
+     "belly",
+     "abdominal",
+     "stomach ache",
+     "cramps",
+     "ulcer"
+    ],
+    "pcm": [
+     "belle dey pain",
+     "belle pain",
+     "stomach dey pain",
+     "ulcer"
+    ],
+    "yo": [
+     "inu rirun",
+     "inu n run mi",
+     "inu dun",
+     "ikun"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "minDays": 2
+     },
+     "level": 2,
+     "why": "r_long"
+    },
+    {
+     "if": {
+      "minSeverity": 3
+     },
+     "level": 2,
+     "why": "r_severe"
+    },
+    {
+     "if": {
+      "pregnant": true
+     },
+     "level": 2,
+     "why": "r_pregnant"
+    },
+    {
+     "if": {
+      "minAgeM": 780,
+      "minSeverity": 2
+     },
+     "level": 2,
+     "why": "r_elderly"
+    }
+   ],
+   "care": {
+    "en": [
+     "Rest and sip water. Eat small, plain meals.",
+     "Avoid painkillers like ibuprofen or diclofenac on an empty stomach.",
+     "Go to hospital if pain becomes severe or settles on the lower right side."
+    ],
+    "pcm": [
+     "Rest, dey drink water small small. Chop small plain food.",
+     "No take painkiller like ibuprofen or diclofenac when belle empty.",
+     "If the pain strong well well or e settle for right side for down, go hospital."
+    ],
+    "yo": [
+     "Ẹ sinmi, ẹ máa mu omi díẹ̀díẹ̀. Ẹ jẹ oúnjẹ kékeré tí kò ní ata.",
+     "Ẹ má lo òògùn ìrora bíi ibuprofen tàbí diclofenac nígbà tí inú bá ṣófo.",
+     "Bí ìrora bá le tàbí tó bá dúró sí apá ọ̀tún nísàlẹ̀, ẹ lọ sí ilé ìwòsàn."
+    ]
+   }
+  },
+  {
+   "id": "rash",
+   "sf": "allergens",
+   "icon": "sparkles",
+   "base": 1,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Rash or itchy skin",
+    "pcm": "Rash or body dey scratch",
+    "yo": "Èéwo / ara yíyún"
+   },
+   "kw": {
+    "en": [
+     "rash",
+     "itch",
+     "itchy",
+     "spots",
+     "skin",
+     "hives",
+     "pimples"
+    ],
+    "pcm": [
+     "rash",
+     "body dey scratch me",
+     "scratch",
+     "skin"
+    ],
+    "yo": [
+     "eewo",
+     "ara n yun mi",
+     "yun mi"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "with": "fever"
+     },
+     "level": 2,
+     "why": "r_with_fever"
+    },
+    {
+     "if": {
+      "maxAgeM": 2
+     },
+     "level": 2,
+     "why": "r_infant"
+    },
+    {
+     "if": {
+      "minDays": 7
+     },
+     "level": 2,
+     "why": "r_long"
+    }
+   ],
+   "care": {
+    "en": [
+     "Keep the skin clean and dry. Avoid new soaps or creams.",
+     "A pharmacist can suggest an antihistamine or calamine for itching.",
+     "Don't use bleaching or steroid creams without advice."
+    ],
+    "pcm": [
+     "Keep the skin clean and dry. No use new soap or cream.",
+     "Pharmacist fit give you antihistamine or calamine for the scratch.",
+     "No rub bleaching or steroid cream if nobody advise you."
+    ],
+    "yo": [
+     "Ẹ jẹ́ kí ara mọ́ kí ó sì gbẹ. Ẹ yẹra fún ọṣẹ tàbí ìpara tuntun.",
+     "Apòògùn lè dámọ̀ràn antihistamine tàbí calamine fún yíyún.",
+     "Ẹ má lo ìpara ìfọ́ra tàbí steroid láìsí ìmọ̀ràn."
+    ]
+   }
+  },
+  {
+   "id": "urine",
+   "sf": "drop.triangle",
+   "icon": "flask-round",
+   "base": 2,
+   "baseWhy": "r_prescription",
+   "name": {
+    "en": "Burning when passing urine",
+    "pcm": "Piss dey burn",
+    "yo": "Ìtọ̀ tó ń jóni"
+   },
+   "kw": {
+    "en": [
+     "urine",
+     "burning",
+     "pee",
+     "uti",
+     "urinating"
+    ],
+    "pcm": [
+     "piss dey burn",
+     "when i piss",
+     "piss"
+    ],
+    "yo": [
+     "ito",
+     "ito n jo mi",
+     "toto"
+    ]
+   },
+   "rules": [],
+   "care": {
+    "en": [
+     "Drink plenty of water.",
+     "A urine test confirms the infection. Don't start leftover antibiotics.",
+     "Pregnant women and older adults should be seen the same day."
+    ],
+    "pcm": [
+     "Drink plenty water.",
+     "Urine test go show if na infection. No take antibiotics wey remain from before.",
+     "Belle woman and old people suppose see doctor that same day."
+    ],
+    "yo": [
+     "Ẹ mu omi púpọ̀.",
+     "Àyẹ̀wò ìtọ̀ ni yóò fi àkóràn hàn. Ẹ má lo àjẹkù òògùn apakòkòrò.",
+     "Aboyún àti àgbàlagbà gbọ́dọ̀ rí dókítà lọ́jọ́ kan náà."
+    ]
+   }
+  },
+  {
+   "id": "weakness",
+   "sf": "bed.double.fill",
+   "icon": "bed",
+   "base": 1,
+   "baseWhy": "r_malaria_test",
+   "name": {
+    "en": "Body aches and tiredness",
+    "pcm": "Body dey pain me, I weak",
+    "yo": "Ara ríro àti àárẹ̀"
+   },
+   "kw": {
+    "en": [
+     "body aches",
+     "tired",
+     "weak",
+     "weakness",
+     "body pain",
+     "joint pain",
+     "fatigue"
+    ],
+    "pcm": [
+     "body dey pain me",
+     "i weak",
+     "body weak",
+     "i no get power"
+    ],
+    "yo": [
+     "ara riro",
+     "ara n ro mi",
+     "are mu mi",
+     "ailera"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "minDays": 3
+     },
+     "level": 2,
+     "why": "r_long"
+    },
+    {
+     "if": {
+      "minAgeM": 780
+     },
+     "level": 2,
+     "why": "r_elderly"
+    }
+   ],
+   "care": {
+    "en": [
+     "Rest, eat well and drink fluids.",
+     "If there's any fever, get a malaria test.",
+     "Weakness lasting more than a few days needs a doctor."
+    ],
+    "pcm": [
+     "Rest, chop well, drink water.",
+     "If fever dey, do malaria test.",
+     "If the weakness pass few days, see doctor."
+    ],
+    "yo": [
+     "Ẹ sinmi, ẹ jẹun dáadáa, ẹ mu omi.",
+     "Bí ibà bá wà, ẹ ṣe àyẹ̀wò ibà.",
+     "Àárẹ̀ tó ju ọjọ́ díẹ̀ lọ nílò dókítà."
+    ]
+   }
+  },
+  {
+   "id": "cold",
+   "sf": "cloud.drizzle.fill",
+   "icon": "cloud-drizzle",
+   "base": 0,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Runny or blocked nose",
+    "pcm": "Catarrh",
+    "yo": "Òtútù / imú dídí"
+   },
+   "kw": {
+    "en": [
+     "runny nose",
+     "cold",
+     "blocked nose",
+     "sneezing",
+     "flu",
+     "catarrh"
+    ],
+    "pcm": [
+     "catarrh",
+     "nose dey run",
+     "sneeze",
+     "flu"
+    ],
+    "yo": [
+     "imu didi",
+     "otutu",
+     "sin mi",
+     "imu n san"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "maxAgeM": 2
+     },
+     "level": 2,
+     "why": "r_infant"
+    },
+    {
+     "if": {
+      "minDays": 10
+     },
+     "level": 1,
+     "why": "r_long"
+    }
+   ],
+   "care": {
+    "en": [
+     "Rest and drink warm fluids.",
+     "Salt-water nose drops help babies feed.",
+     "Antibiotics don't help a common cold."
+    ],
+    "pcm": [
+     "Rest, drink warm thing.",
+     "Salt water nose drop go help pikin suck breast well.",
+     "Antibiotics no dey cure ordinary catarrh."
+    ],
+    "yo": [
+     "Ẹ sinmi, ẹ mu ohun mímu gbígbóná.",
+     "Omi iyọ̀ sí imú ń ran ọmọ lọ́wọ́ láti mu ọmú.",
+     "Òògùn apakòkòrò kì í wo òtútù lásán."
+    ]
+   }
+  },
+  {
+   "id": "ear",
+   "sf": "ear",
+   "icon": "ear",
+   "base": 1,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Ear pain",
+    "pcm": "Ear dey pain",
+    "yo": "Etí dídùn"
+   },
+   "kw": {
+    "en": [
+     "ear",
+     "earache",
+     "ear pain",
+     "ear discharge"
+    ],
+    "pcm": [
+     "ear dey pain",
+     "ear"
+    ],
+    "yo": [
+     "eti",
+     "eti n dun mi"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "maxAgeM": 23
+     },
+     "level": 2,
+     "why": "r_infant"
+    },
+    {
+     "if": {
+      "minDays": 3
+     },
+     "level": 2,
+     "why": "r_long"
+    },
+    {
+     "if": {
+      "with": "fever"
+     },
+     "level": 2,
+     "why": "r_with_fever"
+    }
+   ],
+   "care": {
+    "en": [
+     "Paracetamol at the pack dose for pain.",
+     "Don't put oil, herbs or objects in the ear.",
+     "Pus or fluid from the ear needs a doctor."
+    ],
+    "pcm": [
+     "Paracetamol as pack talk for the pain.",
+     "No put oil, agbo or anything inside ear.",
+     "If pus or water dey comot from ear, see doctor."
+    ],
+    "yo": [
+     "Paracetamol ní ìwọ̀n páálí fún ìrora.",
+     "Ẹ má fi epo, egbòogi tàbí nǹkan kankan sí etí.",
+     "Ọyún tàbí omi tó ń jáde láti etí nílò dókítà."
+    ]
+   }
+  },
+  {
+   "id": "eye",
+   "sf": "eye",
+   "icon": "eye",
+   "base": 1,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Red or painful eye",
+    "pcm": "Eye dey red or pain",
+    "yo": "Ojú pípọ́n / ojú dídùn"
+   },
+   "kw": {
+    "en": [
+     "eye",
+     "red eye",
+     "apollo",
+     "conjunctivitis",
+     "eye pain"
+    ],
+    "pcm": [
+     "apollo",
+     "eye dey red",
+     "eye dey pain"
+    ],
+    "yo": [
+     "oju",
+     "oju n dun mi",
+     "oju pupa"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "maxAgeM": 1
+     },
+     "level": 2,
+     "why": "r_infant"
+    },
+    {
+     "if": {
+      "minSeverity": 3
+     },
+     "level": 2,
+     "why": "r_severe"
+    },
+    {
+     "if": {
+      "minDays": 4
+     },
+     "level": 2,
+     "why": "r_long"
+    }
+   ],
+   "care": {
+    "en": [
+     "Wash hands often. Don't share towels.",
+     "Clean the eye gently with boiled, cooled water.",
+     "Never put urine, breast milk or herbs in the eye."
+    ],
+    "pcm": [
+     "Dey wash hand. No share towel.",
+     "Clean the eye softly with water wey you don boil and allow to cool.",
+     "No put piss, breast milk or agbo inside eye at all."
+    ],
+    "yo": [
+     "Ẹ máa fọ ọwọ́. Ẹ má pín aṣọ ìnura lò.",
+     "Ẹ fi omi tí a sè tí ó ti tutù nu ojú jẹ́ẹ́jẹ́ẹ́.",
+     "Ẹ má fi ìtọ̀, wàrà ọmú tàbí egbòogi sí ojú rárá."
+    ]
+   }
+  },
+  {
+   "id": "chest",
+   "sf": "heart.fill",
+   "icon": "heart-pulse",
+   "base": 3,
+   "baseWhy": "r_emergency_sym",
+   "name": {
+    "en": "Chest pain",
+    "pcm": "Chest dey pain",
+    "yo": "Àyà dídùn"
+   },
+   "kw": {
+    "en": [
+     "chest pain",
+     "chest",
+     "heart",
+     "palpitations"
+    ],
+    "pcm": [
+     "chest dey pain",
+     "heart dey beat",
+     "chest"
+    ],
+    "yo": [
+     "aya n dun mi",
+     "aya dun",
+     "inu aya"
+    ]
+   },
+   "rules": [],
+   "care": {
+    "en": [
+     "Stop all activity and sit down.",
+     "Get to a hospital now. Don't drive yourself."
+    ],
+    "pcm": [
+     "Stop everything, siddon.",
+     "Go hospital now now. No drive yourself."
+    ],
+    "yo": [
+     "Ẹ dá gbogbo iṣẹ́ dúró, ẹ jókòó.",
+     "Ẹ lọ sí ilé ìwòsàn báyìí. Ẹ má wa ọkọ̀ fúnra yín."
+    ]
+   }
+  },
+  {
+   "id": "dizzy",
+   "sf": "figure.fall",
+   "icon": "rotate-cw",
+   "base": 1,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Dizziness or fainting",
+    "pcm": "Head dey turn / faint",
+    "yo": "Òòyì / dídákú"
+   },
+   "kw": {
+    "en": [
+     "dizzy",
+     "dizziness",
+     "faint",
+     "fainted",
+     "lightheaded",
+     "blood pressure"
+    ],
+    "pcm": [
+     "head dey turn",
+     "faint",
+     "i fall",
+     "bp"
+    ],
+    "yo": [
+     "ooyi",
+     "oyi n ko mi",
+     "daku"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "minSeverity": 3
+     },
+     "level": 2,
+     "why": "r_severe"
+    },
+    {
+     "if": {
+      "minAgeM": 780
+     },
+     "level": 2,
+     "why": "r_elderly"
+    },
+    {
+     "if": {
+      "pregnant": true
+     },
+     "level": 2,
+     "why": "r_pregnant"
+    }
+   ],
+   "care": {
+    "en": [
+     "Sit or lie down until it passes. Get up slowly.",
+     "Drink water and eat something.",
+     "Check blood pressure and blood sugar at a pharmacy."
+    ],
+    "pcm": [
+     "Siddon or lie down till e pass. Stand up slowly.",
+     "Drink water, chop something.",
+     "Check BP and sugar for pharmacy."
+    ],
+    "yo": [
+     "Ẹ jókòó tàbí dùbúlẹ̀ títí yóò fi kọjá. Ẹ dìde díẹ̀díẹ̀.",
+     "Ẹ mu omi, ẹ jẹ nǹkan.",
+     "Ẹ ṣàyẹ̀wò ẹ̀jẹ̀ ríru àti ṣúgà ní ilé òògùn."
+    ]
+   }
+  },
+  {
+   "id": "injury",
+   "sf": "bandage.fill",
+   "icon": "bandage",
+   "base": 0,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Cut, burn or injury",
+    "pcm": "Wound, burn or injury",
+    "yo": "Ọgbẹ́, iná jó, tàbí ìfarapa"
+   },
+   "kw": {
+    "en": [
+     "cut",
+     "wound",
+     "burn",
+     "injury",
+     "fall",
+     "sprain",
+     "fracture",
+     "accident"
+    ],
+    "pcm": [
+     "wound",
+     "fire burn",
+     "i wound",
+     "accident",
+     "i fall"
+    ],
+    "yo": [
+     "ogbe",
+     "ina jo",
+     "farapa",
+     "egungun"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "minSeverity": 2
+     },
+     "level": 2,
+     "why": "r_severe"
+    },
+    {
+     "if": {
+      "minSeverity": 3
+     },
+     "level": 3,
+     "why": "r_severe"
+    }
+   ],
+   "care": {
+    "en": [
+     "Cuts: press firmly with a clean cloth, then wash with clean water.",
+     "Burns: cool under running water for 20 minutes. No oil, toothpaste or egg.",
+     "Deep wounds may need stitches and a tetanus shot."
+    ],
+    "pcm": [
+     "Wound: press am well with clean cloth, then wash with clean water.",
+     "Fire burn: pour running water on am for 20 minutes. No rub oil, toothpaste or egg.",
+     "Deep wound fit need stitch and tetanus injection."
+    ],
+    "yo": [
+     "Ọgbẹ́: ẹ fi aṣọ tó mọ́ tẹ̀ ẹ́ dáadáa, lẹ́yìn náà ẹ fi omi mímọ́ fọ̀ ọ́.",
+     "Iná jó: ẹ fi omi tó ń ṣàn sí i fún ìṣẹ́jú 20. Ẹ má fi epo, ọṣẹ ìfọyín tàbí ẹyin sí i.",
+     "Ọgbẹ́ jíjìn lè nílò ìrán àti abẹ́rẹ́ tetanus."
+    ]
+   }
+  },
+  {
+   "id": "bite",
+   "sf": "pawprint.fill",
+   "icon": "dog",
+   "base": 2,
+   "baseWhy": "r_rabies",
+   "name": {
+    "en": "Animal bite",
+    "pcm": "Animal bite",
+    "yo": "Ẹranko bù jẹ"
+   },
+   "kw": {
+    "en": [
+     "bite",
+     "dog bite",
+     "animal bite",
+     "scratch from dog"
+    ],
+    "pcm": [
+     "dog bite me",
+     "bite"
+    ],
+    "yo": [
+     "aja bu mi je",
+     "bu je"
+    ]
+   },
+   "rules": [],
+   "care": {
+    "en": [
+     "Wash the bite with soap and running water for 15 minutes.",
+     "See a doctor today about rabies vaccine and tetanus."
+    ],
+    "pcm": [
+     "Wash the bite with soap and running water for 15 minutes.",
+     "See doctor today for rabies injection and tetanus."
+    ],
+    "yo": [
+     "Ẹ fi ọṣẹ àti omi tó ń ṣàn fọ ojú ọgbẹ́ náà fún ìṣẹ́jú 15.",
+     "Ẹ rí dókítà lónìí nípa abẹ́rẹ́ rabies àti tetanus."
+    ]
+   }
+  },
+  {
+   "id": "tooth",
+   "sf": "mouth.fill",
+   "icon": "smile",
+   "base": 1,
+   "baseWhy": "r_mild",
+   "name": {
+    "en": "Toothache",
+    "pcm": "Tooth dey pain",
+    "yo": "Eyín dídùn"
+   },
+   "kw": {
+    "en": [
+     "tooth",
+     "toothache",
+     "teeth",
+     "gum"
+    ],
+    "pcm": [
+     "tooth dey pain",
+     "teeth"
+    ],
+    "yo": [
+     "eyin n dun mi",
+     "eyin dun"
+    ]
+   },
+   "rules": [
+    {
+     "if": {
+      "with": "fever"
+     },
+     "level": 2,
+     "why": "r_with_fever"
+    },
+    {
+     "if": {
+      "minDays": 3
+     },
+     "level": 2,
+     "why": "r_long"
+    }
+   ],
+   "care": {
+    "en": [
+     "Rinse with warm salty water.",
+     "A pharmacist can advise on pain relief.",
+     "Facial swelling needs a dentist or doctor soon."
+    ],
+    "pcm": [
+     "Rinse mouth with warm salt water.",
+     "Pharmacist fit advise you on painkiller.",
+     "If face don swell, see dentist or doctor quick."
+    ],
+    "yo": [
+     "Ẹ fi omi gbígbóná oníyọ̀ ṣan ẹnu.",
+     "Apòògùn lè dámọ̀ràn òògùn ìrora.",
+     "Ojú wíwú nílò onísègùn eyín tàbí dókítà kíákíá."
+    ]
+   }
+  },
+  {
+   "id": "mood",
+   "sf": "cloud.rain.fill",
+   "icon": "cloud-rain",
+   "base": 2,
+   "baseWhy": "r_mental",
+   "name": {
+    "en": "Feeling low, anxious or can't sleep",
+    "pcm": "Mind no settle, I dey worry, no fit sleep",
+    "yo": "Ìbànújẹ́, àníyàn, tàbí àìlèsùn"
+   },
+   "kw": {
+    "en": [
+     "sad",
+     "depressed",
+     "anxious",
+     "anxiety",
+     "stress",
+     "can't sleep",
+     "insomnia",
+     "worried"
+    ],
+    "pcm": [
+     "mind no settle",
+     "i dey worry",
+     "i no fit sleep",
+     "wahala"
+    ],
+    "yo": [
+     "ibanuje",
+     "aniyan",
+     "ko le sun",
+     "ironu"
+    ]
+   },
+   "rules": [],
+   "care": {
+    "en": [
+     "Talk to someone you trust today.",
+     "Keep a regular sleep time and limit alcohol.",
+     "If you have thoughts of harming yourself, go to a hospital now or call emergency services."
+    ],
+    "pcm": [
+     "Talk to person wey you trust today.",
+     "Dey sleep the same time every day, reduce drink.",
+     "If you dey think to harm yourself, go hospital now or call emergency."
+    ],
+    "yo": [
+     "Ẹ bá ẹnì kan tí ẹ fọkàn tán sọ̀rọ̀ lónìí.",
+     "Ẹ máa sùn ní àkókò kan náà, ẹ dín ọtí kù.",
+     "Bí ẹ bá ní èrò láti ṣe ara yín léṣe, ẹ lọ sí ilé ìwòsàn báyìí tàbí kí ẹ pe pàjáwìrì."
+    ]
+   }
+  }
+ ],
+ "emergencyNumbers": [
+  {
+   "country": "NG",
+   "name": "Nigeria",
+   "numbers": [
+    {
+     "label": "National emergency",
+     "n": "112"
+    },
+    {
+     "label": "Lagos emergency",
+     "n": "767"
+    }
+   ],
+   "currency": "₦"
+  },
+  {
+   "country": "GH",
+   "name": "Ghana",
+   "numbers": [
+    {
+     "label": "Emergency",
+     "n": "112"
+    },
+    {
+     "label": "Ambulance",
+     "n": "193"
+    }
+   ],
+   "currency": "GH₵"
+  },
+  {
+   "country": "KE",
+   "name": "Kenya",
+   "numbers": [
+    {
+     "label": "Emergency",
+     "n": "999"
+    },
+    {
+     "label": "Emergency (mobile)",
+     "n": "112"
+    }
+   ],
+   "currency": "KSh"
+  },
+  {
+   "country": "ZA",
+   "name": "South Africa",
+   "numbers": [
+    {
+     "label": "Ambulance",
+     "n": "10177"
+    },
+    {
+     "label": "Mobile emergency",
+     "n": "112"
+    }
+   ],
+   "currency": "R"
+  },
+  {
+   "country": "IN",
+   "name": "India",
+   "numbers": [
+    {
+     "label": "Emergency",
+     "n": "112"
+    },
+    {
+     "label": "Ambulance",
+     "n": "108"
+    }
+   ],
+   "currency": "₹"
+  },
+  {
+   "country": "PK",
+   "name": "Pakistan",
+   "numbers": [
+    {
+     "label": "Rescue",
+     "n": "1122"
+    },
+    {
+     "label": "Ambulance (Edhi)",
+     "n": "115"
+    }
+   ],
+   "currency": "Rs"
+  },
+  {
+   "country": "BD",
+   "name": "Bangladesh",
+   "numbers": [
+    {
+     "label": "National emergency",
+     "n": "999"
+    }
+   ],
+   "currency": "৳"
+  }
+ ]
+}

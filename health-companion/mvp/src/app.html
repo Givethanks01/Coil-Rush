@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3a">
+<title>Ilera — health first-answer companion</title>
+<meta name="claude:search" content="A mobile health first-answer companion app with a glassy iOS-style interface. People describe symptoms in English, Pidgin or Yoruba, answer danger-sign questions, and get a triage level: home care, see a pharmacist, see a doctor today, or go to hospital now. Includes a family symptom diary with a doctor summary, emergency numbers, nearby care links and a demo teleconsult and family plan. Similar to a symptom checker or nurse triage line.">
+<style>
+/* VOICE  calm, clinical, kind: a nurse at the door, not a hospital form.
+   IDEA   a triage card in a glass case: each answer is one coloured level on a 4-step ladder.
+   PICTURE the live check itself; the result hero + ladder is the drawn object.
+   COLOUR deep teal dusk ground with warm coral light; level colours green/blue/amber/red carry meaning only.
+   TYPE   system SF Pro stack (it IS the iOS look), 34 large titles, 17 body. LAYOUT phone column, floating glass tab bar. */
+:root{color-scheme:light dark;
+ --bg1:light-dark(#ffd9c7,#0b1f24);--bg2:light-dark(#9fe3d6,#0f3d3a);--bg3:light-dark(#ffb4a1,#3a1f2b);--bg4:light-dark(#d9f0ff,#08161f);
+ --ink:light-dark(#0b1416,#f2f7f7);--sub:light-dark(#4a5a5d,#a9bcbf);
+ --glass:light-dark(rgba(255,255,255,.52),rgba(28,38,42,.50));--glass2:light-dark(rgba(255,255,255,.72),rgba(40,52,56,.72));
+ --edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.09));
+ --accent:#ff6a3d;--teal:#0f8f83;--l0:#1f9d55;--l1:#0a84ff;--l2:#f28c00;--l3:#ff3b30;
+ --r:26px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.45 var(--font);overflow-x:clip;background:var(--bg4);
+ background-image:radial-gradient(60% 45% at 10% 5%,var(--bg1),transparent 70%),radial-gradient(55% 50% at 95% 20%,var(--bg2),transparent 70%),radial-gradient(70% 50% at 20% 95%,var(--bg3),transparent 70%),radial-gradient(60% 60% at 90% 90%,var(--bg2),transparent 70%);background-attachment:fixed}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:14px}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 120px)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 10px 30px rgba(0,30,30,.10);border-radius:var(--r)}
+.card{padding:18px;margin:14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.top h1{font-size:34px;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;flex:1}
+.sub{color:var(--sub);font-size:15px}
+.small{font-size:13px;color:var(--sub)}
+h2{font-size:22px;line-height:1.15;margin:22px 4px 8px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 8px;font-weight:650}
+.circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pill{height:44px;padding:0 16px;border-radius:22px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.btn{min-height:50px;padding:0 20px;border-radius:25px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;width:100%}
+.prim{background:linear-gradient(180deg,#ff8257,var(--accent));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(255,106,61,.35)}
+.prim:active,.glass:active{transform:scale(.985)}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{flex-wrap:wrap}
+.grow{flex:1}
+textarea,input[type=text],input[type=number],select{width:100%;font-size:16px;border:1px solid var(--line);background:var(--glass2);border-radius:16px;padding:12px 14px}
+textarea{min-height:84px;resize:vertical}
+svg.lucide{width:22px;height:22px;stroke-width:2;flex:none}
+.scrollx{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.scrollx>*{scroll-snap-align:start;flex:none}
+.av{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;font-size:13px;text-align:center}
+.av b{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;background:linear-gradient(135deg,var(--teal),#13b3a2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);border:3px solid transparent}
+.av.on b{border-color:var(--accent)}
+.av span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{padding:14px;border-radius:20px;text-align:left;display:flex;gap:10px;align-items:center;min-height:64px;font-weight:600;font-size:15px;line-height:1.25}
+.tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(15,143,131,.14);color:var(--teal);flex:none}
+.tile.on{background:rgba(255,106,61,.18);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.tile.on .ic{background:var(--accent);color:#fff}
+.flag{display:flex;gap:12px;align-items:center;padding:14px;border-radius:20px;width:100%;text-align:left;margin-bottom:8px;font-weight:600;font-size:15px}
+.flag .ic{color:var(--l3)}
+.flag.on{background:rgba(255,59,48,.16);box-shadow:inset 0 0 0 2px var(--l3)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:10px 14px;border-radius:18px;background:var(--glass2);border:1px solid var(--line);font-size:15px;min-height:44px}
+.seg button.on{background:var(--ink);color:var(--bg4)}
+/* tab bar */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:10px;align-items:center;z-index:20;width:min(448px,calc(100% - 32px))}
+.sheet-open .tabbar{display:none}
+.tabs{display:flex;flex:1;padding:5px;border-radius:34px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;padding:8px 2px;border-radius:28px;color:var(--sub)}
+.tabs button.on{color:var(--accent);background:var(--glass2)}
+.sos{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#ff7b72,var(--l3));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(255,59,48,.45)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:40;display:none;background:rgba(0,0,0,.22)}
+.ov.show{display:block;animation:fade .2s}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:94%;overflow:auto;border-radius:34px 34px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);background:var(--glass2);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);border:1px solid var(--edge);animation:up .32s cubic-bezier(.2,.9,.25,1)}
+.sheet.full{top:calc(env(safe-area-inset-top) + 10px)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.shead{display:flex;align-items:center;gap:10px;position:sticky;top:-10px;padding:8px 0;z-index:2}
+.shead h2{margin:0;flex:1;font-size:20px}
+.dots{display:flex;gap:6px;justify-content:center;margin:2px 0 12px}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s}
+.dots i.on{width:22px;background:var(--accent)}
+/* result */
+.hero{color:#fff;padding:22px;border-radius:30px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 40px rgba(0,0,0,.18)}
+.hero:after{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16)}
+.hero .big{font-size:32px;line-height:1.05;font-weight:800;margin:10px 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.hero .ic{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.hero .ic svg{width:30px;height:30px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 4px}
+.ladder div{height:10px;border-radius:5px;opacity:.28}
+.ladder div.on{opacity:1;height:14px;margin-top:-2px;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.ladl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:11px;color:var(--sub);text-align:center}
+ul.steps{margin:0;padding:0;list-style:none}
+ul.steps li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+ul.steps li:first-child{border-top:0}
+ul.steps li:before{content:"";flex:none;width:8px;height:8px;border-radius:4px;margin-top:9px;background:var(--teal)}
+ul.warn li:before{background:var(--l3)}
+.lv{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:650;color:#fff;white-space:nowrap}
+.entry{display:flex;gap:12px;padding:14px;border-radius:20px;margin-bottom:10px}
+.entry .when{font-size:13px;color:var(--sub);width:54px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:150px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.toast{white-space:nowrap;max-width:calc(100% - 32px);position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:60;padding:12px 18px;border-radius:22px;font-weight:600;font-size:15px;display:none;gap:14px;align-items:center}
+.toast.show{display:flex;animation:fade .2s}
+.toast button{color:var(--accent);font-weight:700}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--teal)}
+.tel{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;text-decoration:none;color:inherit;margin-bottom:8px}
+.tel b{font-size:22px;margin-left:auto}
+.plan{padding:18px;border-radius:24px;margin-bottom:12px}
+.plan.best{box-shadow:inset 0 0 0 2px var(--accent)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;background:rgba(255,106,61,.16);color:var(--accent)}
+.code{font:700 28px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-align:center;padding:16px;border-radius:18px;background:var(--glass2);border:1px dashed var(--teal)}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:900px){.app{padding-top:40px}}
+</style>
+</head>
+<body>
+<main class="app" id="app"><h1 style="font:800 34px var(--font)">Ilera</h1><p>Loading your health companion…</p></main>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast glass" id="toast" role="status"></div>
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+{
+const KB = /*__KB__*/null;
+const S = /*__STRINGS__*/null;
+const E = window.IleraEngine;
+const KEY = 'ilera.v1';
+const LEVEL_COLORS = ['var(--l0)','var(--l1)','var(--l2)','var(--l3)'];
+const LANGS = [['en','English'],['pcm','Pidgin'],['yo','Yorùbá']];
+const DAYS = [[0,'d_today'],[1,'d_1'],[2,'d_2'],[3,'d_3'],[7,'d_7'],[14,'d_14']];
+const QUICK = ['fever','cough','diarrhoea','vomiting','headache','belly','rash','breathing'];
+const uid = () => Math.random().toString(36).slice(2, 10);
+const defaults = () => ({ lang: 'en', country: 'NG', consent: false, plan: 'free',
+  profiles: [{ id: 'me', name: '', ageM: 360, pregnant: false, cond: '' }], entries: [], bookings: [], active: 'me' });
+let st;
+try { st = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { st = defaults(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let tab = (location.hash || '#check').slice(1); if (!['check','diary','care','family'].includes(tab)) tab = 'check';
+let flow = null, lastResult = null, diaryFilter = 'all';
+
+const t = k => (S[k] && (S[k][st.lang] || S[k].en)) || k;
+const L = o => (o && (o[st.lang] || o.en)) || '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS = /*__ICONS__*/{};
+const ic = n => ICONS[n] ? `<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>` : '';
+const icons = () => {};
+const $ = s => document.querySelector(s);
+const prof = id => st.profiles.find(p => p.id === id) || st.profiles[0];
+const pname = p => p.name || t('me');
+const ageText = m => m < 24 ? `${m} ${t('months')}` : `${Math.floor(m / 12)} ${t('years')}`;
+const sym = id => KB.symptoms.find(s => s.id === id);
+const flagOf = id => KB.redFlags.find(f => f.id === id);
+const country = () => KB.emergencyNumbers.find(c => c.country === st.country) || KB.emergencyNumbers[0];
+const levelTitle = l => L(KB.levelText[KB.levels[l].key].title);
+const fmtTime = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const fmtDay = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' near me');
+const lvPill = l => `<span class="lv" style="background:${LEVEL_COLORS[l]}">${ic(KB.levels[l].icon)}${esc(levelTitle(l))}</span>`;
+
+function toast(msg, undo) {
+  const el = $('#toast');
+  el.innerHTML = `<span>${esc(msg)}</span>` + (undo ? `<button id="undo">Undo</button>` : '');
+  el.classList.add('show');
+  if (undo) $('#undo').onclick = () => { undo(); el.classList.remove('show'); };
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+/* ---------- tab bar ---------- */
+function renderTabs() {
+  const tabs = [['check','stethoscope'],['diary','notebook-pen'],['care','map-pin'],['family','users']];
+  $('#tabbar').innerHTML = `<div class="tabs glass">${tabs.map(([k, i]) =>
+    `<button data-tab="${k}" class="${tab === k ? 'on' : ''}" aria-current="${tab === k}">${ic(i)}${esc(t('tab_' + k))}</button>`).join('')}</div>
+    <button class="sos" id="sos" aria-label="${esc(t('emergency'))}">${ic('siren')}</button>`;
+}
+
+/* ---------- views ---------- */
+function header(title) {
+  return `<div class="top"><h1>${esc(title)}</h1>
+    <button class="pill glass" data-act="lang" aria-label="${esc(t('language'))}">${ic('languages')}${esc(LANGS.find(l => l[0] === st.lang)[1])}</button>
+    <button class="circ glass" data-act="settings" aria-label="${esc(t('settings'))}">${ic('settings')}</button></div>`;
+}
+
+function viewCheck() {
+  const recent = st.entries.filter(e => e.type === 'check').slice(-3).reverse();
+  return header(t('app_name')) + `<p class="sub" style="margin:0 4px">${esc(t('tagline'))}</p>
+  <section class="glass card">
+    <h3>${esc(t('greeting'))}</h3>
+    <label class="small" for="ask">${esc(t('ask_examples'))}</label>
+    <textarea id="ask" placeholder="${esc(t('ask_placeholder'))}" style="margin:8px 0 12px"></textarea>
+    <button class="btn prim" data-act="ask">${ic('sparkles')}${esc(t('ask_go'))}</button>
+  </section>
+  <h2>${esc(t('who_is_sick'))}</h2>
+  <div class="scrollx">${st.profiles.map(p => `<button class="av ${st.active === p.id ? 'on' : ''}" data-pick="${p.id}"><b>${esc(pname(p)[0].toUpperCase())}</b><span>${esc(pname(p))}</span></button>`).join('')}
+    <button class="av" data-act="addPerson"><b style="background:var(--glass2);color:var(--ink)">${ic('plus')}</b><span>${esc(t('add_person'))}</span></button></div>
+  <h2>${esc(t('symptoms_title'))}</h2>
+  <div class="grid">${QUICK.map(id => { const s = sym(id); return `<button class="tile glass" data-quick="${id}"><span class="ic">${ic(s.icon)}</span>${esc(L(s.name))}</button>`; }).join('')}</div>
+  ${recent.length ? `<h2>${esc(t('recent'))}</h2>` + recent.map(entryRow).join('') : ''}
+  <p class="small" style="margin:20px 6px">${esc(t('disclaimer'))}</p>`;
+}
+
+function entryRow(e) {
+  const p = prof(e.pid);
+  const syms = (e.symptoms || []).map(id => L(sym(id)?.name)).join(', ');
+  const flags = (e.flags || []).map(id => L(flagOf(id)?.name)).join(', ');
+  return `<div class="entry glass"><div class="when">${fmtTime(e.ts)}<br>${esc(fmtDay(e.ts).split(',')[0])}</div><div class="grow">
+    <div class="row wrap" style="gap:6px;margin-bottom:4px"><b>${esc(pname(p))}</b>${e.level != null ? lvPill(e.level) : ''}</div>
+    ${flags ? `<div style="color:var(--l3);font-size:15px">${esc(flags)}</div>` : ''}
+    ${syms ? `<div style="font-size:15px">${esc(syms)}</div>` : ''}
+    <div class="small">${[e.temp != null ? `<span class="num">${e.temp.toFixed(1)} °C</span>` : '', e.meds ? esc(t('entry_meds')) + ': ' + esc(e.meds) : '', e.note ? esc(e.note) : ''].filter(Boolean).join(' · ')}</div>
+  </div><button class="circ" data-del="${e.id}" aria-label="${esc(t('delete'))}">${ic('trash-2')}</button></div>`;
+}
+
+function viewDiary() {
+  const list = st.entries.filter(e => diaryFilter === 'all' || e.pid === diaryFilter).slice().reverse();
+  const byDay = {};
+  list.forEach(e => (byDay[fmtDay(e.ts)] ||= []).push(e));
+  return header(t('diary_title')) + `
+  <div class="scrollx" style="margin-top:8px">${[['all', 'All'], ...st.profiles.map(p => [p.id, pname(p)])].map(([id, n]) =>
+    `<button class="pill glass" style="${diaryFilter === id ? 'background:var(--ink);color:var(--bg4)' : ''}" data-filter="${id}">${esc(n)}</button>`).join('')}</div>
+  <div class="row" style="margin:6px 0 4px"><button class="btn glass" data-act="addEntry">${ic('plus')}${esc(t('add_entry'))}</button>
+  <button class="btn prim" data-act="report">${ic('file-text')}${esc(t('doctor_report'))}</button></div>
+  <section class="glass card"><h3>${esc(t('temp_trend'))}</h3><div class="fig" id="chart"><svg></svg></div></section>
+  ${list.length ? Object.entries(byDay).map(([d, es]) => `<h2 style="font-size:17px">${esc(d)}</h2>` + es.map(entryRow).join('')).join('')
+    : `<section class="glass card" style="text-align:center"><p class="sub">${esc(t('diary_empty'))}</p></section>`}`;
+}
+
+function drawChart() {
+  const fig = $('#chart'); if (!fig) return;
+  const s = fig.querySelector('svg');
+  const draw = () => {
+    const W = fig.clientWidth, H = fig.clientHeight; if (W < 80 || H < 60) return; const now = Date.now(), span = 14 * 864e5;
+    const pts = st.entries.filter(e => e.temp != null && now - e.ts < span && (diaryFilter === 'all' || e.pid === diaryFilter)).sort((a, b) => a.ts - b.ts);
+    const lo = 35.5, hi = 41, x = ts => 30 + (W - 40) * (1 - (now - ts) / span), y = v => 10 + (H - 30) * (1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo));
+    let g = [38, 39, 40].map(v => `<line x1="30" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="0" y="${y(v) + 4}" font-size="11" fill="currentColor" fill-opacity=".55">${v}</text>`).join('');
+    g += `<rect x="30" y="${y(41)}" width="${W - 36}" height="${y(38) - y(41)}" fill="#ff3b30" fill-opacity=".07"/>`;
+    if (!pts.length) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".55">${esc(t('temp_unknown'))}</text>`;
+    else g += `<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p => x(p.ts) + ',' + y(p.temp)).join(' ')}"/>` +
+      pts.map(p => `<circle cx="${x(p.ts)}" cy="${y(p.temp)}" r="4.5" fill="${p.temp >= 38 ? '#ff3b30' : 'var(--teal)'}" stroke="#fff" stroke-width="1.5"><title>${p.temp.toFixed(1)} °C</title></circle>`).join('');
+    g += `<text x="30" y="${H - 4}" font-size="11" fill="currentColor" fill-opacity=".55">-14d</text><text x="${W - 6}" y="${H - 4}" font-size="11" text-anchor="end" fill="currentColor" fill-opacity=".55">${esc(t('d_today'))}</text>`;
+    s.innerHTML = g;
+  };
+  drawChart.ro?.disconnect(); drawChart.ro = new ResizeObserver(draw); drawChart.ro.observe(fig);
+}
+
+function viewCare() {
+  const c = country(), last = st.entries.filter(e => e.type === 'check').slice(-1)[0];
+  return header(t('care_title')) + `
+  <section class="glass card"><div class="row" style="margin-bottom:10px"><h3 class="grow" style="margin:0">${esc(t('emergency'))} · ${esc(c.name)}</h3><button class="small" data-act="settings">${esc(t('country'))}</button></div>
+    ${c.numbers.map(n => `<a class="tel glass" href="tel:${n.n}" style="background:rgba(255,59,48,.12)">${ic('phone')}<span>${esc(n.label)}</span><b class="num">${n.n}</b></a>`).join('')}</section>
+  <h2>${esc(t('nearby'))}</h2>
+  <div class="grid">
+    ${[['find_hospital','hospital','hospital emergency'],['find_clinic','building-2','clinic'],['find_pharmacy','pill','pharmacy']].map(([k, i, q]) =>
+      `<a class="tile glass" style="text-decoration:none;color:inherit" href="${maps(q)}" target="_blank" rel="noopener"><span class="ic">${ic(i)}</span>${esc(t(k))}</a>`).join('')}
+    <button class="tile glass" data-act="pharmRef"><span class="ic">${ic('ticket')}</span>${esc(t('pharmacy_ref'))}</button>
+  </div>
+  <section class="glass card"><div class="row"><span class="circ" style="background:rgba(242,140,0,.16);color:var(--l2)">${ic('video')}</span><div class="grow"><h3 style="margin:0">${esc(t('telemed'))}</h3><div class="small">${esc(t('telemed_sub'))}</div></div></div>
+    <button class="btn prim" style="margin-top:14px" data-act="book">${ic('stethoscope')}${esc(t('talk_doctor'))}</button>
+    ${st.bookings.length ? `<p class="small">${st.bookings.length} × ${esc(t('booked'))}</p>` : ''}</section>
+  <section class="glass card"><div class="row"><span class="circ" style="background:rgba(255,106,61,.16);color:var(--accent)">${ic('crown')}</span><div class="grow"><h3 style="margin:0">${esc(t('plans_title'))}</h3><div class="small">${esc(t('current_plan'))}: ${esc(t(st.plan === 'family' ? 'plan_family' : 'plan_free'))}</div></div><button class="pill glass" data-act="plans">${esc(t('upgrade'))}</button></div></section>
+  ${last ? `<p class="small" style="margin:0 6px">${esc(t('recent'))}: ${lvPill(last.level)}</p>` : ''}`;
+}
+
+function viewFamily() {
+  const lim = st.plan === 'family' ? 8 : 2;
+  return header(t('family_title')) + st.profiles.map(p => {
+    const n = st.entries.filter(e => e.pid === p.id).length;
+    return `<section class="glass card row"><div class="av" style="width:64px"><b>${esc(pname(p)[0].toUpperCase())}</b></div>
+      <div class="grow"><h3 style="margin:0">${esc(pname(p))}</h3><div class="small">${esc(ageText(p.ageM))}${p.pregnant ? ' · ' + esc(t('pregnant')) : ''} · ${n} ${esc(t('tab_diary').toLowerCase())}</div>
+      ${p.cond ? `<div class="small">${esc(p.cond)}</div>` : ''}</div>
+      <button class="circ glass" data-edit="${p.id}" aria-label="Edit">${ic('pencil')}</button></section>`;
+  }).join('') + `<button class="btn glass" data-act="addPerson">${ic('user-plus')}${esc(t('add_person'))} <span class="small">(${st.profiles.length}/${lim})</span></button>
+  <p class="small" style="margin:16px 6px">${esc(t('privacy'))}</p>`;
+}
+
+function render() {
+  const v = { check: viewCheck, diary: viewDiary, care: viewCare, family: viewFamily }[tab];
+  document.documentElement.lang = st.lang === 'yo' ? 'yo' : 'en';
+  $('#app').innerHTML = v();
+  renderTabs(); icons();
+  if (tab === 'diary') drawChart();
+  if (!st.consent) openConsent();
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html, full) {
+  const sh = $('#sheet');
+  sh.className = 'sheet' + (full ? ' full' : '');
+  sh.innerHTML = `<div class="grab"></div>` + html;
+  $('#ov').classList.add('show'); document.body.classList.add('sheet-open'); icons();
+  sh.scrollTop = 0;
+  const f = sh.querySelector('[autofocus]'); if (f) f.focus();
+}
+function closeSheet() { $('#ov').classList.remove('show'); document.body.classList.remove('sheet-open'); flow = null; }
+const shead = (title, extra = '') => `<div class="shead"><h2>${esc(title)}</h2>${extra}<button class="circ glass" data-act="close" aria-label="${esc(t('cancel'))}">${ic('x')}</button></div>`;
+
+function openConsent() {
+  openSheet(`<div style="text-align:center;padding:10px 4px">
+    <div class="circ" style="width:76px;height:76px;margin:10px auto;background:linear-gradient(135deg,var(--accent),#ffb199);color:#fff;border-radius:24px">${ic('heart-pulse')}</div>
+    <h2 style="font-size:28px;margin:10px 0">${esc(t('app_name'))}</h2><p class="sub">${esc(t('tagline'))}</p></div>
+    <div class="seg" style="justify-content:center;margin:8px 0 16px">${LANGS.map(([k, n]) => `<button class="${st.lang === k ? 'on' : ''}" data-lang="${k}">${n}</button>`).join('')}</div>
+    <section class="glass card"><h3>${esc(t('consent_title'))}</h3><p style="margin:0 0 8px">${esc(t('disclaimer'))}</p>
+    <p class="small" style="margin:0">${esc(t('privacy'))}</p></section>
+    <section class="glass card" style="background:rgba(255,59,48,.1)"><b>${esc(t('emergency'))}:</b> ${country().numbers.map(n => `<span class="num">${esc(n.label)} ${n.n}</span>`).join(' · ')}</section>
+    <button class="btn prim" data-act="consent">${esc(t('consent_ok'))}</button>`, true);
+}
+
+function openFlow(pre = {}) {
+  flow = Object.assign({ step: 0, pid: st.active, flags: [], symptoms: [], days: 0, sev: 1, temp: null, note: '' }, pre);
+  renderFlow();
+}
+function renderFlow() {
+  const f = flow, p = prof(f.pid), steps = 4;
+  const flags = KB.redFlags.filter(r => !r.show || (r.show.pregnant && p.pregnant) || (r.show.maxAgeM != null && p.ageM <= r.show.maxAgeM));
+  let body = '';
+  if (f.step === 0) body = `<h2>${esc(t('who_is_sick'))}</h2><div class="grid">${st.profiles.map(q =>
+    `<button class="tile glass ${f.pid === q.id ? 'on' : ''}" data-fp="${q.id}"><span class="ic">${ic(q.ageM < 60 ? 'baby' : 'user')}</span><span>${esc(pname(q))}<br><span class="small">${esc(ageText(q.ageM))}</span></span></button>`).join('')}</div>
+    <button class="btn glass" style="margin-top:12px" data-act="addPerson">${ic('user-plus')}${esc(t('add_person'))}</button>`;
+  if (f.step === 1) body = `<h2>${esc(t('danger_title'))}</h2><p class="sub" style="margin:0 4px 12px">${esc(t('danger_sub'))}</p>` +
+    flags.map(r => `<button class="flag glass ${f.flags.includes(r.id) ? 'on' : ''}" data-flag="${r.id}" aria-pressed="${f.flags.includes(r.id)}"><span class="ic">${ic(r.icon)}</span>${esc(L(r.name))}</button>`).join('');
+  if (f.step === 2) body = `<h2>${esc(t('symptoms_title'))}</h2><p class="sub" style="margin:0 4px 12px">${esc(t('symptoms_sub'))}</p><div class="grid">` +
+    KB.symptoms.map(s => `<button class="tile glass ${f.symptoms.includes(s.id) ? 'on' : ''}" data-sym="${s.id}" aria-pressed="${f.symptoms.includes(s.id)}"><span class="ic">${ic(s.icon)}</span>${esc(L(s.name))}</button>`).join('') + `</div>`;
+  if (f.step === 3) body = `<h2>${esc(t('details_title'))}</h2>
+    <section class="glass card"><h3>${esc(t('days'))}</h3><div class="seg">${DAYS.map(([d, k]) => `<button class="${f.days === d ? 'on' : ''}" data-days="${d}">${esc(t(k))}</button>`).join('')}</div></section>
+    <section class="glass card"><h3>${esc(t('severity'))}</h3><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[1, 2, 3].map(n =>
+      `<button class="tile glass ${f.sev === n ? 'on' : ''}" style="flex-direction:column;align-items:flex-start;gap:2px" data-sev="${n}">${esc(t('sev_' + n))}<span class="small" style="font-weight:400">${esc(t('sev_' + n + '_sub'))}</span></button>`).join('')}</div></section>
+    <section class="glass card"><h3>${esc(t('temp'))}</h3><div class="seg">${[null, 37.5, 38, 38.5, 39, 39.5, 40].map(v =>
+      `<button class="${f.temp === v ? 'on' : ''} num" data-temp="${v}">${v == null ? esc(t('temp_unknown')) : v.toFixed(1) + (v === 40 ? '+' : '') + ' °C'}</button>`).join('')}</div>
+      <input type="number" step="0.1" min="34" max="43" inputmode="decimal" id="tempIn" placeholder="37.0" value="${f.temp ?? ''}" style="margin-top:10px" aria-label="°C"></section>
+    <section class="glass card"><h3><label for="noteIn">${esc(t('notes'))}</label></h3><textarea id="noteIn">${esc(f.note)}</textarea></section>`;
+  const canNext = f.step !== 2 || f.symptoms.length || f.flags.length;
+  const nextLabel = f.step === 1 && !f.flags.length ? t('none_of_these') : f.step === 3 || (f.step === 1 && f.flags.length) ? t('see_result') : t('next');
+  openSheet(shead(t('new_check') + ' · ' + pname(p), f.step ? `<button class="circ glass" data-act="fback" aria-label="${esc(t('back'))}">${ic('chevron-left')}</button>` : '') +
+    `<div class="dots">${Array.from({ length: steps }, (_, i) => `<i class="${i === f.step ? 'on' : ''}"></i>`).join('')}</div>` + body +
+    `<div style="position:sticky;bottom:-24px;padding:14px 0 6px"><button class="btn prim" data-act="fnext" ${canNext ? '' : 'disabled style="opacity:.5"'}>${esc(nextLabel)}${ic('chevron-right')}</button></div>`, true);
+}
+
+function finishFlow() {
+  const f = flow, p = prof(f.pid);
+  const r = E.evaluate(KB, { ageM: p.ageM, pregnant: p.pregnant, redFlags: f.flags, symptoms: f.symptoms, days: f.days, severity: f.sev, temp: f.temp });
+  const entry = { id: uid(), type: 'check', pid: p.id, ts: Date.now(), symptoms: f.symptoms, flags: f.flags, days: f.days, sev: f.sev, temp: f.temp, note: f.note, level: r.level, reasons: r.reasons };
+  st.entries.push(entry); st.active = p.id; save();
+  lastResult = { r, entry, p };
+  showResult(); render();
+  toast(t('saved_diary'), () => { st.entries = st.entries.filter(e => e.id !== entry.id); save(); render(); });
+}
+
+function resultText() {
+  const { r, entry, p } = lastResult, lt = KB.levelText[r.levelKey];
+  const care = careSteps(entry);
+  return `${t('result_for')} ${pname(p)}: ${L(lt.title)}\n${L(lt.summary)}\n\n${t('why')}:\n` + r.reasons.map(k => '- ' + L(KB.reasons[k])).join('\n') +
+    (r.flags.length ? '\n' + r.flags.map(id => '! ' + L(flagOf(id).name)).join('\n') : '') +
+    `\n\n${t('what_to_do')}:\n` + care.map(c => '- ' + c).join('\n') + `\n\n${t('watch_for')}:\n` + L(KB.watchFor).map(w => '- ' + w).join('\n') + `\n\n${t('disclaimer')}`;
+}
+function careSteps(entry) {
+  const out = [];
+  entry.symptoms.forEach(id => (L(sym(id).care) || []).forEach(c => out.includes(c) || out.push(c)));
+  return out.slice(0, 9);
+}
+
+function showResult() {
+  const { r, entry, p } = lastResult, lt = KB.levelText[r.levelKey], col = LEVEL_COLORS[r.level], c = country();
+  const actions = {
+    3: `<a class="btn prim" style="background:var(--l3);text-decoration:none" href="tel:${c.numbers[0].n}">${ic('phone')}${esc(t('call_emergency'))} <span class="num">${c.numbers[0].n}</span></a>
+        <a class="btn glass" style="text-decoration:none;color:inherit" href="${maps('hospital emergency')}" target="_blank" rel="noopener">${ic('hospital')}${esc(t('find_hospital'))}</a>`,
+    2: `<button class="btn prim" data-act="book">${ic('video')}${esc(t('talk_doctor'))}</button>
+        <a class="btn glass" style="text-decoration:none;color:inherit" href="${maps('clinic')}" target="_blank" rel="noopener">${ic('building-2')}${esc(t('find_clinic'))}</a>`,
+    1: `<a class="btn prim" style="text-decoration:none" href="${maps('pharmacy')}" target="_blank" rel="noopener">${ic('pill')}${esc(t('find_pharmacy'))}</a>
+        <button class="btn glass" data-act="pharmRef">${ic('ticket')}${esc(t('pharmacy_ref'))}</button>`,
+    0: `<button class="btn glass" data-act="book">${ic('video')}${esc(t('talk_doctor'))}</button>`
+  }[r.level];
+  openSheet(shead(t('result_for') + ' ' + pname(p)) + `
+    <div class="hero" style="background:linear-gradient(150deg,${col},color-mix(in srgb,${col} 70%,#000))">
+      <div class="ic">${ic(KB.levels[r.level].icon)}</div>
+      <div class="big">${esc(L(lt.title))}</div><div style="font-size:17px;position:relative">${esc(L(lt.summary))}</div>
+      <div class="ladder">${KB.levels.map(l => `<div class="${l.id === r.level ? 'on' : ''}" style="background:#fff"></div>`).join('')}</div>
+    </div>
+    <div class="ladl" style="margin:8px 0 4px">${KB.levels.map(l => `<span style="${l.id === r.level ? 'color:var(--ink);font-weight:700' : ''}">${esc(levelTitle(l.id))}</span>`).join('')}</div>
+    <div style="display:grid;gap:10px;margin:16px 0">${actions}</div>
+    <section class="glass card"><h3>${esc(t('why'))}</h3><ul class="steps">${r.reasons.map(k => `<li>${esc(L(KB.reasons[k]))}</li>`).join('')}
+      ${r.flags.map(id => `<li style="color:var(--l3);font-weight:600">${esc(L(flagOf(id).name))}</li>`).join('')}</ul></section>
+    ${entry.symptoms.length ? `<section class="glass card"><h3>${esc(t('what_to_do'))}</h3><ul class="steps">${careSteps(entry).map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>` : ''}
+    <section class="glass card"><h3>${esc(t('watch_for'))}</h3><ul class="steps warn">${L(KB.watchFor).map(w => `<li>${esc(w)}</li>`).join('')}</ul></section>
+    <div class="row"><button class="btn glass" data-act="speak">${ic('volume-2')}${esc(t('read_aloud'))}</button><button class="btn glass" data-act="shareResult">${ic('share-2')}${esc(t('share'))}</button></div>
+    <button class="btn prim" style="margin-top:10px" data-act="newCheck">${ic('rotate-ccw')}${esc(t('new_check'))}</button>
+    <p class="small" style="margin-top:14px">${esc(t('disclaimer'))}</p>`, true);
+}
+
+function personSheet(id) {
+  const p = id ? prof(id) : { id: '', name: '', ageM: 120, pregnant: false, cond: '' };
+  openSheet(shead(id ? pname(p) : t('add_person')) + `
+    <form id="personForm"><section class="glass card"><label class="small" for="pn">${esc(t('name'))}</label><input type="text" id="pn" value="${esc(p.name)}" autocomplete="off" ${id ? '' : 'autofocus'}>
+    <div class="row" style="margin-top:12px"><div class="grow"><label class="small" for="py">${esc(t('age'))} (${esc(t('years'))})</label><input type="number" id="py" min="0" max="120" inputmode="numeric" value="${Math.floor(p.ageM / 12)}"></div>
+    <div class="grow"><label class="small" for="pm">+ ${esc(t('months'))}</label><input type="number" id="pm" min="0" max="11" inputmode="numeric" value="${p.ageM % 12}"></div></div>
+    <label class="row" style="margin-top:14px;min-height:44px"><input type="checkbox" id="pp" ${p.pregnant ? 'checked' : ''} style="width:22px;height:22px">${esc(t('pregnant'))}</label>
+    <label class="small" for="pc">${esc(t('conditions'))}</label><input type="text" id="pc" value="${esc(p.cond)}" placeholder="asthma, sickle cell, penicillin allergy…"></section>
+    <button class="btn prim" type="submit">${esc(t('save'))}</button>
+    ${id && st.profiles.length > 1 ? `<button class="btn" type="button" style="color:var(--l3);margin-top:8px" data-delperson="${id}">${esc(t('delete'))}</button>` : ''}</form>`);
+  $('#personForm').onsubmit = ev => {
+    ev.preventDefault();
+    const ageM = Math.max(0, Math.min(1440, (+$('#py').value || 0) * 12 + (+$('#pm').value || 0)));
+    const data = { name: $('#pn').value.trim().slice(0, 40), ageM, pregnant: $('#pp').checked, cond: $('#pc').value.trim().slice(0, 120) };
+    if (id) Object.assign(p, data); else { const np = { id: uid(), ...data }; st.profiles.push(np); st.active = np.id; if (flow) flow.pid = np.id; }
+    save(); render();
+    if (flow) renderFlow(); else closeSheet();
+  };
+}
+
+function entrySheet() {
+  openSheet(shead(t('add_entry')) + `<form id="entryForm"><section class="glass card">
+    <label class="small" for="ep">${esc(t('who_is_sick'))}</label><select id="ep">${st.profiles.map(p => `<option value="${p.id}" ${p.id === (diaryFilter !== 'all' ? diaryFilter : st.active) ? 'selected' : ''}>${esc(pname(p))}</option>`).join('')}</select>
+    <label class="small" for="et" style="display:block;margin-top:12px">°C</label><input type="number" id="et" step="0.1" min="34" max="43" inputmode="decimal" placeholder="37.0">
+    <label class="small" for="em" style="display:block;margin-top:12px">${esc(t('entry_meds'))}</label><input type="text" id="em" placeholder="Paracetamol 500 mg">
+    <label class="small" for="en" style="display:block;margin-top:12px">${esc(t('entry_note'))}</label><textarea id="en"></textarea></section>
+    <button class="btn prim" type="submit">${esc(t('save'))}</button></form>`);
+  $('#entryForm').onsubmit = ev => {
+    ev.preventDefault();
+    const temp = parseFloat($('#et').value);
+    const e = { id: uid(), type: 'note', pid: $('#ep').value, ts: Date.now(), temp: isFinite(temp) ? temp : null, meds: $('#em').value.trim().slice(0, 120), note: $('#en').value.trim().slice(0, 400) };
+    if (e.temp == null && !e.meds && !e.note) return;
+    st.entries.push(e); save(); closeSheet(); render(); toast(t('saved_diary'));
+  };
+}
+
+function reportText(pid) {
+  const p = prof(pid), es = st.entries.filter(e => e.pid === pid).sort((a, b) => a.ts - b.ts);
+  const lines = [`${t('doctor_report')} — ${pname(p)} (${ageText(p.ageM)}${p.pregnant ? ', ' + t('pregnant') : ''})`];
+  if (p.cond) lines.push(`${t('conditions')}: ${p.cond}`);
+  const temps = es.filter(e => e.temp != null).map(e => e.temp);
+  if (temps.length) lines.push(`Max temperature: ${Math.max(...temps).toFixed(1)} °C over ${temps.length} readings`);
+  lines.push('');
+  es.forEach(e => {
+    const bits = [];
+    if (e.flags?.length) bits.push('DANGER: ' + e.flags.map(id => flagOf(id).name.en).join('; '));
+    if (e.symptoms?.length) bits.push(e.symptoms.map(id => sym(id).name.en).join(', ') + (e.days != null ? ` (${e.days}d, severity ${e.sev}/3)` : ''));
+    if (e.temp != null) bits.push(e.temp.toFixed(1) + ' °C');
+    if (e.meds) bits.push('Meds: ' + e.meds);
+    if (e.note) bits.push('Note: ' + e.note);
+    if (e.level != null) bits.push('Ilera advice: ' + KB.levelText[KB.levels[e.level].key].title.en);
+    lines.push(`${new Date(e.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })} — ${bits.join(' | ')}`);
+  });
+  if (!es.length) lines.push(t('diary_empty'));
+  lines.push('', 'Generated by Ilera (guidance only, not a diagnosis).');
+  return lines.join('\n');
+}
+function reportSheet() {
+  const pid = diaryFilter !== 'all' ? diaryFilter : st.active;
+  openSheet(shead(t('doctor_report')) + `<div class="seg" style="margin-bottom:10px">${st.profiles.map(p => `<button class="${p.id === pid ? 'on' : ''}" data-rep="${p.id}">${esc(pname(p))}</button>`).join('')}</div>
+    <pre class="glass card" style="white-space:pre-wrap;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:50vh;overflow:auto" id="repText">${esc(reportText(pid))}</pre>
+    <div class="row"><button class="btn prim" data-act="copyRep">${ic('copy')}${esc(t('copy'))}</button><button class="btn glass" data-act="shareRep">${ic('share-2')}${esc(t('share'))}</button></div>`, true);
+}
+
+function bookSheet() {
+  const cur = country().currency, disc = st.plan === 'family' ? 0.8 : 1;
+  const opts = [['General practitioner', 3500, '15 min'], ['Children’s doctor (paediatrics)', 5000, '30 min'], ["Women's health / antenatal", 5000, '45 min'], ['Mental health counsellor', 6000, 'Today']];
+  openSheet(shead(t('telemed')) + `<p class="sub" style="margin:0 4px 12px">${esc(t('telemed_sub'))}</p>` +
+    opts.map(([n, price, wait], i) => `<section class="glass card row"><span class="circ" style="background:rgba(15,143,131,.14);color:var(--teal)">${ic('stethoscope')}</span>
+      <div class="grow"><h3 style="margin:0">${esc(n)}</h3><div class="small">Next: ${esc(wait)} · <span class="num">${cur}${Math.round(price * disc).toLocaleString()}</span>${disc < 1 ? ' <span class="tag">Family −20%</span>' : ''}</div></div>
+      <button class="pill glass" data-bookopt="${i}">${esc(t('book'))}</button></section>`).join('') +
+    `<p class="small">${esc(t('demo_note'))}</p>`);
+  $('#sheet').querySelectorAll('[data-bookopt]').forEach(b => b.onclick = () => {
+    const o = opts[+b.dataset.bookopt];
+    st.bookings.push({ id: uid(), kind: o[0], ts: Date.now(), pid: st.active, level: lastResult?.r.level ?? null }); save();
+    openSheet(shead(t('booked')) + `<section class="glass card" style="text-align:center"><div class="circ" style="margin:6px auto;background:var(--l0);color:#fff">${ic('check')}</div>
+      <h3>${esc(o[0])}</h3><p class="sub">${esc(pname(prof(st.active)))} · ${esc(t('doctor_report'))} attached</p><p class="small">${esc(t('demo_note'))}</p></section>
+      <button class="btn prim" data-act="close">${esc(t('done'))}</button>`);
+    render();
+  });
+}
+
+function pharmSheet() {
+  const last = st.entries.filter(e => e.type === 'check').slice(-1)[0];
+  const code = last ? 'ILR-' + last.id.slice(0, 4).toUpperCase() : null;
+  openSheet(shead(t('pharmacy_ref')) + `<p class="sub" style="margin:0 4px 12px">${esc(t('pharmacy_ref_sub'))}</p>` +
+    (code ? `<div class="code">${code}</div><p class="small" style="text-align:center">${esc(pname(prof(last.pid)))} · ${lvPill(last.level)}</p>` : `<section class="glass card"><p class="sub">${esc(t('diary_empty'))}</p></section>`) +
+    `<a class="btn prim" style="text-decoration:none;margin-top:12px" href="${maps('pharmacy')}" target="_blank" rel="noopener">${ic('map-pin')}${esc(t('find_pharmacy'))}</a><p class="small">${esc(t('demo_note'))}</p>`);
+}
+
+function plansSheet() {
+  const cur = country().currency;
+  const feat = (a) => `<ul class="steps">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  openSheet(shead(t('plans_title')) + `
+    <div class="plan glass ${st.plan === 'free' ? '' : ''}"><div class="row"><h3 class="grow" style="margin:0">${esc(t('plan_free'))}</h3>${st.plan === 'free' ? `<span class="tag">${esc(t('current_plan'))}</span>` : ''}</div>
+      ${feat(['Unlimited triage checks in 3 languages', 'Symptom diary + doctor summary', 'Up to 2 people', 'Emergency numbers and nearby care'])}</div>
+    <div class="plan glass best"><div class="row"><h3 class="grow" style="margin:0">${esc(t('plan_family'))}</h3><b class="num">${cur}1,500<span class="small">${esc(t('per_month'))}</span></b></div>
+      ${feat(['Up to 8 people: children, parents, grandparents', '20% off every teleconsult', 'Share diary with your doctor or HMO', 'Medicine and check-up reminders'])}
+      <button class="btn prim" data-act="upgrade" ${st.plan === 'family' ? 'disabled style="opacity:.5"' : ''}>${esc(st.plan === 'family' ? t('current_plan') : t('upgrade'))}</button></div>
+    <p class="small">${esc(t('demo_note'))} No payment is taken in this MVP.</p>`);
+}
+
+function settingsSheet() {
+  openSheet(shead(t('settings')) + `<section class="glass card"><h3>${esc(t('language'))}</h3><div class="seg">${LANGS.map(([k, n]) => `<button class="${st.lang === k ? 'on' : ''}" data-lang="${k}">${n}</button>`).join('')}</div>
+    <p class="small">${esc(t('translation_note'))}</p></section>
+    <section class="glass card"><h3><label for="cty">${esc(t('country'))}</label></h3><select id="cty">${KB.emergencyNumbers.map(c => `<option value="${c.country}" ${c.country === st.country ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></section>
+    <section class="glass card"><p style="margin-top:0">${esc(t('disclaimer'))}</p><p class="small" style="margin:0">${esc(t('privacy'))}</p></section>
+    <button class="btn" style="color:var(--l3)" data-act="wipe">${ic('trash-2')}${esc(t('clear_data'))}</button>
+    <p class="small" style="text-align:center">Ilera MVP · triage rules v${KB.version}</p>`);
+  $('#cty').onchange = e => { st.country = e.target.value; save(); render(); settingsSheet(); };
+}
+
+function sosSheet() {
+  const c = country();
+  openSheet(shead(t('emergency') + ' · ' + c.name) + c.numbers.map(n => `<a class="tel glass" href="tel:${n.n}" style="background:rgba(255,59,48,.14)">${ic('phone')}<span>${esc(n.label)}</span><b class="num">${n.n}</b></a>`).join('') +
+    `<a class="btn prim" style="text-decoration:none;background:var(--l3);margin:6px 0 14px" href="${maps('hospital emergency')}" target="_blank" rel="noopener">${ic('hospital')}${esc(t('find_hospital'))}</a>
+    <section class="glass card"><h3>${esc(t('watch_for'))}</h3><ul class="steps warn">${KB.redFlags.slice(0, 9).map(r => `<li>${esc(L(r.name))}</li>`).join('')}</ul></section>`);
+}
+
+function speak(text) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = st.lang === 'yo' ? 'yo-NG' : 'en-NG'; u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch (e) { toast('Speech not available'); }
+}
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch (e) { toast('Select the text to copy'); } }
+async function share(text) { try { if (navigator.share) { await navigator.share({ title: 'Ilera', text }); return; } } catch (e) {} copy(text); }
+
+/* ---------- events ---------- */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button,[data-tab]'); if (!b) return;
+  const d = b.dataset;
+  if (d.tab) { tab = d.tab; location.hash = tab; render(); scrollTo(0, 0); return; }
+  if (b.id === 'sos') return sosSheet();
+  if (d.pick) { st.active = d.pick; save(); render(); return; }
+  if (d.quick) return openFlow({ symptoms: [d.quick], step: st.profiles.length > 1 ? 0 : 1 });
+  if (d.del) { const old = st.entries.slice(); st.entries = st.entries.filter(e => e.id !== d.del); save(); render(); toast(t('delete'), () => { st.entries = old; save(); render(); }); return; }
+  if (d.filter) { diaryFilter = d.filter; render(); return; }
+  if (d.edit) return personSheet(d.edit);
+  if (d.delperson) { st.profiles = st.profiles.filter(p => p.id !== d.delperson); st.entries = st.entries.filter(e => e.pid !== d.delperson); if (!prof(st.active) || st.active === d.delperson) st.active = st.profiles[0].id; save(); closeSheet(); render(); return; }
+  if (d.lang) { st.lang = d.lang; save(); render(); if (!st.consent) return; settingsSheet(); return; }
+  if (d.rep) { $('#repText').textContent = reportText(d.rep); $('#sheet').querySelectorAll('[data-rep]').forEach(x => x.classList.toggle('on', x === b)); return; }
+  if (flow) {
+    if (d.fp) { flow.pid = d.fp; renderFlow(); return; }
+    if (d.flag) { const i = flow.flags.indexOf(d.flag); i < 0 ? flow.flags.push(d.flag) : flow.flags.splice(i, 1); renderFlow(); return; }
+    if (d.sym) { const i = flow.symptoms.indexOf(d.sym); i < 0 ? flow.symptoms.push(d.sym) : flow.symptoms.splice(i, 1); renderFlow(); return; }
+    if (d.days != null) { flow.days = +d.days; renderFlow(); return; }
+    if (d.sev) { flow.sev = +d.sev; renderFlow(); return; }
+    if (d.temp !== undefined) { flow.temp = d.temp === 'null' ? null : +d.temp; renderFlow(); return; }
+  }
+  const act = d.act; if (!act) return;
+  const A = {
+    close: closeSheet, settings: settingsSheet, addPerson: () => {
+      if (st.profiles.length >= (st.plan === 'family' ? 8 : 2)) return plansSheet();
+      if (flow) { const keep = flow; personSheet(); flow = keep; } else personSheet();
+    },
+    lang: () => { const i = LANGS.findIndex(l => l[0] === st.lang); st.lang = LANGS[(i + 1) % 3][0]; save(); render(); },
+    consent: () => { st.consent = true; save(); closeSheet(); render(); },
+    ask: () => {
+      const txt = $('#ask').value, pr = E.parse(KB, txt);
+      let pid = st.active;
+      if (pr.hint === 'child') pid = (st.profiles.find(p => p.ageM < 216) || prof(pid)).id;
+      if (pr.hint === 'elder') pid = (st.profiles.find(p => p.ageM >= 780) || prof(pid)).id;
+      openFlow({ pid, symptoms: pr.symptoms, days: E.bucketDays(pr.days) ?? 0, temp: pr.temp, note: txt.slice(0, 400), step: st.profiles.length > 1 ? 0 : 1 });
+      if (pr.symptoms.length) toast(t('matched') + ': ' + pr.symptoms.map(id => L(sym(id).name)).join(', '));
+    },
+    fback: () => { flow.step = Math.max(0, flow.step - 1); renderFlow(); },
+    fnext: () => {
+      if (flow.step === 3) {
+        const v = parseFloat($('#tempIn').value); flow.temp = isFinite(v) ? v : flow.temp; flow.note = $('#noteIn').value;
+        return finishFlow();
+      }
+      if (flow.step === 1 && flow.flags.length) return finishFlow();
+      if (flow.step === 2 && !flow.symptoms.length) return;
+      flow.step++; renderFlow();
+    },
+    addEntry: entrySheet, report: reportSheet, book: bookSheet, pharmRef: pharmSheet, plans: plansSheet,
+    upgrade: () => { st.plan = 'family'; save(); render(); plansSheet(); toast(t('plan_family') + ' ✓'); },
+    wipe: () => { if (b.dataset.sure) { try { localStorage.removeItem(KEY); } catch (e) {} st = defaults(); closeSheet(); render(); } else { b.dataset.sure = 1; b.textContent = t('clear_data') + ' — tap again to confirm'; } },
+    speak: () => speak(resultText()), shareResult: () => share(resultText()),
+    copyRep: () => copy($('#repText').textContent), shareRep: () => share($('#repText').textContent),
+    newCheck: () => { closeSheet(); tab = 'check'; render(); setTimeout(() => $('#ask')?.focus(), 50); }
+  };
+  A[act]?.();
+});
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'tempIn' && flow) { const v = parseFloat(ev.target.value); flow.temp = isFinite(v) ? v : null; }
+  if (ev.target.id === 'noteIn' && flow) flow.note = ev.target.value;
+});
+$('#ov').addEventListener('click', ev => { if (ev.target.id === 'ov' && st.consent) closeSheet(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && st.consent && $('#ov').classList.contains('show')) closeSheet(); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['check','diary','care','family'].includes(h) && h !== tab) { tab = h; render(); } });
+render();
+}
+</script>
+</body>
+</html>

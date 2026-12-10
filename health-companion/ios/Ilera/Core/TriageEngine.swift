@@ -1,0 +1,105 @@
+import Foundation
+
+/// Safety-first, deterministic triage. Mirrors `shared/engine.js` rule for rule:
+/// danger signs always win, then the highest level any symptom or global rule reaches.
+struct TriageInput: Sendable {
+    var ageMonths: Int = 360
+    var pregnant: Bool = false
+    var redFlags: [String] = []
+    var symptoms: [String] = []
+    var days: Int = 0
+    var severity: Int = 1
+    var temperature: Double? = nil
+}
+
+struct TriageResult: Sendable, Equatable {
+    let level: Int
+    let levelKey: String
+    let reasons: [String]
+    let flags: [String]
+}
+
+struct ParsedText: Sendable {
+    var symptoms: [String] = []
+    var days: Int? = nil
+    var temperature: Double? = nil
+    enum Hint: Sendable { case child, elder }
+    var hint: Hint? = nil
+}
+
+enum TriageEngine {
+    static func holds(_ c: Condition, _ x: TriageInput) -> Bool {
+        if let v = c.minAgeM, !(x.ageMonths >= v) { return false }
+        if let v = c.maxAgeM, !(x.ageMonths <= v) { return false }
+        if let v = c.minDays, !(x.days >= v) { return false }
+        if let v = c.minSeverity, !(x.severity >= v) { return false }
+        if let v = c.minTemp { guard let t = x.temperature, t >= v else { return false } }
+        if let v = c.pregnant, x.pregnant != v { return false }
+        if let v = c.withSymptom, !x.symptoms.contains(v) { return false }
+        if let v = c.minSymptoms, !(x.symptoms.count >= v) { return false }
+        return true
+    }
+
+    static func evaluate(_ kb: KnowledgeBase, _ x: TriageInput) -> TriageResult {
+        var hits: [(level: Int, why: String)] = []
+        if !x.redFlags.isEmpty { hits.append((3, "r_redflag")) }
+        for id in x.symptoms {
+            guard let s = kb.symptom(id) else { continue }
+            hits.append((s.base, s.baseWhy))
+            for r in s.rules where holds(r.condition, x) { hits.append((r.level, r.why)) }
+        }
+        for r in kb.globalRules where holds(r.condition, x) { hits.append((r.level, r.why)) }
+        let level = hits.map(\.level).max() ?? 0
+        var reasons: [String] = []
+        for h in hits where h.level == level && !reasons.contains(h.why) { reasons.append(h.why) }
+        return TriageResult(level: level, levelKey: kb.level(level).key, reasons: reasons, flags: x.redFlags)
+    }
+
+    // MARK: Free text (English, Pidgin, Yoruba, with or without tone marks)
+
+    static func normalize(_ s: String) -> String {
+        let folded = s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).lowercased()
+        let mapped = folded.unicodeScalars.map { u -> Character in
+            let c = Character(u)
+            return (("a"..."z").contains(c) || ("0"..."9").contains(c) || c == ".") ? c : " "
+        }
+        return String(mapped).split(separator: " ").joined(separator: " ")
+    }
+
+    static func parse(_ kb: KnowledgeBase, _ text: String) -> ParsedText {
+        let t = " " + normalize(text) + " "
+        var out = ParsedText()
+        for s in kb.symptoms {
+            let kws = s.kw.values.flatMap { $0 }.map(normalize).filter { $0.count > 2 }
+            if kws.contains(where: { t.contains(" \($0) ") || ($0.count > 4 && t.contains(" \($0)")) }) {
+                out.symptoms.append(s.id)
+            }
+        }
+        if let m = firstMatch(#"(\d+)\s*(day|days|dey|ojo|week|weeks|wk|ose)"#, in: t), let n = Int(m[0]) {
+            out.days = (m[1].hasPrefix("w") || m[1] == "ose") ? n * 7 : n
+        } else if let m = firstMatch(#"\b(ojo|ose)\s*(\d+)"#, in: t), let n = Int(m[1]) {
+            out.days = m[0] == "ose" ? n * 7 : n
+        }
+        if out.days == nil, firstMatch(#"\b(yesterday|ana)\b"#, in: t) != nil { out.days = 1 }
+        if out.days == nil, firstMatch(#"\b(today|this morning|lonii)\b"#, in: t) != nil { out.days = 0 }
+        if let m = firstMatch(#"\b(3[5-9]|4[0-2])(\.\d)?\s*(c|deg|degrees)?\b"#, in: t), !(m[1].isEmpty && m[2].isEmpty) {
+            out.temperature = Double(m[0] + m[1])
+        }
+        if firstMatch(#"\b(son|daughter|baby|child|kid|pikin|omo|my boy|my girl)\b"#, in: t) != nil { out.hint = .child }
+        else if firstMatch(#"\b(mum|mom|mother|dad|father|grandma|grandpa|mama|papa|baba|iya|grandmother|grandfather)\b"#, in: t) != nil { out.hint = .elder }
+        return out
+    }
+
+    /// Maps a day count onto the answer buttons: 0, 1, 2, 3, 7, 14.
+    static func bucketDays(_ n: Int) -> Int { n >= 14 ? 14 : n >= 7 ? 7 : n >= 3 ? 3 : n }
+
+    /// Capture groups of the first match ("" for a group that did not take part).
+    private static func firstMatch(_ pattern: String, in s: String) -> [String]? {
+        guard let re = try? NSRegularExpression(pattern: pattern),
+              let m = re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) else { return nil }
+        return (1..<m.numberOfRanges).map { i in
+            guard let r = Range(m.range(at: i), in: s) else { return "" }
+            return String(s[r])
+        }
+    }
+}

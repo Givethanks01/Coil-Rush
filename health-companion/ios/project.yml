@@ -1,0 +1,54 @@
+# Generate the Xcode project:  brew install xcodegen && cd health-companion/ios && xcodegen
+name: Ilera
+options:
+  bundleIdPrefix: app.ilera
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+targets:
+  Ilera:
+    type: application
+    platform: iOS
+    sources:
+      - path: Ilera
+      # One source of truth for the safety rules: the same files the web MVP is built from.
+      - path: ../shared/triage-kb.json
+        buildPhase: resources
+      - path: ../shared/strings.json
+        buildPhase: resources
+    info:
+      path: Ilera/Info.plist
+      properties:
+        CFBundleDisplayName: Ilera
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, yo]
+        NSLocationWhenInUseUsageDescription: Ilera uses your location only to find the nearest hospital, clinic or pharmacy. It is never stored or shared.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.ilera.companion
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  IleraTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [IleraTests]
+    dependencies:
+      - target: Ilera
+schemes:
+  Ilera:
+    build:
+      targets:
+        Ilera: all
+        IleraTests: [test]
+    test:
+      targets: [IleraTests]
