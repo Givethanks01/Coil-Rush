@@ -683,5 +683,240 @@
   "en": "Partner with Ilera",
   "pcm": "Partner with Ilera",
   "yo": "Bá Ìlera ṣiṣẹ́ pọ̀"
+ },
+ "welcome_title": {
+  "en": "Welcome to Ilera",
+  "pcm": "Welcome to Ilera",
+  "yo": "Ẹ káàbọ̀ sí Ìlera"
+ },
+ "feat1_t": {
+  "en": "Know how urgent it is",
+  "pcm": "Know how serious e be",
+  "yo": "Mọ bí ó ti le tó"
+ },
+ "feat1_s": {
+  "en": "Home care, pharmacist, doctor today or hospital now — in under a minute.",
+  "pcm": "Care for house, pharmacist, doctor today or hospital now — before one minute.",
+  "yo": "Ìtọ́jú nílé, apòògùn, dókítà lónìí tàbí ilé ìwòsàn báyìí — láàárín ìṣẹ́jú kan."
+ },
+ "feat2_t": {
+  "en": "In your language",
+  "pcm": "For your language",
+  "yo": "Ní èdè yín"
+ },
+ "feat2_s": {
+  "en": "English, Pidgin and Yoruba, typed or read aloud.",
+  "pcm": "English, Pidgin and Yoruba, type am or make e read am for you.",
+  "yo": "Gẹ̀ẹ́sì, Pidgin àti Yorùbá, kíkọ tàbí kíkà sókè."
+ },
+ "feat3_t": {
+  "en": "A diary for your doctor",
+  "pcm": "Diary for your doctor",
+  "yo": "Ìwé-ìrántí fún dókítà yín"
+ },
+ "feat3_s": {
+  "en": "Temperatures, medicines and reminders for the whole family.",
+  "pcm": "Temperature, medicine and reminder for the whole family.",
+  "yo": "Ooru ara, òògùn àti ìránnilétí fún gbogbo ẹbí."
+ },
+ "continue": {
+  "en": "Continue",
+  "pcm": "Continue",
+  "yo": "Tẹ̀síwájú"
+ },
+ "notifications": {
+  "en": "Notifications",
+  "pcm": "Notifications",
+  "yo": "Ìfitónilétí"
+ },
+ "allow_notifs": {
+  "en": "Allow notifications",
+  "pcm": "Allow notifications",
+  "yo": "Gba ìfitónilétí láàyè"
+ },
+ "notif_preview": {
+  "en": "Preview",
+  "pcm": "Preview",
+  "yo": "Àpẹẹrẹ"
+ },
+ "preview_med": {
+  "en": "Medicine reminder",
+  "pcm": "Medicine reminder",
+  "yo": "Ìránnilétí òògùn"
+ },
+ "preview_alert": {
+  "en": "Outbreak alert",
+  "pcm": "Outbreak alert",
+  "yo": "Ìkìlọ̀ àjàkálẹ̀ àrùn"
+ },
+ "preview_live": {
+  "en": "Doctor call (Live Activity)",
+  "pcm": "Doctor call (Live Activity)",
+  "yo": "Ìpè dókítà (Live Activity)"
+ },
+ "preview_recheck": {
+  "en": "Temperature recheck (Live Activity)",
+  "pcm": "Check temperature again (Live Activity)",
+  "yo": "Ìwọ̀n ooru lẹ́ẹ̀kan sí i (Live Activity)"
+ },
+ "recheck_temp": {
+  "en": "Remind me to recheck temperature",
+  "pcm": "Remind me to check temperature again",
+  "yo": "Rán mi létí láti wọn ooru ara lẹ́ẹ̀kan sí i"
+ },
+ "recheck_title": {
+  "en": "Recheck temperature",
+  "pcm": "Check temperature again",
+  "yo": "Wọn ooru ara lẹ́ẹ̀kan sí i"
+ },
+ "remind_me": {
+  "en": "Remind me",
+  "pcm": "Remind me",
+  "yo": "Rán mi létí"
+ },
+ "off": {
+  "en": "Off",
+  "pcm": "Off",
+  "yo": "Pa á"
+ },
+ "reminder_title": {
+  "en": "Medicine time",
+  "pcm": "Time for medicine",
+  "yo": "Àkókò òògùn"
+ },
+ "live_consult": {
+  "en": "Video consult",
+  "pcm": "Video consult",
+  "yo": "Ìpè fídíò dókítà"
+ },
+ "starts_in": {
+  "en": "Starts in",
+  "pcm": "E go start in",
+  "yo": "Yóò bẹ̀rẹ̀ ní"
+ },
+ "join": {
+  "en": "Join",
+  "pcm": "Join",
+  "yo": "Darapọ̀"
+ },
+ "doctor_ready": {
+  "en": "Your doctor is ready",
+  "pcm": "Your doctor don ready",
+  "yo": "Dókítà yín ti ṣetán"
+ },
+ "good_morning": {
+  "en": "Good morning",
+  "pcm": "Good morning",
+  "yo": "Ẹ káàárọ̀"
+ },
+ "good_afternoon": {
+  "en": "Good afternoon",
+  "pcm": "Good afternoon",
+  "yo": "Ẹ káàsán"
+ },
+ "good_evening": {
+  "en": "Good evening",
+  "pcm": "Good evening",
+  "yo": "Ẹ kúùrọ̀lẹ́"
+ },
+ "common_symptoms": {
+  "en": "Common symptoms",
+  "pcm": "Common sickness",
+  "yo": "Àmì àìsàn tó wọ́pọ̀"
+ },
+ "see_all": {
+  "en": "See all",
+  "pcm": "See all",
+  "yo": "Wo gbogbo rẹ̀"
+ },
+ "latest": {
+  "en": "Latest",
+  "pcm": "Latest",
+  "yo": "Tuntun jù"
+ },
+ "urgency": {
+  "en": "Urgency",
+  "pcm": "How urgent",
+  "yo": "Bí ó ti yá tó"
+ },
+ "read": {
+  "en": "Read",
+  "pcm": "Read",
+  "yo": "Kà á"
+ },
+ "measured": {
+  "en": "Measured",
+  "pcm": "I check am",
+  "yo": "A wọ̀n ọ́n"
+ },
+ "step_of": {
+  "en": "of",
+  "pcm": "of",
+  "yo": "nínú"
+ },
+ "add": {
+  "en": "Add",
+  "pcm": "Add",
+  "yo": "Fi kún un"
+ },
+ "whole_state": {
+  "en": "Whole state",
+  "pcm": "Whole state",
+  "yo": "Gbogbo ìpínlẹ̀"
+ },
+ "states": {
+  "en": "States",
+  "pcm": "States",
+  "yo": "Àwọn ìpínlẹ̀"
+ },
+ "consult_booked": {
+  "en": "Consult booked",
+  "pcm": "Consult don book",
+  "yo": "A ti ṣètò ìpè dókítà"
+ },
+ "last14": {
+  "en": "Last 14 days",
+  "pcm": "Last 14 days",
+  "yo": "Ọjọ́ 14 sẹ́yìn"
+ },
+ "search": {
+  "en": "Search",
+  "pcm": "Search",
+  "yo": "Wá"
+ },
+ "checks_word": {
+  "en": "Checks",
+  "pcm": "Checks",
+  "yo": "Àyẹ̀wò"
+ },
+ "max_temp": {
+  "en": "Highest",
+  "pcm": "Highest",
+  "yo": "Èyí tó ga jù"
+ },
+ "entries_word": {
+  "en": "Entries",
+  "pcm": "Entries",
+  "yo": "Àkọsílẹ̀"
+ },
+ "sos": {
+  "en": "SOS",
+  "pcm": "SOS",
+  "yo": "SOS"
+ },
+ "reminders": {
+  "en": "Medicine reminders",
+  "pcm": "Medicine reminders",
+  "yo": "Ìránnilétí òògùn"
+ },
+ "demo_short": {
+  "en": "Demo",
+  "pcm": "Demo",
+  "yo": "Àpẹẹrẹ"
+ },
+ "profile": {
+  "en": "Profile",
+  "pcm": "Profile",
+  "yo": "Àkọsílẹ̀ ara ẹni"
  }
 }
