@@ -130,7 +130,7 @@ test('8-ball: potting the 8 in the called pocket wins, wrong pocket loses', func
 test('8-ball: no rail after contact is a foul', function () {
   var s = setup('8ball', { 0: [60, 56], 1: [100, 56], 8: [200, 20], 9: [180, 90] });
   s.players[0].group = 'solids'; s.players[1].group = 'stripes';
-  var r = Rules.playShot(s, shotAt(s, 1, 0.08));
+  var r = Rules.playShot(s, shotAt(s, 1, 0.15));
   assert.ok(/rail/.test(r.state.foul), r.state.foul);
 });
 

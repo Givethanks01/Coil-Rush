@@ -10,21 +10,25 @@
   // [id, name, price in coins, level needed] — cosmetic only, every cue plays the same
   var CUE_SHOP = [['classic', 'Classic', 0, 1], ['maple', 'Maple', 300, 1], ['ebony', 'Ebony Gold', 900, 2], ['neon', 'Neon', 1800, 4], ['carbon', 'Carbon', 3500, 6], ['dragon', 'Dragon', 7500, 9]];
   var FELT_SHOP = [['emerald', 'Emerald', 0, 1], ['royal', 'Royal Blue', 250, 1], ['crimson', 'Crimson', 600, 2], ['charcoal', 'Charcoal', 900, 3], ['violet', 'Violet', 1500, 5], ['tournament', 'Tournament', 3000, 7]];
+  var FRAME_SHOP = [['f-walnut', 'Walnut & Brass', 0, 1], ['f-oak', 'Golden Oak', 300, 1], ['f-ebony', 'Ebony Chrome', 800, 2], ['f-mahogany', 'Mahogany Gold', 1600, 3], ['f-rosewood', 'Rosewood', 2400, 5], ['f-arctic', 'Arctic Lacquer', 3500, 6], ['f-neon', 'Neon Night', 6000, 8]];
   var VENUES = [
-    { id: 'pub', name: 'The Corner Pub', desc: 'Friendly locals, sticky floors. Free to play.', fee: 0, prize: 60, ai: 1, felt: 'emerald', balls: ['#f2c12e', '#d8262b', '#111'], bg: 'linear-gradient(135deg,#3b2414,#1d120a)' },
-    { id: 'backroom', name: 'The Back Room', desc: 'Cash games under one bare bulb. The Hustler doesn’t miss easy ones.', fee: 100, prize: 250, ai: 2, felt: 'royal', balls: ['#1f4fc4', '#f07c1a', '#138a46'], bg: 'linear-gradient(135deg,#14254a,#0a1226)', level: 1 },
-    { id: 'velvet', name: 'Velvet Club', desc: 'Red leather and high rollers. Master-level opponent.', fee: 400, prize: 1000, ai: 3, felt: 'crimson', balls: ['#5b2a86', '#d8262b', '#f2c12e'], bg: 'linear-gradient(135deg,#4a0f1d,#22060d)', level: 2 },
-    { id: 'grand', name: 'The Grand Hall', desc: 'Championship table, short aim guide. Only the best walk out richer.', fee: 1500, prize: 4000, ai: 3, felt: 'tournament', short: true, balls: ['#111', '#f2c12e', '#1f4fc4'], bg: 'linear-gradient(135deg,#0f3f37,#06201c)', level: 4 }
+    { id: 'pub', name: 'The Corner Pub', desc: 'Friendly locals, sticky floors. Free to play.', fee: 0, prize: 60, ai: 1, felt: 'emerald', frame: 'f-oak', balls: ['#f2c12e', '#d8262b', '#111'], bg: 'linear-gradient(135deg,#3b2414,#1d120a)' },
+    { id: 'backroom', name: 'The Back Room', desc: 'Cash games under one bare bulb. The Hustler doesn’t miss easy ones.', fee: 100, prize: 250, ai: 2, felt: 'royal', frame: 'f-ebony', balls: ['#1f4fc4', '#f07c1a', '#138a46'], bg: 'linear-gradient(135deg,#14254a,#0a1226)', level: 1 },
+    { id: 'velvet', name: 'Velvet Club', desc: 'Red leather and high rollers. Master-level opponent.', fee: 400, prize: 1000, ai: 3, felt: 'crimson', frame: 'f-mahogany', balls: ['#5b2a86', '#d8262b', '#f2c12e'], bg: 'linear-gradient(135deg,#4a0f1d,#22060d)', level: 2 },
+    { id: 'grand', name: 'The Grand Hall', desc: 'Championship table, short aim guide. Only the best walk out richer.', fee: 1500, prize: 4000, ai: 3, felt: 'tournament', frame: 'f-rosewood', short: true, balls: ['#111', '#f2c12e', '#1f4fc4'], bg: 'linear-gradient(135deg,#0f3f37,#06201c)', level: 4 }
   ];
   var EMOTES = ['Nice shot!', 'Good game', 'Unlucky!', 'Wow!', 'Thanks!', 'Oops', 'Hurry up 😅', 'Well played', '🔥', '😂', '😮', '👏'];
 
   var profile = loadProfile();
   function loadProfile() {
-    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'emerald', sound: true, guide: 'full', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0 };
+    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'emerald', frame: 'f-walnut', sound: true, guide: 'easy', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0 };
     try { var s = JSON.parse(localStorage.getItem('pc_profile_v1')); if (s) for (var k in s) d[k] = s[k]; } catch (e) { /* ignore */ }
+    if (d.guide !== 'easy' && d.guide !== 'hard') d.guide = d.guide === 'short' ? 'hard' : 'easy';
     if (!d.owned) d.owned = ['classic', 'emerald'];
     if (d.owned.indexOf(d.cue) < 0) d.owned.push(d.cue);
     if (d.owned.indexOf(d.felt) < 0) d.owned.push(d.felt);
+    if (!d.frame) d.frame = 'f-walnut';
+    if (d.owned.indexOf(d.frame) < 0) d.owned.push(d.frame);
     return d;
   }
   function saveProfile() { try { localStorage.setItem('pc_profile_v1', JSON.stringify(profile)); } catch (e) { /* ignore */ } }
@@ -67,6 +71,7 @@
     var hc = $('#home-coins'); hc.textContent = fmt(profile.coins); hc.dataset.v = profile.coins;
     $('#home-stats').textContent = profile.name + ' · Rating ' + profile.rating + ' · ' + profile.wins + '/' + profile.games + ' wins' + (profile.streak > 1 ? ' · 🔥 ' + profile.streak + ' streak' : '');
     $$('#modes .mode').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === profile.mode); });
+    $$('#guide-pick button').forEach(function (b) { b.classList.toggle('active', b.dataset.g === profile.guide); });
     $('#trick-sub').textContent = CH.LEVELS.length + ' levels · ' + totalStars() + '/' + CH.LEVELS.length * 3 + ' ★';
     $('#daily').classList.toggle('hidden', profile.daily === today());
     $('#daily-sub').textContent = 'Day ' + (Math.min(7, (profile.dailyStreak || 0) + 1)) + ' · ' + dailyAmount() + ' coins';
@@ -74,12 +79,19 @@
     $('#venues').innerHTML = VENUES.map(function (v, i) {
       var locked = v.level && lv < v.level;
       var balls = v.balls.map(function (c, k) { return '<i style="background:' + c + ';left:' + (22 + k * 30) + 'px;top:' + (30 + (k % 2) * 16) + 'px"></i>'; }).join('');
-      return '<button class="venue' + (locked ? ' locked' : '') + '" data-v="' + i + '"><div class="art" style="background:' + v.bg + '">' + balls + (locked ? '<span class="lock">🔒 Level ' + v.level + '</span>' : '') + '</div>' +
+      var fr = window.PCRender.FRAMES[v.frame], mt = window.PCRender.METALS[fr.metal];
+      var railCss = '--wood:linear-gradient(180deg,' + fr.wood[0] + ',' + fr.wood[1] + ' 60%,' + fr.wood[2] + ');--metal:radial-gradient(circle at 35% 30%,' + mt[0] + ',' + mt[1] + ' 50%,' + mt[2] + ')';
+      return '<button class="venue' + (locked ? ' locked' : '') + '" data-v="' + i + '"><div class="art" style="background:' + v.bg + '">' + balls + (locked ? '<span class="lock">🔒 Level ' + v.level + '</span>' : '') + '</div><div class="rail" style="' + railCss + '"></div>' +
         '<div class="info"><b>' + v.name + '</b><small>vs ' + AI.LEVELS[v.ai].name + '</small>' +
         '<div class="stake"><span>' + (v.fee ? '<span class="coin"></span>' + fmt(v.fee) : 'FREE') + '</span><span>→ <span class="coin"></span>' + fmt(v.prize) + '</span></div></div></button>';
     }).join('');
     $$('#venues .venue').forEach(function (b) { b.onclick = function () { openVenue(+b.dataset.v); }; });
   }
+  function setGuide(m) {
+    profile.guide = m; saveProfile(); Audio.ui();
+    $$('#guide-pick button').forEach(function (b) { b.classList.toggle('active', b.dataset.g === m); });
+  }
+  $$('#guide-pick button').forEach(function (b) { b.onclick = function () { setGuide(b.dataset.g); }; });
   function dailyAmount() { return 100 + Math.min(6, profile.dailyStreak || 0) * 50; }
 
   $$('#modes .mode').forEach(function (b) {
@@ -172,6 +184,7 @@
     }
     swatches($('#p-cues'), CUE_SHOP, 'cue', function (k) { var c = window.PCRender.CUES[k]; return 'linear-gradient(90deg,' + c.butt[0] + ' 0 45%,' + c.ring + ' 45% 50%,' + c.shaft[0] + ' 50%)'; });
     swatches($('#p-felts'), FELT_SHOP, 'felt', function (k) { var f = window.PCRender.FELTS[k]; return 'radial-gradient(' + f[0] + ',' + f[1] + ')'; });
+    swatches($('#p-frames'), FRAME_SHOP, 'frame', function (k) { var f = window.PCRender.FRAMES[k], m = window.PCRender.METALS[f.metal]; return 'radial-gradient(circle at 50% 50%, #1d8a4e 0 34%, ' + m[1] + ' 34% 40%, ' + f.wood[0] + ' 40%, ' + f.wood[2] + ' 100%)'; });
     modal('profile', true);
     if (shop) setTimeout(function () { $('#p-cues').scrollIntoView({ block: 'start' }); }, 30);
   }
@@ -197,6 +210,7 @@
   }
   function ballById(balls, id) { for (var i = 0; i < balls.length; i++) if (balls[i].id === id) return balls[i]; return null; }
   function felt() { return G.kind === 'ai' && G.venue ? G.venue.felt : profile.felt; }
+  function frameStyle() { return G.kind === 'ai' && G.venue ? G.venue.frame : profile.frame; }
 
   function table() { return Rules.tableOf(G.state); }
 
@@ -335,10 +349,61 @@
     return best;
   }
 
-  function guideLen() {
-    if (G.kind === 'online') return 38;
-    if (G.kind === 'ai' && G.venue && G.venue.short) return 24;
-    return profile.guide === 'full' ? 70 : 24;
+  // Aim guide. 'easy' = two lines: where the object ball goes and the real path
+  // of the cue ball (spin included). 'hard' = one line to the ghost ball only.
+  // Online, everyone gets the same two-line guide at a shorter length.
+  function guideMode() {
+    if (G.kind === 'online' || G.kind === 'trick') return 'easy';
+    if (G.kind === 'ai' && G.venue && G.venue.short) return 'hard';
+    return profile.guide;
+  }
+  function guideLen() { return G.kind === 'online' ? 38 : 70; }
+  var guideCache = { key: '', val: null };
+  function pathGuide(balls, dx, dy, pred, power, spinX, spinY) {
+    var cue = balls[0];
+    var key = [dx.toFixed(5), dy.toFixed(5), (power || 0).toFixed(2), spinX.toFixed(2), spinY.toFixed(2), cue.x.toFixed(2), cue.y.toFixed(2), pred.hit ? pred.hit.id + ':' + pred.hit.x.toFixed(2) + ',' + pred.hit.y.toFixed(2) : '-'].join('|');
+    if (guideCache.key === key) return guideCache.val;
+    var t = table(), online = G.kind === 'online';
+    var obMax = online ? 45 : 95, cueMax = online ? 26 : 48;
+    var bs = [{ id: 0, x: cue.x, y: cue.y, vx: 0, vy: 0, sx: 0, sy: 0, w: 0, on: true, kind: 'cue' }];
+    if (pred.hit) bs.push({ id: pred.hit.id, x: pred.hit.x, y: pred.hit.y, vx: 0, vy: 0, sx: 0, sy: 0, w: 0, on: true, kind: pred.hit.kind });
+    var sim = new P.Sim(t, bs);
+    sim.strike({ dx: dx, dy: dy, power: Math.max(power || 0, 0.45), spinX: spinX, spinY: spinY });
+    var cuePath = [], obPath = [], potPocket = -1, contact = !pred.hit, rails = 0;
+    var cl = 0, ol = 0, lx = 0, ly = 0, ox = 0, oy = 0, cueDone = false, obDone = !pred.hit;
+    for (var n = 0; n < 800 * 4 && !(cueDone && obDone); n++) {
+      if (!sim.moving()) break;
+      sim.step();
+      for (var e; sim.events.length;) {
+        e = sim.events.shift();
+        if (e.type === 'hit' && !contact) { contact = true; lx = bs[0].x; ly = bs[0].y; cuePath.push([lx, ly]); ox = bs[1].x; oy = bs[1].y; obPath.push([ox, oy]); }
+        if (e.type === 'rail' && e.a === 0 && contact) rails++;
+        if (e.type === 'pot' && e.a !== 0) { potPocket = e.pocket; obDone = true; obPath.push([t.pockets[e.pocket].x, t.pockets[e.pocket].y]); }
+        if (e.type === 'pot' && e.a === 0) { cueDone = true; cuePath.push([bs[0].x, bs[0].y]); }
+      }
+      if (!contact) continue;
+      if (!cuePath.length) { lx = bs[0].x; ly = bs[0].y; cuePath.push([lx, ly]); }
+      if (n % 6 === 0) {
+        if (!cueDone && bs[0].on) {
+          cl += Math.hypot(bs[0].x - lx, bs[0].y - ly); lx = bs[0].x; ly = bs[0].y; cuePath.push([lx, ly]);
+          if (cl > cueMax || rails > 1) cueDone = true;
+        }
+        if (!obDone && bs[1].on) {
+          ol += Math.hypot(bs[1].x - ox, bs[1].y - oy); ox = bs[1].x; oy = bs[1].y; obPath.push([ox, oy]);
+          if (ol > obMax) obDone = true;
+        }
+      }
+    }
+    if (!cueDone && bs[0].on) cuePath.push([bs[0].x, bs[0].y]);
+    if (!obDone && bs[1] && bs[1].on) obPath.push([bs[1].x, bs[1].y]);
+    var val = { cuePath: cuePath, obPath: pred.hit ? obPath : null, potPocket: potPocket };
+    guideCache = { key: key, val: val };
+    return val;
+  }
+  function aimFor(balls, dx, dy, power, spinX, spinY, show) {
+    var pred = predict(balls, dx, dy), mode = guideMode(), a = { dx: dx, dy: dy, power: power, showGuide: show, guideLen: guideLen(), pred: pred, guideMode: mode };
+    if (show && mode === 'easy') { var g = pathGuide(balls, dx, dy, pred, power, spinX, spinY); a.cuePath = g.cuePath; a.obPath = g.obPath; a.potPocket = g.potPocket; }
+    return a;
   }
 
   // ---------------------------------------------------------------- shooting
@@ -602,6 +667,7 @@
     var pct = Math.round(G.power * 100);
     $('#power .pfill').style.height = pct + '%';
     $('#power .pcue').style.transform = 'translateY(' + (G.power * 92) + '%)';
+    $('#power span').textContent = pct > 0 ? pct + '%' : 'PULL';
   }
 
   // fine aim strip
@@ -722,10 +788,13 @@
   $('#btn-menu').onclick = function () { $('#menu').classList.toggle('hidden'); syncMenu(); };
   function syncMenu() {
     $('#m-sound').textContent = 'Sound: ' + (profile.sound ? 'on' : 'off');
-    $('#m-guide').textContent = 'Aim guide: ' + (G.kind === 'online' ? 'standard (online)' : profile.guide);
+    $('#m-guide').textContent = 'Aim guide: ' + (G.kind === 'online' ? 'two lines (same for both)' : guideMode() === 'easy' ? 'Easy · two lines' : 'Hard · one line');
   }
   $('#m-sound').onclick = function () { profile.sound = !profile.sound; Audio.enabled = profile.sound; saveProfile(); syncMenu(); };
-  $('#m-guide').onclick = function () { if (G.kind === 'online') return; profile.guide = profile.guide === 'full' ? 'short' : 'full'; saveProfile(); syncMenu(); };
+  $('#m-guide').onclick = function () {
+    if (G.kind === 'online' || G.kind === 'trick' || (G.venue && G.venue.short)) return toast('The guide is fixed for this table');
+    setGuide(profile.guide === 'easy' ? 'hard' : 'easy'); syncMenu();
+  };
   $('#m-close').onclick = function () { $('#menu').classList.add('hidden'); };
   $('#m-concede').onclick = function () {
     $('#menu').classList.add('hidden');
@@ -816,6 +885,7 @@
       if (st.best) profile.bestBreak = Math.max(profile.bestBreak, st.best[G.me] || 0);
       var coins = 0;
       if (won) coins = G.kind === 'ai' && G.venue ? G.venue.prize : G.kind === 'online' ? 150 : 40;
+      if (won && G.kind === 'ai' && G.venue && !G.venue.short && guideMode() === 'hard') { var hb = Math.round(coins * 0.5); coins += hb; o.stats.push(['Hard guide bonus', '+' + fmt(hb)]); }
       if (won && profile.streak >= 3) { coins += 50 * Math.min(5, profile.streak - 2); o.stats.push(['Streak bonus', '🔥 ' + profile.streak]); }
       if (coins) { profile.coins += coins; o.coins = coins; }
       saveProfile();
@@ -988,7 +1058,7 @@
   function frame(now) {
     var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
     if (G.state && $('#game').classList.contains('active')) {
-      R.layout(table(), G.state.mode, felt());
+      R.layout(table(), G.state.mode, felt(), frameStyle());
       FX.update(dt);
       if (G.stroke) stepStroke();
       if (G.anim) stepAnim(dt);
@@ -1026,7 +1096,7 @@
         aim = { dx: Math.cos(G.stroke.ang), dy: Math.sin(G.stroke.ang), power: G.stroke.power, pull: from + (Rr * 1.05 - from) * sk * sk, showGuide: false };
       } else if (G.phase === 'aim' || G.phase === 'ai') {
         var dx = Math.cos(G.ang), dy = Math.sin(G.ang);
-        aim = { dx: dx, dy: dy, power: G.power, showGuide: G.phase === 'aim' || (G.aiAnim && G.kind === 'ai'), guideLen: guideLen(), pred: predict(balls, dx, dy) };
+        aim = aimFor(balls, dx, dy, G.power, G.spinX, G.spinY, G.phase === 'aim' || (G.aiAnim && G.kind === 'ai'));
         if (G.phase === 'ai' && !G.aiAnim) aim = null;
       } else if (G.phase === 'wait' && G.oppAim) {
         // smooth the opponent's streamed aim
@@ -1036,7 +1106,7 @@
         G.ang += d * Math.min(1, dt * 14);
         G.power += (G.oppAim.power - G.power) * Math.min(1, dt * 14);
         var ddx = Math.cos(G.ang), ddy = Math.sin(G.ang);
-        aim = { dx: ddx, dy: ddy, power: G.power, showGuide: true, guideLen: 20, pred: predict(balls, ddx, ddy) };
+        aim = aimFor(balls, ddx, ddy, G.power, 0, 0, true);
       }
       G.sinking.forEach(function (s) { s.age += dt; });
       G.sinking = G.sinking.filter(function (s) { return s.age < 0.4; });
@@ -1045,7 +1115,7 @@
         dt: dt, balls: balls, aim: aim, sinking: G.sinking, cueSkin: profile.cue,
         zone: !G.anim && !G.replay && st.inHand && !st.over && G.phase !== 'over' ? st.inHand : null,
         placeBad: G.placeBad, needsCall: !G.anim && !G.replay && Rules.needsCall(st) && (G.phase === 'aim' || G.phase === 'wait' || G.phase === 'ai'),
-        called: G.called, legal: G.phase === 'aim' ? legal(st) : null, showHints: G.kind === 'trick' || (G.kind !== 'online' && profile.guide === 'full')
+        called: G.called, legal: G.phase === 'aim' ? legal(st) : null, showHints: G.kind === 'trick' || (G.kind !== 'online' && guideMode() === 'easy')
       });
       updateClock();
     }

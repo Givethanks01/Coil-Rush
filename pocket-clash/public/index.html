@@ -30,6 +30,12 @@
       <button class="mode" data-mode="snooker"><span class="mi"></span><b>Snooker</b><small>6 reds</small></button>
     </div>
 
+    <div class="guide-pick" id="guide-pick">
+      <span class="gp-label">Aim guide</span>
+      <button data-g="easy"><svg viewBox="0 0 40 24"><circle cx="5" cy="19" r="3.4"/><line x1="8" y1="17" x2="19" y2="10"/><circle cx="21" cy="9" r="3.4" class="o"/><line x1="23" y1="7" x2="37" y2="2" class="g"/><line x1="22" y1="12" x2="34" y2="21" class="b"/></svg><span><b>Easy</b><small>Two lines</small></span></button>
+      <button data-g="hard"><svg viewBox="0 0 40 24"><circle cx="5" cy="19" r="3.4"/><line x1="8" y1="17" x2="19" y2="10"/><circle cx="21" cy="9" r="3.4" class="o"/></svg><span><b>Hard</b><small>One line · +50% prizes</small></span></button>
+    </div>
+
     <button class="play primary big" id="btn-online"><span><b>Play online</b><small>Live 1v1 · quick match or invite a friend</small></span><span class="pulse-dot"></span></button>
 
     <h3 class="label">Venues <small>beat the house, win coins</small></h3>
@@ -89,7 +95,7 @@
     <div id="bubble0" class="bubble"></div><div id="bubble1" class="bubble right"></div>
     <div id="menu" class="sheet hidden">
       <button id="m-sound">Sound: on</button>
-      <button id="m-guide">Aim guide: full</button>
+      <button id="m-guide">Aim guide</button>
       <button id="m-concede" class="danger">Concede game</button>
       <button id="m-quit">Leave table</button>
       <button id="m-close" class="ghost">Close</button>
@@ -148,6 +154,8 @@
       <div class="swatches" id="p-cues"></div>
       <h3 class="label">Cloth</h3>
       <div class="swatches" id="p-felts"></div>
+      <h3 class="label">Table frames</h3>
+      <div class="swatches" id="p-frames"></div>
     </div>
   </div>
 
@@ -170,7 +178,9 @@
         <h4>Fusion</h4>
         <p>Our hybrid: snooker's red-then-colour scoring with 10 reds, played on a fast pool table with big pockets, a 25-second shot clock and pool's ball in hand anywhere after every foul (+4 to your opponent). Quick, aggressive and tactical.</p>
         <h4>Fair play</h4>
-        <p>Online games are simulated on the server, so results can't be faked. Cues are cosmetic. Everyone gets the same aim guide in a match.</p>
+        <p>Online games are simulated on the server, so results can't be faked. Cues, cloths and frames are cosmetic. Everyone gets the same aim guide in a match.</p>
+        <h4>Aim guide</h4>
+        <p><b>Easy</b> shows two lines: where the object ball will go (green when it drops) and the dotted path the cue ball takes after contact, including your spin. <b>Hard</b> shows only the line to the ghost ball, and venue prizes are 50% bigger. Pick it on the home screen.</p>
       </div>
     </div>
   </div>

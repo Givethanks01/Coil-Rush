@@ -5,11 +5,13 @@ An original real-time billiards game that combines the speed of online 8-ball wi
 - **3 modes:** 8-Ball, Snooker (6 reds, full-size table), and **Fusion**, a new hybrid with snooker scoring on a fast pool table, ball in hand after every foul and a 25-second shot clock.
 - **Real-time online 1v1:** quick match by rating, or private tables with a 5-letter code or invite link. You see your opponent's cue move live as they aim.
 - **Server-authoritative:** the server re-simulates every shot with the same deterministic physics, so results can't be faked.
-- **Fair:** cues and cloths are cosmetic only and every cue plays the same. Online, both players get the same aim guide.
+- **Fair:** cues, cloths and table frames are cosmetic only and every cue plays the same. Online, both players get the same aim guide.
+- **Aim guide, Easy or Hard:** Easy shows two lines from the ghost ball: where the object ball goes (green when it will drop) and the cue ball's real path after contact, with draw, follow and side spin. Hard shows one line only and pays 50% more venue prizes.
+- **Lively but controlled roll:** cloth drag makes balls settle in a few seconds, so the cue ball no longer circles the table.
 - **Offline:** play vs the computer (Rookie, Hustler or Master) or pass & play on one device.
 - **Feel:** draw, stun, follow and side spin; pocket jaws that can rattle a ball; synthesized sound; exact instant replay of the last shot.
 - **Progression:** Elo rating, XP and levels, streaks, best break, and cosmetic unlocks.
-- **Coins and venues:** four venues, each with its own cloth, computer opponent, entry fee and prize, from the free Corner Pub to the Grand Hall with a short aim guide. Coins come from wins, big shots and a daily reward with a streak, and buy cosmetic cues and cloths in the shop.
+- **Coins and venues:** four venues, each with its own cloth, computer opponent, entry fee and prize, from the free Corner Pub to the Grand Hall, which allows only the one-line guide. Coins come from wins, big shots and a daily reward with a streak, and buy cosmetic cues, cloths and table frames (walnut, oak, ebony, mahogany, rosewood, arctic lacquer, neon) in the shop.
 - **Trick Shots:** 12 hand-built puzzles (cuts, banks, kicks, combinations, run-outs) with 1 to 3 stars each. Every level is checked solvable by a solver that uses the real physics.
 - **Juice:** 3D rolling balls with lighting and shadows, a visible cue stroke, impact sparks, screen shake and haptics, crowd reactions, and shot callouts (DOUBLE, BANK, KICK, COMBO, LONG POT, BREAK & RUN, "So close!" on a rattle), plus confetti on wins.
 

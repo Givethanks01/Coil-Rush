@@ -54,7 +54,7 @@
     return {
       name: o.name, L: L, W: W, R: R, segs: segs, pockets: pockets, mouths: mouths,
       eBall: o.eBall, eRail: o.eRail, muSlide: o.muSlide, muRoll: o.muRoll,
-      maxSpeed: o.maxSpeed, spinDecay: o.spinDecay
+      maxSpeed: o.maxSpeed, spinDecay: o.spinDecay, drag: o.drag || 0
     };
   }
 
@@ -62,13 +62,13 @@
     // 8 ft-class pool table, generous "online" pockets
     pool: makeTable({
       name: 'pool', L: 224, W: 112, R: 2.858, corner: 8.9, side: 6.9,
-      eBall: 0.95, eRail: 0.78, muSlide: 0.13, muRoll: 0.0125,
+      eBall: 0.95, eRail: 0.74, muSlide: 0.13, muRoll: 0.022, drag: 0.4,
       maxSpeed: 640, spinDecay: 55
     }),
     // 12 ft snooker table, tight pockets
     snooker: makeTable({
       name: 'snooker', L: 356.9, W: 177.8, R: 2.625, corner: 6.6, side: 5.9,
-      eBall: 0.95, eRail: 0.8, muSlide: 0.13, muRoll: 0.011,
+      eBall: 0.95, eRail: 0.76, muSlide: 0.13, muRoll: 0.018, drag: 0.3,
       maxSpeed: 760, spinDecay: 50
     })
   };
@@ -152,10 +152,12 @@
           b.sx += ux * fS * 2.5; b.sy += uy * fS * 2.5;
         }
       } else {
-        var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-        if (sp <= fR) { b.vx = 0; b.vy = 0; b.sx = 0; b.sy = 0; }
+        // rolling resistance plus a speed-proportional cloth drag, so balls
+        // settle in a few seconds instead of circling the table
+        var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy), fD = fR + t.drag * sp * dt;
+        if (sp <= fD) { b.vx = 0; b.vy = 0; b.sx = 0; b.sy = 0; }
         else {
-          var k = (sp - fR) / sp;
+          var k = (sp - fD) / sp;
           b.vx *= k; b.vy *= k; b.sx = b.vx; b.sy = b.vy;
         }
       }
