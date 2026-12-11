@@ -1,0 +1,13 @@
+{
+  "name": "pocket-clash",
+  "version": "1.0.0",
+  "description": "Real-time pool x snooker game: 8-Ball, Snooker and Fusion with a server-authoritative multiplayer server.",
+  "private": true,
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node test/run-tests.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}

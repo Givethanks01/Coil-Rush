@@ -1,0 +1,77 @@
+# Pocket Clash: Pool × Snooker, in real time
+
+An original real-time billiards game that combines the speed of online 8-ball with the depth of snooker. You can play it in a browser on a phone or a desktop, or install it as an app (PWA).
+
+- **3 modes:** 8-Ball, Snooker (6 reds, full-size table), and **Fusion**, a new hybrid with snooker scoring on a fast pool table, ball in hand after every foul and a 25-second shot clock.
+- **Real-time online 1v1:** quick match by rating, or private tables with a 5-letter code or invite link. You see your opponent's cue move live as they aim.
+- **Server-authoritative:** the server re-simulates every shot with the same deterministic physics, so results can't be faked.
+- **Fair:** cues and cloths are cosmetic only and every cue plays the same. Online, both players get the same aim guide.
+- **Offline:** play vs the computer (Rookie, Hustler or Master) or pass & play on one device.
+- **Feel:** draw, stun, follow and side spin; pocket jaws that can rattle a ball; synthesized sound; exact instant replay of the last shot.
+- **Progression:** Elo rating, XP and levels, streaks, best break, and cosmetic unlocks.
+
+See [RESEARCH.md](RESEARCH.md) for how this compares with iMessage pool games and Miniclip's 8 Ball Pool, and the reasoning behind each design choice.
+
+## Run it
+
+```bash
+cd pocket-clash
+npm install
+npm start            # http://localhost:8080  (PORT=xxxx to change)
+```
+
+Open the URL on two devices, or in two browser windows, to play online. Each player chooses **Play online**, then **Quick match**, or one creates a private table and shares the link.
+
+Offline only, with no server: serve the folder with any static server (`python3 -m http.server` from `pocket-clash/`) and open `/public/`. Online play needs the Node server.
+
+## Test
+
+```bash
+npm test
+```
+
+The 20 tests cover:
+- Deterministic physics: a server run and a frame-by-frame client run give identical results.
+- Spin: draw and follow.
+- No balls lost through the cushions over 500 random shots.
+- 8-ball rules: scratch, groups, wrong ball first, early 8, called pocket, no-rail foul.
+- Snooker and Fusion rules: scoring, re-spotting, foul values, ball in hand, frame out of reach.
+- Shot clock.
+- Input sanitising.
+- AI legality and strength.
+- A live server check: turn order is enforced, illegal placement is rejected, a client-sent result is ignored, a stale move is rejected, and the server's result matches the client's simulation.
+
+`node test/ai-match.js [mode] [games]` runs computer-vs-computer matches.
+
+## Controls
+
+| | Touch | Keyboard |
+|---|---|---|
+| Aim | Drag anywhere on the table | ← → (Shift = fine) |
+| Fine aim | Ridged strip on the right | |
+| Power and shoot | Pull down the bar on the left, release | ↑ ↓ then Space |
+| Spin | Tap the white ball, drag the red dot | |
+| Ball in hand | Drag the cue ball | |
+| Call the 8 | Tap a pocket | |
+
+## Deploy
+
+Any Node 18+ host works (Render, Railway, Fly.io, a VPS). Start command: `npm start`. The server serves the game and the WebSocket on the same port. Health check: `/healthz`. Put it behind HTTPS so the game connects over `wss://`.
+
+## Project layout
+
+```
+pocket-clash/
+  shared/   physics.js  deterministic simulation (no trig, fixed step) — used by browser AND server
+            rules.js    8-Ball / Snooker / Fusion rules engine (pure functions)
+            ai.js       computer opponent: geometric shot search + physics look-ahead
+  server/   server.js   static files + WebSocket rooms, matchmaking, shot clock, reconnects
+  public/   index.html, css/, js/ (render.js canvas renderer, game.js controller, net.js, audio.js), PWA files
+  test/     run-tests.js, ai-match.js, smoke.js
+```
+
+## Known limits and next steps
+
+- Ratings and progression are stored in the browser (localStorage). Ranked play at scale needs accounts and server-side ratings.
+- Snooker is shown on a full-size 12 ft table, so on small phones in portrait the balls are small. Landscape is better.
+- Roadmap: accounts and leagues, tournaments, spectating, native app plus an iMessage extension (Capacitor), daily trick-shot challenges. See RESEARCH.md §5.
