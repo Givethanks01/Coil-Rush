@@ -15,27 +15,33 @@
   <!-- HOME -->
   <section id="home" class="screen active">
     <header class="home-top">
-      <div class="brand"><span class="logo">●</span> Pocket <b>Clash</b></div>
-      <button class="chip" id="btn-profile"><span id="home-avatar" class="avatar sm"></span><span id="home-name">Player</span> · <span id="home-level">Lv 1</span></button>
+      <div class="brand"><canvas id="hero-ball" width="80" height="80"></canvas><span>Pocket <b>Clash</b></span></div>
+      <div class="top-right">
+        <button class="coins" id="btn-coins" aria-label="Coins"><span class="coin"></span><b id="home-coins">0</b></button>
+        <button class="chip" id="btn-profile"><span id="home-avatar" class="avatar sm"></span><span id="home-level">Lv 1</span></button>
+      </div>
     </header>
-    <p class="tag">Pool speed. Snooker depth. Real-time, fair, no pay-to-win.</p>
 
-    <h3 class="label">Choose a game</h3>
+    <button id="daily" class="daily hidden"><span class="chest">🎁</span><span><b>Daily reward ready</b><small id="daily-sub">Tap to collect</small></span><span class="go">Collect</span></button>
+
     <div class="modes" id="modes">
-      <button class="mode active" data-mode="8ball"><span class="mi">8</span><b>8-Ball</b><small>Solids vs stripes, call the 8</small></button>
-      <button class="mode" data-mode="fusion"><span class="mi fusion">F</span><b>Fusion</b><small>Snooker scoring on a pool table · ball in hand</small></button>
-      <button class="mode" data-mode="snooker"><span class="mi red">S</span><b>Snooker</b><small>6 reds on a full-size table</small></button>
+      <button class="mode active" data-mode="8ball"><span class="mi"></span><b>8-Ball</b><small>Call the 8</small></button>
+      <button class="mode" data-mode="fusion"><span class="mi"></span><b>Fusion</b><small>Pool × Snooker</small></button>
+      <button class="mode" data-mode="snooker"><span class="mi"></span><b>Snooker</b><small>6 reds</small></button>
     </div>
 
-    <h3 class="label">Play</h3>
-    <div class="play-grid">
-      <button class="play primary" id="btn-online"><b>Play online</b><small>Live opponent · quick match or invite</small></button>
-      <button class="play" id="btn-ai"><b>vs Computer</b><small id="ai-level-label">Hustler</small></button>
-      <button class="play" id="btn-local"><b>Pass &amp; play</b><small>Two players, one device</small></button>
-      <button class="play" id="btn-howto"><b>How to play</b><small>Controls &amp; rules</small></button>
+    <button class="play primary big" id="btn-online"><span><b>Play online</b><small>Live 1v1 · quick match or invite a friend</small></span><span class="pulse-dot"></span></button>
+
+    <h3 class="label">Venues <small>beat the house, win coins</small></h3>
+    <div class="venues" id="venues"></div>
+
+    <div class="row2">
+      <button class="feature trick" id="btn-trick"><b>Trick Shots</b><small id="trick-sub">12 levels · 0/36 ★</small></button>
+      <button class="feature" id="btn-local"><b>Pass &amp; play</b><small>Two players, one device</small></button>
     </div>
-    <div class="ai-levels" id="ai-levels">
-      <button data-level="1">Rookie</button><button data-level="2" class="active">Hustler</button><button data-level="3">Master</button>
+    <div class="row2 small">
+      <button class="chip" id="btn-shop">🛒 Cue shop</button>
+      <button class="chip" id="btn-howto">How to play</button>
     </div>
     <footer class="home-foot"><span id="home-stats"></span></footer>
   </section>
@@ -78,6 +84,8 @@
     <button id="btn-emote" class="emote-btn">💬</button>
     <button id="btn-replay" class="replay-btn hidden">⟲ Replay</button>
     <div id="toast" class="toast"></div>
+    <div id="callouts"></div>
+    <div id="goal" class="goal hidden"></div>
     <div id="bubble0" class="bubble"></div><div id="bubble1" class="bubble right"></div>
     <div id="menu" class="sheet hidden">
       <button id="m-sound">Sound: on</button>
@@ -88,12 +96,38 @@
     </div>
   </section>
 
+  <!-- TRICK SHOT LEVELS -->
+  <div id="levels" class="modal hidden">
+    <div class="card wide">
+      <header class="bar"><h2>Trick Shots</h2><button class="icon" data-close>✕</button></header>
+      <p>Pot every target ball within the shot limit. Fewer attempts earn more stars and coins.</p>
+      <div class="level-grid" id="level-grid"></div>
+    </div>
+  </div>
+
+  <!-- VENUE CONFIRM -->
+  <div id="venue-modal" class="modal hidden">
+    <div class="card venue-card">
+      <div class="venue-art" id="vm-art"></div>
+      <h2 id="vm-name"></h2>
+      <p id="vm-desc"></p>
+      <div class="stakes"><div><small>Entry</small><b id="vm-fee"></b></div><div class="vs">VS</div><div><small>Win</small><b id="vm-prize"></b></div></div>
+      <div class="row">
+        <button class="play primary" id="vm-go"><b>Play</b></button>
+        <button class="play" data-close><b>Not now</b></button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
   <!-- RESULT -->
   <div id="result" class="modal hidden">
     <div class="card">
       <div class="trophy" id="res-icon">🏆</div>
       <h2 id="res-title">You win!</h2>
       <p id="res-reason"></p>
+      <div class="stars hidden" id="res-stars"><i>★</i><i>★</i><i>★</i></div>
+      <div class="res-coins hidden" id="res-coins"><span class="coin"></span><b>+0</b></div>
       <div class="res-stats" id="res-stats"></div>
       <div class="row">
         <button class="play primary" id="btn-rematch"><b>Rematch</b></button>
@@ -145,7 +179,10 @@
 <script src="../shared/physics.js"></script>
 <script src="../shared/rules.js"></script>
 <script src="../shared/ai.js"></script>
+<script src="../shared/challenges.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/balls3d.js"></script>
 <script src="js/render.js"></script>
 <script src="js/net.js"></script>
 <script src="js/game.js"></script>

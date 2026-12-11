@@ -28,6 +28,7 @@
     this.cv = canvas; this.ctx = canvas.getContext('2d');
     this.bg = document.createElement('canvas');
     this.roll = {};
+    this.spheres = new window.PCBalls.Spheres();
     this.key = '';
   }
 
@@ -41,7 +42,7 @@
     this.dpr = dpr; this.w = w; this.h = h;
     var rot = h > w * 1.05;
     var rail = table.R * 4.2;
-    var top = rot ? 78 : 66, bottom = rot ? 84 : 16, side = rot ? 50 : 64;
+    var top = rot ? 74 : 62, bottom = rot ? 76 : 12, side = rot ? 40 : 60;
     var aw = w - side * 2, ah = h - top - bottom;
     var TW = rot ? table.W : table.L, TH = rot ? table.L : table.W;
     var s = Math.min(aw / (TW + rail * 2), ah / (TH + rail * 2));
@@ -94,8 +95,8 @@
     c.fillStyle = fg; c.fillRect(0, 0, L, W);
     // cushion noses (slightly darker band)
     c.fillStyle = shade(F[1], -0.25);
-    t.segs.forEach(function (sg) {
-      // draw a band outward from each rail segment
+    t.segs.slice(0, 6).forEach(function (sg) {
+      // draw a band outward (rails only: jaw bands point into the pocket mouths) from each rail segment
       var ex = sg[2] - sg[0], ey = sg[3] - sg[1], l = Math.sqrt(ex * ex + ey * ey), nx = -ey / l, ny = ex / l;
       // outward = away from table centre
       var mx = (sg[0] + sg[2]) / 2 - L / 2, my = (sg[1] + sg[3]) / 2 - W / 2;
@@ -137,6 +138,16 @@
       dot(c, L * 0.75, W / 2, 0.5); dot(c, L / 4, W / 2, 0.5);
       if (mode === 'fusion') ['yellow', 'green', 'blue', 'pink', 'black'].forEach(function (k) { dot(c, sp[k].x, sp[k].y, 0.45); });
     }
+    // cloth weave
+    var nz = document.createElement('canvas'); nz.width = nz.height = 64;
+    var nc = nz.getContext('2d'), id = nc.createImageData(64, 64);
+    for (var q = 0; q < id.data.length; q += 4) { var v = Math.random() * 255; id.data[q] = id.data[q + 1] = id.data[q + 2] = v; id.data[q + 3] = 14; }
+    nc.putImageData(id, 0, 0);
+    c.save(); c.fillStyle = c.createPattern(nz, 'repeat'); c.scale(0.25, 0.25); c.fillRect(0, 0, L * 4, W * 4); c.restore();
+    // lamp pool of light over the table, darker towards the cushions
+    var lamp = c.createRadialGradient(L / 2, W / 2, 0, L / 2, W / 2, L * 0.62);
+    lamp.addColorStop(0, 'rgba(255,250,220,0.16)'); lamp.addColorStop(0.55, 'rgba(255,250,220,0.04)'); lamp.addColorStop(1, 'rgba(0,0,0,0.28)');
+    c.fillStyle = lamp; c.fillRect(-cush, -cush, L + cush * 2, W + cush * 2);
     // subtle brand in the cloth
     c.save(); c.globalAlpha = 0.07; c.fillStyle = '#fff';
     c.translate(L / 2, W / 2); if (this.rot) c.rotate(Math.PI / 2);
@@ -157,12 +168,21 @@
     return 'rgb(' + m(r) + ',' + m(g) + ',' + m(b) + ')';
   }
 
-  /** Main frame. scene: { balls, aim, inHand, zone, called, needsCall, legal, sinking, cueSkin, ghostAim } */
+  /** world -> css pixel */
+  Renderer.prototype.toScreen = function (x, y) {
+    if (this.rot) return { x: this.ox + y * this.s, y: this.oy + (this.table.L - x) * this.s };
+    return { x: this.ox + x * this.s, y: this.oy + y * this.s };
+  };
+
+  /** Main frame. scene: { balls, aim, zone, called, needsCall, legal, sinking, cueSkin, dt } */
   Renderer.prototype.draw = function (scene) {
-    var c = this.ctx, dpr = this.dpr, t = this.table, R = t.R;
+    var c = this.ctx, dpr = this.dpr, t = this.table, R = t.R, self = this;
+    var sh = window.PCFX.shakeOffset();
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, this.cv.width, this.cv.height);
-    c.drawImage(this.bg, 0, 0);
+    c.drawImage(this.bg, sh.x * dpr, sh.y * dpr);
+    var ox = this.ox, oy = this.oy;
+    this.ox += sh.x; this.oy += sh.y;
     this.apply(c, dpr);
     var L = t.L, W = t.W;
     // ball-in-hand zone
@@ -174,7 +194,6 @@
         c.beginPath(); c.moveTo(sp.baulkX, W / 2 - sp.dR); c.arc(sp.baulkX, W / 2, sp.dR, -Math.PI / 2, Math.PI / 2, true); c.closePath(); c.fill(); c.stroke();
       }
     }
-    // pocket call markers
     if (scene.needsCall) {
       var tt = performance.now() / 1000;
       t.pockets.forEach(function (p, i) {
@@ -186,91 +205,52 @@
       });
     }
     var balls = scene.balls, i, b;
-    // shadows
-    c.fillStyle = 'rgba(0,0,0,0.35)';
-    var so = this.rot ? { x: -0.35, y: 0.45 } : { x: 0.45, y: 0.45 };
+    // soft shadows cast away from the lamp above the table centre
     for (i = 0; i < balls.length; i++) {
       b = balls[i]; if (!b.on) continue;
-      c.beginPath(); c.ellipse(b.x + so.x * R, b.y + so.y * R, R * 1.02, R * 0.95, 0, 0, Math.PI * 2); c.fill();
+      var sx = b.x + R * (0.25 + (b.x - L / 2) / L * 0.9), sy = b.y + R * (0.3 + (b.y - W / 2) / W * 0.9);
+      var g = c.createRadialGradient(sx, sy, R * 0.2, sx, sy, R * 1.35);
+      g.addColorStop(0, 'rgba(0,0,0,0.5)'); g.addColorStop(0.6, 'rgba(0,0,0,0.22)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(sx, sy, R * 1.35, 0, Math.PI * 2); c.fill();
     }
-    // sinking animations
-    (scene.sinking || []).forEach(function (sk) {
-      var k = Math.max(0, 1 - sk.age / 0.35);
-      if (k <= 0) return;
-      this.ball(c, { x: sk.x, y: sk.y, kind: sk.kind, n: sk.n, colour: sk.colour, id: sk.id }, R * (0.55 + 0.45 * k), k);
-    }, this);
-    // legal target hints
     if (scene.legal && scene.legal.length && scene.showHints) {
-      c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 0.28;
-      var lt = scene.legal;
+      var pulse = 0.35 + 0.2 * Math.sin(performance.now() / 260);
+      c.strokeStyle = 'rgba(255,255,255,' + pulse + ')'; c.lineWidth = 0.28;
       for (i = 0; i < balls.length; i++) {
         b = balls[i];
-        if (b.on && lt.indexOf(b.id) >= 0) { c.beginPath(); c.arc(b.x, b.y, R * 1.32, 0, Math.PI * 2); c.stroke(); }
+        if (b.on && scene.legal.indexOf(b.id) >= 0) { c.beginPath(); c.arc(b.x, b.y, R * 1.32, 0, Math.PI * 2); c.stroke(); }
       }
     }
-    for (i = 0; i < balls.length; i++) { b = balls[i]; if (b.on) this.ball(c, b, R, 1); }
-    // ball in hand indicator
+    // balls: 3D spheres in device pixels
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    var rd = R * this.s * dpr, sph = this.spheres, dt = scene.dt || 0;
+    (scene.sinking || []).forEach(function (sk) {
+      var k = Math.max(0, 1 - sk.age / 0.4);
+      if (k <= 0) return;
+      var p = self.toScreen(sk.x, sk.y);
+      sph.draw(c, sk, p.x * dpr, p.y * dpr, rd * (0.45 + 0.55 * k), self.rot, Math.min(1, k * 1.6), 1 - k);
+    });
+    for (i = 0; i < balls.length; i++) {
+      b = balls[i]; if (!b.on) continue;
+      sph.roll(b, dt, R);
+      var q = this.toScreen(b.x, b.y);
+      sph.draw(c, b, q.x * dpr, q.y * dpr, rd, this.rot, 1, 0);
+    }
+    this.apply(c, dpr);
     if (scene.zone && balls[0].on) {
-      var pulse = 1.6 + 0.25 * Math.sin(performance.now() / 180);
+      var pz = 1.6 + 0.25 * Math.sin(performance.now() / 180);
       c.strokeStyle = scene.placeBad ? '#ff5d5d' : '#ffffffaa'; c.lineWidth = 0.35; c.setLineDash([0.9, 0.7]);
-      c.beginPath(); c.arc(balls[0].x, balls[0].y, R * pulse, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.arc(balls[0].x, balls[0].y, R * pz, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
     }
+    window.PCFX.drawWorld(c);
     if (scene.aim) this.drawAim(c, scene.aim, scene);
-  };
-
-  Renderer.prototype.ball = function (c, b, r, alpha) {
-    var col = ballColour(b), light = this.rot ? { x: 0.38, y: -0.38 } : { x: -0.38, y: -0.38 };
-    c.save();
-    c.globalAlpha = alpha;
-    c.beginPath(); c.arc(b.x, b.y, r, 0, Math.PI * 2); c.closePath();
-    var stripe = b.kind === 'stripe';
-    c.fillStyle = stripe ? '#f7f5ee' : col; c.fill();
-    // rolling state
-    var st = this.roll[b.id];
-    if (!st) st = this.roll[b.id] = { px: b.x, py: b.y, ph: 0, dx: 1, dy: 0 };
-    var mx = b.x - st.px, my = b.y - st.py, md = Math.sqrt(mx * mx + my * my);
-    if (md > 0.0001 && md < 30) { st.ph += md / r; st.dx = mx / md; st.dy = my / md; }
-    st.px = b.x; st.py = b.y;
-    if (stripe || b.n || b.kind === 'cue') {
-      c.save(); c.clip();
-      if (stripe) {
-        // stripe band rotates with roll direction
-        var ang = Math.atan2(st.dy, st.dx);
-        c.translate(b.x, b.y); c.rotate(ang);
-        var off = Math.sin(st.ph) * r * 0.5;
-        c.fillStyle = col; c.fillRect(-r * 1.1 + off * 0, -r * 0.55, r * 2.2, r * 1.1);
-        c.rotate(-ang); c.translate(-b.x, -b.y);
-      }
-      if (b.n || b.kind === 'cue') {
-        var vis = Math.cos(st.ph);
-        var ox = st.dx * Math.sin(st.ph) * r * 0.62, oy = st.dy * Math.sin(st.ph) * r * 0.62;
-        if (vis > -0.2) {
-          var sc = 0.45 + 0.55 * Math.max(0, vis);
-          if (b.kind === 'cue') {
-            c.fillStyle = '#d8262b'; c.beginPath(); c.arc(b.x + ox, b.y + oy, r * 0.14 * sc + 0.05, 0, Math.PI * 2); c.fill();
-          } else {
-            c.fillStyle = '#f7f5ee'; c.beginPath(); c.ellipse(b.x + ox, b.y + oy, r * 0.48 * sc, r * 0.48, Math.atan2(st.dy, st.dx), 0, Math.PI * 2); c.fill();
-            if (vis > 0.25) {
-              c.save(); c.translate(b.x + ox, b.y + oy); if (this.rot) c.rotate(Math.PI / 2);
-              c.fillStyle = '#111'; c.font = 'bold ' + (r * 0.62) + 'px system-ui, sans-serif';
-              c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(b.n), 0, r * 0.04);
-              c.restore();
-            }
-          }
-        }
-      }
-      c.restore();
-    }
-    // shading
-    var g = c.createRadialGradient(b.x + light.x * r, b.y + light.y * r, r * 0.05, b.x, b.y, r * 1.05);
-    g.addColorStop(0, 'rgba(255,255,255,0.75)'); g.addColorStop(0.22, 'rgba(255,255,255,0.12)');
-    g.addColorStop(0.7, 'rgba(0,0,0,0.05)'); g.addColorStop(1, 'rgba(0,0,0,0.45)');
-    c.fillStyle = g; c.beginPath(); c.arc(b.x, b.y, r, 0, Math.PI * 2); c.fill();
-    c.restore();
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    window.PCFX.drawScreen(c, function (x, y) { return self.toScreen(x, y); });
+    this.ox = ox; this.oy = oy;
   };
 
   Renderer.prototype.drawAim = function (c, a, scene) {
-    var R = this.table.R, cue = scene.balls[0];
+    var R = this.table.R, cue = a.origin || scene.balls[0];
     var x0 = cue.x, y0 = cue.y, dx = a.dx, dy = a.dy;
     if (a.showGuide) {
       var p = a.pred;
@@ -293,7 +273,8 @@
     }
     // cue stick
     var skin = CUES[scene.cueSkin] || CUES.classic;
-    var pull = R * 1.25 + a.power * R * 9;
+    var pull = a.pull !== undefined ? a.pull : R * 1.25 + a.power * R * 9;
+    if (a.cueAlpha !== undefined) c.globalAlpha = a.cueAlpha;
     var tipX = x0 - dx * pull, tipY = y0 - dy * pull;
     var Lc = 145, buttX = tipX - dx * Lc, buttY = tipY - dy * Lc;
     var nx = -dy, ny = dx;
@@ -316,6 +297,7 @@
     gb.addColorStop(0, skin.butt[1]); gb.addColorStop(0.45, skin.butt[0]); gb.addColorStop(1, skin.butt[1]);
     seg(0.57, 1, 1.02, 1.45, gb);
     c.restore();
+    c.globalAlpha = 1;
     void buttX; void buttY;
   };
 

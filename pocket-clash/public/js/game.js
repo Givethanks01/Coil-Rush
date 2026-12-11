@@ -5,20 +5,48 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-  // ---------------------------------------------------------------- profile
-  var CUE_UNLOCKS = [['classic', 'Classic', 1], ['maple', 'Maple', 2], ['ebony', 'Ebony Gold', 3], ['neon', 'Neon', 5], ['carbon', 'Carbon', 8], ['dragon', 'Dragon', 12]];
-  var FELT_UNLOCKS = [['emerald', 'Emerald', 1], ['royal', 'Royal Blue', 2], ['crimson', 'Crimson', 4], ['charcoal', 'Charcoal', 6], ['violet', 'Violet', 9], ['tournament', 'Tournament', 12]];
+  // ---------------------------------------------------------------- profile & economy
+  var FX = window.PCFX, CH = window.PCChallenges;
+  // [id, name, price in coins, level needed] — cosmetic only, every cue plays the same
+  var CUE_SHOP = [['classic', 'Classic', 0, 1], ['maple', 'Maple', 300, 1], ['ebony', 'Ebony Gold', 900, 2], ['neon', 'Neon', 1800, 4], ['carbon', 'Carbon', 3500, 6], ['dragon', 'Dragon', 7500, 9]];
+  var FELT_SHOP = [['emerald', 'Emerald', 0, 1], ['royal', 'Royal Blue', 250, 1], ['crimson', 'Crimson', 600, 2], ['charcoal', 'Charcoal', 900, 3], ['violet', 'Violet', 1500, 5], ['tournament', 'Tournament', 3000, 7]];
+  var VENUES = [
+    { id: 'pub', name: 'The Corner Pub', desc: 'Friendly locals, sticky floors. Free to play.', fee: 0, prize: 60, ai: 1, felt: 'emerald', balls: ['#f2c12e', '#d8262b', '#111'], bg: 'linear-gradient(135deg,#3b2414,#1d120a)' },
+    { id: 'backroom', name: 'The Back Room', desc: 'Cash games under one bare bulb. The Hustler doesn’t miss easy ones.', fee: 100, prize: 250, ai: 2, felt: 'royal', balls: ['#1f4fc4', '#f07c1a', '#138a46'], bg: 'linear-gradient(135deg,#14254a,#0a1226)', level: 1 },
+    { id: 'velvet', name: 'Velvet Club', desc: 'Red leather and high rollers. Master-level opponent.', fee: 400, prize: 1000, ai: 3, felt: 'crimson', balls: ['#5b2a86', '#d8262b', '#f2c12e'], bg: 'linear-gradient(135deg,#4a0f1d,#22060d)', level: 2 },
+    { id: 'grand', name: 'The Grand Hall', desc: 'Championship table, short aim guide. Only the best walk out richer.', fee: 1500, prize: 4000, ai: 3, felt: 'tournament', short: true, balls: ['#111', '#f2c12e', '#1f4fc4'], bg: 'linear-gradient(135deg,#0f3f37,#06201c)', level: 4 }
+  ];
   var EMOTES = ['Nice shot!', 'Good game', 'Unlucky!', 'Wow!', 'Thanks!', 'Oops', 'Hurry up 😅', 'Well played', '🔥', '😂', '😮', '👏'];
 
   var profile = loadProfile();
   function loadProfile() {
-    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'emerald', sound: true, guide: 'full', mode: '8ball', aiLevel: 2 };
+    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'emerald', sound: true, guide: 'full', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0 };
     try { var s = JSON.parse(localStorage.getItem('pc_profile_v1')); if (s) for (var k in s) d[k] = s[k]; } catch (e) { /* ignore */ }
+    if (!d.owned) d.owned = ['classic', 'emerald'];
+    if (d.owned.indexOf(d.cue) < 0) d.owned.push(d.cue);
+    if (d.owned.indexOf(d.felt) < 0) d.owned.push(d.felt);
     return d;
   }
   function saveProfile() { try { localStorage.setItem('pc_profile_v1', JSON.stringify(profile)); } catch (e) { /* ignore */ } }
   function level(xp) { return Math.floor(Math.sqrt((xp || 0) / 60)) + 1; }
   function levelXp(l) { return (l - 1) * (l - 1) * 60; }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function coinHtml(n) { return '<span class="price"><span class="coin"></span>' + fmt(n) + '</span>'; }
+  function addCoins(n) {
+    profile.coins = Math.max(0, (profile.coins || 0) + n); saveProfile();
+    var el = $('#btn-coins'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+    countTo($('#home-coins'), profile.coins);
+  }
+  function countTo(el, to) {
+    var from = +(el.dataset.v || to), t0 = performance.now();
+    el.dataset.v = to;
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / 700);
+      el.textContent = fmt(Math.round(from + (to - from) * k));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   Audio.enabled = profile.sound;
 
   // ---------------------------------------------------------------- screens
@@ -31,37 +59,96 @@
     clearTimeout(toastT); toastT = setTimeout(function () { t.className = 'toast'; }, ms || 2200);
   }
 
+  function totalStars() { var n = 0; for (var k in profile.stars) n += profile.stars[k]; return n; }
+
   function refreshHome() {
-    $('#home-name').textContent = profile.name;
     $('#home-level').textContent = 'Lv ' + level(profile.xp);
     $('#home-avatar').textContent = profile.name.charAt(0).toUpperCase();
-    $('#home-stats').textContent = 'Rating ' + profile.rating + ' · ' + profile.wins + ' wins / ' + profile.games + ' games' + (profile.streak > 1 ? ' · 🔥 ' + profile.streak + ' streak' : '');
+    var hc = $('#home-coins'); hc.textContent = fmt(profile.coins); hc.dataset.v = profile.coins;
+    $('#home-stats').textContent = profile.name + ' · Rating ' + profile.rating + ' · ' + profile.wins + '/' + profile.games + ' wins' + (profile.streak > 1 ? ' · 🔥 ' + profile.streak + ' streak' : '');
     $$('#modes .mode').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === profile.mode); });
-    $$('#ai-levels button').forEach(function (b) { b.classList.toggle('active', +b.dataset.level === profile.aiLevel); });
-    $('#ai-level-label').textContent = AI.LEVELS[profile.aiLevel].name + ' · ' + AI.LEVELS[profile.aiLevel].rating;
+    $('#trick-sub').textContent = CH.LEVELS.length + ' levels · ' + totalStars() + '/' + CH.LEVELS.length * 3 + ' ★';
+    $('#daily').classList.toggle('hidden', profile.daily === today());
+    $('#daily-sub').textContent = 'Day ' + (Math.min(7, (profile.dailyStreak || 0) + 1)) + ' · ' + dailyAmount() + ' coins';
+    var lv = level(profile.xp);
+    $('#venues').innerHTML = VENUES.map(function (v, i) {
+      var locked = v.level && lv < v.level;
+      var balls = v.balls.map(function (c, k) { return '<i style="background:' + c + ';left:' + (22 + k * 30) + 'px;top:' + (30 + (k % 2) * 16) + 'px"></i>'; }).join('');
+      return '<button class="venue' + (locked ? ' locked' : '') + '" data-v="' + i + '"><div class="art" style="background:' + v.bg + '">' + balls + (locked ? '<span class="lock">🔒 Level ' + v.level + '</span>' : '') + '</div>' +
+        '<div class="info"><b>' + v.name + '</b><small>vs ' + AI.LEVELS[v.ai].name + '</small>' +
+        '<div class="stake"><span>' + (v.fee ? '<span class="coin"></span>' + fmt(v.fee) : 'FREE') + '</span><span>→ <span class="coin"></span>' + fmt(v.prize) + '</span></div></div></button>';
+    }).join('');
+    $$('#venues .venue').forEach(function (b) { b.onclick = function () { openVenue(+b.dataset.v); }; });
   }
+  function dailyAmount() { return 100 + Math.min(6, profile.dailyStreak || 0) * 50; }
 
   $$('#modes .mode').forEach(function (b) {
     b.onclick = function () { profile.mode = b.dataset.mode; saveProfile(); refreshHome(); Audio.ui(); };
   });
-  $$('#ai-levels button').forEach(function (b) {
-    b.onclick = function () { profile.aiLevel = +b.dataset.level; saveProfile(); refreshHome(); Audio.ui(); };
-  });
-  $('#btn-ai').onclick = function () { Audio.unlock(); startLocal('ai'); };
-  $('#btn-local').onclick = function () { Audio.unlock(); startLocal('local'); };
+  $('#btn-local').onclick = function () { Audio.unlock(); G.venue = null; startLocal('local'); };
   $('#btn-online').onclick = function () { Audio.unlock(); openLobby(); };
   $('#btn-howto').onclick = function () { modal('howto', true); };
-  $('#btn-profile').onclick = openProfile;
+  $('#btn-profile').onclick = function () { openProfile(); };
+  $('#btn-shop').onclick = function () { openProfile(true); };
+  $('#btn-coins').onclick = function () { openProfile(true); };
+  $('#btn-trick').onclick = function () { Audio.unlock(); openLevels(); };
+  $('#daily').onclick = function () {
+    Audio.unlock();
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    var yesterday = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+    profile.dailyStreak = profile.daily === yesterday ? (profile.dailyStreak || 0) + 1 : 0;
+    var amt = dailyAmount();
+    profile.daily = today(); saveProfile();
+    addCoins(amt); Audio.coin(6); FX.confetti(1600);
+    toast('+' + amt + ' coins! Come back tomorrow for more', 'good', 2600);
+    refreshHome();
+  };
   $$('[data-close]').forEach(function (b) { b.onclick = function () { b.closest('.modal').classList.add('hidden'); refreshHome(); }; });
   $$('[data-back]').forEach(function (b) { b.onclick = function () { NET.send({ t: 'cancel' }); show('home'); refreshHome(); }; });
 
-  function openProfile() {
+  function openVenue(i) {
+    var v = VENUES[i], lv = level(profile.xp);
+    if (v.level && lv < v.level) { toast('Reach level ' + v.level + ' to play here'); return; }
+    Audio.ui();
+    $('#vm-art').style.background = v.bg;
+    $('#vm-art').innerHTML = v.balls.map(function (c, k) { return '<i style="position:absolute;width:34px;height:34px;border-radius:50%;background:' + c + ';left:' + (30 + k * 46) + '%;top:' + (30 + (k % 2) * 22) + '%;box-shadow:0 4px 8px #0009, inset -4px -4px 7px #0006, inset 4px 4px 7px #fff5"></i>'; }).join('');
+    $('#vm-name').textContent = v.name;
+    $('#vm-desc').textContent = v.desc + ' Game: ' + Rules.MODES[profile.mode].label + '.';
+    $('#vm-fee').innerHTML = v.fee ? '<span class="coin"></span>' + fmt(v.fee) : 'Free';
+    $('#vm-prize').innerHTML = '<span class="coin"></span>' + fmt(v.prize);
+    $('#vm-go').onclick = function () {
+      if (profile.coins < v.fee) { toast('Not enough coins. Win at the Corner Pub or try Trick Shots', 'foul', 3000); return; }
+      modal('venue-modal', false);
+      if (v.fee) { addCoins(-v.fee); Audio.coin(2); }
+      G.venue = v; profile.aiLevel = v.ai; saveProfile();
+      startLocal('ai');
+    };
+    modal('venue-modal', true);
+  }
+
+  function openLevels() {
+    var grid = $('#level-grid');
+    grid.innerHTML = CH.LEVELS.map(function (lv, i) {
+      var st = profile.stars[i] || 0, locked = i > 0 && !profile.stars[i - 1] && !st;
+      var stars = [1, 2, 3].map(function (k) { return k <= st ? '★' : '<span class="off">★</span>'; }).join('');
+      return '<button class="lvl' + (locked ? ' locked' : '') + '" data-l="' + i + '"><b>' + (i + 1) + '</b><small>' + lv.name + '</small><span class="st">' + stars + '</span></button>';
+    }).join('');
+    $$('#level-grid .lvl').forEach(function (b) {
+      b.onclick = function () {
+        if (b.classList.contains('locked')) { toast('Clear the previous level first'); return; }
+        modal('levels', false); startTrick(+b.dataset.l);
+      };
+    });
+    modal('levels', true);
+  }
+
+  function openProfile(shop) {
     $('#p-name').value = profile.name;
     $('#p-name').oninput = function () { profile.name = $('#p-name').value.replace(/[^\p{L}\p{N} _.\-]/gu, '').slice(0, 16) || 'Player'; saveProfile(); };
     var lv = level(profile.xp);
     $('#p-stats').innerHTML = [
-      ['Level', lv], ['Rating', profile.rating], ['Win rate', profile.games ? Math.round(100 * profile.wins / profile.games) + '%' : '–'],
-      ['Games', profile.games], ['Best streak', profile.bestStreak], ['Best break', profile.bestBreak]
+      ['Level', lv], ['Coins', fmt(profile.coins)], ['Rating', profile.rating], ['Win rate', profile.games ? Math.round(100 * profile.wins / profile.games) + '%' : '–'],
+      ['Best streak', profile.bestStreak], ['Trick stars', totalStars()]
     ].map(function (s) { return '<div><b>' + s[1] + '</b>' + s[0] + '</div>'; }).join('');
     var a = levelXp(lv), b = levelXp(lv + 1);
     $('#p-xp').style.width = Math.round(100 * (profile.xp - a) / (b - a)) + '%';
@@ -69,16 +156,24 @@
       el.innerHTML = '';
       list.forEach(function (it) {
         var d = document.createElement('button');
-        var locked = lv < it[2];
+        var owned = profile.owned.indexOf(it[0]) >= 0, locked = !owned && lv < it[3];
         d.className = 'swatch' + (profile[key] === it[0] ? ' sel' : '') + (locked ? ' locked' : '');
-        d.innerHTML = '<div class="sw" style="background:' + colorOf(it[0]) + '"></div>' + it[1] + (locked ? '<br><small>Level ' + it[2] + '</small>' : '');
-        d.onclick = function () { if (locked) return toast('Unlocks at level ' + it[2]); profile[key] = it[0]; saveProfile(); openProfile(); };
+        d.innerHTML = '<div class="sw" style="background:' + colorOf(it[0]) + '"></div>' + it[1] + '<br>' +
+          (owned ? '<small>' + (profile[key] === it[0] ? 'Equipped' : 'Owned') + '</small>' : locked ? '<small>🔒 Level ' + it[3] + '</small>' : coinHtml(it[2]));
+        d.onclick = function () {
+          if (owned) { profile[key] = it[0]; saveProfile(); Audio.ui(); openProfile(shop); return; }
+          if (locked) return toast('Unlocks at level ' + it[3]);
+          if (profile.coins < it[2]) { Audio.foul(); return toast('Need ' + fmt(it[2] - profile.coins) + ' more coins', 'foul'); }
+          addCoins(-it[2]); profile.owned.push(it[0]); profile[key] = it[0]; saveProfile();
+          Audio.coin(4); toast('Unlocked ' + it[1] + '!', 'good'); openProfile(shop);
+        };
         el.appendChild(d);
       });
     }
-    swatches($('#p-cues'), CUE_UNLOCKS, 'cue', function (k) { var c = window.PCRender.CUES[k]; return 'linear-gradient(90deg,' + c.butt[0] + ' 0 45%,' + c.ring + ' 45% 50%,' + c.shaft[0] + ' 50%)'; });
-    swatches($('#p-felts'), FELT_UNLOCKS, 'felt', function (k) { var f = window.PCRender.FELTS[k]; return 'radial-gradient(' + f[0] + ',' + f[1] + ')'; });
+    swatches($('#p-cues'), CUE_SHOP, 'cue', function (k) { var c = window.PCRender.CUES[k]; return 'linear-gradient(90deg,' + c.butt[0] + ' 0 45%,' + c.ring + ' 45% 50%,' + c.shaft[0] + ' 50%)'; });
+    swatches($('#p-felts'), FELT_SHOP, 'felt', function (k) { var f = window.PCRender.FELTS[k]; return 'radial-gradient(' + f[0] + ',' + f[1] + ')'; });
     modal('profile', true);
+    if (shop) setTimeout(function () { $('#p-cues').scrollIntoView({ block: 'start' }); }, 30);
   }
 
   // ---------------------------------------------------------------- game session
@@ -87,8 +182,21 @@
     kind: null, mode: '8ball', state: null, me: 0, seq: 0, phase: 'idle',
     ang: 0, power: 0, spinX: 0, spinY: 0, called: null,
     anim: null, sinking: [], aiGen: null, aiShot: null, aiAnim: null, oppAim: null,
-    lastShot: null, clockEnd: 0, clockTotal: 1, placeBad: false, ratings: [1000, 1000], replay: null, breaker: 0, pendingState: null
+    lastShot: null, clockEnd: 0, clockTotal: 1, placeBad: false, ratings: [1000, 1000], replay: null, breaker: 0, pendingState: null,
+    stroke: null, follow: null, venue: null, trick: null, run: { p: -1, n: 0 }, shotsBy: [0, 0]
   };
+
+  function legal(st) {
+    if (st.challenge) {
+      var lv = CH.LEVELS[st.challenge.level];
+      var left = lv.targets.filter(function (id) { return st.challenge.potted.indexOf(id) < 0; });
+      if (lv.eightLast && left.length > 1) left = left.filter(function (id) { return id !== 8; });
+      return left;
+    }
+    return Rules.legalTargets(st);
+  }
+  function ballById(balls, id) { for (var i = 0; i < balls.length; i++) if (balls[i].id === id) return balls[i]; return null; }
+  function felt() { return G.kind === 'ai' && G.venue ? G.venue.felt : profile.felt; }
 
   function table() { return Rules.tableOf(G.state); }
 
@@ -99,8 +207,17 @@
     var st = Rules.newGame(G.mode, (Math.random() * 2147483647) | 0, names);
     st.turn = G.breaker % 2; G.breaker++;
     st.msg = st.players[st.turn].name + ' to break';
-    G.me = 0; G.seq = 0; G.lastShot = null;
+    G.me = 0; G.seq = 0; G.lastShot = null; G.trick = null;
     enterGame(st);
+  }
+
+  function startTrick(i) {
+    G.kind = 'trick'; G.mode = '8ball'; G.venue = null;
+    var attempts = G.trick && G.trick.level === i ? G.trick.attempts + 1 : 1;
+    G.trick = { level: i, attempts: attempts };
+    G.me = 0; G.seq = 0; G.lastShot = null;
+    enterGame(CH.makeState(i));
+    if (attempts === 1) setTimeout(function () { FX.callout('Level ' + (i + 1), CH.LEVELS[i].name, 'cool'); }, 250);
   }
 
   function enterGame(st) {
@@ -109,8 +226,16 @@
     $('#menu').classList.add('hidden');
     $('#m-concede').classList.toggle('hidden', G.kind === 'local');
     $('#btn-emote').classList.toggle('hidden', G.kind !== 'online');
-    $('#hud-mode').textContent = Rules.MODES[st.mode].label + (G.kind === 'ai' ? ' · vs ' + AI.LEVELS[profile.aiLevel].name : G.kind === 'online' ? ' · Online' : ' · Pass & play');
-    G.sinking = []; G.anim = null; G.replay = null; G.pendingState = null; R.roll = {};
+    $('#hud-mode').textContent = G.kind === 'trick' ? 'Trick Shot ' + (G.trick.level + 1) + ' · ' + CH.LEVELS[G.trick.level].name
+      : Rules.MODES[st.mode].label + (G.kind === 'ai' ? ' · ' + (G.venue ? G.venue.name : 'vs ' + AI.LEVELS[profile.aiLevel].name) : G.kind === 'online' ? ' · Online' : ' · Pass & play');
+    $('#pl1').style.visibility = G.kind === 'trick' ? 'hidden' : '';
+    $('#m-concede').classList.toggle('hidden', G.kind === 'local' || G.kind === 'trick');
+    var goal = $('#goal');
+    goal.classList.toggle('hidden', G.kind !== 'trick');
+    if (G.kind === 'trick') goal.textContent = CH.LEVELS[G.trick.level].hint + (G.trick.attempts > 1 ? ' · Attempt ' + G.trick.attempts : '');
+    G.sinking = []; G.anim = null; G.replay = null; G.pendingState = null; G.stroke = null; G.follow = null; R.roll = {};
+    G.run = { p: -1, n: 0 }; G.shotsBy = [0, 0];
+    R.spheres.reset(); FX.clear();
     setState(st, true);
   }
 
@@ -124,12 +249,8 @@
     var prev = G.state;
     G.state = st;
     updateHud();
-    if (!fresh && st.foul) { toast(st.foul.split(' · ')[0], 'foul'); Audio.foul(); }
-    else if (!fresh && prev && st.turn === prev.turn && !st.over && st.lastPots && st.lastPots.length) {
-      var praise = ['Nice!', 'Great pot!', 'Clean!', 'Lovely!'];
-      if (st.mode !== '8ball' && st.brk >= 10) toast('Break ' + st.brk + '!', 'good');
-      else if (Math.random() < 0.5) toast(praise[(Math.random() * praise.length) | 0], 'good', 1200);
-    }
+    if (!fresh && st.foul) { toast(st.foul.split(' · ')[0], 'foul'); Audio.foul(); FX.buzz([40, 40, 40]); }
+    void prev;
     if (st.over) return endGame();
     beginTurn();
   }
@@ -150,7 +271,8 @@
       if (G.kind === 'local' && !G.state.isBreak) toast(st.players[st.turn].name + "'s turn", '', 1200);
       if (Rules.needsCall(st)) { G.called = predictedPocket(); toast('Call your pocket for the 8 — tap a pocket', '', 2600); }
     }
-    if (G.kind !== 'online') {
+    if (G.kind === 'trick') { G.clockEnd = 0; }
+    else if (G.kind !== 'online') {
       var secs = Rules.MODES[st.mode].clock * (G.kind === 'local' ? 1.5 : 1);
       G.clockTotal = secs * 1000; G.clockEnd = (G.phase === 'aim') ? performance.now() + G.clockTotal : 0;
     }
@@ -165,9 +287,9 @@
   }
 
   function aimAtBest() {
-    var st = G.state, cue = st.balls[0], legal = Rules.legalTargets(st), best = null, bd = 1e9;
+    var st = G.state, cue = st.balls[0], lg = legal(st), best = null, bd = 1e9;
     st.balls.forEach(function (b) {
-      if (!b.on || legal.indexOf(b.id) < 0) return;
+      if (!b.on || lg.indexOf(b.id) < 0) return;
       var d = (b.x - cue.x) * (b.x - cue.x) + (b.y - cue.y) * (b.y - cue.y);
       if (d < bd) { bd = d; best = b; }
     });
@@ -196,8 +318,7 @@
     var nx = (hit.x - px) / (2 * Rr), ny = (hit.y - py) / (2 * Rr);
     var cosA = dx * nx + dy * ny;
     var tdx = dx - cosA * nx, tdy = dy - cosA * ny, tl = Math.sqrt(tdx * tdx + tdy * tdy) || 1;
-    var legal = Rules.legalTargets(G.state);
-    return { x: px, y: py, hit: hit, nx: nx, ny: ny, power: cosA, tx: tdx / tl, ty: tdy / tl, tpower: tl, bad: legal.indexOf(hit.id) < 0 };
+    return { x: px, y: py, hit: hit, nx: nx, ny: ny, power: cosA, tx: tdx / tl, ty: tdy / tl, tpower: tl, bad: legal(G.state).indexOf(hit.id) < 0 };
   }
 
   function predictedPocket() {
@@ -216,6 +337,7 @@
 
   function guideLen() {
     if (G.kind === 'online') return 38;
+    if (G.kind === 'ai' && G.venue && G.venue.short) return 24;
     return profile.guide === 'full' ? 70 : 24;
   }
 
@@ -234,34 +356,124 @@
     if (st.inHand && !Rules.placeOK(st, st.balls[0].x, st.balls[0].y)) { toast('Place the cue ball in a free spot', 'foul'); return; }
     var shot = buildShot();
     if (G.kind === 'online') NET.send({ t: 'shoot', shot: shot, seq: G.seq });
-    startAnim(st, shot, null, G.kind === 'online');
+    beginStroke(st, shot, null, G.kind === 'online');
+  }
+
+  /** the cue thrusts forward before the ball moves */
+  function beginStroke(pre, shot, auth, awaitAuth) {
+    G.stroke = { t0: performance.now(), pre: pre, shot: shot, auth: auth, awaitAuth: awaitAuth, ang: Math.atan2(shot.dy, shot.dx), power: shot.power };
+    G.ang = G.stroke.ang; G.power = shot.power;
+    if (shot.cue && pre.inHand) { pre.balls[0].x = shot.cue.x; pre.balls[0].y = shot.cue.y; }
+    G.phase = 'stroke'; G.clockEnd = 0; G.oppAim = null;
+    setControls(false);
+    $('#spin-pad').classList.add('hidden');
+  }
+  function stepStroke() {
+    var s = G.stroke, k = (performance.now() - s.t0) / (70 + 60 * (1 - s.power));
+    if (k < 1) return;
+    G.stroke = null;
+    var cue = s.shot.cue && s.pre.inHand ? s.shot.cue : s.pre.balls[0];
+    FX.chalk(cue.x - s.shot.dx * table().R, cue.y - s.shot.dy * table().R, s.shot.dx, s.shot.dy, s.power);
+    if (s.power > 0.75) { FX.shake(2 + s.power * 5); FX.buzz(25); }
+    G.follow = { t0: performance.now(), ang: s.ang, power: s.power };
+    startAnim(s.pre, s.shot, s.auth, s.awaitAuth);
   }
 
   function startAnim(pre, shot, auth, awaitAuth) {
     var balls = Rules.prepare(pre, shot);
-    if (!balls) { if (auth) { setState(auth); } else toast('Illegal shot', 'foul'); return; }
+    if (!balls) { if (auth) { setState(auth); } else { toast('Illegal shot', 'foul'); beginTurn(); } return; }
     var sim = new P.Sim(Rules.tableOf(pre), balls);
     sim.strike(shot);
     G.anim = { pre: pre, shot: shot, sim: sim, auth: auth, awaitAuth: awaitAuth, ev: 0, waitStart: 0 };
     G.lastShot = { pre: pre, shot: shot };
     G.phase = 'anim'; G.clockEnd = 0; G.oppAim = null;
     setControls(false);
-    $('#spin-pad').classList.add('hidden');
     Audio.cue(sim.events[0].speed);
   }
 
-  function processEvents(sim, from) {
+  function processEvents(sim, from, quiet) {
     for (var i = from; i < sim.events.length; i++) {
-      var e = sim.events[i];
-      if (e.type === 'hit') Audio.ball(e.speed);
-      else if (e.type === 'rail') Audio.rail(e.speed);
+      var e = sim.events[i], b;
+      if (e.type === 'hit') {
+        Audio.ball(e.speed);
+        if (quiet) continue;
+        var A = ballById(sim.balls, e.a), B = ballById(sim.balls, e.b);
+        FX.hit((A.x + B.x) / 2, (A.y + B.y) / 2, e.speed);
+        if (e.speed > 380) FX.shake(Math.min(7, e.speed / 120));
+      } else if (e.type === 'rail') Audio.rail(e.speed);
       else if (e.type === 'pot') {
         Audio.pot();
-        var b = sim.balls[e.a], pk = sim.t.pockets[e.pocket];
+        b = ballById(sim.balls, e.a);
+        var pk = sim.t.pockets[e.pocket];
         G.sinking.push({ id: b.id, kind: b.kind, n: b.n, colour: b.colour, x: pk.x, y: pk.y, age: 0 });
+        if (quiet) continue;
+        FX.pocket(pk.x, pk.y, b.id !== 0);
+        if (b.id === 0) FX.float(pk.x, pk.y, 'SCRATCH', '#ff7b7b');
+        else if (b.val) FX.float(pk.x, pk.y, '+' + b.val, '#ffe08a');
+        else if (b.n) FX.float(pk.x, pk.y, String(b.n), '#ffffff');
+        FX.buzz(18);
       }
     }
     return sim.events.length;
+  }
+
+  /** Spot the shots worth celebrating. */
+  function analyzeShot(pre, sim, next) {
+    var ev = sim.events, out = [], t = sim.t, me = pre.turn;
+    var good = next.challenge ? !next.challenge.failed : (!next.foul && (next.turn === me || (next.over && next.winner === me)));
+    var pots = ev.filter(function (e) { return e.type === 'pot' && e.a !== 0; });
+    G.shotsBy[me]++;
+    if (!good || !pots.length) {
+      if (G.run.p === me) G.run = { p: -1, n: 0 };
+      // near miss: an object ball rattled in the jaws but stayed out
+      var jaw = ev.some(function (e) { return e.type === 'rail' && e.a !== 0 && e.seg >= 6 && e.speed > 40 && !pots.some(function (p) { return p.a === e.a; }); });
+      if (jaw) { Audio.crowd('ooh', 0.7); FX.callout('So close!', null, 'bad'); }
+      return out;
+    }
+    G.run = G.run.p === me ? { p: me, n: G.run.n + 1 } : { p: me, n: 1 };
+    if (pots.length >= 2) out.push({ text: pots.length === 2 ? 'DOUBLE!' : pots.length === 3 ? 'TRIPLE!' : 'MULTI POT ×' + pots.length, big: pots.length });
+    var firstCueHit = -1;
+    for (var i = 0; i < ev.length; i++) if (ev[i].type === 'hit' && (ev[i].a === 0 || ev[i].b === 0)) { firstCueHit = i; break; }
+    var kick = firstCueHit > 0 && ev.slice(0, firstCueHit).some(function (e) { return e.type === 'rail' && e.a === 0; });
+    var bank = false, combo = false, long = false;
+    pots.forEach(function (p) {
+      var pi = ev.indexOf(p), id = p.a;
+      var hitIdx = -1;
+      for (var k = 0; k < pi; k++) if (ev[k].type === 'hit' && (ev[k].a === id || ev[k].b === id)) { hitIdx = k; break; }
+      if (hitIdx >= 0 && ev.slice(hitIdx, pi).some(function (e) { return e.type === 'rail' && e.a === id && e.seg < 6; })) bank = true;
+      if (id !== sim.firstHit && ev.slice(0, pi).some(function (e) { return e.type === 'hit' && e.a !== 0 && e.b !== 0 && (e.a === id || e.b === id); })) combo = true;
+      var b0 = ballById(pre.balls, id), pk = t.pockets[p.pocket];
+      if (b0 && Math.sqrt((b0.x - pk.x) * (b0.x - pk.x) + (b0.y - pk.y) * (b0.y - pk.y)) > t.L * 0.55) long = true;
+    });
+    if (kick) out.push({ text: 'KICK SHOT!', big: 3 });
+    if (bank) out.push({ text: 'BANK SHOT!', big: 3 });
+    if (combo) out.push({ text: 'COMBO!', big: 3 });
+    if (long && !bank) out.push({ text: 'LONG POT!', big: 2 });
+    if (pre.isBreak && pots.length >= 2) out.push({ text: 'MONSTER BREAK!', big: 3 });
+    if (next.mode !== '8ball' && !next.challenge) {
+      [20, 30, 40, 50, 75, 100].forEach(function (m) { if (pre.brk < m && next.brk >= m) out.push({ text: 'BREAK OF ' + next.brk + '!', big: 3 }); });
+    }
+    if (next.over && next.winner === me && !next.challenge) {
+      out.unshift({ text: G.shotsBy[1 - me] === 0 ? 'BREAK & RUN!' : next.mode === '8ball' ? 'GAME BALL!' : 'FRAME!', big: 4 });
+    } else if (G.run.n >= 3 && !next.challenge) out.push({ text: 'ON FIRE ×' + G.run.n, big: 2, tone: 'bad' });
+    return out;
+  }
+
+  function celebrate(list, pre) {
+    if (!list.length) return;
+    var mine = G.kind === 'trick' || G.kind === 'local' || pre.turn === G.me;
+    var best = Math.max.apply(null, list.map(function (c) { return c.big || 1; }));
+    var reward = 0;
+    if (mine && G.kind !== 'local') reward = list.filter(function (c) { return c.big >= 3; }).length * 15;
+    list.slice(0, 2).forEach(function (c, i) {
+      setTimeout(function () {
+        var who = !mine ? (G.state.players[pre.turn].name + ' · ') : '';
+        FX.callout(c.text, i === 0 && reward ? '+' + reward + ' coins' : who ? who.slice(0, -3) : null, c.tone);
+      }, i * 650);
+    });
+    if (reward) { addCoins(reward); profile.trickShots = (profile.trickShots || 0) + 1; saveProfile(); setTimeout(function () { Audio.coin(3); }, 400); }
+    Audio.crowd(best >= 3 ? 'cheer' : 'applause', best >= 3 ? 0.9 : 0.5);
+    FX.buzz([20, 30, 20]);
   }
 
   function stepAnim(dt) {
@@ -270,7 +482,7 @@
       // catch up faster if we're behind the server clock in online play
       var speed = G.kind === 'online' && a.auth && a.sim.time > 6 ? 2 : 1;
       a.sim.advance(dt * speed);
-      a.ev = processEvents(a.sim, a.ev);
+      a.ev = processEvents(a.sim, a.ev, false);
     }
     if (!a.sim.done) return;
     if (a.awaitAuth && !a.auth) {
@@ -278,8 +490,9 @@
       if (performance.now() - a.waitStart > 8000) { G.anim = null; toast('Connection slow — resyncing…'); }
       return;
     }
-    var next = a.auth || Rules.resolve(a.pre, a.shot, a.sim.summary(), a.sim.balls);
+    var next = a.auth || (G.kind === 'trick' ? CH.resolve(a.pre, a.shot, a.sim.summary(), a.sim.balls) : Rules.resolve(a.pre, a.shot, a.sim.summary(), a.sim.balls));
     G.anim = null;
+    celebrate(analyzeShot(a.pre, a.sim, next), a.pre);
     if (G.kind === 'online') {
       G.seq++;
       if (G.pendingState) { next = G.pendingState.state; G.seq = G.pendingState.seq; G.pendingState = null; }
@@ -313,7 +526,7 @@
     var e = Math.min(1, k); e = e * e * (3 - 2 * e);
     G.ang = a.from + d * e;
     if (k > 1) G.power = Math.min(a.shot.power, (k - 1) / 0.5 * a.shot.power);
-    if (k > 1.7) { G.aiAnim = null; G.ang = a.to; startAnim(G.state, a.shot, null, false); }
+    if (k > 1.7) { G.aiAnim = null; G.ang = a.to; beginStroke(G.state, a.shot, null, false); }
   }
 
   // ---------------------------------------------------------------- input
@@ -452,7 +665,19 @@
       $('#av' + i).style.background = i === 0 ? '#f5c542' : '#46c6d8';
       var sub = el.querySelector('.psub'), balls = el.querySelector('.pballs');
       balls.innerHTML = '';
-      if (st.mode === '8ball') {
+      if (st.challenge) {
+        if (i === 0) {
+          var ch = st.challenge, lv = CH.LEVELS[ch.level];
+          sub.textContent = ch.shotsLeft + ' shot' + (ch.shotsLeft === 1 ? '' : 's') + ' left';
+          lv.targets.forEach(function (id) {
+            var d = document.createElement('i'), b = ballById(st.balls, id) || { kind: id > 8 ? 'stripe' : id === 8 ? 'eight' : 'solid', n: id };
+            var col = window.PCRender.ballColour(b);
+            d.style.background = id > 8 ? 'linear-gradient(#f7f5ee 0 25%,' + col + ' 25% 75%,#f7f5ee 75%)' : col;
+            if (ch.potted.indexOf(id) >= 0) d.className = 'gone';
+            balls.appendChild(d);
+          });
+        }
+      } else if (st.mode === '8ball') {
         sub.textContent = p.group ? (p.group === 'solids' ? 'Solids' : 'Stripes') + (Rules.onEight(st, i) ? ' · on the 8' : '') : (G.kind === 'online' ? 'Rating ' + G.ratings[i] : 'Open table');
         if (p.group) {
           st.balls.forEach(function (b) {
@@ -534,7 +759,7 @@
   $('#btn-replay').onclick = startReplay;
   $('#btn-res-replay').onclick = function () { modal('result', false); startReplay(true); };
   function startReplay(fromResult) {
-    if (!G.lastShot || G.anim || G.replay) return;
+    if (!G.lastShot || G.anim || G.replay || G.stroke) return;
     var balls = Rules.prepare(G.lastShot.pre, G.lastShot.shot);
     if (!balls) return;
     var sim = new P.Sim(Rules.tableOf(G.lastShot.pre), balls);
@@ -546,16 +771,40 @@
   }
 
   // ---------------------------------------------------------------- results
+  function showResult(o) {
+    setTimeout(function () {
+      $('#res-icon').textContent = o.icon;
+      $('#res-title').textContent = o.title;
+      $('#res-reason').textContent = o.reason || '';
+      var stars = $('#res-stars');
+      stars.classList.toggle('hidden', o.stars === undefined);
+      if (o.stars !== undefined) {
+        stars.innerHTML = [1, 2, 3].map(function (k) { return '<i class="' + (k <= o.stars ? 'on' : '') + '">★</i>'; }).join('');
+      }
+      var rc = $('#res-coins');
+      rc.classList.toggle('hidden', !o.coins);
+      if (o.coins) { var b = rc.querySelector('b'); b.dataset.v = 0; countTo(b, o.coins); b.textContent = '+0'; setTimeout(function () { b.textContent = '+' + fmt(o.coins); }, 750); }
+      $('#res-stats').innerHTML = (o.stats || []).map(function (s) { return '<div><b>' + s[1] + '</b>' + s[0] + '</div>'; }).join('');
+      $('#btn-rematch').disabled = false;
+      $('#btn-rematch b').textContent = o.again || 'Rematch';
+      $('#btn-home b').textContent = o.home || 'Home';
+      $('#btn-res-replay').classList.toggle('hidden', !G.lastShot);
+      modal('result', true);
+      if (o.coins) Audio.coin(Math.min(8, Math.ceil(o.coins / 100)));
+    }, o.delay || 900);
+  }
+
   function endGame() {
     var st = G.state;
     G.phase = 'over'; G.clockEnd = 0;
     setControls(false);
+    if (G.kind === 'trick') return endTrick(st);
     var won = G.kind === 'local' ? null : st.winner === G.me;
-    var title, icon, stats = [];
-    if (G.kind === 'local') { title = st.players[st.winner].name + ' wins!'; icon = '🏆'; }
+    var o = { stats: [] };
+    if (G.kind === 'local') { o.title = st.players[st.winner].name + ' wins!'; o.icon = '🏆'; }
     else {
-      title = won ? 'You win!' : 'You lose';
-      icon = won ? '🏆' : '🎱';
+      o.title = won ? 'You win!' : 'You lose';
+      o.icon = won ? '🏆' : '🎱';
       var opp = G.ratings[1 - G.me], exp = 1 / (1 + Math.pow(10, (opp - profile.rating) / 400));
       var dr = Math.round(32 * ((won ? 1 : 0) - exp));
       var xp = won ? 60 : 20;
@@ -565,33 +814,58 @@
       profile.xp += xp; profile.games++;
       if (won) { profile.wins++; profile.streak++; profile.bestStreak = Math.max(profile.bestStreak, profile.streak); } else profile.streak = 0;
       if (st.best) profile.bestBreak = Math.max(profile.bestBreak, st.best[G.me] || 0);
+      var coins = 0;
+      if (won) coins = G.kind === 'ai' && G.venue ? G.venue.prize : G.kind === 'online' ? 150 : 40;
+      if (won && profile.streak >= 3) { coins += 50 * Math.min(5, profile.streak - 2); o.stats.push(['Streak bonus', '🔥 ' + profile.streak]); }
+      if (coins) { profile.coins += coins; o.coins = coins; }
       saveProfile();
-      stats.push(['Rating', (dr >= 0 ? '+' : '') + dr]);
-      stats.push(['XP', '+' + xp]);
-      if (level(profile.xp) > before) { stats.push(['Level up!', level(profile.xp)]); setTimeout(function () { toast('Level ' + level(profile.xp) + '! New unlocks in Profile', 'good', 3000); }, 600); }
-      if (profile.streak > 1) stats.push(['Streak', '🔥 ' + profile.streak]);
+      o.stats.push(['Rating', (dr >= 0 ? '+' : '') + dr]);
+      o.stats.push(['XP', '+' + xp]);
+      if (level(profile.xp) > before) { o.stats.push(['Level up!', level(profile.xp)]); setTimeout(function () { toast('Level ' + level(profile.xp) + '! New venues and items unlocked', 'good', 3000); }, 1400); }
+      if (G.kind === 'ai' && G.venue && !won && G.venue.fee) o.reason = (st.reason || '') + ' · Entry fee lost';
     }
-    if (st.mode !== '8ball') stats.unshift(['Score', st.players[0].score + '–' + st.players[1].score]);
-    if (won !== false) Audio.win(); else Audio.foul();
-    setTimeout(function () {
-      $('#res-icon').textContent = icon;
-      $('#res-title').textContent = title;
-      $('#res-reason').textContent = st.reason || '';
-      $('#res-stats').innerHTML = stats.map(function (s) { return '<div><b>' + s[1] + '</b>' + s[0] + '</div>'; }).join('');
-      $('#btn-rematch').disabled = false;
-      $('#btn-rematch b').textContent = 'Rematch';
-      $('#btn-res-replay').classList.toggle('hidden', !G.lastShot);
-      modal('result', true);
-    }, 900);
+    if (!o.reason) o.reason = st.reason || '';
+    if (st.mode !== '8ball') o.stats.unshift(['Score', st.players[0].score + '–' + st.players[1].score]);
+    if (won !== false) { Audio.win(); FX.confetti(3200); FX.buzz([30, 60, 30, 60, 80]); } else { Audio.lose(); }
+    showResult(o);
   }
+
+  function endTrick(st) {
+    var ch = st.challenge, i = ch.level, att = G.trick.attempts;
+    if (ch.done) {
+      var stars = CH.stars(att), old = profile.stars[i] || 0;
+      var coins = old ? Math.max(0, stars - old) * 40 : 60 + stars * 40;
+      if (stars > old) profile.stars[i] = stars;
+      profile.coins += coins; profile.xp += old ? 5 : 25; saveProfile();
+      Audio.win(); FX.confetti(2600);
+      var last = i + 1 >= CH.LEVELS.length;
+      showResult({ icon: '🎯', title: 'Level ' + (i + 1) + ' cleared!', reason: att === 1 ? 'First try!' : 'Cleared in ' + att + ' attempts', stars: stars, coins: coins, again: last ? 'Play again' : 'Next level ▶', home: 'Levels', delay: 700 });
+    } else {
+      Audio.lose();
+      showResult({ icon: '😬', title: 'Not this time', reason: ch.failed || st.msg, again: 'Try again', home: 'Levels', delay: 600 });
+    }
+  }
+
   $('#btn-rematch').onclick = function () {
-    if (G.kind === 'online') { NET.send({ t: 'rematch' }); $('#btn-rematch b').textContent = 'Waiting for opponent…'; $('#btn-rematch').disabled = true; }
-    else startLocal(G.kind);
+    if (G.kind === 'online') { NET.send({ t: 'rematch' }); $('#btn-rematch b').textContent = 'Waiting for opponent…'; $('#btn-rematch').disabled = true; return; }
+    if (G.kind === 'trick') {
+      var i = G.trick.level;
+      if (G.state && G.state.challenge && G.state.challenge.done) { G.trick = null; startTrick(i + 1 < CH.LEVELS.length ? i + 1 : i); }
+      else startTrick(i);
+      return;
+    }
+    if (G.kind === 'ai' && G.venue) {
+      if (profile.coins < G.venue.fee) { toast('Not enough coins for ' + G.venue.name, 'foul'); return; }
+      if (G.venue.fee) addCoins(-G.venue.fee);
+    }
+    startLocal(G.kind);
   };
   $('#btn-home').onclick = function () {
     modal('result', false);
     if (G.kind === 'online') { NET.send({ t: 'cancel' }); NET.forgetSeat(); }
+    var wasTrick = G.kind === 'trick';
     G.phase = 'idle'; G.state = null; show('home'); refreshHome();
+    if (wasTrick) openLevels();
   };
 
   // ---------------------------------------------------------------- online
@@ -676,20 +950,21 @@
   }
   NET.on('shot', function (m) {
     if (G.kind !== 'online' || !G.state) return;
-    if (G.anim && G.anim.awaitAuth && !G.anim.auth && m.seq === G.seq + 1) {
+    var mine = G.anim || G.stroke;
+    if (mine && mine.awaitAuth && !mine.auth && m.seq === G.seq + 1) {
       // our own shot echoed back by the server
-      G.anim.auth = m.state;
+      mine.auth = m.state;
       G.pendingClock = performance.now() + (m.clock || 0);
       return;
     }
-    if (m.seq !== G.seq + 1 || G.anim) { G.pendingState = null; G.anim = null; G.seq = m.seq; G.state = null; setState(m.state, true); setServerClock(m.clock); return; }
+    if (m.seq !== G.seq + 1 || G.anim || G.stroke) { G.stroke = null; G.pendingState = null; G.anim = null; G.seq = m.seq; G.state = null; setState(m.state, true); setServerClock(m.clock); return; }
     if (G.replay) { G.replay = null; }
     G.pendingClock = performance.now() + (m.clock || 0);
-    startAnim(G.state, m.shot, m.state, false);
+    beginStroke(G.state, m.shot, m.state, false);
   });
   NET.on('state', function (m) {
     if (G.kind !== 'online') return;
-    if (G.anim) { G.pendingState = { state: m.state, seq: m.seq }; G.pendingClock = performance.now() + (m.clock || 0); return; }
+    if (G.anim || G.stroke) { G.pendingState = { state: m.state, seq: m.seq }; G.pendingClock = performance.now() + (m.clock || 0); return; }
     G.seq = m.seq;
     setState(m.state);
     setServerClock(m.clock);
@@ -713,7 +988,9 @@
   function frame(now) {
     var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
     if (G.state && $('#game').classList.contains('active')) {
-      R.layout(table(), G.state.mode, profile.felt);
+      R.layout(table(), G.state.mode, felt());
+      FX.update(dt);
+      if (G.stroke) stepStroke();
       if (G.anim) stepAnim(dt);
       if (G.anim === null && G.pendingClock !== undefined && G.phase !== 'anim') { setServerClock(G.pendingClock - performance.now()); G.pendingClock = undefined; }
       if (G.phase === 'ai') stepAI();
@@ -721,7 +998,7 @@
       var balls = G.state.balls, aim = null;
       if (G.replay) {
         var rp = G.replay;
-        if (!rp.sim.done) { rp.sim.advance(dt); rp.ev = processEvents(rp.sim, rp.ev); }
+        if (!rp.sim.done) { rp.sim.advance(dt); rp.ev = processEvents(rp.sim, rp.ev, true); }
         balls = rp.sim.balls;
         if (rp.sim.done) {
           rp.hold = (rp.hold || 0) + dt;
@@ -731,8 +1008,23 @@
             if (rp.fromResult) modal('result', true);
           }
         }
-      } else if (G.anim) balls = G.anim.sim.balls;
-      else if (G.phase === 'aim' || G.phase === 'ai') {
+      } else if (G.anim) {
+        balls = G.anim.sim.balls;
+        // follow-through: the cue keeps moving a little and fades out
+        if (G.follow) {
+          var fk = (now - G.follow.t0) / 320;
+          if (fk < 1) {
+            var R0 = table().R, cb = G.anim.pre.balls[0], sb = ballById(balls, 0);
+            aim = { dx: Math.cos(G.follow.ang), dy: Math.sin(G.follow.ang), power: 0, pull: R0 * 1.1 - fk * R0 * (2 + G.follow.power * 5), cueAlpha: 1 - fk, showGuide: false };
+            aim.origin = { x: G.anim.shot.cue && G.anim.pre.inHand ? G.anim.shot.cue.x : cb.x, y: G.anim.shot.cue && G.anim.pre.inHand ? G.anim.shot.cue.y : cb.y };
+            void sb;
+          } else G.follow = null;
+        }
+      } else if (G.stroke) {
+        var sk = Math.min(1, (now - G.stroke.t0) / (70 + 60 * (1 - G.stroke.power))), Rr = table().R;
+        var from = Rr * 1.25 + G.stroke.power * Rr * 9;
+        aim = { dx: Math.cos(G.stroke.ang), dy: Math.sin(G.stroke.ang), power: G.stroke.power, pull: from + (Rr * 1.05 - from) * sk * sk, showGuide: false };
+      } else if (G.phase === 'aim' || G.phase === 'ai') {
         var dx = Math.cos(G.ang), dy = Math.sin(G.ang);
         aim = { dx: dx, dy: dy, power: G.power, showGuide: G.phase === 'aim' || (G.aiAnim && G.kind === 'ai'), guideLen: guideLen(), pred: predict(balls, dx, dy) };
         if (G.phase === 'ai' && !G.aiAnim) aim = null;
@@ -750,10 +1042,10 @@
       G.sinking = G.sinking.filter(function (s) { return s.age < 0.4; });
       var st = G.state;
       R.draw({
-        balls: balls, aim: aim, sinking: G.sinking, cueSkin: profile.cue,
+        dt: dt, balls: balls, aim: aim, sinking: G.sinking, cueSkin: profile.cue,
         zone: !G.anim && !G.replay && st.inHand && !st.over && G.phase !== 'over' ? st.inHand : null,
         placeBad: G.placeBad, needsCall: !G.anim && !G.replay && Rules.needsCall(st) && (G.phase === 'aim' || G.phase === 'wait' || G.phase === 'ai'),
-        called: G.called, legal: G.phase === 'aim' ? Rules.legalTargets(st) : null, showHints: G.kind !== 'online' && profile.guide === 'full'
+        called: G.called, legal: G.phase === 'aim' ? legal(st) : null, showHints: G.kind === 'trick' || (G.kind !== 'online' && profile.guide === 'full')
       });
       updateClock();
     }
@@ -763,6 +1055,22 @@
   window.addEventListener('resize', function () { R.key = ''; });
 
   // ---------------------------------------------------------------- boot
+  (function heroBall() {
+    var cvh = $('#hero-ball'), hc = cvh.getContext('2d'), sp = new window.PCBalls.Spheres();
+    var b = { id: 8, kind: 'eight', n: 8, x: 0, y: 0, sx: 0, sy: 0, w: 0 }, t = 0;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cvh.width = cvh.height = Math.round(40 * dpr);
+    (function spin(now) {
+      if ($('#home').classList.contains('active')) {
+        t = now / 1000;
+        b.sx = Math.cos(t * 0.7) * 9; b.sy = Math.sin(t * 0.5) * 6;
+        sp.roll(b, 1 / 60, 10);
+        hc.clearRect(0, 0, cvh.width, cvh.height);
+        sp.draw(hc, b, cvh.width / 2, cvh.height / 2, cvh.width / 2 - 1, false, 1, 0);
+      }
+      requestAnimationFrame(spin);
+    })(performance.now());
+  })();
   refreshHome();
   var qRoom = new URLSearchParams(location.search).get('room');
   if (qRoom && NET.available()) {

@@ -9,6 +9,9 @@ An original real-time billiards game that combines the speed of online 8-ball wi
 - **Offline:** play vs the computer (Rookie, Hustler or Master) or pass & play on one device.
 - **Feel:** draw, stun, follow and side spin; pocket jaws that can rattle a ball; synthesized sound; exact instant replay of the last shot.
 - **Progression:** Elo rating, XP and levels, streaks, best break, and cosmetic unlocks.
+- **Coins and venues:** four venues, each with its own cloth, computer opponent, entry fee and prize, from the free Corner Pub to the Grand Hall with a short aim guide. Coins come from wins, big shots and a daily reward with a streak, and buy cosmetic cues and cloths in the shop.
+- **Trick Shots:** 12 hand-built puzzles (cuts, banks, kicks, combinations, run-outs) with 1 to 3 stars each. Every level is checked solvable by a solver that uses the real physics.
+- **Juice:** 3D rolling balls with lighting and shadows, a visible cue stroke, impact sparks, screen shake and haptics, crowd reactions, and shot callouts (DOUBLE, BANK, KICK, COMBO, LONG POT, BREAK & RUN, "So close!" on a rattle), plus confetti on wins.
 
 See [RESEARCH.md](RESEARCH.md) for how this compares with iMessage pool games and Miniclip's 8 Ball Pool, and the reasoning behind each design choice.
 
@@ -41,7 +44,7 @@ The 20 tests cover:
 - AI legality and strength.
 - A live server check: turn order is enforced, illegal placement is rejected, a client-sent result is ignored, a stale move is rejected, and the server's result matches the client's simulation.
 
-`node test/ai-match.js [mode] [games]` runs computer-vs-computer matches.
+`node test/ai-match.js [mode] [games]` runs computer-vs-computer matches. `node test/solve-challenges.js` checks that every trick-shot level can be solved.
 
 ## Controls
 
@@ -65,13 +68,15 @@ pocket-clash/
   shared/   physics.js  deterministic simulation (no trig, fixed step) — used by browser AND server
             rules.js    8-Ball / Snooker / Fusion rules engine (pure functions)
             ai.js       computer opponent: geometric shot search + physics look-ahead
+            challenges.js  trick-shot levels and their rules
   server/   server.js   static files + WebSocket rooms, matchmaking, shot clock, reconnects
-  public/   index.html, css/, js/ (render.js canvas renderer, game.js controller, net.js, audio.js), PWA files
-  test/     run-tests.js, ai-match.js, smoke.js
+  public/   index.html, css/, js/ (render.js canvas renderer, balls3d.js sphere shading, fx.js effects, game.js controller, net.js, audio.js), PWA files
+  test/     run-tests.js, ai-match.js, solve-challenges.js, smoke.js
+  tools/    build-single.js  offline single-file build (dist/pocket-clash.html)
 ```
 
 ## Known limits and next steps
 
 - Ratings and progression are stored in the browser (localStorage). Ranked play at scale needs accounts and server-side ratings.
 - Snooker is shown on a full-size 12 ft table, so on small phones in portrait the balls are small. Landscape is better.
-- Roadmap: accounts and leagues, tournaments, spectating, native app plus an iMessage extension (Capacitor), daily trick-shot challenges. See RESEARCH.md §5.
+- Roadmap: accounts and leagues, tournaments, spectating, native app plus an iMessage extension (Capacitor), daily trick-shot challenges, more trick-shot packs. See RESEARCH.md §5.

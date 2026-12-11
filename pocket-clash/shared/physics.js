@@ -229,7 +229,7 @@
           b.vx += -cny * dv; b.vy += cnx * dv;
           b.w *= 0.55;
         }
-        this.events.push({ t: this.time, type: 'rail', a: b.id, speed: -vn });
+        this.events.push({ t: this.time, type: 'rail', a: b.id, speed: -vn, seg: j });
       }
     }
     this.time += dt;
