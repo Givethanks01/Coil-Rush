@@ -21,6 +21,10 @@ targets:
         buildPhase: resources
       - path: ../shared/strings.json
         buildPhase: resources
+      - path: ../shared/nigeria-locations.json
+        buildPhase: resources
+      - path: ../shared/discover.json
+        buildPhase: resources
     info:
       path: Ilera/Info.plist
       properties:

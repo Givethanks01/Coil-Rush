@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3d3a">
 <title>Ilera — health first-answer companion</title>
-<meta name="claude:search" content="A mobile health first-answer companion app with a glassy iOS-style interface. People describe symptoms in English, Pidgin or Yoruba, answer danger-sign questions, and get a triage level: home care, see a pharmacist, see a doctor today, or go to hospital now. Includes a family symptom diary with a doctor summary, emergency numbers, nearby care links and a demo teleconsult and family plan. Similar to a symptom checker or nurse triage line.">
+<meta name="claude:search" content="A mobile health first-answer companion app with a glassy iOS-style interface. People describe symptoms in English, Pidgin or Yoruba, answer danger-sign questions, and get a triage level: home care, see a pharmacist, see a doctor today, or go to hospital now. Includes a family symptom diary, a state and local-government picker for finding hospitals and doctors, a Discover tab with a weekly home remedy, health facts, medicine history and outbreak heroes, and a demo teleconsult. Similar to a symptom checker or nurse triage line.">
 <style>
 /* VOICE  calm, clinical, kind: a nurse at the door, not a hospital form.
    IDEA   a triage card in a glass case: each answer is one coloured level on a 4-step ladder.
@@ -74,7 +74,7 @@ svg.lucide{width:22px;height:22px;stroke-width:2;flex:none}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:40;display:none;background:rgba(0,0,0,.22)}
 .ov.show{display:block;animation:fade .2s}
-.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:94%;overflow:auto;border-radius:34px 34px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);background:var(--glass2);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);border:1px solid var(--edge);animation:up .32s cubic-bezier(.2,.9,.25,1)}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);max-height:94%;overflow:auto;border-radius:34px 34px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);background:light-dark(rgba(250,252,252,.9),rgba(22,32,36,.92));-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);border:1px solid var(--edge);animation:up .32s cubic-bezier(.2,.9,.25,1)}
 .sheet.full{top:calc(env(safe-area-inset-top) + 10px)}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .shead{display:flex;align-items:center;gap:10px;position:sticky;top:-10px;padding:8px 0;z-index:2}
@@ -105,6 +105,23 @@ ul.warn li:before{background:var(--l3)}
 .toast.show{display:flex;animation:fade .2s}
 .toast button{color:var(--accent);font-weight:700}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.teaser{display:block;position:relative;width:100%;text-align:left;color:#fff;border-radius:var(--r);padding:18px 76px 18px 18px;margin:18px 0 4px;background:linear-gradient(140deg,#0f8f83,#0b5f58 60%,#ff6a3d 140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 28px rgba(15,90,85,.28)}
+.tic{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.2);color:#fff}
+.remedy{color:#fff;border-radius:30px;padding:20px;margin:12px 0;background:linear-gradient(150deg,#0f8f83,#0a4f49 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 36px rgba(10,79,73,.3)}
+.remedy .inner{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:14px}
+.remedy .small{color:rgba(255,255,255,.8)}
+.ol{margin:0;padding-left:22px}.ol li{margin:6px 0}
+.note{margin:10px 0 0;font-size:15px}.warnn b{color:var(--l3)}.remedy .warnn b{color:#ffd0c4}
+.season{border-left:6px solid var(--c)}
+.year{font-size:44px;line-height:1;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line)}.tl li:first-child{border-top:0}.tl li>b{width:46px;flex:none;color:var(--accent)}
+.dt summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}.dt summary::-webkit-details-marker{display:none}
+.dt .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(15,143,131,.14);color:var(--teal);flex:none}
+.dt[open] summary svg:last-child{transform:rotate(180deg)}
+.lgas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:20px}
+.seglike{min-height:46px;padding:8px 12px;border-radius:16px;background:var(--glass);border:1px solid var(--edge);text-align:left;font-size:15px;font-weight:600}
+.seglike.on{background:var(--accent);color:#fff}
+.seglike[hidden]{display:none}
 a{color:var(--teal)}
 .tel{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;text-decoration:none;color:inherit;margin-bottom:8px}
 .tel b{font-size:22px;margin-left:auto}
@@ -130,6 +147,8 @@ a{color:var(--teal)}
 {
 const KB = /*__KB__*/null;
 const S = /*__STRINGS__*/null;
+const LOC = /*__LOC__*/null;
+const DISC = /*__DISC__*/null;
 const E = window.IleraEngine;
 const KEY = 'ilera.v1';
 const LEVEL_COLORS = ['var(--l0)','var(--l1)','var(--l2)','var(--l3)'];
@@ -138,11 +157,11 @@ const DAYS = [[0,'d_today'],[1,'d_1'],[2,'d_2'],[3,'d_3'],[7,'d_7'],[14,'d_14']]
 const QUICK = ['fever','cough','diarrhoea','vomiting','headache','belly','rash','breathing'];
 const uid = () => Math.random().toString(36).slice(2, 10);
 const defaults = () => ({ lang: 'en', country: 'NG', consent: false, plan: 'free',
-  profiles: [{ id: 'me', name: '', ageM: 360, pregnant: false, cond: '' }], entries: [], bookings: [], active: 'me' });
+  profiles: [{ id: 'me', name: '', ageM: 360, pregnant: false, cond: '' }], entries: [], bookings: [], active: 'me', state: '', lga: '' });
 let st;
 try { st = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { st = defaults(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
-let tab = (location.hash || '#check').slice(1); if (!['check','diary','care','family'].includes(tab)) tab = 'check';
+let tab = (location.hash || '#check').slice(1); if (!['check','diary','care','discover','family'].includes(tab)) tab = 'check';
 let flow = null, lastResult = null, diaryFilter = 'all';
 
 const t = k => (S[k] && (S[k][st.lang] || S[k].en)) || k;
@@ -161,7 +180,17 @@ const country = () => KB.emergencyNumbers.find(c => c.country === st.country) ||
 const levelTitle = l => L(KB.levelText[KB.levels[l].key].title);
 const fmtTime = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 const fmtDay = ts => new Date(ts).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
-const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' near me');
+const stateOf = () => LOC.states.find(s => s.name === st.state);
+const stateLabel = n => n === 'FCT' ? 'FCT, Abuja' : n + ' State';
+const areaText = () => st.state ? (st.lga ? st.lga + ', ' : '') + stateLabel(st.state) : '';
+const inNG = () => st.country === 'NG' && !!st.state;
+const mapsExact = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const maps = q => mapsExact(q + (inNG() ? ' in ' + areaText() + ', Nigeria' : ' near me'));
+const isoYW = d => { const u = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const w = u.getUTCDay() || 7; u.setUTCDate(u.getUTCDate() + 4 - w); return [u.getUTCFullYear(), Math.ceil(((u - Date.UTC(u.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7)]; };
+const isoWeek = d => isoYW(d)[1];
+const dayOfYear = d => Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+const weekly = arr => { const [y, w] = isoYW(new Date()); return arr[(w + y * 53) % arr.length]; };
+let factOff = 0;
 const lvPill = l => `<span class="lv" style="background:${LEVEL_COLORS[l]}">${ic(KB.levels[l].icon)}${esc(levelTitle(l))}</span>`;
 
 function toast(msg, undo) {
@@ -174,7 +203,7 @@ function toast(msg, undo) {
 
 /* ---------- tab bar ---------- */
 function renderTabs() {
-  const tabs = [['check','stethoscope'],['diary','notebook-pen'],['care','map-pin'],['family','users']];
+  const tabs = [['check','stethoscope'],['diary','notebook-pen'],['care','map-pin'],['discover','compass'],['family','users']];
   $('#tabbar').innerHTML = `<div class="tabs glass">${tabs.map(([k, i]) =>
     `<button data-tab="${k}" class="${tab === k ? 'on' : ''}" aria-current="${tab === k}">${ic(i)}${esc(t('tab_' + k))}</button>`).join('')}</div>
     <button class="sos" id="sos" aria-label="${esc(t('emergency'))}">${ic('siren')}</button>`;
@@ -196,11 +225,14 @@ function viewCheck() {
     <textarea id="ask" placeholder="${esc(t('ask_placeholder'))}" style="margin:8px 0 12px"></textarea>
     <button class="btn prim" data-act="ask">${ic('sparkles')}${esc(t('ask_go'))}</button>
   </section>
+  ${st.country === 'NG' && !st.state ? `<button class="glass card row" style="width:100%;text-align:left" data-act="area"><span class="circ" style="background:rgba(15,143,131,.14);color:var(--teal)">${ic('map-pinned')}</span><span class="grow"><b>${esc(t('set_area'))}</b><br><span class="small">37 states · 774 LGAs</span></span>${ic('chevron-right')}</button>` : ''}
   <h2>${esc(t('who_is_sick'))}</h2>
   <div class="scrollx">${st.profiles.map(p => `<button class="av ${st.active === p.id ? 'on' : ''}" data-pick="${p.id}"><b>${esc(pname(p)[0].toUpperCase())}</b><span>${esc(pname(p))}</span></button>`).join('')}
     <button class="av" data-act="addPerson"><b style="background:var(--glass2);color:var(--ink)">${ic('plus')}</b><span>${esc(t('add_person'))}</span></button></div>
   <h2>${esc(t('symptoms_title'))}</h2>
   <div class="grid">${QUICK.map(id => { const s = sym(id); return `<button class="tile glass" data-quick="${id}"><span class="ic">${ic(s.icon)}</span>${esc(L(s.name))}</button>`; }).join('')}</div>
+  ${(r => `<button class="teaser card" data-tab="discover"><span class="small" style="color:inherit;opacity:.85">${esc(t('remedy_week'))} · ${esc(t('week_n'))} ${isoWeek(new Date())}</span>
+    <b style="font-size:22px;line-height:1.15;display:block;margin:4px 0">${esc(L(r.title))}</b><span style="opacity:.9">${esc(t('good_for'))}: ${esc(r.for)}</span><span class="tic">${ic(r.icon)}</span></button>`)(weekly(DISC.remedies))}
   ${recent.length ? `<h2>${esc(t('recent'))}</h2>` + recent.map(entryRow).join('') : ''}
   <p class="small" style="margin:20px 6px">${esc(t('disclaimer'))}</p>`;
 }
@@ -249,22 +281,109 @@ function drawChart() {
   drawChart.ro?.disconnect(); drawChart.ro = new ResizeObserver(draw); drawChart.ro.observe(fig);
 }
 
+function areaCard() {
+  if (st.country !== 'NG') return '';
+  const so = stateOf();
+  return so ? `<section class="glass card row"><span class="circ" style="background:rgba(15,143,131,.14);color:var(--teal)">${ic('map-pinned')}</span>
+      <div class="grow"><div class="small">${esc(t('your_area'))} · ${esc(LOC.zones[so.zone])}</div><h3 style="margin:0">${esc(areaText())}</h3></div>
+      <button class="pill glass" data-act="area">${esc(t('change'))}</button></section>`
+    : `<button class="glass card row" style="width:100%;text-align:left" data-act="area"><span class="circ" style="background:rgba(15,143,131,.14);color:var(--teal)">${ic('map-pinned')}</span><span class="grow"><b>${esc(t('set_area'))}</b><br><span class="small">37 states · 774 LGAs</span></span>${ic('chevron-right')}</button>`;
+}
+
 function viewCare() {
-  const c = country(), last = st.entries.filter(e => e.type === 'check').slice(-1)[0];
+  const c = country(), last = st.entries.filter(e => e.type === 'check').slice(-1)[0], so = st.country === 'NG' ? stateOf() : null;
+  const near = [['find_hospital','hospital','hospital'],['find_clinic','building-2','clinic'],['find_pharmacy','pill','pharmacy'],['primary_care','house-plus','primary health centre']];
   return header(t('care_title')) + `
   <section class="glass card"><div class="row" style="margin-bottom:10px"><h3 class="grow" style="margin:0">${esc(t('emergency'))} · ${esc(c.name)}</h3><button class="small" data-act="settings">${esc(t('country'))}</button></div>
     ${c.numbers.map(n => `<a class="tel glass" href="tel:${n.n}" style="background:rgba(255,59,48,.12)">${ic('phone')}<span>${esc(n.label)}</span><b class="num">${n.n}</b></a>`).join('')}</section>
+  ${areaCard()}
   <h2>${esc(t('nearby'))}</h2>
-  <div class="grid">
-    ${[['find_hospital','hospital','hospital emergency'],['find_clinic','building-2','clinic'],['find_pharmacy','pill','pharmacy']].map(([k, i, q]) =>
-      `<a class="tile glass" style="text-decoration:none;color:inherit" href="${maps(q)}" target="_blank" rel="noopener"><span class="ic">${ic(i)}</span>${esc(t(k))}</a>`).join('')}
-    <button class="tile glass" data-act="pharmRef"><span class="ic">${ic('ticket')}</span>${esc(t('pharmacy_ref'))}</button>
-  </div>
+  <p class="small" style="margin:-4px 4px 10px">${esc(inNG() ? t('search_in') + ' ' + areaText() : t('nearby'))}</p>
+  <div class="grid">${near.map(([k, i, q]) =>
+      `<a class="tile glass" style="text-decoration:none;color:inherit" href="${maps(q)}" target="_blank" rel="noopener"><span class="ic">${ic(i)}</span>${esc(t(k))}</a>`).join('')}</div>
+  ${so ? `<h2>${esc(t('main_hospitals'))} ${esc(stateLabel(so.name))}</h2>` + so.hospitals.map(h => `<a class="tile glass" style="text-decoration:none;color:inherit;margin-bottom:10px" href="${mapsExact(h + ', Nigeria')}" target="_blank" rel="noopener">
+      <span class="ic" style="background:rgba(255,59,48,.12);color:var(--l3)">${ic('hospital')}</span><span class="grow">${esc(h)}<br><span class="small" style="font-weight:400">${esc(t('open_map'))}</span></span>${ic('external-link')}</a>`).join('') +
+      `<p class="small" style="margin:0 6px">${esc(t('verify_note'))}</p>` : ''}
+  <h2>${esc(t('find_doctor'))}</h2>
+  <div class="grid">${LOC.specialties.map(sp => `<button class="tile glass" data-spec="${sp.id}"><span class="ic">${ic(SPEC_IC[sp.id] || 'stethoscope')}</span>${esc(sp.name)}</button>`).join('')}</div>
   <section class="glass card"><div class="row"><span class="circ" style="background:rgba(242,140,0,.16);color:var(--l2)">${ic('video')}</span><div class="grow"><h3 style="margin:0">${esc(t('telemed'))}</h3><div class="small">${esc(t('telemed_sub'))}</div></div></div>
     <button class="btn prim" style="margin-top:14px" data-act="book">${ic('stethoscope')}${esc(t('talk_doctor'))}</button>
     ${st.bookings.length ? `<p class="small">${st.bookings.length} × ${esc(t('booked'))}</p>` : ''}</section>
+  <button class="tile glass" style="width:100%;margin-bottom:14px" data-act="pharmRef"><span class="ic">${ic('ticket')}</span><span class="grow">${esc(t('pharmacy_ref'))}<br><span class="small" style="font-weight:400">${esc(t('pharmacy_ref_sub'))}</span></span></button>
+  ${st.country === 'NG' ? `<h2>${esc(t('official'))}</h2>` + LOC.directories.map(d => `<a class="tile glass" style="text-decoration:none;color:inherit;margin-bottom:10px" href="${d.url}" target="_blank" rel="noopener"><span class="ic">${ic(DIR_IC[d.id])}</span><span class="grow">${esc(d.name)}<br><span class="small" style="font-weight:400">${esc(d.what)}</span></span>${ic('external-link')}</a>`).join('') : ''}
   <section class="glass card"><div class="row"><span class="circ" style="background:rgba(255,106,61,.16);color:var(--accent)">${ic('crown')}</span><div class="grow"><h3 style="margin:0">${esc(t('plans_title'))}</h3><div class="small">${esc(t('current_plan'))}: ${esc(t(st.plan === 'family' ? 'plan_family' : 'plan_free'))}</div></div><button class="pill glass" data-act="plans">${esc(t('upgrade'))}</button></div></section>
   ${last ? `<p class="small" style="margin:0 6px">${esc(t('recent'))}: ${lvPill(last.level)}</p>` : ''}`;
+}
+const SPEC_IC = { gp: 'stethoscope', paeds: 'baby', obgyn: 'heart-handshake', dental: 'smile', eye: 'eye', ent: 'ear', skin: 'sparkles', mental: 'brain', lab: 'flask-conical', phc: 'house-plus' };
+const DIR_IC = { nhfr: 'building', mdcn: 'badge-check', ncdc: 'megaphone', nhia: 'shield-check' };
+
+function remedyBody(r) {
+  return `<ol class="ol">${r.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <p class="note warnn"><b>${esc(t('when_not'))}:</b> ${esc(r.avoid)}</p>
+    <p class="note"><b>${esc(t('get_help'))}:</b> ${esc(r.seek)}</p>
+    <p class="small" style="margin:8px 0 0">${esc(t('source'))}: ${esc(r.source)}</p>`;
+}
+
+function viewDiscover() {
+  const now = new Date(), wk = isoWeek(now), rem = weekly(DISC.remedies), inv = weekly(DISC.inventions), hero = weekly(DISC.heroes);
+  const fact = DISC.facts[(dayOfYear(now) + factOff) % DISC.facts.length];
+  const so = st.country === 'NG' ? stateOf() : null, m = now.getMonth() + 1;
+  const seas = DISC.seasonal.filter(x => x.months.includes(m) && (!so || x.regions.includes(so.region)));
+  return header(t('discover_title')) + `
+  <section class="remedy">
+    <div class="row"><span class="small" style="color:inherit;opacity:.9">${esc(t('remedy_week'))} · ${esc(t('week_n'))} ${wk}</span><span class="grow"></span><span class="tic" style="position:static">${ic(rem.icon)}</span></div>
+    <h2 style="margin:6px 0 4px;font-size:28px;line-height:1.1">${esc(L(rem.title))}</h2>
+    <div style="opacity:.92;margin-bottom:10px">${esc(t('good_for'))}: ${esc(rem.for)}</div>
+    <div class="inner">${remedyBody(rem)}</div>
+  </section>
+  <h2>${esc(t('season_watch'))}${so ? ' · ' + esc(stateLabel(so.name)) : ''}</h2>
+  ${seas.length ? seas.map(x => `<section class="glass card season" style="--c:${LEVEL_COLORS[x.level]}">
+      <div class="row wrap" style="gap:6px"><h3 class="grow" style="margin:0">${esc(x.title)}</h3>${so && x.focus.includes(so.name) ? `<span class="tag" style="background:rgba(255,59,48,.14);color:var(--l3)">Higher risk in ${esc(so.name)}</span>` : ''}</div>
+      <p style="margin:8px 0 4px"><b>${esc(t('signs'))}:</b> ${esc(x.signs)}</p><p style="margin:0"><b>${esc(t('prevent'))}:</b> ${esc(x.prevent)}</p></section>`).join('')
+    : `<section class="glass card"><p class="sub" style="margin:0">${esc(t('season_none'))}</p></section>`}
+  <p class="small" style="margin:0 6px 6px">${esc(t('season_note'))} <a href="https://ncdc.gov.ng" target="_blank" rel="noopener">ncdc.gov.ng</a></p>
+  <section class="glass card fact"><div class="small">${esc(t('fact_day'))}</div>
+    <p style="font-size:21px;line-height:1.3;font-weight:650;margin:8px 0">${esc(fact.text)}</p>
+    <div class="row"><span class="small grow">${esc(t('source'))}: ${esc(fact.source)}</span><button class="pill glass" data-act="nextFact">${ic('refresh-cw')}${esc(t('next'))}</button></div></section>
+  <section class="glass card"><div class="small">${esc(t('invention_week'))}</div>
+    <div class="row" style="align-items:flex-start;gap:16px;margin-top:6px"><b class="year num">${inv.year}</b><div class="grow"><h3 style="margin:4px 0 2px">${esc(inv.title)}</h3><div class="small">${esc(inv.by)}</div></div></div>
+    <p style="margin:10px 0 0">${esc(inv.story)}</p></section>
+  <section class="glass card"><div class="small">${esc(t('hero_week'))}</div>
+    <div class="row" style="margin-top:8px"><div class="av" style="width:60px"><b style="background:linear-gradient(135deg,var(--accent),#c2410c)">${esc(hero.name.replace(/^(Dr|Prof)\s+/, '')[0])}</b></div>
+    <div class="grow"><h3 style="margin:0">${esc(hero.name)}</h3><div class="small">${esc(hero.country)} · ${esc(hero.outbreak)}</div></div></div>
+    <p style="margin:10px 0 0">${esc(hero.story)}</p></section>
+  <h2>${esc(t('all_remedies'))}</h2>
+  ${DISC.remedies.map(r => `<details class="glass card dt"><summary><span class="ic">${ic(r.icon)}</span><span class="grow"><b>${esc(L(r.title))}</b><br><span class="small">${esc(r.for)}</span></span>${ic('chevron-down')}</summary>${remedyBody(r)}</details>`).join('')}
+  <h2>${esc(t('all_inventions'))}</h2>
+  <section class="glass card"><ul class="tl">${DISC.inventions.map(i => `<li><b class="num">${i.year}</b><span><b>${esc(i.title)}</b><br><span class="small">${esc(i.by)}</span></span></li>`).join('')}</ul></section>
+  <h2>${esc(t('all_heroes'))}</h2>
+  ${DISC.heroes.map(h => `<details class="glass card dt"><summary><span class="grow"><b>${esc(h.name)}</b><br><span class="small">${esc(h.country)} · ${esc(h.outbreak)}</span></span>${ic('chevron-down')}</summary><p style="margin:10px 0 0">${esc(h.story)}</p></details>`).join('')}
+  <h2>${esc(t('all_facts'))}</h2>
+  <section class="glass card"><ul class="steps">${DISC.facts.map(f => `<li><span>${esc(f.text)} <span class="small">(${esc(f.source)})</span></span></li>`).join('')}</ul></section>
+  <p class="small" style="margin:16px 6px">${esc(t('disclaimer'))}</p>`;
+}
+
+function areaSheet(stateName) {
+  const sName = stateName ?? (st.state || 'Lagos'), so = LOC.states.find(s => s.name === sName);
+  openSheet(shead(t('set_area')) + `<section class="glass card">
+    <label class="small" for="stSel">${esc(t('state'))}</label>
+    <select id="stSel">${LOC.states.map(s => `<option value="${esc(s.name)}" ${s.name === sName ? 'selected' : ''}>${esc(stateLabel(s.name))} · ${s.lgas.length} LGAs</option>`).join('')}</select>
+    <div class="small" style="margin-top:8px">${esc(LOC.zones[so.zone])} · capital ${esc(so.capital)}</div></section>
+    <label class="small" for="lgaQ" style="margin:0 6px">${esc(t('lga'))}</label>
+    <input type="text" id="lgaQ" placeholder="${esc(t('search_lga'))}" autocomplete="off" style="margin:6px 0 10px">
+    <div id="lgaList" class="lgas">${[''].concat(so.lgas).map(l => `<button class="seglike ${st.state === sName && st.lga === l ? 'on' : ''}" data-lga="${esc(l)}" data-st="${esc(sName)}">${l ? esc(l) : 'Whole state'}</button>`).join('')}</div>`, true);
+  $('#stSel').onchange = e => areaSheet(e.target.value);
+  $('#lgaQ').oninput = e => { const q = E.norm(e.target.value); $('#lgaList').querySelectorAll('button').forEach(b => b.hidden = q && !E.norm(b.textContent).includes(q)); };
+}
+
+function doctorSheet(id) {
+  const sp = LOC.specialties.find(x => x.id === id);
+  openSheet(shead(sp.name) + `<p class="sub" style="margin:0 4px 12px">${esc(t('find_doctor_sub'))}</p>
+    ${st.country === 'NG' && !st.state ? `<button class="btn glass" style="margin-bottom:10px" data-act="area">${ic('map-pinned')}${esc(t('set_area'))}</button>` : ''}
+    <a class="btn prim" style="text-decoration:none;margin-bottom:10px" href="${maps(sp.q)}" target="_blank" rel="noopener">${ic('search')}${esc(t('search_in'))} ${esc(inNG() ? areaText() : t('nearby').toLowerCase())}</a>
+    <button class="btn glass" style="margin-bottom:10px" data-act="book">${ic('video')}${esc(t('talk_doctor'))}</button>
+    ${st.country === 'NG' ? `<section class="glass card"><h3>${ic('badge-check')} ${esc(t('verify_doctor'))}</h3><p class="small" style="margin:0 0 10px">${esc(LOC.directories.find(d => d.id === 'mdcn').what)}</p><a href="https://www.mdcn.gov.ng" target="_blank" rel="noopener">mdcn.gov.ng</a></section>` : ''}
+    <p class="small">${esc(t('demo_note'))}</p>`);
 }
 
 function viewFamily() {
@@ -280,7 +399,7 @@ function viewFamily() {
 }
 
 function render() {
-  const v = { check: viewCheck, diary: viewDiary, care: viewCare, family: viewFamily }[tab];
+  const v = { check: viewCheck, diary: viewDiary, care: viewCare, discover: viewDiscover, family: viewFamily }[tab];
   document.documentElement.lang = st.lang === 'yo' ? 'yo' : 'en';
   $('#app').innerHTML = v();
   renderTabs(); icons();
@@ -497,7 +616,8 @@ function plansSheet() {
 function settingsSheet() {
   openSheet(shead(t('settings')) + `<section class="glass card"><h3>${esc(t('language'))}</h3><div class="seg">${LANGS.map(([k, n]) => `<button class="${st.lang === k ? 'on' : ''}" data-lang="${k}">${n}</button>`).join('')}</div>
     <p class="small">${esc(t('translation_note'))}</p></section>
-    <section class="glass card"><h3><label for="cty">${esc(t('country'))}</label></h3><select id="cty">${KB.emergencyNumbers.map(c => `<option value="${c.country}" ${c.country === st.country ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></section>
+    <section class="glass card"><h3><label for="cty">${esc(t('country'))}</label></h3><select id="cty">${KB.emergencyNumbers.map(c => `<option value="${c.country}" ${c.country === st.country ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
+      ${st.country === 'NG' ? `<div class="row" style="margin-top:12px"><span class="grow"><span class="small">${esc(t('your_area'))}</span><br><b>${esc(areaText() || '—')}</b></span><button class="pill glass" data-act="area">${esc(st.state ? t('change') : t('set_area'))}</button></div>` : ''}</section>
     <section class="glass card"><p style="margin-top:0">${esc(t('disclaimer'))}</p><p class="small" style="margin:0">${esc(t('privacy'))}</p></section>
     <button class="btn" style="color:var(--l3)" data-act="wipe">${ic('trash-2')}${esc(t('clear_data'))}</button>
     <p class="small" style="text-align:center">Ilera MVP · triage rules v${KB.version}</p>`);
@@ -532,6 +652,8 @@ document.addEventListener('click', ev => {
   if (d.quick) return openFlow({ symptoms: [d.quick], step: st.profiles.length > 1 ? 0 : 1 });
   if (d.del) { const old = st.entries.slice(); st.entries = st.entries.filter(e => e.id !== d.del); save(); render(); toast(t('delete'), () => { st.entries = old; save(); render(); }); return; }
   if (d.filter) { diaryFilter = d.filter; render(); return; }
+  if (d.lga !== undefined && d.st) { st.state = d.st; st.lga = d.lga; save(); closeSheet(); render(); toast(t('your_area') + ': ' + areaText()); return; }
+  if (d.spec) return doctorSheet(d.spec);
   if (d.edit) return personSheet(d.edit);
   if (d.delperson) { st.profiles = st.profiles.filter(p => p.id !== d.delperson); st.entries = st.entries.filter(e => e.pid !== d.delperson); if (!prof(st.active) || st.active === d.delperson) st.active = st.profiles[0].id; save(); closeSheet(); render(); return; }
   if (d.lang) { st.lang = d.lang; save(); render(); if (!st.consent) return; settingsSheet(); return; }
@@ -570,6 +692,7 @@ document.addEventListener('click', ev => {
       if (flow.step === 2 && !flow.symptoms.length) return;
       flow.step++; renderFlow();
     },
+    area: () => areaSheet(), nextFact: () => { factOff++; render(); },
     addEntry: entrySheet, report: reportSheet, book: bookSheet, pharmRef: pharmSheet, plans: plansSheet,
     upgrade: () => { st.plan = 'family'; save(); render(); plansSheet(); toast(t('plan_family') + ' ✓'); },
     wipe: () => { if (b.dataset.sure) { try { localStorage.removeItem(KEY); } catch (e) {} st = defaults(); closeSheet(); render(); } else { b.dataset.sure = 1; b.textContent = t('clear_data') + ' — tap again to confirm'; } },
@@ -585,7 +708,7 @@ document.addEventListener('input', ev => {
 });
 $('#ov').addEventListener('click', ev => { if (ev.target.id === 'ov' && st.consent) closeSheet(); });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && st.consent && $('#ov').classList.contains('show')) closeSheet(); });
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['check','diary','care','family'].includes(h) && h !== tab) { tab = h; render(); } });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['check','diary','care','discover','family'].includes(h) && h !== tab) { tab = h; render(); } });
 render();
 }
 </script>

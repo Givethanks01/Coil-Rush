@@ -16,6 +16,8 @@ struct CheckHomeView: View {
     @State private var text = ""
     @State private var flow: FlowSeed?
     @State private var addingPerson = false
+    @State private var showArea = false
+    @State private var showRemedy = false
     @FocusState private var askFocused: Bool
 
     private let quick = ["fever", "cough", "diarrhoea", "vomiting", "headache", "belly", "rash", "breathing"]
@@ -28,6 +30,8 @@ struct CheckHomeView: View {
                     Text(app.t("tagline")).font(.subheadline).foregroundStyle(.secondary)
 
                     askCard
+
+                    if app.inNigeria && !app.hasArea { AreaCard { showArea = true } }
 
                     SectionTitle(text: app.t("who_is_sick"))
                     ScrollView(.horizontal) {
@@ -73,6 +77,8 @@ struct CheckHomeView: View {
                         }
                     }
 
+                    remedyTeaser
+
                     if !checks.isEmpty {
                         SectionTitle(text: app.t("recent"))
                         ForEach(checks.prefix(3)) { EntryRow(entry: $0) }
@@ -88,7 +94,39 @@ struct CheckHomeView: View {
             .screenToolbar()
             .sheet(item: $flow) { CheckFlowView(seed: $0) }
             .sheet(isPresented: $addingPerson) { PersonEditor(person: nil) }
+            .sheet(isPresented: $showArea) { AreaPickerView() }
+            .sheet(isPresented: $showRemedy) {
+                NavigationStack {
+                    ScrollView { RemedyHero(remedy: app.discover.weekly(app.discover.remedies)).padding() }
+                        .ileraScreen()
+                }
+                .presentationDetents([.large])
+            }
         }
+    }
+
+    /// This week's home remedy, one tap from home.
+    private var remedyTeaser: some View {
+        let r = app.discover.weekly(app.discover.remedies)
+        return Button { showRemedy = true } label: {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("\(app.t("remedy_week")) · \(app.t("week_n")) \(DiscoverContent.isoWeek())").font(.caption.weight(.semibold)).opacity(0.85)
+                    Text(app.L(r.title)).font(.title3.weight(.bold)).multilineTextAlignment(.leading)
+                    Text("\(app.t("good_for")): \(r.for)").font(.subheadline).opacity(0.9)
+                }
+                Spacer()
+                Image(systemName: r.sf).font(.title2).frame(width: 48, height: 48)
+                    .background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .foregroundStyle(.white)
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(LinearGradient(colors: [.ileraTeal, Color(hex: "#0A4F49")], startPoint: .topLeading, endPoint: .bottomTrailing),
+                        in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
     }
 
     private var askCard: some View {

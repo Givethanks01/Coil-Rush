@@ -1,103 +1,687 @@
 {
-  "app_name":        { "en": "Ilera", "pcm": "Ilera", "yo": "Ìlera" },
-  "tagline":         { "en": "Your first answer when someone feels sick", "pcm": "First answer when sickness catch person", "yo": "Ìdáhùn àkọ́kọ́ nígbà tí ara kò bá yá" },
-  "tab_check":       { "en": "Check", "pcm": "Check", "yo": "Àyẹ̀wò" },
-  "tab_diary":       { "en": "Diary", "pcm": "Diary", "yo": "Ìwé-ìrántí" },
-  "tab_care":        { "en": "Care", "pcm": "Care", "yo": "Ìtọ́jú" },
-  "tab_family":      { "en": "Family", "pcm": "Family", "yo": "Ẹbí" },
-  "greeting":        { "en": "How is everyone feeling?", "pcm": "How una body dey?", "yo": "Báwo ni ara gbogbo yín?" },
-  "ask_placeholder": { "en": "Describe it in your own words…", "pcm": "Talk how e dey do am…", "yo": "Ṣàlàyé rẹ̀ ní ọ̀rọ̀ ara rẹ…" },
-  "ask_go":          { "en": "Start check", "pcm": "Start check", "yo": "Bẹ̀rẹ̀ àyẹ̀wò" },
-  "ask_examples":    { "en": "e.g. “my son has had a fever and cough for 2 days”", "pcm": "e.g. “my pikin body dey hot and e dey cough since 2 days”", "yo": "àpẹẹrẹ: “ọmọ mi ní ibà àti ikọ́ fún ọjọ́ méjì”" },
-  "who_is_sick":     { "en": "Who is sick?", "pcm": "Who dey sick?", "yo": "Ta ló ń ṣàìsàn?" },
-  "danger_title":    { "en": "Any of these right now?", "pcm": "Any of these dey happen now?", "yo": "Ṣé èyíkéyìí nínú ìwọ̀nyí ń ṣẹlẹ̀ báyìí?" },
-  "danger_sub":      { "en": "Danger signs come first. Tap any that apply.", "pcm": "Danger sign first. Touch anyone wey dey.", "yo": "Àwọn àmì ewu ló kọ́kọ́. Tẹ èyí tó bá wà." },
-  "none_of_these":   { "en": "None of these", "pcm": "None of dem", "yo": "Kò sí èyíkéyìí" },
-  "symptoms_title":  { "en": "What's happening?", "pcm": "Wetin dey happen?", "yo": "Kí ló ń ṣẹlẹ̀?" },
-  "symptoms_sub":    { "en": "Pick all that apply.", "pcm": "Pick everything wey dey.", "yo": "Yan gbogbo èyí tó bá wà." },
-  "details_title":   { "en": "A few details", "pcm": "Small details", "yo": "Àlàyé díẹ̀" },
-  "days":            { "en": "How long?", "pcm": "How long e don be?", "yo": "Ó ti pẹ́ tó?" },
-  "d_today":         { "en": "Today", "pcm": "Today", "yo": "Lónìí" },
-  "d_1":             { "en": "1 day", "pcm": "1 day", "yo": "Ọjọ́ 1" },
-  "d_2":             { "en": "2 days", "pcm": "2 days", "yo": "Ọjọ́ 2" },
-  "d_3":             { "en": "3–6 days", "pcm": "3–6 days", "yo": "Ọjọ́ 3–6" },
-  "d_7":             { "en": "1–2 weeks", "pcm": "1–2 weeks", "yo": "Ọ̀sẹ̀ 1–2" },
-  "d_14":            { "en": "2+ weeks", "pcm": "Pass 2 weeks", "yo": "Ju ọ̀sẹ̀ 2 lọ" },
-  "severity":        { "en": "How bad is it?", "pcm": "How e strong reach?", "yo": "Báwo ló ṣe le tó?" },
-  "sev_1":           { "en": "Mild", "pcm": "Small", "yo": "Díẹ̀" },
-  "sev_1_sub":       { "en": "Can do normal things", "pcm": "E fit still do im things", "yo": "Ó ṣì ń ṣe nǹkan déédéé" },
-  "sev_2":           { "en": "Moderate", "pcm": "Medium", "yo": "Àárín" },
-  "sev_2_sub":       { "en": "Hard to do normal things", "pcm": "E hard am to do im things", "yo": "Ó ṣòro láti ṣe nǹkan" },
-  "sev_3":           { "en": "Severe", "pcm": "Strong well well", "yo": "Líle" },
-  "sev_3_sub":       { "en": "Can't do normal things", "pcm": "E no fit do anything", "yo": "Kò lè ṣe nǹkan kan" },
-  "temp":            { "en": "Temperature (if measured)", "pcm": "Temperature (if you check am)", "yo": "Ìwọ̀n ooru ara (bí ẹ bá wọ̀n ọ́n)" },
-  "temp_unknown":    { "en": "Not measured", "pcm": "I never check", "yo": "N kò wọ̀n ọ́n" },
-  "notes":           { "en": "Anything else? (medicines taken, etc.)", "pcm": "Anything again? (medicine wey e don take…)", "yo": "Nǹkan mìíràn? (òògùn tí a ti lò…)" },
-  "see_result":      { "en": "See advice", "pcm": "See advice", "yo": "Wo ìmọ̀ràn" },
-  "next":            { "en": "Next", "pcm": "Next", "yo": "Tẹ̀síwájú" },
-  "back":            { "en": "Back", "pcm": "Back", "yo": "Padà" },
-  "done":            { "en": "Done", "pcm": "Done", "yo": "Ó ti parí" },
-  "cancel":          { "en": "Cancel", "pcm": "Cancel", "yo": "Fagilé" },
-  "save":            { "en": "Save", "pcm": "Save", "yo": "Fipamọ́" },
-  "why":             { "en": "Why this advice", "pcm": "Why we talk am", "yo": "Ìdí ìmọ̀ràn yìí" },
-  "what_to_do":      { "en": "What to do now", "pcm": "Wetin to do now", "yo": "Ohun tí ẹ máa ṣe báyìí" },
-  "watch_for":       { "en": "Go to hospital at once if", "pcm": "Go hospital sharp sharp if", "yo": "Ẹ lọ sí ilé ìwòsàn lẹ́sẹ̀kẹsẹ̀ bí" },
-  "saved_diary":     { "en": "Saved to diary", "pcm": "E don enter diary", "yo": "A ti fi pamọ́ sínú ìwé-ìrántí" },
-  "save_diary":      { "en": "Save to diary", "pcm": "Save for diary", "yo": "Fi pamọ́ sínú ìwé-ìrántí" },
-  "read_aloud":      { "en": "Read aloud", "pcm": "Read am loud", "yo": "Kà á sókè" },
-  "call_emergency":  { "en": "Call emergency", "pcm": "Call emergency", "yo": "Pe pàjáwìrì" },
-  "find_hospital":   { "en": "Nearest hospital", "pcm": "Hospital wey near", "yo": "Ilé ìwòsàn tó súnmọ́" },
-  "find_pharmacy":   { "en": "Nearest pharmacy", "pcm": "Pharmacy wey near", "yo": "Ilé òògùn tó súnmọ́" },
-  "find_clinic":     { "en": "Nearest clinic", "pcm": "Clinic wey near", "yo": "Ilé ìwòsàn kékeré tó súnmọ́" },
-  "talk_doctor":     { "en": "Talk to a doctor", "pcm": "Talk to doctor", "yo": "Bá dókítà sọ̀rọ̀" },
-  "new_check":       { "en": "New check", "pcm": "New check", "yo": "Àyẹ̀wò tuntun" },
-  "disclaimer":      { "en": "Ilera gives general guidance, not a diagnosis. It does not replace a doctor. If you are worried, get care.", "pcm": "Ilera dey give general advice, e no be diagnosis. E no fit replace doctor. If you dey worry, go find care.", "yo": "Ìlera ń fúnni ní ìmọ̀ràn gbogbogbò, kì í ṣe ìdánilójú àìsàn. Kò rọ́pò dókítà. Bí ọkàn yín kò bá balẹ̀, ẹ wá ìtọ́jú." },
-  "consent_title":   { "en": "Before you start", "pcm": "Before you start", "yo": "Kí ẹ tó bẹ̀rẹ̀" },
-  "consent_ok":      { "en": "I understand", "pcm": "I don understand", "yo": "Ó yé mi" },
-  "emergency":       { "en": "Emergency", "pcm": "Emergency", "yo": "Pàjáwìrì" },
-  "diary_title":     { "en": "Symptom diary", "pcm": "Sickness diary", "yo": "Ìwé-ìrántí àìsàn" },
-  "diary_empty":     { "en": "No entries yet. Run a check or add a note, and it shows up here for the doctor.", "pcm": "Nothing dey here yet. Do check or add note, e go show here for doctor.", "yo": "Kò sí nǹkan kan síbí. Ṣe àyẹ̀wò tàbí kọ àkọsílẹ̀, yóò hàn níbí fún dókítà." },
-  "add_entry":       { "en": "Add entry", "pcm": "Add entry", "yo": "Fi àkọsílẹ̀ kún un" },
-  "entry_note":      { "en": "Note", "pcm": "Note", "yo": "Àkọsílẹ̀" },
-  "entry_meds":      { "en": "Medicine given", "pcm": "Medicine wey e take", "yo": "Òògùn tí a fún un" },
-  "doctor_report":   { "en": "Doctor summary", "pcm": "Summary for doctor", "yo": "Àkópọ̀ fún dókítà" },
-  "copy":            { "en": "Copy", "pcm": "Copy", "yo": "Ṣe ẹ̀dà" },
-  "copied":          { "en": "Copied", "pcm": "E don copy", "yo": "A ti ṣe ẹ̀dà" },
-  "share":           { "en": "Share", "pcm": "Share", "yo": "Pín" },
-  "delete":          { "en": "Delete", "pcm": "Delete", "yo": "Pa rẹ́" },
-  "temp_trend":      { "en": "Temperature, last 14 days", "pcm": "Temperature for last 14 days", "yo": "Ooru ara, ọjọ́ 14 sẹ́yìn" },
-  "care_title":      { "en": "Get care", "pcm": "Find care", "yo": "Wá ìtọ́jú" },
-  "nearby":          { "en": "Near you", "pcm": "Near you", "yo": "Nítòsí yín" },
-  "telemed":         { "en": "Teleconsult", "pcm": "Doctor for phone", "yo": "Dókítà lórí fóònù" },
-  "telemed_sub":     { "en": "Video or phone call with a licensed doctor, usually within 30 minutes.", "pcm": "Video or phone call with correct doctor, usually inside 30 minutes.", "yo": "Ìpè fídíò tàbí fóònù pẹ̀lú dókítà tó ní ìwé àṣẹ, láàárín ìṣẹ́jú 30 lọ́pọ̀ ìgbà." },
-  "book":            { "en": "Book", "pcm": "Book", "yo": "Ṣètò" },
-  "pay_book":        { "en": "Pay & book", "pcm": "Pay & book", "yo": "Sanwó kí o ṣètò" },
-  "booked":          { "en": "Request sent", "pcm": "Request don go", "yo": "A ti fi ìbéèrè ránṣẹ́" },
-  "demo_note":       { "en": "Demo: sample slots and prices. Real doctors appear once medical partners are onboard.", "pcm": "Demo: na sample time and price. Real doctors go show when medical partners join.", "yo": "Àpẹẹrẹ ni: àkókò àti iye owó àpẹẹrẹ. Àwọn dókítà gidi yóò hàn nígbà tí àwọn alábàáṣiṣẹ́pọ̀ bá dé." },
-  "pharmacy_ref":    { "en": "Pharmacy referral", "pcm": "Pharmacy referral", "yo": "Ìtọ́kasí ilé òògùn" },
-  "pharmacy_ref_sub":{ "en": "Show this code at a partner pharmacy to get your check summary and a discount.", "pcm": "Show this code for partner pharmacy make dem see your check and give you discount.", "yo": "Fi kóòdù yìí han ní ilé òògùn alábàáṣiṣẹ́pọ̀ láti rí àkópọ̀ àyẹ̀wò àti ẹ̀dínwó." },
-  "family_title":    { "en": "Family", "pcm": "Family", "yo": "Ẹbí" },
-  "add_person":      { "en": "Add person", "pcm": "Add person", "yo": "Fi ènìyàn kún un" },
-  "name":            { "en": "Name", "pcm": "Name", "yo": "Orúkọ" },
-  "age":             { "en": "Age", "pcm": "Age", "yo": "Ọjọ́ orí" },
-  "years":           { "en": "years", "pcm": "years", "yo": "ọdún" },
-  "months":          { "en": "months", "pcm": "months", "yo": "oṣù" },
-  "pregnant":        { "en": "Pregnant", "pcm": "Get belle", "yo": "Aboyún" },
-  "conditions":      { "en": "Long-term conditions / allergies", "pcm": "Sickness wey e get before / allergy", "yo": "Àìsàn pípẹ́ / ẹ̀hun" },
-  "plans_title":     { "en": "Ilera Family", "pcm": "Ilera Family", "yo": "Ìlera Ẹbí" },
-  "plan_free":       { "en": "Free", "pcm": "Free", "yo": "Ọ̀fẹ́" },
-  "plan_family":     { "en": "Family", "pcm": "Family", "yo": "Ẹbí" },
-  "per_month":       { "en": "/month", "pcm": "/month", "yo": "/oṣù" },
-  "upgrade":         { "en": "Upgrade", "pcm": "Upgrade", "yo": "Gbéga" },
-  "current_plan":    { "en": "Current plan", "pcm": "Your plan now", "yo": "Ètò yín lọ́wọ́lọ́wọ́" },
-  "settings":        { "en": "Settings", "pcm": "Settings", "yo": "Ètò" },
-  "language":        { "en": "Language", "pcm": "Language", "yo": "Èdè" },
-  "country":         { "en": "Country", "pcm": "Country", "yo": "Orílẹ̀-èdè" },
-  "clear_data":      { "en": "Delete all data on this device", "pcm": "Delete everything for this phone", "yo": "Pa gbogbo dátà rẹ́ lórí ẹ̀rọ yìí" },
-  "privacy":         { "en": "Your health data stays on this device unless you share it.", "pcm": "Your health info dey only for this phone unless you share am.", "yo": "Dátà ìlera yín wà lórí ẹ̀rọ yìí nìkan àyàfi tí ẹ bá pín in." },
-  "translation_note":{ "en": "Pidgin and Yoruba translations are being reviewed by native speakers.", "pcm": "Native speakers still dey check the Pidgin and Yoruba.", "yo": "Àwọn tó gbọ́ èdè náà ń ṣàyẹ̀wò ìtumọ̀ Pidgin àti Yorùbá." },
-  "me":              { "en": "Me", "pcm": "Me", "yo": "Èmi" },
-  "result_for":      { "en": "Advice for", "pcm": "Advice for", "yo": "Ìmọ̀ràn fún" },
-  "recent":          { "en": "Recent checks", "pcm": "Last checks", "yo": "Àyẹ̀wò àìpẹ́" },
-  "matched":         { "en": "We picked up", "pcm": "We catch", "yo": "A rí" }
+ "app_name": {
+  "en": "Ilera",
+  "pcm": "Ilera",
+  "yo": "Ìlera"
+ },
+ "tagline": {
+  "en": "Your first answer when someone feels sick",
+  "pcm": "First answer when sickness catch person",
+  "yo": "Ìdáhùn àkọ́kọ́ nígbà tí ara kò bá yá"
+ },
+ "tab_check": {
+  "en": "Check",
+  "pcm": "Check",
+  "yo": "Àyẹ̀wò"
+ },
+ "tab_diary": {
+  "en": "Diary",
+  "pcm": "Diary",
+  "yo": "Ìwé-ìrántí"
+ },
+ "tab_care": {
+  "en": "Care",
+  "pcm": "Care",
+  "yo": "Ìtọ́jú"
+ },
+ "tab_family": {
+  "en": "Family",
+  "pcm": "Family",
+  "yo": "Ẹbí"
+ },
+ "greeting": {
+  "en": "How is everyone feeling?",
+  "pcm": "How una body dey?",
+  "yo": "Báwo ni ara gbogbo yín?"
+ },
+ "ask_placeholder": {
+  "en": "Describe it in your own words…",
+  "pcm": "Talk how e dey do am…",
+  "yo": "Ṣàlàyé rẹ̀ ní ọ̀rọ̀ ara rẹ…"
+ },
+ "ask_go": {
+  "en": "Start check",
+  "pcm": "Start check",
+  "yo": "Bẹ̀rẹ̀ àyẹ̀wò"
+ },
+ "ask_examples": {
+  "en": "e.g. “my son has had a fever and cough for 2 days”",
+  "pcm": "e.g. “my pikin body dey hot and e dey cough since 2 days”",
+  "yo": "àpẹẹrẹ: “ọmọ mi ní ibà àti ikọ́ fún ọjọ́ méjì”"
+ },
+ "who_is_sick": {
+  "en": "Who is sick?",
+  "pcm": "Who dey sick?",
+  "yo": "Ta ló ń ṣàìsàn?"
+ },
+ "danger_title": {
+  "en": "Any of these right now?",
+  "pcm": "Any of these dey happen now?",
+  "yo": "Ṣé èyíkéyìí nínú ìwọ̀nyí ń ṣẹlẹ̀ báyìí?"
+ },
+ "danger_sub": {
+  "en": "Danger signs come first. Tap any that apply.",
+  "pcm": "Danger sign first. Touch anyone wey dey.",
+  "yo": "Àwọn àmì ewu ló kọ́kọ́. Tẹ èyí tó bá wà."
+ },
+ "none_of_these": {
+  "en": "None of these",
+  "pcm": "None of dem",
+  "yo": "Kò sí èyíkéyìí"
+ },
+ "symptoms_title": {
+  "en": "What's happening?",
+  "pcm": "Wetin dey happen?",
+  "yo": "Kí ló ń ṣẹlẹ̀?"
+ },
+ "symptoms_sub": {
+  "en": "Pick all that apply.",
+  "pcm": "Pick everything wey dey.",
+  "yo": "Yan gbogbo èyí tó bá wà."
+ },
+ "details_title": {
+  "en": "A few details",
+  "pcm": "Small details",
+  "yo": "Àlàyé díẹ̀"
+ },
+ "days": {
+  "en": "How long?",
+  "pcm": "How long e don be?",
+  "yo": "Ó ti pẹ́ tó?"
+ },
+ "d_today": {
+  "en": "Today",
+  "pcm": "Today",
+  "yo": "Lónìí"
+ },
+ "d_1": {
+  "en": "1 day",
+  "pcm": "1 day",
+  "yo": "Ọjọ́ 1"
+ },
+ "d_2": {
+  "en": "2 days",
+  "pcm": "2 days",
+  "yo": "Ọjọ́ 2"
+ },
+ "d_3": {
+  "en": "3–6 days",
+  "pcm": "3–6 days",
+  "yo": "Ọjọ́ 3–6"
+ },
+ "d_7": {
+  "en": "1–2 weeks",
+  "pcm": "1–2 weeks",
+  "yo": "Ọ̀sẹ̀ 1–2"
+ },
+ "d_14": {
+  "en": "2+ weeks",
+  "pcm": "Pass 2 weeks",
+  "yo": "Ju ọ̀sẹ̀ 2 lọ"
+ },
+ "severity": {
+  "en": "How bad is it?",
+  "pcm": "How e strong reach?",
+  "yo": "Báwo ló ṣe le tó?"
+ },
+ "sev_1": {
+  "en": "Mild",
+  "pcm": "Small",
+  "yo": "Díẹ̀"
+ },
+ "sev_1_sub": {
+  "en": "Can do normal things",
+  "pcm": "E fit still do im things",
+  "yo": "Ó ṣì ń ṣe nǹkan déédéé"
+ },
+ "sev_2": {
+  "en": "Moderate",
+  "pcm": "Medium",
+  "yo": "Àárín"
+ },
+ "sev_2_sub": {
+  "en": "Hard to do normal things",
+  "pcm": "E hard am to do im things",
+  "yo": "Ó ṣòro láti ṣe nǹkan"
+ },
+ "sev_3": {
+  "en": "Severe",
+  "pcm": "Strong well well",
+  "yo": "Líle"
+ },
+ "sev_3_sub": {
+  "en": "Can't do normal things",
+  "pcm": "E no fit do anything",
+  "yo": "Kò lè ṣe nǹkan kan"
+ },
+ "temp": {
+  "en": "Temperature (if measured)",
+  "pcm": "Temperature (if you check am)",
+  "yo": "Ìwọ̀n ooru ara (bí ẹ bá wọ̀n ọ́n)"
+ },
+ "temp_unknown": {
+  "en": "Not measured",
+  "pcm": "I never check",
+  "yo": "N kò wọ̀n ọ́n"
+ },
+ "notes": {
+  "en": "Anything else? (medicines taken, etc.)",
+  "pcm": "Anything again? (medicine wey e don take…)",
+  "yo": "Nǹkan mìíràn? (òògùn tí a ti lò…)"
+ },
+ "see_result": {
+  "en": "See advice",
+  "pcm": "See advice",
+  "yo": "Wo ìmọ̀ràn"
+ },
+ "next": {
+  "en": "Next",
+  "pcm": "Next",
+  "yo": "Tẹ̀síwájú"
+ },
+ "back": {
+  "en": "Back",
+  "pcm": "Back",
+  "yo": "Padà"
+ },
+ "done": {
+  "en": "Done",
+  "pcm": "Done",
+  "yo": "Ó ti parí"
+ },
+ "cancel": {
+  "en": "Cancel",
+  "pcm": "Cancel",
+  "yo": "Fagilé"
+ },
+ "save": {
+  "en": "Save",
+  "pcm": "Save",
+  "yo": "Fipamọ́"
+ },
+ "why": {
+  "en": "Why this advice",
+  "pcm": "Why we talk am",
+  "yo": "Ìdí ìmọ̀ràn yìí"
+ },
+ "what_to_do": {
+  "en": "What to do now",
+  "pcm": "Wetin to do now",
+  "yo": "Ohun tí ẹ máa ṣe báyìí"
+ },
+ "watch_for": {
+  "en": "Go to hospital at once if",
+  "pcm": "Go hospital sharp sharp if",
+  "yo": "Ẹ lọ sí ilé ìwòsàn lẹ́sẹ̀kẹsẹ̀ bí"
+ },
+ "saved_diary": {
+  "en": "Saved to diary",
+  "pcm": "E don enter diary",
+  "yo": "A ti fi pamọ́ sínú ìwé-ìrántí"
+ },
+ "save_diary": {
+  "en": "Save to diary",
+  "pcm": "Save for diary",
+  "yo": "Fi pamọ́ sínú ìwé-ìrántí"
+ },
+ "read_aloud": {
+  "en": "Read aloud",
+  "pcm": "Read am loud",
+  "yo": "Kà á sókè"
+ },
+ "call_emergency": {
+  "en": "Call emergency",
+  "pcm": "Call emergency",
+  "yo": "Pe pàjáwìrì"
+ },
+ "find_hospital": {
+  "en": "Nearest hospital",
+  "pcm": "Hospital wey near",
+  "yo": "Ilé ìwòsàn tó súnmọ́"
+ },
+ "find_pharmacy": {
+  "en": "Nearest pharmacy",
+  "pcm": "Pharmacy wey near",
+  "yo": "Ilé òògùn tó súnmọ́"
+ },
+ "find_clinic": {
+  "en": "Nearest clinic",
+  "pcm": "Clinic wey near",
+  "yo": "Ilé ìwòsàn kékeré tó súnmọ́"
+ },
+ "talk_doctor": {
+  "en": "Talk to a doctor",
+  "pcm": "Talk to doctor",
+  "yo": "Bá dókítà sọ̀rọ̀"
+ },
+ "new_check": {
+  "en": "New check",
+  "pcm": "New check",
+  "yo": "Àyẹ̀wò tuntun"
+ },
+ "disclaimer": {
+  "en": "Ilera gives general guidance, not a diagnosis. It does not replace a doctor. If you are worried, get care.",
+  "pcm": "Ilera dey give general advice, e no be diagnosis. E no fit replace doctor. If you dey worry, go find care.",
+  "yo": "Ìlera ń fúnni ní ìmọ̀ràn gbogbogbò, kì í ṣe ìdánilójú àìsàn. Kò rọ́pò dókítà. Bí ọkàn yín kò bá balẹ̀, ẹ wá ìtọ́jú."
+ },
+ "consent_title": {
+  "en": "Before you start",
+  "pcm": "Before you start",
+  "yo": "Kí ẹ tó bẹ̀rẹ̀"
+ },
+ "consent_ok": {
+  "en": "I understand",
+  "pcm": "I don understand",
+  "yo": "Ó yé mi"
+ },
+ "emergency": {
+  "en": "Emergency",
+  "pcm": "Emergency",
+  "yo": "Pàjáwìrì"
+ },
+ "diary_title": {
+  "en": "Symptom diary",
+  "pcm": "Sickness diary",
+  "yo": "Ìwé-ìrántí àìsàn"
+ },
+ "diary_empty": {
+  "en": "No entries yet. Run a check or add a note, and it shows up here for the doctor.",
+  "pcm": "Nothing dey here yet. Do check or add note, e go show here for doctor.",
+  "yo": "Kò sí nǹkan kan síbí. Ṣe àyẹ̀wò tàbí kọ àkọsílẹ̀, yóò hàn níbí fún dókítà."
+ },
+ "add_entry": {
+  "en": "Add entry",
+  "pcm": "Add entry",
+  "yo": "Fi àkọsílẹ̀ kún un"
+ },
+ "entry_note": {
+  "en": "Note",
+  "pcm": "Note",
+  "yo": "Àkọsílẹ̀"
+ },
+ "entry_meds": {
+  "en": "Medicine given",
+  "pcm": "Medicine wey e take",
+  "yo": "Òògùn tí a fún un"
+ },
+ "doctor_report": {
+  "en": "Doctor summary",
+  "pcm": "Summary for doctor",
+  "yo": "Àkópọ̀ fún dókítà"
+ },
+ "copy": {
+  "en": "Copy",
+  "pcm": "Copy",
+  "yo": "Ṣe ẹ̀dà"
+ },
+ "copied": {
+  "en": "Copied",
+  "pcm": "E don copy",
+  "yo": "A ti ṣe ẹ̀dà"
+ },
+ "share": {
+  "en": "Share",
+  "pcm": "Share",
+  "yo": "Pín"
+ },
+ "delete": {
+  "en": "Delete",
+  "pcm": "Delete",
+  "yo": "Pa rẹ́"
+ },
+ "temp_trend": {
+  "en": "Temperature, last 14 days",
+  "pcm": "Temperature for last 14 days",
+  "yo": "Ooru ara, ọjọ́ 14 sẹ́yìn"
+ },
+ "care_title": {
+  "en": "Get care",
+  "pcm": "Find care",
+  "yo": "Wá ìtọ́jú"
+ },
+ "nearby": {
+  "en": "Near you",
+  "pcm": "Near you",
+  "yo": "Nítòsí yín"
+ },
+ "telemed": {
+  "en": "Teleconsult",
+  "pcm": "Doctor for phone",
+  "yo": "Dókítà lórí fóònù"
+ },
+ "telemed_sub": {
+  "en": "Video or phone call with a licensed doctor, usually within 30 minutes.",
+  "pcm": "Video or phone call with correct doctor, usually inside 30 minutes.",
+  "yo": "Ìpè fídíò tàbí fóònù pẹ̀lú dókítà tó ní ìwé àṣẹ, láàárín ìṣẹ́jú 30 lọ́pọ̀ ìgbà."
+ },
+ "book": {
+  "en": "Book",
+  "pcm": "Book",
+  "yo": "Ṣètò"
+ },
+ "pay_book": {
+  "en": "Pay & book",
+  "pcm": "Pay & book",
+  "yo": "Sanwó kí o ṣètò"
+ },
+ "booked": {
+  "en": "Request sent",
+  "pcm": "Request don go",
+  "yo": "A ti fi ìbéèrè ránṣẹ́"
+ },
+ "demo_note": {
+  "en": "Demo: sample slots and prices. Real doctors appear once medical partners are onboard.",
+  "pcm": "Demo: na sample time and price. Real doctors go show when medical partners join.",
+  "yo": "Àpẹẹrẹ ni: àkókò àti iye owó àpẹẹrẹ. Àwọn dókítà gidi yóò hàn nígbà tí àwọn alábàáṣiṣẹ́pọ̀ bá dé."
+ },
+ "pharmacy_ref": {
+  "en": "Pharmacy referral",
+  "pcm": "Pharmacy referral",
+  "yo": "Ìtọ́kasí ilé òògùn"
+ },
+ "pharmacy_ref_sub": {
+  "en": "Show this code at a partner pharmacy to get your check summary and a discount.",
+  "pcm": "Show this code for partner pharmacy make dem see your check and give you discount.",
+  "yo": "Fi kóòdù yìí han ní ilé òògùn alábàáṣiṣẹ́pọ̀ láti rí àkópọ̀ àyẹ̀wò àti ẹ̀dínwó."
+ },
+ "family_title": {
+  "en": "Family",
+  "pcm": "Family",
+  "yo": "Ẹbí"
+ },
+ "add_person": {
+  "en": "Add person",
+  "pcm": "Add person",
+  "yo": "Fi ènìyàn kún un"
+ },
+ "name": {
+  "en": "Name",
+  "pcm": "Name",
+  "yo": "Orúkọ"
+ },
+ "age": {
+  "en": "Age",
+  "pcm": "Age",
+  "yo": "Ọjọ́ orí"
+ },
+ "years": {
+  "en": "years",
+  "pcm": "years",
+  "yo": "ọdún"
+ },
+ "months": {
+  "en": "months",
+  "pcm": "months",
+  "yo": "oṣù"
+ },
+ "pregnant": {
+  "en": "Pregnant",
+  "pcm": "Get belle",
+  "yo": "Aboyún"
+ },
+ "conditions": {
+  "en": "Long-term conditions / allergies",
+  "pcm": "Sickness wey e get before / allergy",
+  "yo": "Àìsàn pípẹ́ / ẹ̀hun"
+ },
+ "plans_title": {
+  "en": "Ilera Family",
+  "pcm": "Ilera Family",
+  "yo": "Ìlera Ẹbí"
+ },
+ "plan_free": {
+  "en": "Free",
+  "pcm": "Free",
+  "yo": "Ọ̀fẹ́"
+ },
+ "plan_family": {
+  "en": "Family",
+  "pcm": "Family",
+  "yo": "Ẹbí"
+ },
+ "per_month": {
+  "en": "/month",
+  "pcm": "/month",
+  "yo": "/oṣù"
+ },
+ "upgrade": {
+  "en": "Upgrade",
+  "pcm": "Upgrade",
+  "yo": "Gbéga"
+ },
+ "current_plan": {
+  "en": "Current plan",
+  "pcm": "Your plan now",
+  "yo": "Ètò yín lọ́wọ́lọ́wọ́"
+ },
+ "settings": {
+  "en": "Settings",
+  "pcm": "Settings",
+  "yo": "Ètò"
+ },
+ "language": {
+  "en": "Language",
+  "pcm": "Language",
+  "yo": "Èdè"
+ },
+ "country": {
+  "en": "Country",
+  "pcm": "Country",
+  "yo": "Orílẹ̀-èdè"
+ },
+ "clear_data": {
+  "en": "Delete all data on this device",
+  "pcm": "Delete everything for this phone",
+  "yo": "Pa gbogbo dátà rẹ́ lórí ẹ̀rọ yìí"
+ },
+ "privacy": {
+  "en": "Your health data stays on this device unless you share it.",
+  "pcm": "Your health info dey only for this phone unless you share am.",
+  "yo": "Dátà ìlera yín wà lórí ẹ̀rọ yìí nìkan àyàfi tí ẹ bá pín in."
+ },
+ "translation_note": {
+  "en": "Pidgin and Yoruba translations are being reviewed by native speakers.",
+  "pcm": "Native speakers still dey check the Pidgin and Yoruba.",
+  "yo": "Àwọn tó gbọ́ èdè náà ń ṣàyẹ̀wò ìtumọ̀ Pidgin àti Yorùbá."
+ },
+ "me": {
+  "en": "Me",
+  "pcm": "Me",
+  "yo": "Èmi"
+ },
+ "result_for": {
+  "en": "Advice for",
+  "pcm": "Advice for",
+  "yo": "Ìmọ̀ràn fún"
+ },
+ "recent": {
+  "en": "Recent checks",
+  "pcm": "Last checks",
+  "yo": "Àyẹ̀wò àìpẹ́"
+ },
+ "matched": {
+  "en": "We picked up",
+  "pcm": "We catch",
+  "yo": "A rí"
+ },
+ "tab_discover": {
+  "en": "Discover",
+  "pcm": "Discover",
+  "yo": "Ìmọ̀"
+ },
+ "discover_title": {
+  "en": "Discover",
+  "pcm": "Learn something",
+  "yo": "Kọ́ ẹ̀kọ́ ìlera"
+ },
+ "remedy_week": {
+  "en": "Home remedy of the week",
+  "pcm": "Home remedy for this week",
+  "yo": "Ìtọ́jú ilé ti ọ̀sẹ̀ yìí"
+ },
+ "fact_day": {
+  "en": "Health fact of the day",
+  "pcm": "Health fact for today",
+  "yo": "Òtítọ́ ìlera ti òní"
+ },
+ "invention_week": {
+  "en": "Medicine breakthrough",
+  "pcm": "Big discovery for medicine",
+  "yo": "Àwárí ńlá nínú ìṣègùn"
+ },
+ "hero_week": {
+  "en": "Outbreak hero",
+  "pcm": "Doctor wey fight outbreak",
+  "yo": "Akọni àjàkálẹ̀ àrùn"
+ },
+ "season_watch": {
+  "en": "Outbreak watch for your area",
+  "pcm": "Outbreak watch for your area",
+  "yo": "Ìṣọ́ àjàkálẹ̀ àrùn ní agbègbè yín"
+ },
+ "season_none": {
+  "en": "No major seasonal outbreak expected this month. Keep up nets, handwashing and vaccines.",
+  "pcm": "No big seasonal outbreak this month. Continue net, hand wash and vaccine.",
+  "yo": "Kò sí àjàkálẹ̀ àrùn ńlá tí a ń retí lóṣù yìí. Ẹ máa lo àwọ̀n, ẹ máa fọ ọwọ́, ẹ sì máa gba abẹ́rẹ́ àjẹsára."
+ },
+ "season_note": {
+  "en": "Seasonal guidance from past years, not live alerts. For live updates see NCDC.",
+  "pcm": "Na guide from past years, no be live alert. For live update check NCDC.",
+  "yo": "Ìtọ́sọ́nà láti ọdún tó kọjá ni, kì í ṣe ìkìlọ̀ lọ́wọ́lọ́wọ́. Fún ìròyìn tuntun, ẹ wo NCDC."
+ },
+ "signs": {
+  "en": "Signs",
+  "pcm": "Signs",
+  "yo": "Àmì"
+ },
+ "prevent": {
+  "en": "Prevent it",
+  "pcm": "How to prevent am",
+  "yo": "Bí a ṣe lè dènà rẹ̀"
+ },
+ "when_not": {
+  "en": "Don't",
+  "pcm": "No do",
+  "yo": "Ẹ má ṣe"
+ },
+ "get_help": {
+  "en": "Get help if",
+  "pcm": "Find help if",
+  "yo": "Ẹ wá ìrànlọ́wọ́ bí"
+ },
+ "good_for": {
+  "en": "Good for",
+  "pcm": "E good for",
+  "yo": "Ó dára fún"
+ },
+ "source": {
+  "en": "Source",
+  "pcm": "Source",
+  "yo": "Orísun"
+ },
+ "all_remedies": {
+  "en": "All home remedies",
+  "pcm": "All home remedy",
+  "yo": "Gbogbo ìtọ́jú ilé"
+ },
+ "all_inventions": {
+  "en": "Medicine timeline",
+  "pcm": "Medicine timeline",
+  "yo": "Ìtàn ìṣègùn"
+ },
+ "all_heroes": {
+  "en": "Outbreak heroes",
+  "pcm": "Outbreak heroes",
+  "yo": "Àwọn akọni àjàkálẹ̀ àrùn"
+ },
+ "all_facts": {
+  "en": "More health facts",
+  "pcm": "More health facts",
+  "yo": "Àwọn òtítọ́ ìlera míì"
+ },
+ "week_n": {
+  "en": "Week",
+  "pcm": "Week",
+  "yo": "Ọ̀sẹ̀"
+ },
+ "your_area": {
+  "en": "Your area",
+  "pcm": "Your area",
+  "yo": "Agbègbè yín"
+ },
+ "set_area": {
+  "en": "Set your state and LGA",
+  "pcm": "Choose your state and LGA",
+  "yo": "Yan ìpínlẹ̀ àti ìjọba ìbílẹ̀ yín"
+ },
+ "change": {
+  "en": "Change",
+  "pcm": "Change",
+  "yo": "Yí padà"
+ },
+ "state": {
+  "en": "State",
+  "pcm": "State",
+  "yo": "Ìpínlẹ̀"
+ },
+ "lga": {
+  "en": "Local government (LGA)",
+  "pcm": "Local government (LGA)",
+  "yo": "Ìjọba ìbílẹ̀ (LGA)"
+ },
+ "search_lga": {
+  "en": "Search LGA…",
+  "pcm": "Find LGA…",
+  "yo": "Wá ìjọba ìbílẹ̀…"
+ },
+ "main_hospitals": {
+  "en": "Main public hospitals in",
+  "pcm": "Big government hospital for",
+  "yo": "Àwọn ilé ìwòsàn ìjọba pàtàkì ní"
+ },
+ "verify_note": {
+  "en": "Check opening hours and services before you travel.",
+  "pcm": "Confirm opening time and service before you go.",
+  "yo": "Ẹ ṣàyẹ̀wò àkókò àti iṣẹ́ wọn kí ẹ tó rìnrìn àjò."
+ },
+ "find_doctor": {
+  "en": "Find a doctor",
+  "pcm": "Find doctor",
+  "yo": "Wá dókítà"
+ },
+ "find_doctor_sub": {
+  "en": "Pick a type of care. We'll search your LGA, or you can talk to a doctor online now.",
+  "pcm": "Pick the kind care. We go search your LGA, or talk to doctor online now.",
+  "yo": "Yan irú ìtọ́jú. A ó wá a ní ìjọba ìbílẹ̀ yín, tàbí kí ẹ bá dókítà sọ̀rọ̀ lórí ayélujára báyìí."
+ },
+ "official": {
+  "en": "Official directories",
+  "pcm": "Government directory",
+  "yo": "Àkọsílẹ̀ ìjọba"
+ },
+ "verify_doctor": {
+  "en": "Verify a doctor's licence",
+  "pcm": "Check if doctor get licence",
+  "yo": "Ṣàyẹ̀wò ìwé àṣẹ dókítà"
+ },
+ "primary_care": {
+  "en": "Primary health centre",
+  "pcm": "Primary health centre",
+  "yo": "Ilé ìwòsàn alákọ̀ọ́bẹ̀rẹ̀"
+ },
+ "search_in": {
+  "en": "Search in",
+  "pcm": "Search for",
+  "yo": "Wá ní"
+ },
+ "open_map": {
+  "en": "Open map",
+  "pcm": "Open map",
+  "yo": "Ṣí máàpù"
+ },
+ "partners_title": {
+  "en": "Partner with Ilera",
+  "pcm": "Partner with Ilera",
+  "yo": "Bá Ìlera ṣiṣẹ́ pọ̀"
+ }
 }

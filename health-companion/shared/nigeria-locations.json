@@ -1,0 +1,1297 @@
+{
+ "version": "1.0.0",
+ "source": "774 LGAs cross-checked against INEC per-state counts; hospital names are major public tertiary hospitals and must be verified with each partner before launch.",
+ "zones": {
+  "NC": "North Central",
+  "NE": "North East",
+  "NW": "North West",
+  "SE": "South East",
+  "SS": "South South",
+  "SW": "South West"
+ },
+ "directories": [
+  {
+   "id": "nhfr",
+   "name": "Nigeria Health Facility Registry",
+   "what": "Official federal list of hospitals, clinics and primary health centres, searchable by state and LGA.",
+   "url": "https://hfr.health.gov.ng"
+  },
+  {
+   "id": "mdcn",
+   "name": "Medical and Dental Council of Nigeria",
+   "what": "Check that a doctor or dentist is registered and licensed.",
+   "url": "https://www.mdcn.gov.ng"
+  },
+  {
+   "id": "ncdc",
+   "name": "Nigeria Centre for Disease Control",
+   "what": "Official outbreak updates and situation reports.",
+   "url": "https://ncdc.gov.ng"
+  },
+  {
+   "id": "nhia",
+   "name": "National Health Insurance Authority",
+   "what": "Health insurance: what your plan covers and how to enrol.",
+   "url": "https://nhia.gov.ng"
+  }
+ ],
+ "specialties": [
+  {
+   "id": "gp",
+   "name": "General doctor (GP)",
+   "q": "hospital"
+  },
+  {
+   "id": "paeds",
+   "name": "Children's doctor (paediatrician)",
+   "q": "paediatric hospital"
+  },
+  {
+   "id": "obgyn",
+   "name": "Women's health & maternity",
+   "q": "maternity hospital"
+  },
+  {
+   "id": "dental",
+   "name": "Dentist",
+   "q": "dental clinic"
+  },
+  {
+   "id": "eye",
+   "name": "Eye doctor",
+   "q": "eye clinic"
+  },
+  {
+   "id": "ent",
+   "name": "Ear, nose & throat",
+   "q": "ENT clinic"
+  },
+  {
+   "id": "skin",
+   "name": "Skin doctor (dermatologist)",
+   "q": "dermatology clinic"
+  },
+  {
+   "id": "mental",
+   "name": "Mental health",
+   "q": "psychiatric hospital"
+  },
+  {
+   "id": "lab",
+   "name": "Diagnostic laboratory",
+   "q": "medical laboratory"
+  },
+  {
+   "id": "phc",
+   "name": "Primary health centre (PHC)",
+   "q": "primary health centre"
+  }
+ ],
+ "states": [
+  {
+   "name": "Abia",
+   "capital": "Umuahia",
+   "zone": "SE",
+   "region": "south",
+   "lgas": [
+    "Aba North",
+    "Aba South",
+    "Arochukwu",
+    "Bende",
+    "Ikwuano",
+    "Isiala Ngwa North",
+    "Isiala Ngwa South",
+    "Isuikwuato",
+    "Obi Ngwa",
+    "Ohafia",
+    "Osisioma",
+    "Ugwunagbo",
+    "Ukwa East",
+    "Ukwa West",
+    "Umu Nneochi",
+    "Umuahia North",
+    "Umuahia South"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Umuahia",
+    "Abia State University Teaching Hospital, Aba"
+   ]
+  },
+  {
+   "name": "Adamawa",
+   "capital": "Yola",
+   "zone": "NE",
+   "region": "north",
+   "lgas": [
+    "Demsa",
+    "Fufore",
+    "Ganye",
+    "Gayuk",
+    "Girei",
+    "Gombi",
+    "Hong",
+    "Jada",
+    "Lamurde",
+    "Madagali",
+    "Maiha",
+    "Mayo Belwa",
+    "Michika",
+    "Mubi North",
+    "Mubi South",
+    "Numan",
+    "Shelleng",
+    "Song",
+    "Toungo",
+    "Yola North",
+    "Yola South"
+   ],
+   "hospitals": [
+    "Modibbo Adama University Teaching Hospital, Yola"
+   ]
+  },
+  {
+   "name": "Akwa Ibom",
+   "capital": "Uyo",
+   "zone": "SS",
+   "region": "south",
+   "lgas": [
+    "Abak",
+    "Eastern Obolo",
+    "Eket",
+    "Esit Eket",
+    "Essien Udim",
+    "Etim Ekpo",
+    "Etinan",
+    "Ibeno",
+    "Ibesikpo Asutan",
+    "Ibiono-Ibom",
+    "Ika",
+    "Ikono",
+    "Ikot Abasi",
+    "Ikot Ekpene",
+    "Ini",
+    "Itu",
+    "Mbo",
+    "Mkpat-Enin",
+    "Nsit-Atai",
+    "Nsit-Ibom",
+    "Nsit-Ubium",
+    "Obot Akara",
+    "Okobo",
+    "Onna",
+    "Oron",
+    "Oruk Anam",
+    "Udung-Uko",
+    "Ukanafun",
+    "Uruan",
+    "Urue-Offong/Oruko",
+    "Uyo"
+   ],
+   "hospitals": [
+    "University of Uyo Teaching Hospital, Uyo"
+   ]
+  },
+  {
+   "name": "Anambra",
+   "capital": "Awka",
+   "zone": "SE",
+   "region": "south",
+   "lgas": [
+    "Aguata",
+    "Anambra East",
+    "Anambra West",
+    "Anaocha",
+    "Awka North",
+    "Awka South",
+    "Ayamelum",
+    "Dunukofia",
+    "Ekwusigo",
+    "Idemili North",
+    "Idemili South",
+    "Ihiala",
+    "Njikoka",
+    "Nnewi North",
+    "Nnewi South",
+    "Ogbaru",
+    "Onitsha North",
+    "Onitsha South",
+    "Orumba North",
+    "Orumba South",
+    "Oyi"
+   ],
+   "hospitals": [
+    "Nnamdi Azikiwe University Teaching Hospital, Nnewi",
+    "Chukwuemeka Odumegwu Ojukwu University Teaching Hospital, Awka"
+   ]
+  },
+  {
+   "name": "Bauchi",
+   "capital": "Bauchi",
+   "zone": "NE",
+   "region": "north",
+   "lgas": [
+    "Alkaleri",
+    "Bauchi",
+    "Bogoro",
+    "Damban",
+    "Darazo",
+    "Dass",
+    "Gamawa",
+    "Ganjuwa",
+    "Giade",
+    "Itas/Gadau",
+    "Jama'are",
+    "Katagum",
+    "Kirfi",
+    "Misau",
+    "Ningi",
+    "Shira",
+    "Tafawa Balewa",
+    "Toro",
+    "Warji",
+    "Zaki"
+   ],
+   "hospitals": [
+    "Abubakar Tafawa Balewa University Teaching Hospital, Bauchi",
+    "Federal Medical Centre, Azare"
+   ]
+  },
+  {
+   "name": "Bayelsa",
+   "capital": "Yenagoa",
+   "zone": "SS",
+   "region": "south",
+   "lgas": [
+    "Brass",
+    "Ekeremor",
+    "Kolokuma/Opokuma",
+    "Nembe",
+    "Ogbia",
+    "Sagbama",
+    "Southern Ijaw",
+    "Yenagoa"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Yenagoa",
+    "Niger Delta University Teaching Hospital, Okolobiri"
+   ]
+  },
+  {
+   "name": "Benue",
+   "capital": "Makurdi",
+   "zone": "NC",
+   "region": "north",
+   "lgas": [
+    "Ado",
+    "Agatu",
+    "Apa",
+    "Buruku",
+    "Gboko",
+    "Guma",
+    "Gwer East",
+    "Gwer West",
+    "Katsina-Ala",
+    "Konshisha",
+    "Kwande",
+    "Logo",
+    "Makurdi",
+    "Obi",
+    "Ogbadibo",
+    "Ohimini",
+    "Oju",
+    "Okpokwu",
+    "Oturkpo",
+    "Tarka",
+    "Ukum",
+    "Ushongo",
+    "Vandeikya"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Makurdi",
+    "Benue State University Teaching Hospital, Makurdi"
+   ]
+  },
+  {
+   "name": "Borno",
+   "capital": "Maiduguri",
+   "zone": "NE",
+   "region": "north",
+   "lgas": [
+    "Abadam",
+    "Askira/Uba",
+    "Bama",
+    "Bayo",
+    "Biu",
+    "Chibok",
+    "Damboa",
+    "Dikwa",
+    "Gubio",
+    "Guzamala",
+    "Gwoza",
+    "Hawul",
+    "Jere",
+    "Kaga",
+    "Kala/Balge",
+    "Konduga",
+    "Kukawa",
+    "Kwaya Kusar",
+    "Mafa",
+    "Magumeri",
+    "Maiduguri",
+    "Marte",
+    "Mobbar",
+    "Monguno",
+    "Ngala",
+    "Nganzai",
+    "Shani"
+   ],
+   "hospitals": [
+    "University of Maiduguri Teaching Hospital, Maiduguri"
+   ]
+  },
+  {
+   "name": "Cross River",
+   "capital": "Calabar",
+   "zone": "SS",
+   "region": "south",
+   "lgas": [
+    "Abi",
+    "Akamkpa",
+    "Akpabuyo",
+    "Bakassi",
+    "Bekwarra",
+    "Biase",
+    "Boki",
+    "Calabar Municipal",
+    "Calabar South",
+    "Etung",
+    "Ikom",
+    "Obanliku",
+    "Obubra",
+    "Obudu",
+    "Odukpani",
+    "Ogoja",
+    "Yakuur",
+    "Yala"
+   ],
+   "hospitals": [
+    "University of Calabar Teaching Hospital, Calabar"
+   ]
+  },
+  {
+   "name": "Delta",
+   "capital": "Asaba",
+   "zone": "SS",
+   "region": "south",
+   "lgas": [
+    "Aniocha North",
+    "Aniocha South",
+    "Bomadi",
+    "Burutu",
+    "Ethiope East",
+    "Ethiope West",
+    "Ika North East",
+    "Ika South",
+    "Isoko North",
+    "Isoko South",
+    "Ndokwa East",
+    "Ndokwa West",
+    "Okpe",
+    "Oshimili North",
+    "Oshimili South",
+    "Patani",
+    "Sapele",
+    "Udu",
+    "Ughelli North",
+    "Ughelli South",
+    "Ukwuani",
+    "Uvwie",
+    "Warri North",
+    "Warri South",
+    "Warri South West"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Asaba",
+    "Delta State University Teaching Hospital, Oghara"
+   ]
+  },
+  {
+   "name": "Ebonyi",
+   "capital": "Abakaliki",
+   "zone": "SE",
+   "region": "south",
+   "lgas": [
+    "Abakaliki",
+    "Afikpo North",
+    "Afikpo South",
+    "Ebonyi",
+    "Ezza North",
+    "Ezza South",
+    "Ikwo",
+    "Ishielu",
+    "Ivo",
+    "Izzi",
+    "Ohaozara",
+    "Ohaukwu",
+    "Onicha"
+   ],
+   "hospitals": [
+    "Alex Ekwueme Federal University Teaching Hospital, Abakaliki"
+   ]
+  },
+  {
+   "name": "Edo",
+   "capital": "Benin City",
+   "zone": "SS",
+   "region": "south",
+   "lgas": [
+    "Akoko-Edo",
+    "Egor",
+    "Esan Central",
+    "Esan North-East",
+    "Esan South-East",
+    "Esan West",
+    "Etsako Central",
+    "Etsako East",
+    "Etsako West",
+    "Igueben",
+    "Ikpoba Okha",
+    "Oredo",
+    "Orhionmwon",
+    "Ovia North-East",
+    "Ovia South-West",
+    "Owan East",
+    "Owan West",
+    "Uhunmwonde"
+   ],
+   "hospitals": [
+    "University of Benin Teaching Hospital, Benin City",
+    "Irrua Specialist Teaching Hospital, Irrua"
+   ]
+  },
+  {
+   "name": "Ekiti",
+   "capital": "Ado-Ekiti",
+   "zone": "SW",
+   "region": "south",
+   "lgas": [
+    "Ado Ekiti",
+    "Efon",
+    "Ekiti East",
+    "Ekiti South-West",
+    "Ekiti West",
+    "Emure",
+    "Gbonyin",
+    "Ido Osi",
+    "Ijero",
+    "Ikere",
+    "Ikole",
+    "Ilejemeje",
+    "Irepodun/Ifelodun",
+    "Ise/Orun",
+    "Moba",
+    "Oye"
+   ],
+   "hospitals": [
+    "Federal Teaching Hospital, Ido-Ekiti",
+    "Ekiti State University Teaching Hospital, Ado-Ekiti"
+   ]
+  },
+  {
+   "name": "Enugu",
+   "capital": "Enugu",
+   "zone": "SE",
+   "region": "south",
+   "lgas": [
+    "Aninri",
+    "Awgu",
+    "Enugu East",
+    "Enugu North",
+    "Enugu South",
+    "Ezeagu",
+    "Igbo Etiti",
+    "Igbo Eze North",
+    "Igbo Eze South",
+    "Isi Uzo",
+    "Nkanu East",
+    "Nkanu West",
+    "Nsukka",
+    "Oji River",
+    "Udenu",
+    "Udi",
+    "Uzo-Uwani"
+   ],
+   "hospitals": [
+    "University of Nigeria Teaching Hospital, Ituku-Ozalla",
+    "Enugu State University Teaching Hospital, Enugu"
+   ]
+  },
+  {
+   "name": "Gombe",
+   "capital": "Gombe",
+   "zone": "NE",
+   "region": "north",
+   "lgas": [
+    "Akko",
+    "Balanga",
+    "Billiri",
+    "Dukku",
+    "Funakaye",
+    "Gombe",
+    "Kaltungo",
+    "Kwami",
+    "Nafada",
+    "Shongom",
+    "Yamaltu/Deba"
+   ],
+   "hospitals": [
+    "Federal Teaching Hospital, Gombe"
+   ]
+  },
+  {
+   "name": "Imo",
+   "capital": "Owerri",
+   "zone": "SE",
+   "region": "south",
+   "lgas": [
+    "Aboh Mbaise",
+    "Ahiazu Mbaise",
+    "Ehime Mbano",
+    "Ezinihitte",
+    "Ideato North",
+    "Ideato South",
+    "Ihitte/Uboma",
+    "Ikeduru",
+    "Isiala Mbano",
+    "Isu",
+    "Mbaitoli",
+    "Ngor Okpala",
+    "Njaba",
+    "Nkwerre",
+    "Nwangele",
+    "Obowo",
+    "Oguta",
+    "Ohaji/Egbema",
+    "Okigwe",
+    "Orlu",
+    "Orsu",
+    "Oru East",
+    "Oru West",
+    "Owerri Municipal",
+    "Owerri North",
+    "Owerri West",
+    "Unuimo"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Owerri",
+    "Imo State University Teaching Hospital, Orlu"
+   ]
+  },
+  {
+   "name": "Jigawa",
+   "capital": "Dutse",
+   "zone": "NW",
+   "region": "north",
+   "lgas": [
+    "Auyo",
+    "Babura",
+    "Biriniwa",
+    "Birnin Kudu",
+    "Buji",
+    "Dutse",
+    "Gagarawa",
+    "Garki",
+    "Gumel",
+    "Guri",
+    "Gwaram",
+    "Gwiwa",
+    "Hadejia",
+    "Jahun",
+    "Kafin Hausa",
+    "Kaugama",
+    "Kazaure",
+    "Kiri Kasama",
+    "Kiyawa",
+    "Maigatari",
+    "Malam Madori",
+    "Miga",
+    "Ringim",
+    "Roni",
+    "Sule Tankarkar",
+    "Taura",
+    "Yankwashi"
+   ],
+   "hospitals": [
+    "Rasheed Shekoni Teaching Hospital, Dutse",
+    "Federal Medical Centre, Birnin Kudu"
+   ]
+  },
+  {
+   "name": "Kaduna",
+   "capital": "Kaduna",
+   "zone": "NW",
+   "region": "north",
+   "lgas": [
+    "Birnin Gwari",
+    "Chikun",
+    "Giwa",
+    "Igabi",
+    "Ikara",
+    "Jaba",
+    "Jema'a",
+    "Kachia",
+    "Kaduna North",
+    "Kaduna South",
+    "Kagarko",
+    "Kajuru",
+    "Kaura",
+    "Kauru",
+    "Kubau",
+    "Kudan",
+    "Lere",
+    "Makarfi",
+    "Sabon Gari",
+    "Sanga",
+    "Soba",
+    "Zangon Kataf",
+    "Zaria"
+   ],
+   "hospitals": [
+    "Ahmadu Bello University Teaching Hospital, Zaria",
+    "Barau Dikko Teaching Hospital, Kaduna"
+   ]
+  },
+  {
+   "name": "Kano",
+   "capital": "Kano",
+   "zone": "NW",
+   "region": "north",
+   "lgas": [
+    "Ajingi",
+    "Albasu",
+    "Bagwai",
+    "Bebeji",
+    "Bichi",
+    "Bunkure",
+    "Dala",
+    "Dambatta",
+    "Dawakin Kudu",
+    "Dawakin Tofa",
+    "Doguwa",
+    "Fagge",
+    "Gabasawa",
+    "Garko",
+    "Garun Mallam",
+    "Gaya",
+    "Gezawa",
+    "Gwale",
+    "Gwarzo",
+    "Kabo",
+    "Kano Municipal",
+    "Karaye",
+    "Kibiya",
+    "Kiru",
+    "Kumbotso",
+    "Kunchi",
+    "Kura",
+    "Madobi",
+    "Makoda",
+    "Minjibir",
+    "Nasarawa",
+    "Rano",
+    "Rimin Gado",
+    "Rogo",
+    "Shanono",
+    "Sumaila",
+    "Takai",
+    "Tarauni",
+    "Tofa",
+    "Tsanyawa",
+    "Tudun Wada",
+    "Ungogo",
+    "Warawa",
+    "Wudil"
+   ],
+   "hospitals": [
+    "Aminu Kano Teaching Hospital, Kano",
+    "Murtala Muhammad Specialist Hospital, Kano"
+   ]
+  },
+  {
+   "name": "Katsina",
+   "capital": "Katsina",
+   "zone": "NW",
+   "region": "north",
+   "lgas": [
+    "Bakori",
+    "Batagarawa",
+    "Batsari",
+    "Baure",
+    "Bindawa",
+    "Charanchi",
+    "Dan Musa",
+    "Dandume",
+    "Danja",
+    "Daura",
+    "Dutsi",
+    "Dutsin Ma",
+    "Faskari",
+    "Funtua",
+    "Ingawa",
+    "Jibia",
+    "Kafur",
+    "Kaita",
+    "Kankara",
+    "Kankia",
+    "Katsina",
+    "Kurfi",
+    "Kusada",
+    "Mai'Adua",
+    "Malumfashi",
+    "Mani",
+    "Mashi",
+    "Matazu",
+    "Musawa",
+    "Rimi",
+    "Sabuwa",
+    "Safana",
+    "Sandamu",
+    "Zango"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Katsina"
+   ]
+  },
+  {
+   "name": "Kebbi",
+   "capital": "Birnin Kebbi",
+   "zone": "NW",
+   "region": "north",
+   "lgas": [
+    "Aleiro",
+    "Arewa",
+    "Argungu",
+    "Augie",
+    "Bagudo",
+    "Birnin Kebbi",
+    "Bunza",
+    "Dandi",
+    "Danko-Wasagu",
+    "Fakai",
+    "Gwandu",
+    "Jega",
+    "Kalgo",
+    "Koko/Besse",
+    "Maiyama",
+    "Ngaski",
+    "Sakaba",
+    "Shanga",
+    "Suru",
+    "Yauri",
+    "Zuru"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Birnin Kebbi"
+   ]
+  },
+  {
+   "name": "Kogi",
+   "capital": "Lokoja",
+   "zone": "NC",
+   "region": "north",
+   "lgas": [
+    "Adavi",
+    "Ajaokuta",
+    "Ankpa",
+    "Bassa",
+    "Dekina",
+    "Ibaji",
+    "Idah",
+    "Igalamela Odolu",
+    "Ijumu",
+    "Kabba/Bunu",
+    "Kogi",
+    "Lokoja",
+    "Mopa Muro",
+    "Ofu",
+    "Ogori/Magongo",
+    "Okehi",
+    "Okene",
+    "Olamaboro",
+    "Omala",
+    "Yagba East",
+    "Yagba West"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Lokoja"
+   ]
+  },
+  {
+   "name": "Kwara",
+   "capital": "Ilorin",
+   "zone": "NC",
+   "region": "north",
+   "lgas": [
+    "Asa",
+    "Baruten",
+    "Edu",
+    "Ekiti",
+    "Ifelodun",
+    "Ilorin East",
+    "Ilorin South",
+    "Ilorin West",
+    "Irepodun",
+    "Isin",
+    "Kaiama",
+    "Moro",
+    "Offa",
+    "Oke Ero",
+    "Oyun",
+    "Pategi"
+   ],
+   "hospitals": [
+    "University of Ilorin Teaching Hospital, Ilorin"
+   ]
+  },
+  {
+   "name": "Lagos",
+   "capital": "Ikeja",
+   "zone": "SW",
+   "region": "south",
+   "lgas": [
+    "Agege",
+    "Ajeromi-Ifelodun",
+    "Alimosho",
+    "Amuwo-Odofin",
+    "Apapa",
+    "Badagry",
+    "Epe",
+    "Eti Osa",
+    "Ibeju-Lekki",
+    "Ifako-Ijaiye",
+    "Ikeja",
+    "Ikorodu",
+    "Kosofe",
+    "Lagos Island",
+    "Lagos Mainland",
+    "Mushin",
+    "Ojo",
+    "Oshodi-Isolo",
+    "Shomolu",
+    "Surulere"
+   ],
+   "hospitals": [
+    "Lagos University Teaching Hospital, Idi-Araba",
+    "Lagos State University Teaching Hospital, Ikeja",
+    "Federal Medical Centre, Ebute-Metta"
+   ]
+  },
+  {
+   "name": "Nasarawa",
+   "capital": "Lafia",
+   "zone": "NC",
+   "region": "north",
+   "lgas": [
+    "Akwanga",
+    "Awe",
+    "Doma",
+    "Karu",
+    "Keana",
+    "Keffi",
+    "Kokona",
+    "Lafia",
+    "Nasarawa",
+    "Nasarawa Egon",
+    "Obi",
+    "Toto",
+    "Wamba"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Keffi",
+    "Dalhatu Araf Specialist Hospital, Lafia"
+   ]
+  },
+  {
+   "name": "Niger",
+   "capital": "Minna",
+   "zone": "NC",
+   "region": "north",
+   "lgas": [
+    "Agaie",
+    "Agwara",
+    "Bida",
+    "Borgu",
+    "Bosso",
+    "Chanchaga",
+    "Edati",
+    "Gbako",
+    "Gurara",
+    "Katcha",
+    "Kontagora",
+    "Lapai",
+    "Lavun",
+    "Magama",
+    "Mariga",
+    "Mashegu",
+    "Mokwa",
+    "Moya",
+    "Paikoro",
+    "Rafi",
+    "Rijau",
+    "Shiroro",
+    "Suleja",
+    "Tafa",
+    "Wushishi"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Bida",
+    "IBB Specialist Hospital, Minna"
+   ]
+  },
+  {
+   "name": "Ogun",
+   "capital": "Abeokuta",
+   "zone": "SW",
+   "region": "south",
+   "lgas": [
+    "Abeokuta North",
+    "Abeokuta South",
+    "Ado-Odo/Ota",
+    "Ewekoro",
+    "Ifo",
+    "Ijebu East",
+    "Ijebu North",
+    "Ijebu North East",
+    "Ijebu Ode",
+    "Ikenne",
+    "Imeko Afon",
+    "Ipokia",
+    "Obafemi Owode",
+    "Odeda",
+    "Odogbolu",
+    "Ogun Waterside",
+    "Remo North",
+    "Sagamu",
+    "Yewa North",
+    "Yewa South"
+   ],
+   "hospitals": [
+    "Olabisi Onabanjo University Teaching Hospital, Sagamu",
+    "Federal Medical Centre, Abeokuta"
+   ]
+  },
+  {
+   "name": "Ondo",
+   "capital": "Akure",
+   "zone": "SW",
+   "region": "south",
+   "lgas": [
+    "Akoko North-East",
+    "Akoko North-West",
+    "Akoko South-East",
+    "Akoko South-West",
+    "Akure North",
+    "Akure South",
+    "Ese Odo",
+    "Idanre",
+    "Ifedore",
+    "Ilaje",
+    "Ile Oluji/Okeigbo",
+    "Irele",
+    "Odigbo",
+    "Okitipupa",
+    "Ondo East",
+    "Ondo West",
+    "Ose",
+    "Owo"
+   ],
+   "hospitals": [
+    "University of Medical Sciences Teaching Hospital, Ondo",
+    "Federal Medical Centre, Owo"
+   ]
+  },
+  {
+   "name": "Osun",
+   "capital": "Osogbo",
+   "zone": "SW",
+   "region": "south",
+   "lgas": [
+    "Aiyedaade",
+    "Aiyedire",
+    "Atakunmosa East",
+    "Atakunmosa West",
+    "Boluwaduro",
+    "Boripe",
+    "Ede North",
+    "Ede South",
+    "Egbedore",
+    "Ejigbo",
+    "Ife Central",
+    "Ife East",
+    "Ife North",
+    "Ife South",
+    "Ifedayo",
+    "Ifelodun",
+    "Ila",
+    "Ilesa East",
+    "Ilesa West",
+    "Irepodun",
+    "Irewole",
+    "Isokan",
+    "Iwo",
+    "Obokun",
+    "Odo Otin",
+    "Ola Oluwa",
+    "Olorunda",
+    "Oriade",
+    "Orolu",
+    "Osogbo"
+   ],
+   "hospitals": [
+    "Obafemi Awolowo University Teaching Hospitals Complex, Ile-Ife",
+    "UNIOSUN Teaching Hospital, Osogbo"
+   ]
+  },
+  {
+   "name": "Oyo",
+   "capital": "Ibadan",
+   "zone": "SW",
+   "region": "south",
+   "lgas": [
+    "Afijio",
+    "Akinyele",
+    "Atiba",
+    "Atisbo",
+    "Egbeda",
+    "Ibadan North",
+    "Ibadan North-East",
+    "Ibadan North-West",
+    "Ibadan South-East",
+    "Ibadan South-West",
+    "Ibarapa Central",
+    "Ibarapa East",
+    "Ibarapa North",
+    "Ido",
+    "Irepo",
+    "Iseyin",
+    "Itesiwaju",
+    "Iwajowa",
+    "Kajola",
+    "Lagelu",
+    "Ogbomosho North",
+    "Ogbomosho South",
+    "Ogo Oluwa",
+    "Olorunsogo",
+    "Oluyole",
+    "Ona Ara",
+    "Orelope",
+    "Ori Ire",
+    "Oyo East",
+    "Oyo West",
+    "Saki East",
+    "Saki West",
+    "Surulere"
+   ],
+   "hospitals": [
+    "University College Hospital, Ibadan",
+    "LAUTECH Teaching Hospital, Ogbomoso"
+   ]
+  },
+  {
+   "name": "Plateau",
+   "capital": "Jos",
+   "zone": "NC",
+   "region": "north",
+   "lgas": [
+    "Barkin Ladi",
+    "Bassa",
+    "Bokkos",
+    "Jos East",
+    "Jos North",
+    "Jos South",
+    "Kanam",
+    "Kanke",
+    "Langtang North",
+    "Langtang South",
+    "Mangu",
+    "Mikang",
+    "Pankshin",
+    "Qua'an Pan",
+    "Riyom",
+    "Shendam",
+    "Wase"
+   ],
+   "hospitals": [
+    "Jos University Teaching Hospital, Jos"
+   ]
+  },
+  {
+   "name": "Rivers",
+   "capital": "Port Harcourt",
+   "zone": "SS",
+   "region": "south",
+   "lgas": [
+    "Abua/Odual",
+    "Ahoada East",
+    "Ahoada West",
+    "Akuku-Toru",
+    "Andoni",
+    "Asari-Toru",
+    "Bonny",
+    "Degema",
+    "Eleme",
+    "Emuoha",
+    "Etche",
+    "Gokana",
+    "Ikwerre",
+    "Khana",
+    "Obio/Akpor",
+    "Ogba/Egbema/Ndoni",
+    "Ogu/Bolo",
+    "Okrika",
+    "Omuma",
+    "Opobo/Nkoro",
+    "Oyigbo",
+    "Port Harcourt",
+    "Tai"
+   ],
+   "hospitals": [
+    "University of Port Harcourt Teaching Hospital, Port Harcourt",
+    "Rivers State University Teaching Hospital, Port Harcourt"
+   ]
+  },
+  {
+   "name": "Sokoto",
+   "capital": "Sokoto",
+   "zone": "NW",
+   "region": "north",
+   "lgas": [
+    "Binji",
+    "Bodinga",
+    "Dange Shuni",
+    "Gada",
+    "Goronyo",
+    "Gudu",
+    "Gwadabawa",
+    "Illela",
+    "Isa",
+    "Kebbe",
+    "Kware",
+    "Rabah",
+    "Sabon Birni",
+    "Shagari",
+    "Silame",
+    "Sokoto North",
+    "Sokoto South",
+    "Tambuwal",
+    "Tangaza",
+    "Tureta",
+    "Wamako",
+    "Wurno",
+    "Yabo"
+   ],
+   "hospitals": [
+    "Usmanu Danfodiyo University Teaching Hospital, Sokoto"
+   ]
+  },
+  {
+   "name": "Taraba",
+   "capital": "Jalingo",
+   "zone": "NE",
+   "region": "north",
+   "lgas": [
+    "Ardo Kola",
+    "Bali",
+    "Donga",
+    "Gashaka",
+    "Gassol",
+    "Ibi",
+    "Jalingo",
+    "Karim Lamido",
+    "Kumi",
+    "Lau",
+    "Sardauna",
+    "Takum",
+    "Ussa",
+    "Wukari",
+    "Yorro",
+    "Zing"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Jalingo"
+   ]
+  },
+  {
+   "name": "Yobe",
+   "capital": "Damaturu",
+   "zone": "NE",
+   "region": "north",
+   "lgas": [
+    "Bade",
+    "Bursari",
+    "Damaturu",
+    "Fika",
+    "Fune",
+    "Geidam",
+    "Gujba",
+    "Gulani",
+    "Jakusko",
+    "Karasuwa",
+    "Machina",
+    "Nangere",
+    "Nguru",
+    "Potiskum",
+    "Tarmuwa",
+    "Yunusari",
+    "Yusufari"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Nguru",
+    "Yobe State University Teaching Hospital, Damaturu"
+   ]
+  },
+  {
+   "name": "Zamfara",
+   "capital": "Gusau",
+   "zone": "NW",
+   "region": "north",
+   "lgas": [
+    "Anka",
+    "Bakura",
+    "Birnin Magaji/Kiyaw",
+    "Bukkuyum",
+    "Bungudu",
+    "Chafe",
+    "Gummi",
+    "Gusau",
+    "Kaura Namoda",
+    "Maradun",
+    "Maru",
+    "Shinkafi",
+    "Talata Mafara",
+    "Zurmi"
+   ],
+   "hospitals": [
+    "Federal Medical Centre, Gusau"
+   ]
+  },
+  {
+   "name": "FCT",
+   "capital": "Abuja",
+   "zone": "NC",
+   "region": "north",
+   "lgas": [
+    "Abaji",
+    "Abuja Municipal (AMAC)",
+    "Bwari",
+    "Gwagwalada",
+    "Kuje",
+    "Kwali"
+   ],
+   "hospitals": [
+    "National Hospital, Abuja",
+    "University of Abuja Teaching Hospital, Gwagwalada"
+   ]
+  }
+ ]
+}

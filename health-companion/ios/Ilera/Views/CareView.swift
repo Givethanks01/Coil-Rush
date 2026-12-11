@@ -4,14 +4,15 @@ import MapKit
 import CoreImage.CIFilterBuiltins
 
 enum CareCategory: String, CaseIterable, Identifiable {
-    case hospital, clinic, pharmacy
+    case hospital, clinic, pharmacy, phc
     var id: String { rawValue }
-    var query: String { rawValue }
+    var query: String { self == .phc ? "primary health centre" : rawValue }
     var sf: String {
         switch self {
         case .hospital: "cross.fill"
         case .clinic: "building.2.fill"
         case .pharmacy: "pills.fill"
+        case .phc: "house.fill"
         }
     }
     var color: Color {
@@ -19,12 +20,14 @@ enum CareCategory: String, CaseIterable, Identifiable {
         case .hospital: .level(3)
         case .clinic: .level(2)
         case .pharmacy: .level(1)
+        case .phc: .ileraTeal
         }
     }
-    var titleKey: String { "find_\(rawValue)" }
+    var titleKey: String { self == .phc ? "primary_care" : "find_\(rawValue)" }
 }
 
-/// Get care: emergency numbers, nearby care, teleconsult, pharmacy referral and plans.
+/// Get care, scoped to the user's state and LGA: emergency numbers, nearby care, the state's main public
+/// hospitals, find a doctor by specialty, teleconsult, pharmacy referral, official directories and plans.
 struct CareView: View {
     @Environment(AppModel.self) private var app
     @Query(filter: #Predicate<DiaryEntry> { $0.kind == "check" }, sort: \DiaryEntry.date, order: .reverse)
@@ -32,28 +35,68 @@ struct CareView: View {
     @State private var showTeleconsult = false
     @State private var showPlans = false
     @State private var showReferral = false
+    @State private var showArea = false
+    @State private var specialty: NigeriaLocations.Specialty?
+
+    private let grid = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     EmergencyNumbersCard()
+                    if app.inNigeria { AreaCard { showArea = true } }
 
                     SectionTitle(text: app.t("nearby"))
+                    if app.hasArea {
+                        Text("\(app.t("search_in")) \(app.areaText)").font(.subheadline).foregroundStyle(.secondary)
+                    }
                     GlassEffectContainer(spacing: 10) {
-                        VStack(spacing: 10) {
+                        LazyVGrid(columns: grid, spacing: 10) {
                             ForEach(CareCategory.allCases) { c in
                                 NavigationLink { CareMapView(category: c) } label: {
-                                    HStack(spacing: 12) {
+                                    HStack(spacing: 10) {
                                         SymbolBadge(systemName: c.sf, color: c.color)
-                                        Text(app.t(c.titleKey)).font(.headline)
-                                        Spacer()
-                                        Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                                        Text(app.t(c.titleKey)).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                                     }
                                     .glassTile(selected: false)
                                 }
                                 .buttonStyle(.plain)
                             }
+                        }
+                    }
+
+                    if let state = app.currentState {
+                        SectionTitle(text: "\(app.t("main_hospitals")) \(state.label)")
+                        ForEach(state.hospitals, id: \.self) { h in
+                            NavigationLink { CareMapView(category: .hospital, customQuery: h, title: h) } label: {
+                                HStack(spacing: 12) {
+                                    SymbolBadge(systemName: "cross.case.fill", color: .level(3))
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(h).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
+                                        Text(app.t("open_map")).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Image(systemName: "map").foregroundStyle(.secondary)
+                                }
+                                .glassTile(selected: false)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        Text(app.t("verify_note")).font(.footnote).foregroundStyle(.secondary)
+                    }
+
+                    SectionTitle(text: app.t("find_doctor"))
+                    LazyVGrid(columns: grid, spacing: 10) {
+                        ForEach(app.locations.specialties) { sp in
+                            Button { specialty = sp } label: {
+                                HStack(spacing: 10) {
+                                    SymbolBadge(systemName: Self.specialtySymbol[sp.id] ?? "stethoscope")
+                                    Text(sp.name).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
+                                }
+                                .glassTile(selected: false)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
 
@@ -83,6 +126,27 @@ struct CareView: View {
                     .buttonStyle(.plain)
                     .disabled(checks.isEmpty)
 
+                    if app.inNigeria {
+                        SectionTitle(text: app.t("official"))
+                        ForEach(app.locations.directories) { d in
+                            if let url = URL(string: d.url) {
+                                Link(destination: url) {
+                                    HStack(spacing: 12) {
+                                        SymbolBadge(systemName: Self.directorySymbol[d.id] ?? "building.columns.fill")
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(d.name).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
+                                            Text(d.what).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                                        }
+                                        Spacer()
+                                        Image(systemName: "arrow.up.right").foregroundStyle(.secondary)
+                                    }
+                                    .glassTile(selected: false)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+
                     Button { showPlans = true } label: {
                         HStack(spacing: 12) {
                             SymbolBadge(systemName: "crown.fill", color: .ileraCoral, size: 44)
@@ -106,6 +170,146 @@ struct CareView: View {
             .sheet(isPresented: $showTeleconsult) { TeleconsultView(person: nil, level: checks.first?.level) }
             .sheet(isPresented: $showPlans) { PlansView() }
             .sheet(isPresented: $showReferral) { if let e = checks.first { ReferralView(entry: e) } }
+            .sheet(isPresented: $showArea) { AreaPickerView() }
+            .sheet(item: $specialty) { DoctorFinderView(specialty: $0) }
+        }
+    }
+
+    static let specialtySymbol = ["gp": "stethoscope", "paeds": "figure.and.child.holdinghands", "obgyn": "heart.text.square.fill",
+                                  "dental": "mouth.fill", "eye": "eye.fill", "ent": "ear.fill", "skin": "allergens",
+                                  "mental": "brain.head.profile", "lab": "testtube.2", "phc": "house.fill"]
+    static let directorySymbol = ["nhfr": "building.columns.fill", "mdcn": "checkmark.seal.fill", "ncdc": "megaphone.fill", "nhia": "shield.lefthalf.filled"]
+}
+
+/// "Your area" card, or a prompt to set it.
+struct AreaCard: View {
+    @Environment(AppModel.self) private var app
+    var onChange: () -> Void
+
+    var body: some View {
+        Button(action: onChange) {
+            HStack(spacing: 12) {
+                SymbolBadge(systemName: "mappin.and.ellipse", size: 44)
+                VStack(alignment: .leading, spacing: 2) {
+                    if let s = app.currentState {
+                        Text("\(app.t("your_area")) · \(app.locations.zones[s.zone] ?? "")").font(.caption).foregroundStyle(.secondary)
+                        Text(app.areaText).font(.headline).multilineTextAlignment(.leading)
+                    } else {
+                        Text(app.t("set_area")).font(.headline)
+                        Text("37 states · 774 LGAs").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                Text(app.hasArea ? app.t("change") : "").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ileraCoral)
+                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+            }
+            .glassTile(selected: false, radius: 24)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// Pick a state, then one of its LGAs (searchable), or the whole state.
+struct AreaPickerView: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List(app.locations.states) { s in
+                NavigationLink {
+                    LGAListView(state: s) { lga in app.setArea(state: s.name, lga: lga); dismiss() }
+                } label: {
+                    LabeledContent {
+                        Text("\(s.lgas.count) LGAs").monospacedDigit()
+                    } label: {
+                        Text(s.label)
+                        Text("\(app.locations.zones[s.zone] ?? "") · \(s.capital)")
+                    }
+                }
+                .listRowBackground(app.stateName == s.name ? Color.ileraCoral.opacity(0.12) : nil)
+            }
+            .navigationTitle(app.t("state"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
+        }
+    }
+}
+
+struct LGAListView: View {
+    @Environment(AppModel.self) private var app
+    let state: NigeriaLocations.State
+    var onPick: (String) -> Void
+    @State private var query = ""
+
+    private var shown: [String] {
+        let q = TriageEngine.normalize(query)
+        return q.isEmpty ? state.lgas : state.lgas.filter { TriageEngine.normalize($0).contains(q) }
+    }
+
+    var body: some View {
+        List {
+            if query.isEmpty {
+                Button { onPick("") } label: { Label("Whole state", systemImage: "map") }
+            }
+            ForEach(shown, id: \.self) { lga in
+                Button { onPick(lga) } label: {
+                    HStack {
+                        Text(lga).foregroundStyle(.primary)
+                        Spacer()
+                        if app.stateName == state.name && app.lga == lga { Image(systemName: "checkmark").foregroundStyle(Color.ileraCoral) }
+                    }
+                }
+            }
+        }
+        .searchable(text: $query, prompt: app.t("search_lga"))
+        .navigationTitle(state.label)
+    }
+}
+
+/// Find a doctor by specialty: search the user's LGA on the map, talk to a doctor now, or verify a licence.
+struct DoctorFinderView: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
+    let specialty: NigeriaLocations.Specialty
+    @State private var showTeleconsult = false
+    @State private var showArea = false
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(app.t("find_doctor_sub")).foregroundStyle(.secondary)
+                    if app.inNigeria && !app.hasArea { AreaCard { showArea = true } }
+                    NavigationLink {
+                        CareMapView(category: .clinic, customQuery: specialty.q, title: specialty.name)
+                    } label: {
+                        Label("\(app.t("search_in")) \(app.hasArea ? app.areaText : app.t("nearby").lowercased())", systemImage: "magnifyingglass")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.glassProminent).controlSize(.large)
+                    Button { showTeleconsult = true } label: {
+                        Label(app.t("talk_doctor"), systemImage: "video.fill").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.glass).controlSize(.large)
+                    if app.inNigeria, let mdcn = app.locations.directories.first(where: { $0.id == "mdcn" }), let url = URL(string: mdcn.url) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label(app.t("verify_doctor"), systemImage: "checkmark.seal.fill").font(.headline)
+                            Text(mdcn.what).font(.subheadline).foregroundStyle(.secondary)
+                            Link("mdcn.gov.ng", destination: url)
+                        }
+                        .glassCard()
+                    }
+                    Text(app.t("demo_note")).font(.footnote).foregroundStyle(.secondary)
+                }
+                .padding()
+            }
+            .ileraScreen()
+            .navigationTitle(specialty.name)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
+            .sheet(isPresented: $showTeleconsult) { TeleconsultView(person: nil, level: nil) }
+            .sheet(isPresented: $showArea) { AreaPickerView() }
         }
     }
 }
@@ -138,17 +342,20 @@ struct EmergencyNumbersCard: View {
     }
 }
 
-/// Full-screen map of nearby care, Maps-style: glass category switcher on top, result cards at the bottom.
+/// Full-screen map of care, Maps-style. Searches inside the user's LGA (geocoded) when set,
+/// else around their location; `customQuery` searches for a named hospital or a specialty.
 struct CareMapView: View {
     @Environment(AppModel.self) private var app
     @State var category: CareCategory
+    var customQuery: String? = nil
+    var title: String? = nil
     @State private var position: MapCameraPosition = .userLocation(fallback: .region(Self.fallbackRegion))
     @State private var region = Self.fallbackRegion
     @State private var items: [MKMapItem] = []
     @State private var searching = false
     @State private var locator = CLLocationManager()
 
-    // Lagos, used until the user allows location.
+    // Lagos, used until we know the user's area or location.
     static let fallbackRegion = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 6.5244, longitude: 3.3792),
                                                    span: MKCoordinateSpan(latitudeDelta: 0.12, longitudeDelta: 0.12))
 
@@ -162,27 +369,28 @@ struct CareMapView: View {
         .mapControls { MapUserLocationButton(); MapCompass(); MapScaleView() }
         .onMapCameraChange(frequency: .onEnd) { ctx in region = ctx.region }
         .safeAreaInset(edge: .top) {
-            Picker("", selection: $category) {
-                ForEach(CareCategory.allCases) { Text(app.t($0.titleKey)).tag($0) }
+            if customQuery == nil {
+                Picker("", selection: $category) {
+                    ForEach(CareCategory.allCases) { Text(app.t($0.titleKey)).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .padding(6)
+                .glassEffect(in: Capsule())
+                .padding(.horizontal)
             }
-            .pickerStyle(.segmented)
-            .padding(6)
-            .glassEffect(in: Capsule())
-            .padding(.horizontal)
         }
         .safeAreaInset(edge: .bottom) { resultsStrip }
-        .navigationTitle(app.t(category.titleKey))
+        .navigationTitle(title ?? app.t(category.titleKey))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button { Task { await search() } } label: { Image(systemName: "arrow.clockwise") }
+                Button { Task { await search(useVisibleRegion: true) } } label: { Image(systemName: "arrow.clockwise") }
                     .accessibilityLabel("Search this area")
             }
         }
         .task(id: category) {
             locator.requestWhenInUseAuthorization()
-            try? await Task.sleep(for: .milliseconds(400))
-            await search()
+            await search(useVisibleRegion: false)
         }
     }
 
@@ -230,22 +438,39 @@ struct CareMapView: View {
         return Measurement(value: meters / 1000, unit: UnitLength.kilometers).formatted(.measurement(width: .abbreviated, numberFormatStyle: .number.precision(.fractionLength(1))))
     }
 
-    private func search() async {
+    /// Where to search: the visible map (on refresh), else the user's LGA/state, else their location, else Lagos.
+    private func searchRegion(useVisibleRegion: Bool) async -> MKCoordinateRegion {
+        if useVisibleRegion { return region }
+        if app.hasArea,
+           let place = try? await CLGeocoder().geocodeAddressString("\(app.areaText), Nigeria").first,
+           let c = place.location?.coordinate {
+            let meters: CLLocationDistance = app.lga.isEmpty ? 80_000 : 15_000
+            return MKCoordinateRegion(center: c, latitudinalMeters: meters, longitudinalMeters: meters)
+        }
+        if let me = locator.location { return MKCoordinateRegion(center: me.coordinate, latitudinalMeters: 8000, longitudinalMeters: 8000) }
+        return region
+    }
+
+    private func search(useVisibleRegion: Bool) async {
         searching = true
         defer { searching = false }
+        let area = await searchRegion(useVisibleRegion: useVisibleRegion)
+        if !useVisibleRegion { withAnimation(.smooth) { position = .region(area) } }
         let req = MKLocalSearch.Request()
-        req.naturalLanguageQuery = category.query
-        req.region = locator.location.map { MKCoordinateRegion(center: $0.coordinate, latitudinalMeters: 8000, longitudinalMeters: 8000) } ?? region
+        req.naturalLanguageQuery = customQuery ?? category.query
+        req.region = area
         req.resultTypes = .pointOfInterest
-        switch category {
-        case .hospital: req.pointOfInterestFilter = MKPointOfInterestFilter(including: [.hospital])
-        case .pharmacy: req.pointOfInterestFilter = MKPointOfInterestFilter(including: [.pharmacy])
-        case .clinic: break
+        if customQuery == nil {
+            switch category {
+            case .hospital: req.pointOfInterestFilter = MKPointOfInterestFilter(including: [.hospital])
+            case .pharmacy: req.pointOfInterestFilter = MKPointOfInterestFilter(including: [.pharmacy])
+            case .clinic, .phc: break
+            }
         }
         let found = (try? await MKLocalSearch(request: req).start())?.mapItems ?? []
-        let here = locator.location
+        let center = CLLocation(latitude: area.center.latitude, longitude: area.center.longitude)
+        let here = locator.location ?? center
         items = found.sorted { a, b in
-            guard let here else { return false }
             let la = CLLocation(latitude: a.placemark.coordinate.latitude, longitude: a.placemark.coordinate.longitude)
             let lb = CLLocation(latitude: b.placemark.coordinate.latitude, longitude: b.placemark.coordinate.longitude)
             return here.distance(from: la) < here.distance(from: lb)

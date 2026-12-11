@@ -11,6 +11,20 @@ When someone in the family feels sick, Ilera gives a fast, safe first answer in 
 
 It's built for families in Nigeria, the rest of Africa and South Asia, especially **parents of young children and carers of elderly relatives**. Age and pregnancy are part of every check, so the same symptom triages differently for a 2-month-old, a pregnant woman or a grandparent.
 
+## New in v2 (investor / partner build)
+
+- **All 36 states + FCT and all 774 LGAs.** Users set their state and LGA once, and every search is scoped to it: "pharmacy in Ibadan North, Oyo State, Nigeria" or "primary health centre in Bwari, FCT". The data comes from an open dataset whose per-state counts match INEC's official 774. It's checked by `tests/data.test.mjs`, and the slips in it (e.g. "Kastina", "Sagba/Sagbama") were corrected.
+- **Main public hospitals for every state:** teaching hospitals and federal medical centres (e.g. UCH Ibadan, LUTH, AKTH, UMTH, National Hospital Abuja), each one tap from a map.
+- **Find a doctor by specialty:** GP, children, women's health, dentist, eye, ENT, skin, mental health, lab, PHC. Each searches the user's LGA, offers a teleconsult, and links to the **MDCN** register to verify a licence.
+- **Official directories:** Nigeria Health Facility Registry (every registered facility by state/LGA), MDCN, NCDC (live outbreak reports) and NHIA (insurance).
+- **Discover tab**
+  - **Home remedy of the week** (16 evidence-informed remedies: home-made ORS, honey for cough, safe fever cooling, burns first aid, saline drops…). Each has steps, a "Don't" line, "Get help if", and a source.
+  - **Outbreak watch for your state:** Lassa (Dec–Apr), meningitis in the north (Jan–Jun), measles, cholera and flood season, peak malaria, Harmattan and heat. States with a higher historic burden are flagged. It's labelled as seasonal guidance, with a link to NCDC for live alerts.
+  - **Health fact of the day** (28 sourced facts), **medicine breakthrough of the week** (Jenner 1796 → R21 malaria vaccine), **outbreak hero of the week** (Dr Ameyo Adadevoh, Dr Chikwe Ihekweazu, Prof Oyewale Tomori, Dr Muyembe, Dr Khan…), plus full archives.
+- The weekly picks are identical on web and iPhone (ISO-week rotation).
+
+> Partner-facing note: **no real doctor profiles, phone numbers or prices are invented.** Doctor discovery uses map search, teleconsult and MDCN verification until partner doctors are onboarded. That's the slot partners fill.
+
 ## What's in this folder
 
 ```
@@ -18,6 +32,8 @@ health-companion/
 ├── shared/                 ← one source of truth, used by BOTH apps
 │   ├── triage-kb.json      symptoms, danger signs, rules, care advice, emergency numbers (3 languages)
 │   ├── strings.json        UI text (3 languages)
+│   ├── nigeria-locations.json  37 states, 774 LGAs, zones, capitals, main public hospitals, specialties, directories
+│   ├── discover.json       weekly remedies, facts, medicine milestones, outbreak heroes, seasonal outbreak watch
 │   └── engine.js           triage engine + free-text parser (web)
 ├── mvp/
 │   ├── ilera-mvp.html      ← THE MVP: one self-contained file, works offline, open in any browser
@@ -27,6 +43,7 @@ health-companion/
 │   ├── Ilera/              App, Core (engine, models), Design (glass system), Views
 │   └── IleraTests/         Swift Testing suite, mirrors the JS tests
 ├── tests/engine.test.mjs   35 rule and language tests for the engine
+├── tests/data.test.mjs     checks 774 LGAs vs INEC counts, remedies, facts, 3-language strings
 └── tools/build-mvp.mjs     rebuilds mvp/ilera-mvp.html from shared/ + src/
 ```
 
@@ -44,7 +61,7 @@ health-companion/
 - **Care:** emergency numbers for 7 countries (NG, GH, KE, ZA, IN, PK, BD), nearest hospital, clinic and pharmacy links, pharmacy referral code, teleconsult booking, and a Family plan.
 - English / Pidgin / Yoruba switch everywhere, plus light/dark mode.
 
-**Rebuild after editing rules or text:** `node tools/build-mvp.mjs`. **Test the engine:** `node tests/engine.test.mjs`.
+**Rebuild after editing rules or text:** `node tools/build-mvp.mjs`. **Test:** `node tests/engine.test.mjs && node tests/data.test.mjs`.
 
 ## 2. The iOS app (SwiftUI, iOS 26 Liquid Glass)
 
@@ -87,6 +104,8 @@ An LLM layer should come **after** the medical partner signs off. It would rephr
 - [ ] Confirm the **emergency numbers** with local authorities. Lagos uses 767/112; other states differ.
 - [ ] Replace the demo teleconsult slots and prices with real partners (licensed doctors, MDCN verification), and add payments (Paystack/Flutterwave on web, StoreKit for subscriptions on iOS).
 - [ ] Pharmacy referral backend: code lookup, partner list and fee tracking.
+- [ ] Verify each state's listed hospitals (names change as FMCs become teaching hospitals) and agree on partner facilities per LGA.
+- [ ] Clinician review of the Discover remedies and seasonal guidance; translate Discover bodies into Pidgin and Yoruba (titles already are).
 - [ ] Android: the web MVP works now. For native, port `engine.js` logic and reuse the same JSON.
 
 ## Business model (as built into the UI)

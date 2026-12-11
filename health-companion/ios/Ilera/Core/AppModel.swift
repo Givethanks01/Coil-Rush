@@ -13,6 +13,8 @@ enum Plan: String, Sendable { case free, family
 final class AppModel {
     let kb: KnowledgeBase
     let strings: [String: Localized]
+    let locations: NigeriaLocations
+    let discover: DiscoverContent
     private let defaults = UserDefaults.standard
     private let speech = AVSpeechSynthesizer()
 
@@ -21,10 +23,17 @@ final class AppModel {
     var plan: Plan { didSet { defaults.set(plan.rawValue, forKey: "plan") } }
     var consented: Bool { didSet { defaults.set(consented, forKey: "consented") } }
     var activePersonID: UUID?
+    /// The user's state and LGA (Nigeria). Empty LGA means "whole state".
+    var stateName: String { didSet { defaults.set(stateName, forKey: "state") } }
+    var lga: String { didSet { defaults.set(lga, forKey: "lga") } }
 
     init(bundle: Bundle = .main) {
         kb = KnowledgeBase.load(from: bundle)
         strings = UIStrings.load(from: bundle)
+        locations = NigeriaLocations.load(from: bundle)
+        discover = DiscoverContent.load(from: bundle)
+        stateName = defaults.string(forKey: "state") ?? ""
+        lga = defaults.string(forKey: "lga") ?? ""
         lang = Lang(rawValue: defaults.string(forKey: "lang") ?? "") ?? .en
         countryCode = defaults.string(forKey: "country") ?? (Locale.current.region?.identifier ?? "NG")
         plan = Plan(rawValue: defaults.string(forKey: "plan") ?? "") ?? .free
@@ -37,6 +46,19 @@ final class AppModel {
     func L(_ value: LocalizedList) -> [String] { value[lang.rawValue] ?? value["en"] ?? [] }
 
     var country: CountryNumbers { kb.country(countryCode) }
+
+    // MARK: Area (state + LGA)
+    var inNigeria: Bool { countryCode == "NG" }
+    var currentState: NigeriaLocations.State? { inNigeria ? locations.state(stateName) : nil }
+    var hasArea: Bool { currentState != nil }
+    /// "Ibadan North, Oyo State" or "Oyo State".
+    var areaText: String {
+        guard let s = currentState else { return "" }
+        return lga.isEmpty ? s.label : "\(lga), \(s.label)"
+    }
+    /// A search phrase scoped to the user's area, e.g. "pharmacy in Ibadan North, Oyo State, Nigeria".
+    func scopedQuery(_ what: String) -> String { hasArea ? "\(what) in \(areaText), Nigeria" : what }
+    func setArea(state: String, lga: String) { stateName = state; self.lga = lga }
     func levelTitle(_ level: Int) -> String { L(kb.levelText[kb.level(level).key]?.title ?? [:]) }
     func levelSummary(_ level: Int) -> String { L(kb.levelText[kb.level(level).key]?.summary ?? [:]) }
     func displayName(_ p: Person?) -> String {

@@ -1,0 +1,217 @@
+{
+  "version": "1.0.0",
+  "note": "Editorial content. Remedies are simple, evidence-informed home measures; each has a 'when not to' line. Facts cite a source the medical partner can check. Rotates weekly (remedies, inventions, heroes) and daily (facts).",
+  "remedies": [
+    {
+      "id": "home-ors", "sf": "drop.fill", "icon": "droplets", "for": "Diarrhoea and vomiting",
+      "title": { "en": "Home-made ORS when there's no sachet", "pcm": "ORS wey you fit make for house", "yo": "ORS tí a lè ṣe nílé" },
+      "steps": ["Boil 1 litre of water and let it cool.", "Add 6 level teaspoons of sugar and ½ level teaspoon of salt. Stir until dissolved.", "Give small sips after every loose stool. Make a fresh batch every 24 hours."],
+      "avoid": "Don't guess the amounts: too much salt is dangerous for children. Use a pharmacy ORS sachet as soon as you can.",
+      "seek": "Go to hospital if the person can't drink, vomits everything, or has no urine for 8 hours.",
+      "source": "WHO oral rehydration guidance"
+    },
+    {
+      "id": "honey-cough", "sf": "cup.and.saucer.fill", "icon": "coffee", "for": "Cough",
+      "title": { "en": "Honey and warm water for cough", "pcm": "Honey with warm water for cough", "yo": "Oyin àti omi gbígbóná fún ikọ́" },
+      "steps": ["Stir 1–2 teaspoons of honey into a cup of warm (not hot) water or tea.", "Sip slowly, especially before bed.", "Add a squeeze of lemon if you like."],
+      "avoid": "Never give honey to a baby under 1 year old (risk of infant botulism).",
+      "seek": "See a doctor if the cough lasts 2 weeks or more, or there is fast or hard breathing.",
+      "source": "Cochrane review: honey for acute cough in children"
+    },
+    {
+      "id": "salt-gargle", "sf": "mouth.fill", "icon": "waves", "for": "Sore throat",
+      "title": { "en": "Warm salt-water gargle", "pcm": "Gargle warm salt water", "yo": "Ṣíṣan ọ̀fun pẹ̀lú omi iyọ̀" },
+      "steps": ["Dissolve ½ teaspoon of salt in a cup of warm water.", "Gargle for 30 seconds, then spit out. Don't swallow it.", "Repeat 3–4 times a day."],
+      "avoid": "Not for young children who can't gargle safely.",
+      "seek": "See a doctor if you can't swallow, have a high fever, or it lasts more than a week.",
+      "source": "NHS self-care advice"
+    },
+    {
+      "id": "safe-fever", "sf": "thermometer.medium", "icon": "thermometer", "for": "Fever",
+      "title": { "en": "Cooling a fever the safe way", "pcm": "How to cool fever well", "yo": "Bí a ṣe ń dín ibà kù láìléwu" },
+      "steps": ["Dress the person in light clothing and keep the room airy.", "Give plenty of fluids; keep breastfeeding babies.", "Use paracetamol at the pack dose for age or weight, if needed."],
+      "avoid": "Don't use cold water, ice or alcohol rubs. They cause shivering and don't help. Never give aspirin to children.",
+      "seek": "Every fever in a malaria area needs a malaria test. Any fever in a baby under 3 months needs a hospital.",
+      "source": "WHO IMCI; NICE fever in under-5s"
+    },
+    {
+      "id": "burn-water", "sf": "flame.fill", "icon": "flame", "for": "Minor burns",
+      "title": { "en": "Cool running water for burns", "pcm": "Running water for fire burn", "yo": "Omi tó ń ṣàn fún iná jó" },
+      "steps": ["Hold the burn under cool running water for 20 minutes.", "Remove rings or tight clothing near the burn, unless they're stuck to it.", "Cover loosely with cling film or a clean, non-fluffy cloth."],
+      "avoid": "No palm oil, toothpaste, raw egg or butter. They trap heat and cause infection.",
+      "seek": "Go to hospital for burns larger than the person's palm, or on the face, hands, genitals, or in a child.",
+      "source": "WHO burns fact sheet; British Burn Association first aid"
+    },
+    {
+      "id": "rice-sprain", "sf": "figure.walk", "icon": "footprints", "for": "Sprains and strains",
+      "title": { "en": "Rest, ice, compress, raise", "pcm": "Rest, ice, tie am, raise am", "yo": "Ìsinmi, yìnyín, dídì, gbígbé sókè" },
+      "steps": ["Rest the injured part for 2–3 days.", "Apply ice wrapped in a cloth for 15–20 minutes every 2–3 hours.", "Wrap with a bandage that's firm, not tight, and keep it raised on a pillow."],
+      "avoid": "Don't put ice straight on the skin. Avoid hard massage in the first 2 days.",
+      "seek": "Get an X-ray if you can't put weight on it, it looks bent, or it's numb.",
+      "source": "NHS sprains and strains"
+    },
+    {
+      "id": "keep-feeding", "sf": "fork.knife", "icon": "utensils", "for": "Recovery from diarrhoea",
+      "title": { "en": "Keep feeding: pap, rice water and soft food", "pcm": "Continue to chop: pap, rice water, soft food", "yo": "Ẹ máa jẹun: ògì, omi ìrẹsì àti oúnjẹ rírọ̀" },
+      "steps": ["Keep breastfeeding, and breastfeed more often.", "Give light foods like pap (ogi/akamu), rice, potatoes, banana and soup.", "Add an extra meal each day for two weeks after recovery."],
+      "avoid": "Don't stop food to 'rest the stomach', and avoid sugary fizzy drinks.",
+      "seek": "Get care if there's blood in the stool or it lasts more than 3 days.",
+      "source": "WHO diarrhoea treatment guidelines"
+    },
+    {
+      "id": "saline-nose", "sf": "nose.fill", "icon": "wind", "for": "Blocked nose (catarrh)",
+      "title": { "en": "Salt-water nose drops", "pcm": "Salt water nose drop", "yo": "Omi iyọ̀ fún imú dídí" },
+      "steps": ["Mix ¼ teaspoon of salt into a cup of boiled, cooled water.", "Put 2–3 drops in each nostril, then gently wipe or suck out the mucus.", "Use before feeds for babies, so they can breathe while sucking."],
+      "avoid": "Make a fresh batch daily. Don't use steam bowls with children: scald risk.",
+      "seek": "See a doctor if a baby under 3 months has catarrh with poor feeding.",
+      "source": "AAP / NHS common cold advice"
+    },
+    {
+      "id": "cool-compress-itch", "sf": "allergens", "icon": "sparkles", "for": "Itchy skin and insect bites",
+      "title": { "en": "Cool compress for itching", "pcm": "Cold cloth for scratch", "yo": "Aṣọ tútù fún ara yíyún" },
+      "steps": ["Soak a clean cloth in cool water, wring it out and press it on for 10 minutes.", "Keep nails short to avoid scratching wounds.", "Calamine lotion from a pharmacist can soothe it."],
+      "avoid": "Avoid bleaching creams and steroid creams without advice. They damage skin.",
+      "seek": "Get help fast for swelling of the lips or face, or difficulty breathing after a bite.",
+      "source": "NHS insect bites and stings"
+    },
+    {
+      "id": "fibre-water", "sf": "leaf.fill", "icon": "leaf", "for": "Constipation",
+      "title": { "en": "Pawpaw, beans and water for constipation", "pcm": "Pawpaw, beans and water for hard shit", "yo": "Ìbẹ́pẹ, ẹ̀wà àti omi fún ìgbẹ́ líle" },
+      "steps": ["Eat fibre every day: pawpaw, beans, vegetables, oats, unpeeled fruit.", "Drink 6–8 cups of water a day.", "Walk or move for 30 minutes a day."],
+      "avoid": "Don't use strong herbal purges or enemas regularly.",
+      "seek": "See a doctor for blood in the stool, weight loss, or constipation in a newborn.",
+      "source": "NHS constipation"
+    },
+    {
+      "id": "handwash", "sf": "hands.sparkles.fill", "icon": "hand", "for": "Preventing infections",
+      "title": { "en": "The 20-second handwash", "pcm": "Wash hand for 20 seconds", "yo": "Fífọ ọwọ́ fún ìṣẹ́jú-àáyá 20" },
+      "steps": ["Wet hands, add soap, and scrub palms, backs, between fingers and under nails.", "Scrub for 20 seconds: sing 'Happy Birthday' twice.", "Rinse under running water and air-dry or use a clean cloth."],
+      "avoid": "A shared bowl of water spreads germs. Use running water (a tippy-tap or kettle) instead.",
+      "seek": "Always wash before cooking, eating and feeding a child, and after the toilet or changing nappies.",
+      "source": "WHO / CDC hand hygiene"
+    },
+    {
+      "id": "net-routine", "sf": "bed.double.fill", "icon": "bed", "for": "Preventing malaria",
+      "title": { "en": "The mosquito-net bedtime routine", "pcm": "Mosquito net every night", "yo": "Àwọ̀n ẹ̀fọn ní gbogbo òru" },
+      "steps": ["Sleep under an insecticide-treated net every night, all year.", "Tuck the edges under the mattress before dark.", "Check for holes weekly and tie small knots to close them."],
+      "avoid": "Don't wash the net in hot water or dry it in direct sun: it kills the insecticide.",
+      "seek": "If anyone gets a fever, still get a malaria test. Nets reduce malaria but don't stop every bite.",
+      "source": "Cochrane: insecticide-treated nets"
+    },
+    {
+      "id": "warm-cramps", "sf": "heat.waves", "icon": "heater", "for": "Period cramps and muscle aches",
+      "title": { "en": "Warm compress for cramps", "pcm": "Warm water bottle for period pain", "yo": "Ohun gbígbóná fún inú rírun nǹkan oṣù" },
+      "steps": ["Place a warm (not hot) water bottle wrapped in a towel on the lower belly.", "Gentle walking and stretching help.", "Ibuprofen with food can help if it's safe for you. Ask a pharmacist."],
+      "avoid": "Don't sleep on a heating pad, and never use boiling water.",
+      "seek": "See a doctor for very heavy bleeding, pain that stops daily life, or pain with fever.",
+      "source": "ACOG dysmenorrhoea guidance"
+    },
+    {
+      "id": "harmattan-skin", "sf": "sun.dust.fill", "icon": "sun", "for": "Harmattan dryness",
+      "title": { "en": "Shea butter and water for Harmattan", "pcm": "Ori and water for Harmattan", "yo": "Òrí àti omi fún ọyẹ́" },
+      "steps": ["Moisturise skin and lips with shea butter (ori) after bathing.", "Drink water through the day, even if you're not thirsty.", "Keep a bowl of water in the room to add moisture to the air."],
+      "avoid": "Don't pick at nosebleeds. Pinch the soft part of the nose and lean forward for 10 minutes.",
+      "seek": "People with asthma should keep their inhaler close. Dust can trigger attacks.",
+      "source": "General dermatology and asthma guidance"
+    },
+    {
+      "id": "clove-tooth", "sf": "mouth", "icon": "smile", "for": "Toothache (short term)",
+      "title": { "en": "Clove for a toothache while you get to a dentist", "pcm": "Kanafuru for tooth pain before dentist", "yo": "Kanafuru fún eyín dídùn kí ẹ tó rí dókítà eyín" },
+      "steps": ["Rinse with warm salt water.", "Hold a whole clove gently against the sore tooth for a few minutes.", "Avoid very hot, cold or sugary food on that side."],
+      "avoid": "Don't put clove oil on gums for long periods: it can irritate them. This is short-term relief only.",
+      "seek": "Face swelling or fever with toothache needs a dentist or doctor soon.",
+      "source": "Dental first-aid guidance (eugenol)"
+    },
+    {
+      "id": "sleep-routine", "sf": "moon.stars.fill", "icon": "moon", "for": "Poor sleep and stress",
+      "title": { "en": "A calm bedtime routine", "pcm": "Calm sleep routine", "yo": "Ìlànà oorun tó parọ́rọ́" },
+      "steps": ["Go to bed and wake up at the same time every day.", "Put the phone away 30 minutes before sleep.", "Avoid coffee, kola nut and energy drinks after midday."],
+      "avoid": "Don't rely on sleeping pills or alcohol to sleep.",
+      "seek": "Talk to a doctor if low mood or worry lasts more than 2 weeks, or at once if there are thoughts of self-harm.",
+      "source": "WHO mental health; CBT-I sleep hygiene"
+    }
+  ],
+  "facts": [
+    { "text": "Nigeria carries about 27% of the world's malaria cases and 31% of malaria deaths, the highest of any country.", "source": "WHO World Malaria Report 2023" },
+    { "text": "Sleeping under an insecticide-treated net cuts child deaths from all causes by about 17% in malaria areas.", "source": "Cochrane review, 2018" },
+    { "text": "Handwashing with soap can prevent around 30% of diarrhoea episodes.", "source": "Cochrane review, 2021" },
+    { "text": "A malaria rapid diagnostic test (RDT) gives a result in about 15–20 minutes from a finger-prick of blood.", "source": "WHO" },
+    { "text": "The Widal test for typhoid is often unreliable. A blood culture is the test doctors trust.", "source": "WHO typhoid guidance" },
+    { "text": "Antibiotics don't work on viruses, so they won't cure a cold or flu. Misuse fuels drug-resistant germs.", "source": "WHO antimicrobial resistance" },
+    { "text": "Breast milk gives a baby all the water they need in the first 6 months, even in hot weather.", "source": "WHO infant feeding" },
+    { "text": "Zinc tablets for 10–14 days shorten childhood diarrhoea and help prevent it coming back.", "source": "WHO / UNICEF" },
+    { "text": "If both parents have genotype AS, each pregnancy has a 1 in 4 chance of a baby with sickle cell disease (SS).", "source": "Genetics of sickle cell disease" },
+    { "text": "Nigeria has the largest number of people living with sickle cell disease in the world.", "source": "WHO Africa" },
+    { "text": "Nigeria was declared free of wild poliovirus in August 2020, after years of vaccination campaigns.", "source": "WHO / Africa Regional Certification Commission" },
+    { "text": "Lassa fever is named after Lassa, a town in Borno State, where it was first described in 1969.", "source": "NCDC" },
+    { "text": "Measles is one of the most contagious diseases: one case can infect 12–18 unvaccinated people.", "source": "WHO measles" },
+    { "text": "A single dose of yellow fever vaccine protects for life.", "source": "WHO position paper, 2013" },
+    { "text": "Smallpox is the only human disease ever eradicated. The last natural case was in 1977.", "source": "WHO" },
+    { "text": "Taking folic acid before and in early pregnancy helps prevent serious birth defects of the brain and spine.", "source": "WHO antenatal care" },
+    { "text": "Vitamin A drops for children aged 6–59 months reduce deaths from measles and diarrhoea.", "source": "WHO" },
+    { "text": "Tuberculosis is curable. Treatment takes about 6 months and is free at public DOTS centres in Nigeria.", "source": "National TB programme" },
+    { "text": "Your heart beats about 100,000 times a day.", "source": "Physiology" },
+    { "text": "Your kidneys filter about 180 litres of blood plasma every day.", "source": "Physiology" },
+    { "text": "The brain is about 2% of your body weight but uses about 20% of its energy.", "source": "Physiology" },
+    { "text": "Babies are born with around 300 bones; many fuse, leaving 206 in an adult.", "source": "Anatomy" },
+    { "text": "High blood pressure often has no symptoms. A pharmacy check takes two minutes.", "source": "WHO hypertension" },
+    { "text": "The carpet viper causes most serious snakebites in Nigeria's northern savanna. Antivenom, not a tourniquet, is the treatment.", "source": "WHO snakebite" },
+    { "text": "Nigeria introduced the HPV vaccine for girls aged 9–14 in October 2023 to prevent cervical cancer.", "source": "NPHCDA" },
+    { "text": "In 2023 Nigeria became the first country to roll out Men5CV, a vaccine that protects against five strains of meningitis.", "source": "WHO, April 2023" },
+    { "text": "Oral rehydration solution (sugar and salt in water) has saved millions of children's lives since the 1970s.", "source": "UNICEF" },
+    { "text": "Washing raw vegetables in clean water and cooking food well prevents most cholera and typhoid infections.", "source": "WHO food safety" }
+  ],
+  "inventions": [
+    { "year": 1796, "title": "The first vaccine", "by": "Edward Jenner, England", "story": "Jenner showed that cowpox protected people from smallpox. It's the idea behind every vaccine since, and smallpox was wiped out in 1980." },
+    { "year": 1816, "title": "The stethoscope", "by": "René Laennec, France", "story": "Too shy to press his ear to a patient's chest, Laennec rolled paper into a tube and heard the heart more clearly than ever." },
+    { "year": 1846, "title": "Anaesthesia for surgery", "by": "William Morton, USA", "story": "The first public operation under ether showed that surgery could be painless. Before this, patients were awake." },
+    { "year": 1847, "title": "Handwashing in hospitals", "by": "Ignaz Semmelweis, Hungary", "story": "Making doctors wash their hands with chlorinated lime cut deaths of new mothers dramatically. He was mocked at the time." },
+    { "year": 1867, "title": "Antiseptic surgery", "by": "Joseph Lister, Scotland", "story": "Lister cleaned wounds and instruments with carbolic acid, and deaths after surgery fell sharply." },
+    { "year": 1895, "title": "X-rays", "by": "Wilhelm Röntgen, Germany", "story": "The first X-ray image showed his wife's hand bones and wedding ring. Within a year, hospitals were using it." },
+    { "year": 1897, "title": "Mosquitoes spread malaria", "by": "Ronald Ross, working in India", "story": "Ross found the malaria parasite inside a mosquito, which proved how the disease spreads and won a Nobel Prize in 1902." },
+    { "year": 1922, "title": "Insulin", "by": "Frederick Banting & Charles Best, Canada", "story": "A 14-year-old boy dying of diabetes became the first person treated. Diabetes went from a death sentence to a manageable condition." },
+    { "year": 1928, "title": "Penicillin", "by": "Alexander Fleming, Scotland", "story": "Mould on a forgotten dish killed bacteria. Florey and Chain turned it into a medicine in the 1940s, the first true antibiotic." },
+    { "year": 1937, "title": "Yellow fever vaccine", "by": "Max Theiler, South Africa-born", "story": "His 17D vaccine is still used today, and one dose protects for life. He won the Nobel Prize in 1951." },
+    { "year": 1955, "title": "Polio vaccine", "by": "Jonas Salk, USA", "story": "Salk refused to patent it. Polio vaccines later helped Nigeria and all of Africa become free of wild polio in 2020." },
+    { "year": 1967, "title": "First human heart transplant", "by": "Christiaan Barnard, South Africa", "story": "Performed in Cape Town, it opened the era of organ transplants." },
+    { "year": 1971, "title": "Oral rehydration solution", "by": "Dilip Mahalanabis and others, India/Bangladesh", "story": "In refugee camps, sugar-salt solution cut cholera deaths dramatically. The Lancet called it potentially the most important medical advance of the century." },
+    { "year": 1972, "title": "Artemisinin for malaria", "by": "Tu Youyou, China", "story": "Inspired by a 1,600-year-old herbal text, Tu extracted artemisinin from sweet wormwood. Artemisinin combinations (ACTs) are today's frontline malaria drugs. Nobel Prize, 2015." },
+    { "year": 2019, "title": "Ebola vaccine approved", "by": "Merck / Public Health Agency of Canada", "story": "Tested during the West Africa and Congo outbreaks, the rVSV-ZEBOV vaccine turned Ebola into a preventable disease." },
+    { "year": 2023, "title": "R21 malaria vaccine", "by": "University of Oxford & Serum Institute of India", "story": "WHO recommended a second malaria vaccine in 2023. Nigeria began vaccinating children in Kebbi and Bayelsa in December 2024." }
+  ],
+  "heroes": [
+    { "name": "Dr Ameyo Stella Adadevoh", "country": "Nigeria", "outbreak": "Ebola, Lagos, 2014", "story": "She suspected Ebola in a sick traveller and refused to let him leave, despite heavy pressure. Her stand contained the outbreak: Nigeria had 20 cases and was declared Ebola-free on 20 October 2014. She caught Ebola from her patient and died in August 2014." },
+    { "name": "Dr Chikwe Ihekweazu", "country": "Nigeria", "outbreak": "Lassa fever and COVID-19", "story": "As the first Director-General of the Nigeria Centre for Disease Control (2016–2022), he built Nigeria's outbreak labs and emergency centres, then joined WHO's Health Emergencies Programme." },
+    { "name": "Prof Oyewale Tomori", "country": "Nigeria", "outbreak": "Lassa and yellow fever", "story": "A pioneering Nigerian virologist who spent decades on Lassa and yellow fever and led virology work for WHO in Africa." },
+    { "name": "Dr Jean-Jacques Muyembe-Tamfum", "country": "DR Congo", "outbreak": "Ebola, 1976 onwards", "story": "He investigated the very first Ebola outbreak in 1976. Forty years later he helped develop mAb114, one of the first effective Ebola treatments." },
+    { "name": "Dr Sheik Humarr Khan", "country": "Sierra Leone", "outbreak": "Lassa fever and Ebola, 2014", "story": "Sierra Leone's leading Lassa fever expert treated more than 100 Ebola patients in Kenema before he caught the virus and died in July 2014." },
+    { "name": "Dr Matthew Lukwiya", "country": "Uganda", "outbreak": "Ebola, Gulu, 2000", "story": "He led the hospital response that helped stop Uganda's Ebola outbreak, and died after caring for a sick nurse." },
+    { "name": "Tolbert Nyenswah", "country": "Liberia", "outbreak": "Ebola, 2014–2015", "story": "As head of Liberia's Ebola response he coordinated contact tracing, safe burials and treatment until the country was declared Ebola-free." },
+    { "name": "Dr Carlo Urbani", "country": "Italy (working in Vietnam)", "outbreak": "SARS, 2003", "story": "He was the first to recognise SARS as a new disease and raised the alarm that helped contain it, before dying of it himself." },
+    { "name": "Dr Li Wenliang", "country": "China", "outbreak": "COVID-19, 2019", "story": "He warned colleagues about a new SARS-like illness in December 2019, and died of COVID-19 in February 2020." },
+    { "name": "Dr John Snow", "country": "England", "outbreak": "Cholera, London, 1854", "story": "By mapping deaths, he traced a cholera outbreak to one water pump and had its handle removed. That founded modern epidemiology." }
+  ],
+  "seasonal": [
+    { "id": "lassa", "title": "Lassa fever season", "months": [12, 1, 2, 3, 4], "regions": ["north", "south"], "focus": ["Edo", "Ondo", "Bauchi", "Ebonyi", "Taraba"], "level": 2,
+      "signs": "Fever that doesn't improve with malaria treatment, weakness, sore throat, vomiting, bleeding.",
+      "prevent": "Store grains and food in rat-proof containers, don't dry food by the roadside, and keep the home clean. Tell the doctor about rat contact." },
+    { "id": "csm", "title": "Meningitis (CSM) season", "months": [1, 2, 3, 4, 5, 6], "regions": ["north"], "focus": ["Sokoto", "Kebbi", "Zamfara", "Katsina", "Yobe", "Jigawa"], "level": 3,
+      "signs": "Sudden fever, stiff neck, bad headache, confusion, a rash that doesn't fade.",
+      "prevent": "Get vaccinated during campaigns, avoid crowded poorly-ventilated rooms, and go to hospital at once with a stiff neck and fever." },
+    { "id": "measles", "title": "Measles peak", "months": [1, 2, 3, 4], "regions": ["north", "south"], "focus": [], "level": 2,
+      "signs": "Fever, cough, runny nose, red eyes, then a rash spreading from the face.",
+      "prevent": "Check every child has had both measles doses. Give vitamin A drops as advised." },
+    { "id": "harmattan", "title": "Harmattan health", "months": [11, 12, 1, 2], "regions": ["north", "south"], "focus": [], "level": 1,
+      "signs": "Dry cough, catarrh, cracked lips, nosebleeds, asthma flare-ups, more fire burns.",
+      "prevent": "Drink water, moisturise, keep inhalers close, and take care with fires and kerosene lamps." },
+    { "id": "heat", "title": "Heat stress", "months": [3, 4, 5], "regions": ["north"], "focus": [], "level": 1,
+      "signs": "Headache, dizziness, heavy sweating then none, confusion.",
+      "prevent": "Drink water often, rest in the shade at midday, and check on elderly neighbours and babies." },
+    { "id": "malaria", "title": "Peak malaria season", "months": [6, 7, 8, 9, 10], "regions": ["north", "south"], "focus": [], "level": 2,
+      "signs": "Fever, chills, headache, body pain, vomiting.",
+      "prevent": "Sleep under a treated net, clear standing water, and test every fever. Ask about seasonal malaria chemoprevention for under-5s in the north." },
+    { "id": "cholera", "title": "Cholera and flood season", "months": [6, 7, 8, 9, 10], "regions": ["north", "south"], "focus": [], "level": 2,
+      "signs": "Sudden, very watery diarrhoea ('rice-water'), vomiting, fast dehydration.",
+      "prevent": "Drink boiled or treated water, wash hands with soap, cook food well, and start ORS at once." }
+  ]
+}

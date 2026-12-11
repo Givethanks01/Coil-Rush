@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @State private var confirmWipe = false
+    @State private var showArea = false
 
     var body: some View {
         @Bindable var app = app
@@ -21,6 +22,12 @@ struct SettingsView: View {
                 Section(app.t("country")) {
                     Picker(app.t("country"), selection: $app.countryCode) {
                         ForEach(app.kb.emergencyNumbers) { Text($0.name).tag($0.country) }
+                    }
+                    if app.inNigeria {
+                        Button { showArea = true } label: {
+                            LabeledContent(app.t("your_area"), value: app.hasArea ? app.areaText : app.t("set_area"))
+                        }
+                        .foregroundStyle(.primary)
                     }
                 }
                 Section {
@@ -39,6 +46,7 @@ struct SettingsView: View {
             .navigationTitle(app.t("settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
+            .sheet(isPresented: $showArea) { AreaPickerView() }
             .confirmationDialog(app.t("clear_data"), isPresented: $confirmWipe, titleVisibility: .visible) {
                 Button(app.t("delete"), role: .destructive) {
                     try? context.delete(model: DiaryEntry.self)
@@ -47,6 +55,7 @@ struct SettingsView: View {
                     context.insert(me)
                     app.activePersonID = me.id
                     app.plan = .free
+                    app.setArea(state: "", lga: "")
                     dismiss()
                 }
             }
