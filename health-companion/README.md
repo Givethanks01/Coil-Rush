@@ -61,6 +61,13 @@ health-companion/
 - **Care:** emergency numbers for 7 countries (NG, GH, KE, ZA, IN, PK, BD), nearest hospital, clinic and pharmacy links, pharmacy referral code, teleconsult booking, and a Family plan.
 - English / Pidgin / Yoruba switch everywhere, plus light/dark mode.
 
+**Native iPhone look (v3).** The MVP is built to look and behave like a real iOS app, not a web page:
+- On a desktop it runs inside a life-size iPhone frame with a live status bar, Dynamic Island and home indicator. A side panel has demo buttons for each notification type and a dark-mode switch. On a phone it fills the screen and respects the safe areas.
+- iOS system colours and type sizes, inset grouped lists with coloured icon squares, large titles that shrink into a blurred nav bar on scroll, a translucent tab bar, segmented controls, switches, steppers, a temperature slider, search fields and swipe-to-delete rows.
+- Page sheets that push the screen back (drag down to close), with Cancel / Title / Done bars and slide-in sub-pages (state → LGA).
+- **Dynamic Island:** short alerts (saved to diary, with Undo; area set; consult booked) and **Live Activities** with a countdown: a booked video consult and a "recheck temperature" timer. Tap the island to expand it (Cancel / Join).
+- **Notification banners** in the iOS style: medicine reminders (set when you log a medicine: 4 h, 6 h, 8 h or a 10-second demo), outbreak alerts for your state and season, "your doctor is ready" and "recheck temperature". With browser permission they are also sent as system notifications when the page is in the background.
+
 **Rebuild after editing rules or text:** `node tools/build-mvp.mjs`. **Test:** `node tests/engine.test.mjs && node tests/data.test.mjs`.
 
 ## 2. The iOS app (SwiftUI, iOS 26 Liquid Glass)
