@@ -111,23 +111,33 @@
   };
 
   /** Draw a ball in device pixels at (px, py) with radius rd. */
+  // Paint at most MAX_R device pixels of radius and scale up: the per-pixel
+  // shader is the costliest part of a frame, and repaints per frame are capped.
+  var MAX_R = 20;
+  Spheres.prototype.beginFrame = function (budget) { this.budget = budget; };
   Spheres.prototype.draw = function (ctx, b, px, py, rd, rotView, alpha, dark) {
     var o = this.orient(b);
-    var size = Math.ceil(rd * 2) + 2;
+    var prd = Math.min(rd, MAX_R);
+    var size = Math.ceil(prd * 2) + 2;
     var key = b.id;
     var ent = this.cache[key];
-    var stamp = o.ver + '|' + size + '|' + rotView + '|' + (dark || 0).toFixed(2) + '|' + (rd % 1).toFixed(2);
+    var stamp = o.ver + '|' + size + '|' + rotView + '|' + (dark || 0).toFixed(2) + '|' + (prd % 1).toFixed(2);
     if (!ent || ent.stamp !== stamp) {
-      if (!ent || ent.size !== size) {
-        var cv = document.createElement('canvas'); cv.width = cv.height = size;
-        ent = this.cache[key] = { cv: cv, ctx: cv.getContext('2d'), size: size, img: null };
-        ent.img = ent.ctx.createImageData(size, size);
+      var fresh = !ent || ent.size !== size;
+      if (fresh || this.budget === undefined || this.budget > 0) {
+        if (fresh) {
+          var cv = document.createElement('canvas'); cv.width = cv.height = size;
+          ent = this.cache[key] = { cv: cv, ctx: cv.getContext('2d'), size: size, img: null };
+          ent.img = ent.ctx.createImageData(size, size);
+        }
+        this.paint(ent, b, o, prd, rotView, dark || 0);
+        ent.stamp = stamp;
+        if (this.budget !== undefined) this.budget--;
       }
-      this.paint(ent, b, o, rd, rotView, dark || 0);
-      ent.stamp = stamp;
     }
+    var k = rd / prd, ds = size * k;
     ctx.globalAlpha = alpha;
-    ctx.drawImage(ent.cv, Math.round(px - size / 2), Math.round(py - size / 2));
+    ctx.drawImage(ent.cv, px - ds / 2, py - ds / 2, ds, ds);
     ctx.globalAlpha = 1;
   };
 

@@ -52,7 +52,7 @@
   }
 
   Renderer.prototype.layout = function (table, mode, felt, frame) {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = this.cv.clientWidth, h = this.cv.clientHeight;
     var key = [w, h, dpr, table.name, mode, felt, frame].join('|');
     if (key === this.key) return;
@@ -335,6 +335,7 @@
     // balls: 3D spheres in device pixels
     c.setTransform(1, 0, 0, 1, 0, 0);
     var rd = R * this.s * dpr, sph = this.spheres, dt = scene.dt || 0;
+    sph.beginFrame(8);
     (scene.sinking || []).forEach(function (sk) {
       var k = Math.max(0, 1 - sk.age / 0.4);
       if (k <= 0) return;
@@ -365,52 +366,21 @@
     var x0 = cue.x, y0 = cue.y, dx = a.dx, dy = a.dy;
     if (a.showGuide) {
       var p = a.pred, hard = a.guideMode === 'hard';
-      function glowLine(pts, col, w, dash) {
-        if (!pts || pts.length < 2) return;
-        c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-        if (dash) c.setLineDash(dash);
-        c.strokeStyle = 'rgba(0,0,0,0.35)'; c.lineWidth = w * 2.4;
-        c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (var k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]); c.stroke();
-        c.strokeStyle = col; c.lineWidth = w;
-        c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (k = 1; k < pts.length; k++) c.lineTo(pts[k][0], pts[k][1]); c.stroke();
-        c.restore();
-      }
-      function arrow(pts, col) {
-        if (!pts || pts.length < 2) return;
-        var e = pts[pts.length - 1], q = pts[Math.max(0, pts.length - 3)], ax = e[0] - q[0], ay = e[1] - q[1], al = Math.sqrt(ax * ax + ay * ay);
-        if (al < 1e-6) return;
-        ax /= al; ay /= al;
-        c.fillStyle = col; c.beginPath();
-        c.moveTo(e[0] + ax * R * 0.6, e[1] + ay * R * 0.6);
-        c.lineTo(e[0] - ay * R * 0.45, e[1] + ax * R * 0.45); c.lineTo(e[0] + ay * R * 0.45, e[1] - ax * R * 0.45); c.closePath(); c.fill();
-      }
-      // 1) aim line from the cue ball to the ghost ball
-      glowLine([[x0 + dx * R, y0 + dy * R], [p.x, p.y]], 'rgba(255,255,255,0.92)', 0.34);
+      c.lineWidth = 0.32; c.strokeStyle = 'rgba(255,255,255,0.85)';
+      c.beginPath(); c.moveTo(x0 + dx * R, y0 + dy * R); c.lineTo(p.x, p.y); c.stroke();
       // ghost ball
       c.beginPath(); c.arc(p.x, p.y, R, 0, Math.PI * 2);
-      c.fillStyle = p.bad ? 'rgba(255,80,80,0.18)' : 'rgba(255,255,255,0.12)'; c.fill();
-      c.lineWidth = 0.32; c.strokeStyle = p.bad ? '#ff5d5d' : 'rgba(255,255,255,0.95)'; c.stroke();
+      c.strokeStyle = p.bad ? '#ff5d5d' : 'rgba(255,255,255,0.9)'; c.stroke();
       if (p.bad) { c.beginPath(); c.moveTo(p.x - R * 0.6, p.y - R * 0.6); c.lineTo(p.x + R * 0.6, p.y + R * 0.6); c.moveTo(p.x + R * 0.6, p.y - R * 0.6); c.lineTo(p.x - R * 0.6, p.y + R * 0.6); c.stroke(); }
-      if (!hard && a.cuePath) {
-        // 2) where the object ball goes (green when it drops)
-        var potCol = a.potPocket >= 0 ? '#5dff8f' : '#ffe27a';
-        if (a.obPath && !p.bad) { glowLine(a.obPath, potCol, 0.42); if (a.potPocket < 0) arrow(a.obPath, potCol); }
-        if (a.potPocket >= 0 && !p.bad) {
-          var pk = this.table.pockets[a.potPocket], pu = 0.5 + 0.5 * Math.sin(performance.now() / 150);
-          c.strokeStyle = 'rgba(93,255,143,' + (0.5 + 0.4 * pu) + ')'; c.lineWidth = 0.6;
-          c.beginPath(); c.arc(pk.x, pk.y, pk.r * (1.3 + 0.12 * pu), 0, Math.PI * 2); c.stroke();
-        }
-        // 3) the cue ball's real path after contact (spin included)
-        glowLine(a.cuePath, 'rgba(140,215,255,0.9)', 0.3, [1.1, 0.8]);
-        if (a.cuePath.length > 1) {
-          var ce = a.cuePath[a.cuePath.length - 1];
-          c.strokeStyle = 'rgba(140,215,255,0.7)'; c.lineWidth = 0.25;
-          c.beginPath(); c.arc(ce[0], ce[1], R * 0.9, 0, Math.PI * 2); c.stroke();
-        }
-      } else if (!hard && p.hit) {
+      if (!hard && p.hit) {
         var ob = p.hit, len = a.guideLen;
-        glowLine([[ob.x, ob.y], [ob.x + p.nx * len * p.power, ob.y + p.ny * len * p.power]], 'rgba(255,255,255,0.8)', 0.36);
-        glowLine([[p.x, p.y], [p.x + p.tx * len * 0.6 * p.tpower, p.y + p.ty * len * 0.6 * p.tpower]], 'rgba(160,220,255,0.7)', 0.3);
+        c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 0.35;
+        c.beginPath(); c.moveTo(ob.x, ob.y); c.lineTo(ob.x + p.nx * len * p.power, ob.y + p.ny * len * p.power); c.stroke();
+        c.strokeStyle = 'rgba(160,220,255,0.6)';
+        c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + p.tx * len * 0.6 * p.tpower, p.y + p.ty * len * 0.6 * p.tpower); c.stroke();
+      } else if (!hard && p.rx !== undefined) {
+        c.strokeStyle = 'rgba(255,255,255,0.4)';
+        c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + p.rx * a.guideLen * 0.8, p.y + p.ry * a.guideLen * 0.8); c.stroke();
       }
     }
     // cue stick

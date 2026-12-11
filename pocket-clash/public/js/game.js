@@ -349,8 +349,8 @@
     return best;
   }
 
-  // Aim guide. 'easy' = two lines: where the object ball goes and the real path
-  // of the cue ball (spin included). 'hard' = one line to the ghost ball only.
+  // Aim guide. 'easy' = two lines from the ghost ball (object ball direction and
+  // cue ball tangent). 'hard' = one line to the ghost ball only.
   // Online, everyone gets the same two-line guide at a shorter length.
   function guideMode() {
     if (G.kind === 'online' || G.kind === 'trick') return 'easy';
@@ -358,51 +358,8 @@
     return profile.guide;
   }
   function guideLen() { return G.kind === 'online' ? 38 : 70; }
-  var guideCache = { key: '', val: null };
-  function pathGuide(balls, dx, dy, pred, power, spinX, spinY) {
-    var cue = balls[0];
-    var key = [dx.toFixed(5), dy.toFixed(5), (power || 0).toFixed(2), spinX.toFixed(2), spinY.toFixed(2), cue.x.toFixed(2), cue.y.toFixed(2), pred.hit ? pred.hit.id + ':' + pred.hit.x.toFixed(2) + ',' + pred.hit.y.toFixed(2) : '-'].join('|');
-    if (guideCache.key === key) return guideCache.val;
-    var t = table(), online = G.kind === 'online';
-    var obMax = online ? 45 : 95, cueMax = online ? 26 : 48;
-    var bs = [{ id: 0, x: cue.x, y: cue.y, vx: 0, vy: 0, sx: 0, sy: 0, w: 0, on: true, kind: 'cue' }];
-    if (pred.hit) bs.push({ id: pred.hit.id, x: pred.hit.x, y: pred.hit.y, vx: 0, vy: 0, sx: 0, sy: 0, w: 0, on: true, kind: pred.hit.kind });
-    var sim = new P.Sim(t, bs);
-    sim.strike({ dx: dx, dy: dy, power: Math.max(power || 0, 0.45), spinX: spinX, spinY: spinY });
-    var cuePath = [], obPath = [], potPocket = -1, contact = !pred.hit, rails = 0;
-    var cl = 0, ol = 0, lx = 0, ly = 0, ox = 0, oy = 0, cueDone = false, obDone = !pred.hit;
-    for (var n = 0; n < 800 * 4 && !(cueDone && obDone); n++) {
-      if (!sim.moving()) break;
-      sim.step();
-      for (var e; sim.events.length;) {
-        e = sim.events.shift();
-        if (e.type === 'hit' && !contact) { contact = true; lx = bs[0].x; ly = bs[0].y; cuePath.push([lx, ly]); ox = bs[1].x; oy = bs[1].y; obPath.push([ox, oy]); }
-        if (e.type === 'rail' && e.a === 0 && contact) rails++;
-        if (e.type === 'pot' && e.a !== 0) { potPocket = e.pocket; obDone = true; obPath.push([t.pockets[e.pocket].x, t.pockets[e.pocket].y]); }
-        if (e.type === 'pot' && e.a === 0) { cueDone = true; cuePath.push([bs[0].x, bs[0].y]); }
-      }
-      if (!contact) continue;
-      if (!cuePath.length) { lx = bs[0].x; ly = bs[0].y; cuePath.push([lx, ly]); }
-      if (n % 6 === 0) {
-        if (!cueDone && bs[0].on) {
-          cl += Math.hypot(bs[0].x - lx, bs[0].y - ly); lx = bs[0].x; ly = bs[0].y; cuePath.push([lx, ly]);
-          if (cl > cueMax || rails > 1) cueDone = true;
-        }
-        if (!obDone && bs[1].on) {
-          ol += Math.hypot(bs[1].x - ox, bs[1].y - oy); ox = bs[1].x; oy = bs[1].y; obPath.push([ox, oy]);
-          if (ol > obMax) obDone = true;
-        }
-      }
-    }
-    if (!cueDone && bs[0].on) cuePath.push([bs[0].x, bs[0].y]);
-    if (!obDone && bs[1] && bs[1].on) obPath.push([bs[1].x, bs[1].y]);
-    var val = { cuePath: cuePath, obPath: pred.hit ? obPath : null, potPocket: potPocket };
-    guideCache = { key: key, val: val };
-    return val;
-  }
   function aimFor(balls, dx, dy, power, spinX, spinY, show) {
     var pred = predict(balls, dx, dy), mode = guideMode(), a = { dx: dx, dy: dy, power: power, showGuide: show, guideLen: guideLen(), pred: pred, guideMode: mode };
-    if (show && mode === 'easy') { var g = pathGuide(balls, dx, dy, pred, power, spinX, spinY); a.cuePath = g.cuePath; a.obPath = g.obPath; a.potPocket = g.potPocket; }
     return a;
   }
 
