@@ -21,9 +21,9 @@ struct ResultView: View {
                 ladderLabels
                 actions
                 card(app.t("why"), items: result.reasons.map { app.L(app.kb.reasons[$0] ?? [:]) }
-                     + result.flags.compactMap { app.kb.redFlag($0) }.map { "⚠︎ " + app.L($0.name) }, dot: .ileraTeal)
+                     + result.flags.compactMap { app.kb.redFlag($0) }.map { "⚠︎ " + app.L($0.name) }, dot: .brandTeal)
                 if !entry.symptoms.isEmpty {
-                    card(app.t("what_to_do"), items: app.careSteps(for: entry.symptoms), dot: .ileraTeal)
+                    card(app.t("what_to_do"), items: app.careSteps(for: entry.symptoms), dot: .brandTeal)
                 }
                 card(app.t("watch_for"), items: app.L(app.kb.watchFor), dot: Color.level(3))
 

@@ -1,5 +1,5 @@
 import Testing
-@testable import Ilera
+@testable import FirstSign
 
 /// Same cases as tests/engine.test.mjs. The two engines must agree.
 @MainActor

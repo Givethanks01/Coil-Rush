@@ -20,7 +20,7 @@ enum CareCategory: String, CaseIterable, Identifiable {
         case .hospital: .level(3)
         case .clinic: .level(2)
         case .pharmacy: .level(1)
-        case .phc: .ileraTeal
+        case .phc: .brandTeal
         }
     }
     var titleKey: String { self == .phc ? "primary_care" : "find_\(rawValue)" }
@@ -149,13 +149,13 @@ struct CareView: View {
 
                     Button { showPlans = true } label: {
                         HStack(spacing: 12) {
-                            SymbolBadge(systemName: "crown.fill", color: .ileraCoral, size: 44)
+                            SymbolBadge(systemName: "crown.fill", color: .brandCoral, size: 44)
                             VStack(alignment: .leading) {
                                 Text(app.t("plans_title")).font(.headline)
                                 Text("\(app.t("current_plan")): \(app.t(app.plan == .family ? "plan_family" : "plan_free"))").font(.footnote).foregroundStyle(.secondary)
                             }
                             Spacer()
-                            Text(app.t("upgrade")).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ileraCoral)
+                            Text(app.t("upgrade")).font(.subheadline.weight(.semibold)).foregroundStyle(Color.brandCoral)
                         }
                         .glassTile(selected: false)
                     }
@@ -164,7 +164,7 @@ struct CareView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("care_title"))
             .screenToolbar()
             .sheet(isPresented: $showTeleconsult) { TeleconsultView(person: nil, level: checks.first?.level) }
@@ -200,7 +200,7 @@ struct AreaCard: View {
                     }
                 }
                 Spacer()
-                Text(app.hasArea ? app.t("change") : "").font(.subheadline.weight(.semibold)).foregroundStyle(Color.ileraCoral)
+                Text(app.hasArea ? app.t("change") : "").font(.subheadline.weight(.semibold)).foregroundStyle(Color.brandCoral)
                 Image(systemName: "chevron.right").foregroundStyle(.tertiary)
             }
             .glassTile(selected: false, radius: 24)
@@ -227,7 +227,7 @@ struct AreaPickerView: View {
                         Text("\(app.locations.zones[s.zone] ?? "") · \(s.capital)")
                     }
                 }
-                .listRowBackground(app.stateName == s.name ? Color.ileraCoral.opacity(0.12) : nil)
+                .listRowBackground(app.stateName == s.name ? Color.brandCoral.opacity(0.12) : nil)
             }
             .navigationTitle(app.t("state"))
             .navigationBarTitleDisplayMode(.inline)
@@ -257,7 +257,7 @@ struct LGAListView: View {
                     HStack {
                         Text(lga).foregroundStyle(.primary)
                         Spacer()
-                        if app.stateName == state.name && app.lga == lga { Image(systemName: "checkmark").foregroundStyle(Color.ileraCoral) }
+                        if app.stateName == state.name && app.lga == lga { Image(systemName: "checkmark").foregroundStyle(Color.brandCoral) }
                     }
                 }
             }
@@ -304,7 +304,7 @@ struct DoctorFinderView: View {
                 }
                 .padding()
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(specialty.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
@@ -516,7 +516,7 @@ struct TeleconsultView: View {
                                     HStack(spacing: 6) {
                                         Text("Next: \(o.wait) ·")
                                         Text(price(o.price)).monospacedDigit()
-                                        if app.plan == .family { Text("−20%").font(.caption.bold()).foregroundStyle(Color.ileraCoral) }
+                                        if app.plan == .family { Text("−20%").font(.caption.bold()).foregroundStyle(Color.brandCoral) }
                                     }
                                     .font(.subheadline).foregroundStyle(.secondary)
                                 }
@@ -531,7 +531,7 @@ struct TeleconsultView: View {
                 }
                 .padding()
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("telemed"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
@@ -544,7 +544,7 @@ struct TeleconsultView: View {
     }
 }
 
-/// Pharmacy referral code + QR: the pharmacist sees the check summary; Ilera earns a referral fee.
+/// Pharmacy referral code + QR: the pharmacist sees the check summary; FirstSign earns a referral fee.
 struct ReferralView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
@@ -573,7 +573,7 @@ struct ReferralView: View {
             .glassCard()
             .padding()
             .frame(maxHeight: .infinity, alignment: .top)
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("pharmacy_ref"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
@@ -613,7 +613,7 @@ struct EmergencySheet: View {
                 }
                 .padding()
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("emergency"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }

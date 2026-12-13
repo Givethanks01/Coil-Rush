@@ -1,10 +1,10 @@
 {
  "app_name": {
-  "en": "Ilera",
-  "pcm": "Ilera",
-  "yo": "Ìlera",
-  "ha": "Ilera",
-  "ig": "Ilera"
+  "en": "FirstSign",
+  "pcm": "FirstSign",
+  "yo": "FirstSign",
+  "ha": "FirstSign",
+  "ig": "FirstSign"
  },
  "tagline": {
   "en": "Your first answer when someone feels sick",
@@ -364,11 +364,11 @@
   "ig": "Nyocha ọhụrụ"
  },
  "disclaimer": {
-  "en": "Ilera gives general guidance, not a diagnosis. It does not replace a doctor. If you are worried, get care.",
-  "pcm": "Ilera dey give general advice, e no be diagnosis. E no fit replace doctor. If you dey worry, go find care.",
-  "yo": "Ìlera ń fúnni ní ìmọ̀ràn gbogbogbò, kì í ṣe ìdánilójú àìsàn. Kò rọ́pò dókítà. Bí ọkàn yín kò bá balẹ̀, ẹ wá ìtọ́jú.",
-  "ha": "Ilera tana ba da shawara gabaɗaya, ba gano cuta ba. Ba ta maye gurbin likita ba. Idan kana cikin damuwa, nemi kulawa.",
-  "ig": "Ilera na-enye ndụmọdụ izugbe, ọ bụghị nchọpụta ọrịa. Ọ naghị anọchi dọkịta. Ọ bụrụ na ị na-echegbu onwe gị, chọọ nlekọta."
+  "en": "FirstSign gives general guidance, not a diagnosis. It does not replace a doctor. If you are worried, get care.",
+  "pcm": "FirstSign dey give general advice, e no be diagnosis. E no fit replace doctor. If you dey worry, go find care.",
+  "yo": "FirstSign ń fúnni ní ìmọ̀ràn gbogbogbò, kì í ṣe ìdánilójú àìsàn. Kò rọ́pò dókítà. Bí ọkàn yín kò bá balẹ̀, ẹ wá ìtọ́jú.",
+  "ha": "FirstSign tana ba da shawara gabaɗaya, ba gano cuta ba. Ba ta maye gurbin likita ba. Idan kana cikin damuwa, nemi kulawa.",
+  "ig": "FirstSign na-enye ndụmọdụ izugbe, ọ bụghị nchọpụta ọrịa. Ọ naghị anọchi dọkịta. Ọ bụrụ na ị na-echegbu onwe gị, chọọ nlekọta."
  },
  "consent_title": {
   "en": "Before you start",
@@ -595,11 +595,11 @@
   "ig": "Ọrịa ogologo oge / ihe na-adịghị ya mma"
  },
  "plans_title": {
-  "en": "Ilera Family",
-  "pcm": "Ilera Family",
-  "yo": "Ìlera Ẹbí",
-  "ha": "Ilera Iyali",
-  "ig": "Ilera Ezinụlọ"
+  "en": "FirstSign Family",
+  "pcm": "FirstSign Family",
+  "yo": "FirstSign Ẹbí",
+  "ha": "FirstSign Iyali",
+  "ig": "FirstSign Ezinụlọ"
  },
  "plan_free": {
   "en": "Free",
@@ -952,18 +952,18 @@
   "ig": "Mepee maapụ"
  },
  "partners_title": {
-  "en": "Partner with Ilera",
-  "pcm": "Partner with Ilera",
-  "yo": "Bá Ìlera ṣiṣẹ́ pọ̀",
-  "ha": "Yi haɗin gwiwa da Ilera",
-  "ig": "Soro Ilera rụkọọ ọrụ"
+  "en": "Partner with FirstSign",
+  "pcm": "Partner with FirstSign",
+  "yo": "Bá FirstSign ṣiṣẹ́ pọ̀",
+  "ha": "Yi haɗin gwiwa da FirstSign",
+  "ig": "Soro FirstSign rụkọọ ọrụ"
  },
  "welcome_title": {
-  "en": "Welcome to Ilera",
-  "pcm": "Welcome to Ilera",
-  "yo": "Ẹ káàbọ̀ sí Ìlera",
-  "ha": "Barka da zuwa Ilera",
-  "ig": "Nnọọ na Ilera"
+  "en": "Welcome to FirstSign",
+  "pcm": "Welcome to FirstSign",
+  "yo": "Ẹ káàbọ̀ sí FirstSign",
+  "ha": "Barka da zuwa FirstSign",
+  "ig": "Nnọọ na FirstSign"
  },
  "feat1_t": {
   "en": "Know how urgent it is",

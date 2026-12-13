@@ -110,7 +110,7 @@ struct Chip: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(selected ? Color.white : Color.primary)
-        .glassEffect(selected ? Glass.regular.tint(.ileraCoral).interactive() : Glass.regular.interactive(), in: Capsule())
+        .glassEffect(selected ? Glass.regular.tint(.brandCoral).interactive() : Glass.regular.interactive(), in: Capsule())
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

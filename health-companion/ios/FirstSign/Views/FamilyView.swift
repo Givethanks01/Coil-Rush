@@ -45,7 +45,7 @@ struct FamilyView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("family_title"))
             .screenToolbar()
             .sheet(item: $editing) { PersonEditor(person: $0) }
@@ -95,7 +95,7 @@ struct PersonEditor: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background { IleraBackground() }
+            .background { FirstSignBackground() }
             .navigationTitle(person == nil ? app.t("add_person") : app.displayName(person))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -149,7 +149,7 @@ struct PlansView: View {
                 }
                 .padding()
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("plans_title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
@@ -162,10 +162,10 @@ struct PlansView: View {
                 Text(title).font(.title3.bold())
                 Spacer()
                 if let price { Text(price).font(.headline).monospacedDigit() }
-                if current { Text(app.t("current_plan")).font(.caption.bold()).foregroundStyle(Color.ileraCoral) }
+                if current { Text(app.t("current_plan")).font(.caption.bold()).foregroundStyle(Color.brandCoral) }
             }
             ForEach(features, id: \.self) { f in Label(f, systemImage: "checkmark.circle.fill").symbolRenderingMode(.hierarchical) }
         }
-        .glassCard(tint: price != nil ? Color.ileraCoral.opacity(0.12) : nil)
+        .glassCard(tint: price != nil ? Color.brandCoral.opacity(0.12) : nil)
     }
 }

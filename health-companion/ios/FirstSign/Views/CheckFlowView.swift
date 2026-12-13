@@ -53,7 +53,7 @@ struct CheckFlowView: View {
                     .safeAreaInset(edge: .bottom) { nextBar }
                 }
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(result == nil ? "\(app.t("new_check")) · \(app.displayName(person))" : "\(app.t("result_for")) \(app.displayName(person))")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -78,7 +78,7 @@ struct CheckFlowView: View {
     private var progress: some View {
         HStack(spacing: 6) {
             ForEach(0..<4) { i in
-                Capsule().fill(i == step ? Color.ileraCoral : Color.secondary.opacity(0.25))
+                Capsule().fill(i == step ? Color.brandCoral : Color.secondary.opacity(0.25))
                     .frame(width: i == step ? 22 : 7, height: 7)
             }
         }
@@ -143,7 +143,7 @@ struct CheckFlowView: View {
                     let on = draft.symptoms.contains(s.id)
                     Button { toggle(&draft.symptoms, s.id) } label: {
                         HStack(spacing: 10) {
-                            SymbolBadge(systemName: s.sf, color: on ? .ileraCoral : .ileraTeal, filled: on)
+                            SymbolBadge(systemName: s.sf, color: on ? .brandCoral : .brandTeal, filled: on)
                             Text(app.L(s.name)).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                         }
                         .glassTile(selected: on)
@@ -231,7 +231,7 @@ struct CheckFlowView: View {
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.glassProminent)
-        .tint(step == 1 && !draft.flags.isEmpty ? Color.level(3) : .ileraCoral)
+        .tint(step == 1 && !draft.flags.isEmpty ? Color.level(3) : .brandCoral)
         .controlSize(.large)
         .disabled(disabled)
         .padding(.horizontal)

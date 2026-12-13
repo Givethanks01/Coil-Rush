@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Ilera design language on iOS 26 Liquid Glass.
+// FirstSign design language on iOS 26 Liquid Glass.
 // Content sits on a living mesh of warm coral and deep teal; every control is real glass,
 // so the system's lensing, specular highlights and adaptive tint do the work.
 // Colour is never decoration: the four triage levels own green, blue, amber and red.
@@ -11,15 +11,15 @@ extension Color {
         Scanner(string: hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))).scanHexInt64(&v)
         self.init(red: Double((v >> 16) & 0xFF) / 255, green: Double((v >> 8) & 0xFF) / 255, blue: Double(v & 0xFF) / 255)
     }
-    static let ileraCoral = Color(hex: "#FF6A3D")
-    static let ileraTeal = Color(hex: "#0F8F83")
+    static let brandCoral = Color(hex: "#FF6A3D")
+    static let brandTeal = Color(hex: "#0F8F83")
     static func level(_ l: Int) -> Color {
         [Color(hex: "#1F9D55"), Color(hex: "#0A84FF"), Color(hex: "#F28C00"), Color(hex: "#FF3B30")][max(0, min(3, l))]
     }
 }
 
 /// Slowly breathing mesh gradient behind every screen.
-struct IleraBackground: View {
+struct FirstSignBackground: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -59,7 +59,7 @@ extension View {
     }
 
     /// A tappable glass tile that reacts to touch (iOS 26 interactive glass).
-    func glassTile(selected: Bool, tint: Color = .ileraCoral, radius: CGFloat = 20) -> some View {
+    func glassTile(selected: Bool, tint: Color = .brandCoral, radius: CGFloat = 20) -> some View {
         self
             .padding(14)
             .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
@@ -70,15 +70,15 @@ extension View {
     }
 
     /// Standard screen chrome: the mesh background behind scrolling content.
-    func ileraScreen() -> some View {
-        self.scrollContentBackground(.hidden).background { IleraBackground() }
+    func brandScreen() -> some View {
+        self.scrollContentBackground(.hidden).background { FirstSignBackground() }
     }
 }
 
 /// Round symbol badge used for symptoms and list rows.
 struct SymbolBadge: View {
     let systemName: String
-    var color: Color = .ileraTeal
+    var color: Color = .brandTeal
     var filled = false
     var size: CGFloat = 38
 
@@ -136,7 +136,7 @@ struct Avatar: View {
             .font(.system(size: size * 0.38, weight: .bold, design: .rounded))
             .foregroundStyle(.white)
             .frame(width: size, height: size)
-            .background(LinearGradient(colors: [.ileraTeal, Color(hex: "#13B3A2")], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
-            .overlay(Circle().strokeBorder(selected ? Color.ileraCoral : .white.opacity(0.6), lineWidth: selected ? 3 : 1))
+            .background(LinearGradient(colors: [.brandTeal, Color(hex: "#13B3A2")], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+            .overlay(Circle().strokeBorder(selected ? Color.brandCoral : .white.opacity(0.6), lineWidth: selected ? 3 : 1))
     }
 }

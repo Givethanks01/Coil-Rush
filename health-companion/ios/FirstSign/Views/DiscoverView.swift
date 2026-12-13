@@ -68,7 +68,7 @@ struct DiscoverView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("discover_title"))
             .screenToolbar()
             .sheet(isPresented: $showArea) { AreaPickerView() }
@@ -98,7 +98,7 @@ struct RemedyHero: View {
         }
         .foregroundStyle(.white)
         .padding(20)
-        .background(LinearGradient(colors: [Color.ileraTeal, Color(hex: "#0A4F49")], startPoint: .topLeading, endPoint: .bottomTrailing),
+        .background(LinearGradient(colors: [Color.brandTeal, Color(hex: "#0A4F49")], startPoint: .topLeading, endPoint: .bottomTrailing),
                     in: RoundedRectangle(cornerRadius: 30, style: .continuous))
         .accessibilityElement(children: .contain)
     }
@@ -160,7 +160,7 @@ struct InventionCard: View {
             Text(app.t("invention_week")).font(.caption).foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 14) {
                 Text(String(invention.year))
-                    .font(.system(size: 44, weight: .heavy, design: .rounded)).foregroundStyle(Color.ileraCoral)
+                    .font(.system(size: 44, weight: .heavy, design: .rounded)).foregroundStyle(Color.brandCoral)
                 VStack(alignment: .leading) {
                     Text(invention.title).font(.headline)
                     Text(invention.by).font(.subheadline).foregroundStyle(.secondary)
@@ -184,7 +184,7 @@ struct HeroCard: View {
                 Text(hero.initial)
                     .font(.system(size: 24, weight: .bold, design: .rounded)).foregroundStyle(.white)
                     .frame(width: 56, height: 56)
-                    .background(LinearGradient(colors: [.ileraCoral, Color(hex: "#C2410C")], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+                    .background(LinearGradient(colors: [.brandCoral, Color(hex: "#C2410C")], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
                 VStack(alignment: .leading) {
                     Text(hero.name).font(.headline)
                     Text("\(hero.country) · \(hero.outbreak)").font(.subheadline).foregroundStyle(.secondary)

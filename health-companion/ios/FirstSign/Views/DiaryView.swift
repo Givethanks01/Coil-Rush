@@ -58,7 +58,7 @@ struct DiaryView: View {
                 }
             }
             .listStyle(.plain)
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("diary_title"))
             .screenToolbar()
             .toolbar {
@@ -101,10 +101,10 @@ struct TemperatureChart: View {
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     ForEach(points) { e in
                         LineMark(x: .value("Time", e.date), y: .value("°C", e.temperature ?? 0))
-                            .foregroundStyle(Color.ileraCoral)
+                            .foregroundStyle(Color.brandCoral)
                             .interpolationMethod(.monotone)
                         PointMark(x: .value("Time", e.date), y: .value("°C", e.temperature ?? 0))
-                            .foregroundStyle((e.temperature ?? 0) >= 38 ? Color.level(3) : Color.ileraTeal)
+                            .foregroundStyle((e.temperature ?? 0) >= 38 ? Color.level(3) : Color.brandTeal)
                     }
                 }
                 .chartYScale(domain: 35.5...41)
@@ -185,7 +185,7 @@ struct DoctorReportView: View {
                     .glassCard()
                     .padding()
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("doctor_report"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -209,7 +209,7 @@ struct DoctorReportView: View {
 
     @MainActor private func renderPDF() -> URL? {
         let page = VStack(alignment: .leading, spacing: 12) {
-            Text("Ilera").font(.title.bold()).foregroundStyle(Color.ileraTeal)
+            Text("FirstSign").font(.title.bold()).foregroundStyle(Color.brandTeal)
             Text(report).font(.system(size: 11, design: .monospaced))
             Spacer()
         }
@@ -218,7 +218,7 @@ struct DoctorReportView: View {
         .background(.white)
         .foregroundStyle(.black)
 
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Ilera-\(app.displayName(person)).pdf")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("FirstSign-\(app.displayName(person)).pdf")
         let renderer = ImageRenderer(content: page)
         var ok = false
         renderer.render { size, draw in

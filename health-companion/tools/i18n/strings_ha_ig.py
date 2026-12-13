@@ -1,7 +1,7 @@
 # Hausa (ha) and Igbo (ig) interface strings. Machine-drafted: must be reviewed by
 # native-speaker medical translators before launch (see README).
 S = {
-"app_name": ("Ilera", "Ilera"),
+"app_name": ("FirstSign", "FirstSign"),
 "tagline": ("Amsarka ta farko idan wani ba shi da lafiya", "Azịza mbụ gị mgbe mmadụ na-arịa ọrịa"),
 "tab_check": ("Duba", "Nyocha"),
 "tab_diary": ("Littafi", "Akwụkwọ"),
@@ -53,7 +53,7 @@ S = {
 "find_clinic": ("Asibitin shan magani mafi kusa", "Ụlọ ọgwụ obere kacha nso"),
 "talk_doctor": ("Yi magana da likita", "Gwa dọkịta okwu"),
 "new_check": ("Sabon dubawa", "Nyocha ọhụrụ"),
-"disclaimer": ("Ilera tana ba da shawara gabaɗaya, ba gano cuta ba. Ba ta maye gurbin likita ba. Idan kana cikin damuwa, nemi kulawa.", "Ilera na-enye ndụmọdụ izugbe, ọ bụghị nchọpụta ọrịa. Ọ naghị anọchi dọkịta. Ọ bụrụ na ị na-echegbu onwe gị, chọọ nlekọta."),
+"disclaimer": ("FirstSign tana ba da shawara gabaɗaya, ba gano cuta ba. Ba ta maye gurbin likita ba. Idan kana cikin damuwa, nemi kulawa.", "FirstSign na-enye ndụmọdụ izugbe, ọ bụghị nchọpụta ọrịa. Ọ naghị anọchi dọkịta. Ọ bụrụ na ị na-echegbu onwe gị, chọọ nlekọta."),
 "consent_title": ("Kafin ka fara", "Tupu ị malite"),
 "consent_ok": ("Na fahimta", "Aghọtala m"),
 "emergency": ("Gaggawa", "Mberede"),
@@ -86,7 +86,7 @@ S = {
 "months": ("watanni", "ọnwa"),
 "pregnant": ("Mai ciki", "Dị ime"),
 "conditions": ("Cututtuka na dogon lokaci / rashin jituwa da magani", "Ọrịa ogologo oge / ihe na-adịghị ya mma"),
-"plans_title": ("Ilera Iyali", "Ilera Ezinụlọ"),
+"plans_title": ("FirstSign Iyali", "FirstSign Ezinụlọ"),
 "plan_free": ("Kyauta", "N'efu"),
 "plan_family": ("Iyali", "Ezinụlọ"),
 "per_month": ("/wata", "/ọnwa"),
@@ -137,8 +137,8 @@ S = {
 "primary_care": ("Cibiyar lafiya a matakin farko", "Ụlọ ahụike mbụ"),
 "search_in": ("Nema a", "Chọọ na"),
 "open_map": ("Buɗe taswira", "Mepee maapụ"),
-"partners_title": ("Yi haɗin gwiwa da Ilera", "Soro Ilera rụkọọ ọrụ"),
-"welcome_title": ("Barka da zuwa Ilera", "Nnọọ na Ilera"),
+"partners_title": ("Yi haɗin gwiwa da FirstSign", "Soro FirstSign rụkọọ ọrụ"),
+"welcome_title": ("Barka da zuwa FirstSign", "Nnọọ na FirstSign"),
 "feat1_t": ("San yadda gaggawar take", "Mara otú o si dị ngwa"),
 "feat1_s": ("Kulawa a gida, kantin magani, likita yau ko asibiti yanzu — cikin ƙasa da minti ɗaya.", "Nlekọta n'ụlọ, onye ọgwụ, dọkịta taa ma ọ bụ ụlọ ọgwụ ugbu a — n'ime otu nkeji."),
 "feat2_t": ("Da harshenka", "N'asụsụ gị"),

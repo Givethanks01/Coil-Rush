@@ -1,6 +1,6 @@
-# Ilera: a health first-answer companion
+# FirstSign: a health first-answer companion
 
-When someone in the family feels sick, Ilera gives a fast, safe first answer in **English, Nigerian Pidgin, Yoruba, Hausa or Igbo**. The answer is one of four levels:
+When someone in the family feels sick, FirstSign gives a fast, safe first answer in **English, Nigerian Pidgin, Yoruba, Hausa or Igbo**. The answer is one of four levels:
 
 | Level | Meaning | What the app offers next |
 |---|---|---|
@@ -37,22 +37,22 @@ health-companion/
 │   ├── conditions.json     Conditions tab: 24 common illnesses for women, men, kids and adults
 │   └── engine.js           triage engine + free-text parser (web)
 ├── mvp/
-│   ├── ilera-mvp.html      ← THE MVP: one self-contained file, works offline, open in any browser
+│   ├── firstsign-mvp.html      ← THE MVP: one self-contained file, works offline, open in any browser
 │   └── src/                template + inlined icon set (Lucide, ISC licence)
 ├── ios/                    ← native iOS 26 app, SwiftUI + Liquid Glass
 │   ├── project.yml         XcodeGen spec (bundles shared/*.json into the app)
-│   ├── Ilera/              App, Core (engine, models), Design (glass system), Views
-│   └── IleraTests/         Swift Testing suite, mirrors the JS tests
+│   ├── FirstSign/              App, Core (engine, models), Design (glass system), Views
+│   └── FirstSignTests/         Swift Testing suite, mirrors the JS tests
 ├── tools/i18n/            Hausa + Igbo source tables; `python3 tools/i18n/apply.py` merges them into shared/*.json
 ├── tools/content/          conditions.py → shared/conditions.json (edit the text here, then run it)
 ├── tests/engine.test.mjs   50 rule and language tests for the engine (incl. Hausa/Igbo parsing and false-positive checks)
 ├── tests/data.test.mjs     checks 774 LGAs vs INEC counts, remedies, facts, conditions, 5-language strings
-└── tools/build-mvp.mjs     rebuilds mvp/ilera-mvp.html from shared/ + src/
+└── tools/build-mvp.mjs     rebuilds mvp/firstsign-mvp.html from shared/ + src/
 ```
 
 ## 1. The MVP (web, one file)
 
-**Run it:** open `mvp/ilera-mvp.html` in any phone or desktop browser. There's no install, no server and no network needed. Data stays in that browser (localStorage).
+**Run it:** open `mvp/firstsign-mvp.html` in any phone or desktop browser. There's no install, no server and no network needed. Data stays in that browser (localStorage).
 
 **Features**
 - **Ask in your own words.** "my pikin body dey hot and e dey purge", "Ara mi gbóná, orí ń fọ́ mi" or "my son has had a fever and cough for 2 days" pre-fill the check with the symptoms, duration, temperature and probable family member.
@@ -82,8 +82,8 @@ health-companion/
 ```bash
 brew install xcodegen
 cd health-companion/ios
-xcodegen            # creates Ilera.xcodeproj
-open Ilera.xcodeproj  # pick your team under Signing, then Run (⌘R). Tests: ⌘U
+xcodegen            # creates FirstSign.xcodeproj
+open FirstSign.xcodeproj  # pick your team under Signing, then Run (⌘R). Tests: ⌘U
 ```
 
 **Design.** The app follows Apple's iOS 26 design language:
@@ -124,11 +124,11 @@ An LLM layer should come **after** the medical partner signs off. It would rephr
 
 ## Business model (as built into the UI)
 
-- **Paid teleconsults:** the user pays per consult and Ilera takes a commission. The "see a doctor today" result leads straight to booking, with the diary summary attached.
+- **Paid teleconsults:** the user pays per consult and FirstSign takes a commission. The "see a doctor today" result leads straight to booking, with the diary summary attached.
 - **Pharmacy referrals:** a referral code / QR on "see a pharmacist" results. Partner pharmacies pay per referred customer.
 - **Family plan** (sample ₦1,500/month): up to 8 profiles, 20% off teleconsults, diary sharing, reminders. The free tier covers 2 people with unlimited checks.
 - **Later:** B2B for employers and HMOs, as a triage front door that reduces unnecessary hospital visits.
 
 ## Evidence behind the problem (from the brief)
 
-WHO projects a shortage of 11.1 million health workers by 2030. Nigeria has about 3.9 doctors per 10,000 people, and 16,000 doctors left in seven years. More than 40 million people a day ask ChatGPT health questions, and 7 in 10 of those conversations happen outside clinic hours. Free general-purpose AI (ChatGPT Health, US, July 2026) is the main competitor. Ilera's edge is **local languages, local care pathways (malaria testing, pharmacies, emergency numbers), family profiles, and the doctor-ready diary**.
+WHO projects a shortage of 11.1 million health workers by 2030. Nigeria has about 3.9 doctors per 10,000 people, and 16,000 doctors left in seven years. More than 40 million people a day ask ChatGPT health questions, and 7 in 10 of those conversations happen outside clinic hours. Free general-purpose AI (ChatGPT Health, US, July 2026) is the main competitor. FirstSign's edge is **local languages, local care pathways (malaria testing, pharmacies, emergency numbers), family profiles, and the doctor-ready diary**.

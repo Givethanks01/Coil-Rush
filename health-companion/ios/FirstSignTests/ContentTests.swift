@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import Ilera
+@testable import FirstSign
 
 /// Same checks as tests/data.test.mjs: the bundled location and Discover data are complete.
 struct ContentTests {

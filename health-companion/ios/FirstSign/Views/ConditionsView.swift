@@ -55,7 +55,7 @@ struct ConditionsView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("cond_title"))
             .searchable(text: $query, prompt: app.t("c_search"))
             .screenToolbar()
@@ -85,7 +85,7 @@ extension ConditionsContent {
         case "purple": .purple
         case "pink": .pink
         case "brown": .brown
-        default: .ileraTeal
+        default: .brandTeal
         }
     }
 }
@@ -206,7 +206,7 @@ struct ConditionDetail: View {
                 }
                 .padding()
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
             .sheet(item: $flow) { CheckFlowView(seed: $0) }

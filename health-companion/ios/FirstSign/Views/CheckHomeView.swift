@@ -89,7 +89,7 @@ struct CheckHomeView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .ileraScreen()
+            .brandScreen()
             .navigationTitle(app.t("app_name"))
             .screenToolbar()
             .sheet(item: $flow) { CheckFlowView(seed: $0) }
@@ -98,7 +98,7 @@ struct CheckHomeView: View {
             .sheet(isPresented: $showRemedy) {
                 NavigationStack {
                     ScrollView { RemedyHero(remedy: app.discover.weekly(app.discover.remedies)).padding() }
-                        .ileraScreen()
+                        .brandScreen()
                 }
                 .presentationDetents([.large])
             }
@@ -122,7 +122,7 @@ struct CheckHomeView: View {
             .foregroundStyle(.white)
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(LinearGradient(colors: [.ileraTeal, Color(hex: "#0A4F49")], startPoint: .topLeading, endPoint: .bottomTrailing),
+            .background(LinearGradient(colors: [.brandTeal, Color(hex: "#0A4F49")], startPoint: .topLeading, endPoint: .bottomTrailing),
                         in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         }
         .buttonStyle(.plain)

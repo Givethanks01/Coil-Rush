@@ -2,14 +2,14 @@ import SwiftUI
 import SwiftData
 
 @main
-struct IleraApp: App {
+struct FirstSignApp: App {
     @State private var app = AppModel()
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(app)
-                .tint(.ileraCoral)
+                .tint(.brandCoral)
         }
         .modelContainer(for: [Person.self, DiaryEntry.self])
     }

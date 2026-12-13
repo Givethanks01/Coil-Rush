@@ -49,7 +49,7 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background { IleraBackground() }
+            .background { FirstSignBackground() }
             .navigationTitle(app.t("settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
@@ -71,7 +71,7 @@ struct SettingsView: View {
     }
 }
 
-/// First run: what Ilera is and is not, language choice, and the emergency number.
+/// First run: what FirstSign is and is not, language choice, and the emergency number.
 struct ConsentView: View {
     @Environment(AppModel.self) private var app
 
@@ -83,7 +83,7 @@ struct ConsentView: View {
                     .font(.system(size: 44, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 84, height: 84)
-                    .background(LinearGradient(colors: [.ileraCoral, Color(hex: "#FFB199")], startPoint: .topLeading, endPoint: .bottomTrailing),
+                    .background(LinearGradient(colors: [.brandCoral, Color(hex: "#FFB199")], startPoint: .topLeading, endPoint: .bottomTrailing),
                                 in: RoundedRectangle(cornerRadius: 26, style: .continuous))
                     .padding(.top, 40)
                 Text(app.t("app_name")).font(.system(size: 40, weight: .heavy, design: .rounded))
@@ -116,7 +116,7 @@ struct ConsentView: View {
             .padding(.horizontal, 22)
             .padding(.bottom, 30)
         }
-        .background { IleraBackground() }
+        .background { FirstSignBackground() }
         .interactiveDismissDisabled()
     }
 }

@@ -1,5 +1,5 @@
-/* Ilera triage engine — safety-first, deterministic, explainable.
- * Same rules as ios/Ilera/Triage/TriageEngine.swift. Keep them in step.
+/* FirstSign triage engine — safety-first, deterministic, explainable.
+ * Same rules as ios/FirstSign/Triage/TriageEngine.swift. Keep them in step.
  * input: { ageM, pregnant, redFlags:[id], symptoms:[id], days, severity(1-3), temp(°C|null) }
  * output: { level(0-3), levelKey, reasons:[key], flags:[id] }
  */
@@ -66,5 +66,5 @@
   function bucketDays(n) { if (n == null) return null; return n >= 14 ? 14 : n >= 7 ? 7 : n >= 3 ? 3 : n; }
 
   const api = { evaluate, parse, holds, norm, bucketDays };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.IleraEngine = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FirstSignEngine = api;
 })(this);
