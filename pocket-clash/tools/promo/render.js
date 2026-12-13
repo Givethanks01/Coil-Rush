@@ -7,15 +7,16 @@
 'use strict';
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
-const OUT = path.resolve(process.argv[2] || path.join(__dirname, 'out'));
+const VERT = !!process.env.VERTICAL;
+const OUT = path.resolve(process.argv[2] || path.join(__dirname, VERT ? 'out-vertical' : 'out'));
 const FR = path.join(OUT, 'frames');
-const page = 'file://' + path.join(__dirname, 'promo.html');
+const page = 'file://' + path.join(__dirname, 'promo.html') + (VERT ? '?v=1' : '');
 
 (async () => {
   fs.mkdirSync(FR, { recursive: true });
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
   const DPR = +(process.env.DPR || 1.5);
-  const p = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: DPR });
+  const p = await browser.newPage({ viewport: VERT ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 }, deviceScaleFactor: DPR });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto(page); await p.waitForFunction(() => window.PROMO);
   const n = await p.evaluate(() => PROMO.frames);
@@ -104,8 +105,8 @@ const page = 'file://' + path.join(__dirname, 'promo.html');
   await browser.close();
 
   // ---- encode
-  if (process.env.AUDIO_ONLY) { console.log('audio only, errors:', errs.slice(0, 5)); return; }
-  const mp4 = path.join(OUT, 'pocket-clash-promo.mp4');
+  if (process.env.AUDIO_ONLY && !process.env.ENCODE) { console.log('audio only, errors:', errs.slice(0, 5)); return; }
+  const mp4 = path.join(OUT, VERT ? 'pocket-clash-promo-vertical.mp4' : 'pocket-clash-promo.mp4');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(FR, '%05d.jpg'), '-i', path.join(OUT, 'audio.wav'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-15:TP=-1.2:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', mp4]);
   console.log('wrote', mp4, 'errors:', errs.slice(0, 5));

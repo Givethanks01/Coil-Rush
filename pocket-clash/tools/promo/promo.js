@@ -6,7 +6,14 @@
 (function () {
   'use strict';
   var P = window.PCPhysics, Rules = window.PCRules, R3 = window.PCRender3D, T = window.THREE;
-  var FPS = 30, DUR = 77, W = 1280, H = 720, OW = 1920, OH = 1080, SC = OW / W;
+  // ?v=1 renders the vertical 9:16 cut (1080x1920) for TikTok, Reels and Shorts
+  var V = /[?&]v=1/.test(location.search);
+  var FPS = 30, DUR = 77, W = V ? 720 : 1280, H = V ? 1280 : 720, OW = V ? 1080 : 1920, OH = V ? 1920 : 1080, SC = OW / W;
+  (function () {
+    var css = document.createElement('style');
+    css.textContent = '#stage,#cv,.gl3d{width:' + OW + 'px!important;height:' + OH + 'px!important}';
+    document.head.appendChild(css);
+  })();
   window.PCFX.shakeOffset = function () { return { x: 0, y: 0 }; }; // camera shake is scripted here instead
 
   var R = new R3.Renderer(document.getElementById('cv'));
@@ -33,7 +40,14 @@
   function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
   function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function tw(tb, x, y, h) { return [x - tb.L / 2, h, y - tb.W / 2]; }
-  function cam(pos, target, fov) { return { mode: 'free', pos: pos, target: target, fov: fov || 40, snap: true }; }
+  function cam(pos, target, fov) {
+    fov = fov || 40;
+    if (V) { // portrait: widen and tilt down so the table, not the dark room, fills the tall frame
+      fov = Math.min(74, fov * 1.45);
+      var hd = Math.hypot(target[0] - pos[0], target[2] - pos[2]);
+      pos = [pos[0], pos[1] + hd * 0.12, pos[2]]; target = [target[0], target[1] - hd * 0.16, target[2]];
+    }
+    return { mode: 'free', pos: pos, target: target, fov: fov, snap: true }; }
   function orbit(tb, a, r, h, ty, fov) { return cam([Math.sin(a) * r, h, Math.cos(a) * r], [0, ty || 0, 0], fov); }
   function shakeCam(c, amt, t) {
     if (amt <= 0) return c;
@@ -125,7 +139,7 @@
   }
 
   // ---------------------------------------------------------------- overlays
-  var GOLD = ['#fff4c4', '#f5c542', '#b8860b'];
+  var GOLD = ['#fff4c4', '#f5c542', '#b8860b'], IY = V ? 110 : 22;
   function goldFill(y0, y1) { var g = o.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, GOLD[0]); g.addColorStop(0.45, GOLD[1]); g.addColorStop(1, GOLD[2]); return g; }
   function title(text, t, a, b, opt) {
     opt = opt || {};
@@ -137,6 +151,7 @@
     o.font = (opt.weight || 900) + ' ' + size + 'px "Inter Display", Inter, sans-serif';
     o.textAlign = 'center'; o.textBaseline = 'middle';
     if (opt.track) o.letterSpacing = opt.track + 'px';
+    var fit = Math.min(1, W * 0.9 / o.measureText(text).width); o.scale(fit, fit);
     o.shadowColor = 'rgba(0,0,0,0.75)'; o.shadowBlur = 30; o.shadowOffsetY = 6;
     o.fillStyle = opt.white ? '#ffffff' : goldFill(-size / 2, size / 2);
     o.fillText(text, 0, 0);
@@ -157,6 +172,8 @@
     o.save(); o.globalAlpha = alpha;
     o.font = '600 ' + (size || 30) + 'px Inter, sans-serif'; o.textAlign = 'center'; o.textBaseline = 'middle';
     o.letterSpacing = '1px';
+    var sfit = Math.min(1, W * 0.9 / o.measureText(text).width);
+    if (sfit < 1) o.font = '600 ' + Math.floor((size || 30) * sfit) + 'px Inter, sans-serif';
     o.shadowColor = 'rgba(0,0,0,0.8)'; o.shadowBlur = 18; o.fillStyle = '#ffffff';
     o.fillText(text, W / 2, (y || H / 2 + 70) + (1 - easeOut(seg(t, a, a + 0.4))) * 14);
     o.restore();
@@ -165,7 +182,7 @@
     if (t < a || t > b) return;
     var k = easeOut(seg(t, a, a + 0.5)), q = 1 - easeIn(seg(t, b - 0.4, b));
     once('lt:' + head, (window.__T || 0) + (a - t), 'tick');
-    var x = 64 - (1 - k) * 60, y = H - 150;
+    var x = 64 - (1 - k) * 60, y = V ? H - 330 : H - 150;
     o.save(); o.globalAlpha = q;
     o.fillStyle = 'rgba(0,0,0,0.55)'; roundRect(x - 18, y - 46, 560, 110, 18); o.fill();
     o.fillStyle = GOLD[1]; o.fillRect(x - 18, y - 46, 6, 110);
@@ -183,11 +200,11 @@
     o.font = '600 22px Inter, sans-serif';
     var tw2 = o.measureText(text).width, full = tw2 + 92, wNow = lerp(130, full, easeOut(k)) * spring * (1 - q * 0.6), h = lerp(38, 58, easeOut(k)) * (1 - q * 0.3);
     o.globalAlpha = 1 - q;
-    o.fillStyle = '#000'; roundRect(W / 2 - wNow / 2, 22, wNow, h, h / 2); o.fill();
+    o.fillStyle = '#000'; roundRect(W / 2 - wNow / 2, IY, wNow, h, h / 2); o.fill();
     o.strokeStyle = 'rgba(255,255,255,0.14)'; o.lineWidth = 1; o.stroke();
     if (k > 0.35) {
       o.globalAlpha = (1 - q) * seg(k, 0.35, 0.8);
-      var cx = W / 2 - wNow / 2 + 31, cy = 22 + h / 2;
+      var cx = W / 2 - wNow / 2 + 31, cy = IY + h / 2;
       o.fillStyle = tone === 'good' ? '#30d158' : tone === 'bad' ? '#ff453a' : '#2c2c2e';
       o.beginPath(); o.arc(cx, cy, 18, 0, Math.PI * 2); o.fill();
       o.font = '20px "Noto Color Emoji", Inter'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff'; o.fillText(icon, cx, cy + 1);
@@ -364,7 +381,7 @@
       return { tb: tb, felt: v[2], frame: v[3], balls: this.racks[i], cam: orbit(tb, a, lerp(200, 180, l2 / 2.5), lerp(95, 120, l2 / 2.5), 0, 42), overlay: function () {
         vignette(0.6);
         flash(0.35 * (1 - seg(l2, 0, 0.18)));
-        title('CLIMB THE VENUES', lt, 0.1, 9.8, { size: 46, y: 96, white: true, track: 6, from: 1, hit: false });
+        title('CLIMB THE VENUES', lt, 0.1, 9.8, { size: 46, y: V ? 230 : 96, white: true, track: 6, from: 1, hit: false });
         lowerThird(v[0], v[1] + (i === 3 ? ' · championship table' : ''), l2, 0.15, 2.45);
       } };
     } });
@@ -402,8 +419,8 @@
         vignette(0.5);
         island('🎱', 'On the black — call your pocket', lt, 0.3, 2.9);
         island('🔒', 'Pocket locked', lt, 3.0, 5.0, 'good');
-        chat('Iron Mae', 'Big words. Let’s see the cue do the talking.', false, lt, 3.6, 6.2, 120);
-        chat('You', 'Watch this. 😎', true, lt, 4.6, 6.4, 200);
+        chat('Iron Mae', 'Big words. Let’s see the cue do the talking.', false, lt, 3.6, 6.2, V ? 250 : 120);
+        chat('You', 'Watch this. 😎', true, lt, 4.6, 6.4, V ? 340 : 200);
         if (won) { flare(W / 2, H * 0.45, 0.6 * (1 - seg(t, won.t, won.t + 1))); title('FRAME WON', t, won.t + 0.25, won.t + 3.4, { size: 110, from: 1.7 }); confetti(t, won.t + 0.2); }
       } };
     } });
@@ -430,11 +447,11 @@
       return { tb: tb, balls: this.balls, cam: c, overlay: function () {
         vignette(0.8);
         o.fillStyle = 'rgba(0,0,0,' + (0.35 * seg(lt, 0.2, 1.2)) + ')'; o.fillRect(0, 0, W, H);
-        title('POCKET CLASH', lt, 0.5, 7.2, { size: 116, y: 150, track: 4, from: 1.4 });
-        sub('POOL × SNOOKER  ·  REAL 3D  ·  ONLINE', lt, 1.4, 7.2, 232, 26);
+        title('POCKET CLASH', lt, 0.5, 7.2, { size: 116, y: V ? H * 0.27 : 150, track: 4, from: 1.4 });
+        sub('POOL × SNOOKER  ·  REAL 3D  ·  ONLINE', lt, 1.4, 7.2, V ? H * 0.27 + 70 : 232, 26);
         if (lt > 2.4) {
           var k2 = easeOut(seg(lt, 2.4, 2.9)), pulse = 1 + 0.03 * Math.sin(lt * 6);
-          o.save(); o.globalAlpha = k2 * (1 - seg(lt, 6.4, 7)); o.translate(W / 2, H - 92); o.scale(pulse * k2, pulse * k2);
+          o.save(); o.globalAlpha = k2 * (1 - seg(lt, 6.4, 7)); o.translate(W / 2, V ? H - 300 : H - 92); o.scale(pulse * k2, pulse * k2);
           o.fillStyle = goldFill(-30, 30); roundRect(-170, -32, 340, 64, 32); o.fill();
           o.font = '800 28px Inter, sans-serif'; o.fillStyle = '#1b1405'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText('PLAY FREE NOW', 0, 2);
           o.restore();
@@ -458,7 +475,6 @@
         if (i === 4 && f % 75 === 0 && t > S[4].a + 1) snd(t - 0.2, 'whoosh', 0.6);
         o.setTransform(SC, 0, 0, SC, 0, 0); if (fr.overlay) fr.overlay();
         if (fr.roll !== undefined) sounds.push({ t: t, type: 'roll', speed: fr.roll, pan: 0 });
-        sounds.push({ t: t, type: 'room', speed: fr.room === undefined ? 0.35 : fr.room, pan: 0 });
         return '';
       }
       var tb = fr.tb, key = [tb.name, fr.mode || '8ball', fr.felt || 'royal', fr.frame || 'f-walnut'].join('|');
@@ -487,7 +503,7 @@
       o.setTransform(SC, 0, 0, SC, 0, 0);
       if (fr.overlay) fr.overlay();
       // letterbox (2:1), eased in after the opening and out for the end card
-      var lb = 40 * ease(seg(t, 0.4, 2)) * (1 - ease(seg(t, 69.6, 70.4)));
+      var lb = V ? 0 : 40 * ease(seg(t, 0.4, 2)) * (1 - ease(seg(t, 69.6, 70.4)));
       if (lb > 0.5) { o.fillStyle = '#000'; o.fillRect(0, 0, W, lb); o.fillRect(0, H - lb, W, lb); }
       // film grain
       o.setTransform(1, 0, 0, 1, 0, 0);
@@ -496,7 +512,7 @@
       o.translate(-ox, -oy); o.fillStyle = pat; o.fillRect(0, 0, OW + 256, OH + 256);
       o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1;
       if (fr.roll !== undefined) sounds.push({ t: t, type: 'roll', speed: fr.roll, pan: 0 });
-      sounds.push({ t: t, type: 'room', speed: fr.room === undefined ? 0.35 : fr.room, pan: 0 });
+
       return out.toDataURL('image/jpeg', 0.92);
     },
     sounds: function () { return sounds; },
