@@ -91,11 +91,43 @@
     /** speed in cm/s; pan -1..1 (left..right of the table) */
     cue: function (speed, pan) {
       if (!ok()) return;
-      var v = Math.min(1, 0.18 + speed / 700);
-      // chalked leather tip on phenolic: soft attack, mid "thock", a little shaft knock
-      var d = modes([[1150, 0.55, 0.035], [2300, 0.3, 0.02], [420, 0.35, 0.05]], v * 0.6, 0, pan);
-      hiss(2600, 0.9, v * 0.35, 0.018, 0, 'bandpass', d);
-      if (speed > 350) hiss(5000, 1, v * 0.15, 0.012, 0, 'highpass', d);
+      // A real strike is ~1 ms of leather on phenolic: a crisp contact tick, the chalked tip
+      // compressing (a short "tock" whose pitch drops as it relaxes), the cue ball itself ringing
+      // briefly, and the maple shaft knocking. Harder hits are stiffer: brighter, shorter, with a
+      // crack on a break; soft touches are dark and muted.
+      var p = Math.max(0, Math.min(1, (speed - 30) / 700));
+      var v = 0.25 + 0.75 * Math.pow(p, 0.7);
+      var t = ctx.currentTime, dest = master, jit = 0.96 + Math.random() * 0.08;
+      if (pan && ctx.createStereoPanner) { var sp = ctx.createStereoPanner(); sp.pan.value = Math.max(-1, Math.min(1, pan)); sp.connect(master); dest = sp; }
+      // 1) contact tick: a very short broadband click, brighter the harder the hit
+      var s1 = ctx.createBufferSource(); s1.buffer = noise;
+      var f1 = ctx.createBiquadFilter(); f1.type = 'highpass'; f1.frequency.value = 900 + 2600 * p;
+      var g1 = ctx.createGain();
+      g1.gain.setValueAtTime(0.0001, t); g1.gain.exponentialRampToValueAtTime(0.5 * v, t + 0.0004);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.004 + 0.003 * (1 - p));
+      s1.connect(f1); f1.connect(g1); g1.connect(dest); s1.start(t, Math.random() * 1.5); s1.stop(t + 0.02);
+      // 2) tip "tock": leather compression, pitch falls as the tip springs back
+      var tf = (780 + 520 * p) * jit, td = 0.045 - 0.018 * p;
+      [[1, 1], [1.62, 0.45], [2.31, 0.2 * p]].forEach(function (m) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(tf * m[0] * 1.08, t); o.frequency.exponentialRampToValueAtTime(tf * m[0] * 0.9, t + td);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.42 * v * m[1]), t + 0.0012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + td / m[0]);
+        o.connect(g); g.connect(dest); o.start(t); o.stop(t + td + 0.02);
+      });
+      // 3) the cue ball rings for a moment (damped by the tip, so quieter than a ball-on-ball click)
+      modes([[3150 * jit, 1, 0.012 + 0.02 * p], [4930 * jit, 0.5, 0.009 + 0.012 * p]], 0.1 + 0.2 * v * p, 0.0005, pan);
+      // 4) maple shaft knock: low woody resonances, more body on firm shots
+      hiss(240 * jit, 9, 0.55 * v, 0.07 + 0.03 * p, 0.0008, 'bandpass', dest);
+      hiss(510 * jit, 7, 0.32 * v, 0.05, 0.0008, 'bandpass', dest);
+      hiss(1400, 0.8, 0.12 * v, 0.02, 0.0005, 'bandpass', dest);
+      // 5) power break: a sharp crack and a hollow body thump from the stroke
+      if (p > 0.55) {
+        var k = (p - 0.55) / 0.45;
+        hiss(4200, 0.6, 0.45 * k, 0.009, 0, 'highpass', dest);
+        hiss(2100, 1.4, 0.3 * k, 0.016, 0.0006, 'bandpass', dest);
+        modes([[130, 1, 0.09], [210, 0.5, 0.06]], 0.22 * k, 0.001, pan);
+      }
     },
     ball: function (speed, pan) {
       if (speed < 4 || !ok() || !throttle('ball', 10)) return;
