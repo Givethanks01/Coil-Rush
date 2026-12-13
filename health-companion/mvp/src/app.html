@@ -585,7 +585,7 @@ function vConditions() {
   return largeTitle(t('cond_title'), t('cond_sub')) + `<div class="gap"></div>
   <button class="today short" data-cond="${c.id}" style="background:linear-gradient(160deg,${GRP_BG[g]})">
     <span class="wm">${ic(c.icon)}</span><div class="tp"><div class="ey">${esc(t('cond_today'))} · ${c.groups.map(x => esc(t('grp_' + x))).join(' · ')}</div><h3>${esc(L(c.name))}</h3></div>
-    <div class="bt">${esc(c.about.split(/(?<=\.)\s/)[0])}<div class="nextday" style="color:#fff;opacity:.85">${ic('calendar-days')}${esc(t('new_tomorrow'))}</div></div></button>
+    <div class="bt">${esc(c.about.split(/(?<=\.)\s+(?=[A-Z])/)[0])}<div class="nextday" style="color:#fff;opacity:.85">${ic('calendar-days')}${esc(t('new_tomorrow'))}</div></div></button>
   <div class="gap"></div>
   <div class="search" style="margin:0 16px">${ic('search')}<input type="search" id="condQ" placeholder="${esc(t('c_search'))}" value="${esc(condQ)}" autocomplete="off" aria-label="${esc(t('c_search'))}"></div>
   <div class="segwrap" id="condSeg" style="padding-top:12px" ${condQ ? 'hidden' : ''}>${seg(GRPS.map(x => [x, t('grp_' + x)]), condGroup, 'data-cgrp')}</div>

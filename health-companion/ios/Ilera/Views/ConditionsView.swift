@@ -105,7 +105,7 @@ struct SpotlightCard: View {
                     .background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             Text(app.L(condition.name)).font(.system(size: 28, weight: .heavy, design: .rounded))
-            Text(condition.about.components(separatedBy: ". ").first.map { $0.hasSuffix(".") ? $0 : $0 + "." } ?? "")
+            Text(Self.firstSentence(condition.about))
                 .opacity(0.92).lineLimit(3)
             Label(app.t("new_tomorrow"), systemImage: "calendar").font(.footnote.weight(.semibold)).opacity(0.8)
         }
@@ -115,6 +115,14 @@ struct SpotlightCard: View {
         .background(LinearGradient(colors: ConditionsContent.gradient(condition.groups[0]), startPoint: .topLeading, endPoint: .bottomTrailing),
                     in: RoundedRectangle(cornerRadius: 30, style: .continuous))
         .accessibilityElement(children: .combine)
+    }
+}
+
+extension SpotlightCard {
+    /// First sentence, without splitting abbreviations like "H. pylori" (a sentence ends at ". " before a capital).
+    static func firstSentence(_ text: String) -> String {
+        if let r = text.range(of: #"\.\s+(?=[A-Z])"#, options: .regularExpression) { return String(text[..<r.lowerBound]) + "." }
+        return text
     }
 }
 
