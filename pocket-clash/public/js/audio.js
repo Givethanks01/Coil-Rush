@@ -103,6 +103,9 @@
 
   window.PCAudio = {
     unlock: ensure,
+    /** for the music player: the audio context and a send into the room (dry out, plus reverb) */
+    context: ensure,
+    musicOut: function () { ensure(); return { dry: out, wet: verb }; },
     set enabled(v) { enabled = v; }, get enabled() { return enabled; },
     /** speed in cm/s; pan -1..1 (left..right of the table) */
     cue: function (speed, pan) {
@@ -146,13 +149,35 @@
       }
     },
     ball: function (speed, pan) {
-      if (speed < 4 || !ok() || !throttle('ball', 10)) return;
-      var v = Math.min(1, Math.pow(speed / 380, 0.75));
-      // phenolic-resin balls: a hard, glassy click — bright partials that die in tens of ms,
-      // brighter and longer the harder the hit
-      var k = 0.6 + 0.4 * v;
-      var d = modes([[3150, 1, 0.022 + 0.03 * k], [4930, 0.55, 0.016 + 0.02 * k], [7420, 0.3, 0.01 + 0.012 * k], [10900, 0.12 * k, 0.008]], v * 0.5, 0, pan);
-      hiss(6000, 0.7, v * 0.3, 0.006, 0, 'highpass', d);
+      if (speed < 4 || !ok() || !throttle('ball', 8)) return;
+      // Two resin balls touch for well under a millisecond. Their own resonances are far above
+      // hearing, so what you hear is the shape of that contact: a sharp pressure "clack" whose
+      // brightness depends on how hard they meet (harder = shorter contact = brighter), a quick
+      // woody colour from the cloth and slate taking the knock, and the room. Built sample by
+      // sample so every hit is a little different.
+      var v = Math.min(1, Math.pow(speed / 420, 0.7)), sr = ctx.sampleRate;
+      var tau = Math.max(0.00011, Math.min(0.0005, 0.00026 * Math.pow(250 / Math.max(15, speed), 0.2))); // contact time
+      var n = Math.round(sr * 0.06), buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+      var T = tau * 2, j1 = 0.94 + Math.random() * 0.12, j2 = 0.94 + Math.random() * 0.12;
+      var f1 = 2750 * j1 * (0.85 + 0.3 * v), f2 = 4300 * j2 * (0.85 + 0.3 * v), f3 = 1150 * j1;
+      var d1 = 0.004 + 0.005 * v, d2 = 0.0025 + 0.003 * v, d3 = 0.008, pk = 0, nz = 0;
+      for (var i = 0; i < n; i++) {
+        var t = i / sr, x = 0;
+        if (t < T) x += Math.sin(2 * Math.PI * t / T) * 1.6;                 // radiated contact pulse
+        x += 0.55 * Math.sin(2 * Math.PI * f1 * t) * Math.exp(-t / d1);      // the "clack" colour
+        x += 0.3 * Math.sin(2 * Math.PI * f2 * t + 0.7) * Math.exp(-t / d2);
+        x += 0.22 * Math.sin(2 * Math.PI * f3 * t + 1.3) * Math.exp(-t / d3) * (0.5 + 0.5 * v); // slate/body knock
+        nz += 0.6 * ((Math.random() * 2 - 1) - nz);
+        x += 0.35 * nz * Math.exp(-t / 0.0012);                               // crisp grit of the hit
+        x *= Math.min(1, t / 0.00004 + 0.2);
+        d[i] = x; if (Math.abs(x) > pk) pk = Math.abs(x);
+      }
+      var s = ctx.createBufferSource(); s.buffer = buf;
+      var g = ctx.createGain(); g.gain.value = (0.08 + 0.62 * v) / pk;
+      var dest = master;
+      if (pan && ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); p.connect(master); dest = p; }
+      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 180;
+      s.connect(hp); hp.connect(g); g.connect(dest); s.start();
     },
     rail: function (speed, pan) {
       if (speed < 10 || !ok() || !throttle('rail', 18)) return;

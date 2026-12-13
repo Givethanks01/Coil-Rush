@@ -21,7 +21,7 @@
 
   var profile = loadProfile();
   function loadProfile() {
-    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'royal', frame: 'f-walnut', sound: true, guide: 'easy', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'royal', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0 };
+    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'royal', frame: 'f-walnut', sound: true, guide: 'easy', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'royal', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0, music: 0 };
     try { var s = JSON.parse(localStorage.getItem('pc_profile_v1')); if (s) for (var k in s) d[k] = s[k]; } catch (e) { /* ignore */ }
     if (d.guide !== 'easy' && d.guide !== 'hard') d.guide = d.guide === 'short' ? 'hard' : 'easy';
     if (!d.owned) d.owned = ['classic', 'royal', 'emerald'];
@@ -59,10 +59,20 @@
   function show(id) { $$('.screen').forEach(function (s) { s.classList.toggle('active', s.id === id); }); }
   function modal(id, on) { $('#' + id).classList.toggle('hidden', !on); }
   var toastT = null;
+  // notifications live in a Dynamic-Island-style capsule: it grows out of a small black pill
+  // at the top of the screen, shows an icon and the message, then shrinks back and fades
+  var ISLAND_ICON = { foul: '!', good: '✓', call: '🎱', chat: '💬', music: '♪' };
   function toast(text, cls, ms) {
-    var t = $('#toast');
-    t.textContent = text; t.className = 'toast show ' + (cls || '');
-    clearTimeout(toastT); toastT = setTimeout(function () { t.className = 'toast'; }, ms || 2200);
+    var t = $('#toast'), k = cls || '';
+    var lead = /^(\p{Extended_Pictographic}|🎱|🔒)\s*/u.exec(text), ic = ISLAND_ICON[k] || '●';
+    if (lead) { ic = lead[1]; text = text.slice(lead[0].length); }
+    t.innerHTML = '<span class="di-ic"></span><span class="di-tx"></span>';
+    t.firstChild.textContent = ic; t.lastChild.textContent = text;
+    t.className = 'toast ' + k;
+    void t.offsetWidth;
+    t.className = 'toast show ' + k;
+    document.body.classList.add('di-on');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.className = 'toast ' + k; document.body.classList.remove('di-on'); }, ms || 2200);
   }
 
   // competitive ranks from rating
@@ -76,7 +86,7 @@
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function rivalSays(list, chance) {
     if (G.kind !== 'ai' || !G.venue || Math.random() > (chance || 1)) return;
-    setTimeout(function () { bubble(1, pick(list)); }, 700);
+    setTimeout(function () { var l = pick(list); bubble(1, l); if (typeof chatLog === 'function') chatLog(1, l); }, 700);
   }
   function totalStars() { var n = 0; for (var k in profile.stars) n += profile.stars[k]; return n; }
 
@@ -261,7 +271,8 @@
     modal('result', false);
     $('#menu').classList.add('hidden');
     $('#m-concede').classList.toggle('hidden', G.kind === 'local');
-    $('#btn-emote').classList.toggle('hidden', G.kind !== 'online');
+    $('#btn-emote').classList.toggle('hidden', G.kind !== 'online' && G.kind !== 'ai');
+    $('#chat-log').innerHTML = ''; $('#chat').classList.add('hidden');
     $('#hud-mode').textContent = G.kind === 'trick' ? 'Trick Shot ' + (G.trick.level + 1) + ' · ' + CH.LEVELS[G.trick.level].name
       : Rules.MODES[st.mode].label + (G.kind === 'ai' ? ' · ' + (G.venue ? G.venue.name : 'vs ' + AI.LEVELS[profile.aiLevel].name) : G.kind === 'online' ? ' · Online' : ' · Pass & play')
       + (G.match && G.kind === 'ai' ? ' · Frame ' + G.match.frame + ' · ' + G.match.score[0] + '–' + G.match.score[1] : '');
@@ -311,7 +322,7 @@
     } else {
       G.phase = 'aim';
       if (G.kind === 'local' && !G.state.isBreak) toast(st.players[st.turn].name + "'s turn", '', 1200);
-      if (Rules.needsCall(st)) { G.called = predictedPocket(); toast('Call your pocket for the 8 — tap a pocket', '', 2600); }
+      if (Rules.needsCall(st)) { G.called = null; toast('🎱 On the black — tap the pocket you’re calling', 'call', 3200); }
     }
     if (G.kind === 'trick') { G.clockEnd = 0; }
     else if (G.kind !== 'online') {
@@ -400,8 +411,26 @@
     return P.quantizeShot(P.sanitizeShot(shot));
   }
 
+  // black-ball call: a chip shows the state; once a pocket is locked it only unlocks from here
+  var callKey = '';
+  function updateCallChip(st) {
+    var mine = G.phase === 'aim' && !G.anim && !G.replay && Rules.needsCall(st);
+    var key = !mine ? '' : G.called === null ? 'pick' : 'lock' + G.called;
+    if (key === callKey) return;
+    callKey = key;
+    var c = $('#call-chip');
+    c.classList.toggle('hidden', !key);
+    c.classList.toggle('locked', key.indexOf('lock') === 0);
+    c.innerHTML = key === 'pick' ? '<b>🎱</b> Tap a pocket to call the black' : '<b>🔒</b> Pocket locked <span>Change</span>';
+  }
+  $('#call-chip').onclick = function () {
+    if (G.called === null || G.phase !== 'aim') return;
+    G.called = null; Audio.ui(); sendAim(true);
+    toast('Pick a new pocket for the black', 'call', 1800);
+  };
   function shoot() {
     if (G.phase !== 'aim' || G.power < 0.02) return;
+    if (Rules.needsCall(G.state) && G.called === null) { toast('Pick a pocket for the black first', 'foul'); G.power = 0; return; }
     if (G.look) { G.look = null; $('#cam-btn').classList.remove('on'); }
     var st = G.state;
     if (st.inHand && !Rules.placeOK(st, st.balls[0].x, st.balls[0].y)) { toast('Place the cue ball in a free spot', 'foul'); return; }
@@ -592,17 +621,17 @@
 
   cv.addEventListener('pointerdown', function (e) {
     Audio.unlock();
-    $('#spin-pad').classList.add('hidden'); $('#emote-bar').classList.add('hidden'); $('#menu').classList.add('hidden');
+    $('#spin-pad').classList.add('hidden'); $('#emote-bar').classList.add('hidden'); $('#menu').classList.add('hidden'); $('#chat').classList.add('hidden');
     if (G.look) { lookDown(e); return; }
     if (G.phase !== 'aim') return;
     var w = evtWorld(e), st = G.state, t = table(), cue = st.balls[0];
     cv.setPointerCapture(e.pointerId);
     var dc = Math.sqrt((w.x - cue.x) * (w.x - cue.x) + (w.y - cue.y) * (w.y - cue.y));
     if (st.inHand && dc < t.R * 4) { drag = { type: 'place', good: { x: cue.x, y: cue.y } }; return; }
-    if (Rules.needsCall(st)) {
+    if (Rules.needsCall(st) && G.called === null) {
       for (var i = 0; i < t.pockets.length; i++) {
         var p = t.pockets[i], dp = Math.sqrt((w.x - p.x) * (w.x - p.x) + (w.y - p.y) * (w.y - p.y));
-        if (dp < p.r * 2.6) { G.called = i; Audio.ui(); sendAim(true); return; }
+        if (dp < p.r * 2.6) { G.called = i; Audio.ui(); toast('🔒 Pocket locked for the black', 'good', 1600); sendAim(true); return; }
       }
     }
     if (R.followActive) { drag = { type: 'turn', x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, w: w }; return; }
@@ -682,7 +711,6 @@
     var cue = G.state.balls[0], dx = w.x - cue.x, dy = w.y - cue.y;
     if (dx * dx + dy * dy < table().R * table().R * 0.25) return;
     G.ang = Math.atan2(dy, dx);
-    if (Rules.needsCall(G.state) && G.called === null) G.called = predictedPocket();
     sendAim();
   }
 
@@ -720,7 +748,6 @@
       var dy = e.clientY - d.y; d.y = e.clientY;
       G.ang += dy * 0.0016 * (R.rot ? -1 : 1);
       off = (off + dy) % 10; ridges.style.transform = 'translateY(' + off + 'px)';
-      if (Rules.needsCall(G.state) && G.called === null) G.called = predictedPocket();
       sendAim();
     });
     el.addEventListener('pointerup', function () { d = null; });
@@ -829,6 +856,7 @@
   $('#btn-menu').onclick = function () { $('#menu').classList.toggle('hidden'); syncMenu(); };
   function syncMenu() {
     $('#m-sound').textContent = 'Sound: ' + (profile.sound ? 'on' : 'off');
+    $('#m-music').textContent = '♪ Music: ' + musicName();
     $('#m-view').textContent = 'Camera: ' + (!R.setView ? '2D' : profile.view === 'top' ? 'Top down' : profile.view === '3d' ? 'Overview' : 'Behind the cue ball');
     $('#m-guide').textContent = 'Aim guide: ' + (G.kind === 'online' ? 'two lines (same for both)' : guideMode() === 'easy' ? 'Easy · two lines' : 'Hard · one line');
   }
@@ -836,6 +864,22 @@
     if (!R.setView) return toast('3D needs WebGL on this device');
     profile.view = profile.view === 'follow' ? '3d' : profile.view === '3d' ? 'top' : 'follow'; saveProfile(); R.setView(profile.view); syncMenu();
   };
+  // ---- music: three tracks, cycled from the menu or the ♪ button on the home screen
+  function musicName() { return profile.music >= 0 && window.PCMusic ? PCMusic.names[profile.music] : 'off'; }
+  function nextMusic() {
+    if (!window.PCMusic) return;
+    profile.music = profile.music >= 2 ? -1 : (profile.music === undefined ? 0 : profile.music) + 1;
+    saveProfile(); PCMusic.play(profile.music); syncMusic();
+    toast(profile.music >= 0 ? 'Now playing · ' + PCMusic.names[profile.music] : 'Music off', 'music', 1800);
+  }
+  function syncMusic() { var b = $('#btn-music'); b.classList.toggle('off', !(profile.music >= 0)); b.title = 'Music: ' + musicName(); if ($('#m-music')) $('#m-music').textContent = '♪ Music: ' + musicName(); }
+  $('#m-music').onclick = nextMusic;
+  $('#btn-music').onclick = function (e) { e.stopPropagation(); Audio.unlock(); nextMusic(); };
+  document.addEventListener('pointerdown', function startMusic() {
+    document.removeEventListener('pointerdown', startMusic, true);
+    if (window.PCMusic && profile.music >= 0 && PCMusic.current < 0) { Audio.unlock(); PCMusic.play(profile.music); }
+  }, true);
+  syncMusic();
   $('#m-sound').onclick = function () { profile.sound = !profile.sound; Audio.enabled = profile.sound; saveProfile(); syncMenu(); };
   $('#m-guide').onclick = function () {
     if (G.kind === 'online' || G.kind === 'trick' || (G.venue && G.venue.short)) return toast('The guide is fixed for this table');
@@ -854,14 +898,59 @@
     G.phase = 'idle'; G.state = null; G.anim = null; G.aiGen = null;
     show('home'); refreshHome();
   };
+  // ---- table chat: quick lines or free text; online it goes through the server,
+  // against the computer the rival answers in character
+  function seatName(seat) { var st = G.state; return st && st.players[seat] ? st.players[seat].name : 'Player'; }
+  function chatLog(seat, text) {
+    var log = $('#chat-log'), row = document.createElement('div');
+    row.className = 'msg ' + (seat === (G.kind === 'online' ? G.me : 0) ? 'me' : 'them');
+    var who = document.createElement('small'); who.textContent = seatName(seat);
+    var tx = document.createElement('span'); tx.textContent = text;
+    row.appendChild(who); row.appendChild(tx); log.appendChild(row);
+    while (log.children.length > 40) log.removeChild(log.firstChild);
+    log.scrollTop = log.scrollHeight;
+  }
+  function chatIn(seat, text) {
+    bubble(seat, text); chatLog(seat, text);
+    if ($('#chat').classList.contains('hidden')) { $('#chat-dot').classList.remove('hidden'); Audio.ui(); }
+  }
+  var RIVAL_REPLY = [
+    [/\b(nice|good|great|well played|wp|gg|shot|wow|amazing|beautiful)\b|👏|🔥/i, ['Cheers. Don’t get used to it.', 'Thanks — you’re not bad yourself.', 'I’ve been practising. Can you tell?', 'Appreciate it. Now watch this one.']],
+    [/\b(luck|lucky|fluke|jammy)\b/i, ['Luck? That was all skill, love.', 'Call it what you like, it went in.', 'The table likes me tonight.']],
+    [/\b(hurry|slow|quick|come on|waiting)\b/i, ['Patience wins frames.', 'Good things take time.', 'Measure twice, pot once.']],
+    [/\b(hi|hello|hey|yo|sup)\b|👋/i, ['Evening. Ready to lose?', 'Hey there. Rack ’em up.', 'Hello! Pull up a stool.']],
+    [/\b(sorry|oops|my bad)\b/i, ['No harm done… for me anyway.', 'Happens to the best of us. Mostly you.']],
+    [/\b(win|beat|lose|easy|destroy|crush)\b/i, ['Big words. Let’s see the cue do the talking.', 'Talk is cheap — the black ball isn’t.', 'We’ll see who’s buying the next round.']],
+    [/\?/, ['Ask me after the frame.', 'Maybe. Maybe not.', 'That’s for me to know.']],
+    [/😂|😅|lol|haha/i, ['😄', 'Ha! Keep laughing, I’ll keep potting.']]
+  ];
+  function rivalReply(text) {
+    if (G.kind !== 'ai') return;
+    var lines = null;
+    for (var i = 0; i < RIVAL_REPLY.length && !lines; i++) if (RIVAL_REPLY[i][0].test(text)) lines = RIVAL_REPLY[i][1];
+    if (!lines) lines = ['Mm-hm.', 'Less chat, more chalk.', 'Is that right?', 'Focus on your cue action, friend.', '😏'];
+    var line = pick(lines);
+    setTimeout(function () { if (G.kind === 'ai' && G.state) chatIn(1, line); }, 900 + Math.random() * 1100);
+  }
+  function chatSend(text) {
+    text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (!text) return;
+    var me = G.kind === 'online' ? G.me : 0;
+    if (G.kind === 'online') NET.send({ t: 'chat', text: text });
+    bubble(me, text); chatLog(me, text); Audio.ui();
+    rivalReply(text);
+  }
   (function () {
-    var bar = $('#emote-bar');
-    EMOTES.forEach(function (t, i) {
-      var b = document.createElement('button'); b.textContent = t;
-      b.onclick = function () { NET.send({ t: 'emote', id: i }); bubble(G.me, t); bar.classList.add('hidden'); };
-      bar.appendChild(b);
+    var quick = $('#chat-quick');
+    EMOTES.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.onclick = function () { chatSend(t); };
+      quick.appendChild(b);
     });
-    $('#btn-emote').onclick = function () { bar.classList.toggle('hidden'); };
+    $('#btn-emote').onclick = function (e) { e.stopPropagation(); var c = $('#chat'); c.classList.toggle('hidden'); $('#chat-dot').classList.add('hidden'); if (!c.classList.contains('hidden')) $('#chat-log').scrollTop = 1e6; };
+    $('#chat-close').onclick = function () { $('#chat').classList.add('hidden'); };
+    $('#chat-form').onsubmit = function (e) { e.preventDefault(); var i = $('#chat-input'); chatSend(i.value); i.value = ''; };
+    $('#chat-input').addEventListener('keydown', function (e) { e.stopPropagation(); });
   })();
   function bubble(seat, text) {
     // seat 0 is always drawn on the left
@@ -1123,7 +1212,8 @@
     if (m.cue && G.state.inHand) { G.state.balls[0].x = m.cue.x; G.state.balls[0].y = m.cue.y; }
     if (m.called !== undefined) G.called = m.called;
   });
-  NET.on('emote', function (m) { if (m.seat !== G.me) bubble(m.seat, EMOTES[m.id] || '👋'); });
+  NET.on('emote', function (m) { if (m.seat !== G.me) chatIn(m.seat, EMOTES[m.id] || '👋'); });
+  NET.on('chat', function (m) { if (m.seat !== G.me && typeof m.text === 'string') chatIn(m.seat, m.text.slice(0, 80)); });
   NET.on('opp', function (m) {
     if (m.left) toast('Opponent left the table');
     else if (m.connected) toast('Opponent reconnected', 'good');
@@ -1200,6 +1290,7 @@
       G.sinking.forEach(function (s) { s.age += dt; });
       G.sinking = G.sinking.filter(function (s) { return s.age < 0.4; });
       var st = G.state;
+      updateCallChip(st);
       var rollLvl = 0, rollTop = 0, rx = 0, ry = 0;
       if (G.anim || G.replay) balls.forEach(function (bb) {
         if (!bb.on) return;

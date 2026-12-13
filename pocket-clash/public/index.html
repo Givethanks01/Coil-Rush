@@ -17,6 +17,7 @@
     <header class="home-top">
       <div class="brand"><canvas id="hero-ball" width="80" height="80"></canvas><span>Pocket <b>Clash</b></span></div>
       <div class="top-right">
+        <button class="chip music-chip" id="btn-music" aria-label="Music">♪</button>
         <button class="coins" id="btn-coins" aria-label="Coins"><span class="coin"></span><b id="home-coins">0</b></button>
         <button class="chip" id="btn-profile"><span id="home-avatar" class="avatar sm"></span><span id="home-level">Lv 1</span></button>
       </div>
@@ -90,14 +91,21 @@
     <button id="spin-btn" class="spin-btn" aria-label="Spin"><span class="dot"></span></button>
     <div id="spin-pad" class="spin-pad hidden"><div class="ball"><span class="dot"></span></div><small>Drag to set spin · double-tap to reset</small></div>
     <div id="emote-bar" class="emote-bar hidden"></div>
-    <button id="btn-emote" class="emote-btn">💬</button>
+    <div id="chat" class="chat hidden">
+      <div class="chat-head"><b>Table chat</b><button id="chat-close" aria-label="Close chat">✕</button></div>
+      <div id="chat-log" class="chat-log"></div>
+      <div id="chat-quick" class="chat-quick"></div>
+      <form id="chat-form" class="chat-form" autocomplete="off"><input id="chat-input" maxlength="80" placeholder="Say something…" enterkeyhint="send"><button type="submit">Send</button></form>
+    </div>
+    <button id="btn-emote" class="emote-btn" aria-label="Chat">💬<i id="chat-dot" class="hidden"></i></button>
     <button id="btn-replay" class="replay-btn hidden">⟲ Replay</button>
-    <div id="toast" class="toast"></div>
+    <button id="call-chip" class="call-chip hidden"></button>
     <div id="callouts"></div>
     <div id="goal" class="goal hidden"></div>
     <div id="bubble0" class="bubble"></div><div id="bubble1" class="bubble right"></div>
     <div id="menu" class="sheet hidden">
       <button id="m-sound">Sound: on</button>
+      <button id="m-music">Music: on</button>
       <button id="m-guide">Aim guide</button>
       <button id="m-view">Camera: 3D</button>
       <button id="m-concede" class="danger">Concede game</button>
@@ -195,6 +203,7 @@
 <script src="../shared/ai.js"></script>
 <script src="../shared/challenges.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/music.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/balls3d.js"></script>
 <script src="js/render.js"></script>
@@ -203,5 +212,6 @@
 <script src="js/net.js"></script>
 <script src="js/game.js"></script>
 <script src="js/home3d.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -308,8 +308,10 @@
     if (scene.needsCall) {
       var tt = performance.now() / 1000;
       t.pockets.forEach(function (p, i) {
+        var none = scene.called === null || scene.called === undefined;
+        if (!none && scene.called !== i) return;
         var sel = scene.called === i;
-        c.strokeStyle = sel ? '#f5c542' : 'rgba(255,255,255,' + (0.25 + 0.2 * Math.sin(tt * 4)) + ')';
+        c.strokeStyle = sel ? '#f5c542' : 'rgba(245,197,66,' + (0.45 + 0.4 * Math.sin(tt * 4.5)) + ')';
         c.lineWidth = sel ? 0.9 : 0.5;
         c.beginPath(); c.arc(p.x, p.y, p.r * 1.35, 0, Math.PI * 2); c.stroke();
         if (sel) { c.fillStyle = '#f5c54233'; c.fill(); }

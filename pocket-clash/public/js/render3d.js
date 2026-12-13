@@ -165,7 +165,7 @@
     holeify(feltMat); holeify(cushMat); holeify(woodMat);
     // bed
     var bed = new T.Mesh(new T.BoxGeometry(L + cush * 2, 4, W + cush * 2), feltMat);
-    bed.position.set(0, -2, 0); bed.receiveShadow = true; g.add(bed);
+    bed.position.set(0, -2, 0); bed.receiveShadow = true; bed.castShadow = true; g.add(bed);
     // cushions along the six rail segments
     t.segs.slice(0, 6).forEach(function (sg) {
       var x0 = sg[0], y0 = sg[1], x1 = sg[2], y1 = sg[3], len = Math.hypot(x1 - x0, y1 - y0);
@@ -204,7 +204,7 @@
     });
     // skirt / body and legs
     var body = new T.Mesh(new T.BoxGeometry(ow * 0.97, 24, od * 0.97), woodMat);
-    body.position.set(0, -14, 0); g.add(body);
+    body.position.set(0, -14, 0); body.castShadow = true; g.add(body);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (s) {
       var leg = new T.Mesh(new T.CylinderGeometry(6, 4.5, 60, 16), woodMat);
       leg.position.set(s[0] * (ow / 2 - 14), -55, s[1] * (od / 2 - 14)); g.add(leg);
@@ -314,14 +314,14 @@
     this.rings = [];
     this.zone = new T.Mesh(new T.PlaneGeometry(1, 1), mk(0xffffff, 0.07)); this.zone.rotation.x = -Math.PI / 2; this.zone.visible = false; this.ballGroup.add(this.zone);
   };
-  Renderer3D.prototype.ring = function (i, x, z, r, col, op) {
+  Renderer3D.prototype.ring = function (i, x, z, r, col, op, y) {
     var m = this.rings[i];
     if (!m) {
       m = new T.Mesh(new T.RingGeometry(0.86, 1, 40), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }));
       m.rotation.x = -Math.PI / 2; this.ballGroup.add(m); this.rings[i] = m;
     }
     m.visible = true; m.material.color.set(col); m.material.opacity = op;
-    m.position.set(x, 0.06, z); m.scale.set(r, r, r);
+    m.position.set(x, y === undefined ? 0.06 : y, z); m.scale.set(r, r, r);
   };
   Renderer3D.prototype.ribbon = function (i, x0, y0, x1, y1, w, col, op) {
     var m = this.ribbons[i], t = this.table, dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
@@ -433,7 +433,21 @@
       var pulse = 0.35 + 0.25 * Math.sin(now / 260);
       for (i = 0; i < balls.length; i++) { b = balls[i]; if (b.on && scene.legal.indexOf(b.id) >= 0) this.ring(ri++, b.x - L / 2, b.y - W / 2, R * 1.4, 0xffffff, pulse); }
     }
-    if (scene.needsCall) t.pockets.forEach(function (p, k) { self.ring(ri++, p.x - L / 2, p.y - W / 2, p.r * 1.45, scene.called === k ? 0xf5c542 : 0xffffff, scene.called === k ? 0.95 : 0.3 + 0.2 * Math.sin(now / 250)); });
+    if (scene.needsCall) {
+      // no pocket called yet: every pocket pulses so the player can pick one;
+      // once called, only that pocket stays marked (locked) with a double gold ring
+      if (scene.called === null || scene.called === undefined) t.pockets.forEach(function (p) {
+        var pu = 0.5 + 0.5 * Math.sin(now / 220);
+        self.ring(ri++, p.x - L / 2, p.y - W / 2, p.r * (1.35 + 0.15 * pu), 0xf5c542, 0.45 + 0.45 * pu, R * 1.6 + 0.25);
+      });
+      else {
+        var cp = t.pockets[scene.called];
+        if (cp) {
+          self.ring(ri++, cp.x - L / 2, cp.y - W / 2, cp.r * 1.4, 0xf5c542, 0.95, R * 1.6 + 0.25);
+          self.ring(ri++, cp.x - L / 2, cp.y - W / 2, cp.r * (1.75 + 0.12 * Math.sin(now / 300)), 0xffe08a, 0.55, R * 1.6 + 0.25);
+        }
+      }
+    }
     if (scene.zone && balls[0].on) this.ring(ri++, balls[0].x - L / 2, balls[0].y - W / 2, R * (1.6 + 0.2 * Math.sin(now / 180)), scene.placeBad ? 0xff5d5d : 0xffffff, 0.8);
     for (; ri < this.rings.length; ri++) this.rings[ri].visible = false;
     if (scene.zone === 'kitchen') { this.zone.visible = true; this.zone.position.set(L / 8 - L / 2, 0.04, 0); this.zone.scale.set(L / 4, W, 1); }

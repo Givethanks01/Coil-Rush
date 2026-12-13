@@ -126,6 +126,13 @@ function endRoom(room) {
 }
 
 // ---- message handling ----------------------------------------------------
+// chat: plain text only, short, no control characters, a light mask on the worst words
+var CHAT_MASK = /\b(fuck\w*|shit\w*|cunt\w*|bitch\w*|nigg\w*|fag\w*|retard\w*)\b/gi;
+function cleanChat(t) {
+  if (typeof t !== 'string') return '';
+  t = t.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  return t.replace(CHAT_MASK, function (w) { return w.charAt(0) + new Array(w.length).join('*'); });
+}
 var handlers = {
   hello: function (ws, m) {
     ws.meta.name = cleanName(m.name);
@@ -204,6 +211,14 @@ var handlers = {
     if (!room || now - (ws.meta.lastEmote || 0) < 1500) return;
     ws.meta.lastEmote = now;
     broadcast(room, { t: 'emote', id: Math.max(0, Math.min(11, m.id | 0)), seat: ws.meta.seat });
+  },
+  chat: function (ws, m) {
+    var room = ws.meta.room, now = Date.now();
+    if (!room || now - (ws.meta.lastChat || 0) < 900) return;
+    var text = cleanChat(m.text);
+    if (!text) return;
+    ws.meta.lastChat = now;
+    broadcast(room, { t: 'chat', text: text, seat: ws.meta.seat });
   },
   concede: function (ws) {
     var room = ws.meta.room;
