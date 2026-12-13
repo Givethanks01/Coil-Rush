@@ -6,12 +6,20 @@
 (function () {
   'use strict';
   var P = window.PCPhysics, Rules = window.PCRules, R3 = window.PCRender3D, T = window.THREE;
-  var FPS = 30, DUR = 77, W = 1280, H = 720;
+  var FPS = 30, DUR = 77, W = 1280, H = 720, OW = 1920, OH = 1080, SC = OW / W;
   window.PCFX.shakeOffset = function () { return { x: 0, y: 0 }; }; // camera shake is scripted here instead
 
   var R = new R3.Renderer(document.getElementById('cv'));
   R.renderer.setPixelRatio(1);
-  var out = document.getElementById('out'), o = out.getContext('2d');
+  var out = document.getElementById('out'); out.width = OW; out.height = OH;
+  var o = out.getContext('2d');
+  function cvs(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  var gradeC = cvs(OW, OH), gc = gradeC.getContext('2d'), sharpC = cvs(OW, OH), sc2 = sharpC.getContext('2d');
+  var grain = cvs(256, 256), gr = grain.getContext('2d'), gim = gr.createImageData(256, 256);
+  for (var gi = 0; gi < gim.data.length; gi += 4) { var gv = 128 + (Math.random() - 0.5) * 255; gim.data[gi] = gim.data[gi + 1] = gim.data[gi + 2] = gv; gim.data[gi + 3] = 255; }
+  gr.putImageData(gim, 0, 0);
+  var emitted = {};
+  function once(key, t, type, speed, pan) { if (emitted[key]) return; emitted[key] = 1; snd(t, type, speed, pan); }
   var POOL = P.TABLES.pool, SNOOK = P.TABLES.snooker;
   var sounds = [];             // {t, type, speed, pan} for the audio pass
   function snd(t, type, speed, pan) { sounds.push({ t: t, type: type, speed: speed || 0, pan: pan || 0 }); }
@@ -132,7 +140,16 @@
     o.shadowColor = 'rgba(0,0,0,0.75)'; o.shadowBlur = 30; o.shadowOffsetY = 6;
     o.fillStyle = opt.white ? '#ffffff' : goldFill(-size / 2, size / 2);
     o.fillText(text, 0, 0);
+    if (!opt.white) { o.shadowColor = 'rgba(245,197,66,0.55)'; o.shadowBlur = 38; o.shadowOffsetY = 0; o.globalAlpha = alpha * 0.5; o.fillText(text, 0, 0); o.globalAlpha = alpha; }
+    // light sweep across the letters
+    var tw2 = o.measureText(text).width, sw = seg(t, a + 0.25, a + 1.15);
+    if (sw > 0 && sw < 1) {
+      var x0 = -tw2 / 2 - 200 + (tw2 + 400) * sw, lg = o.createLinearGradient(x0 - 90, -size / 2, x0 + 90, size / 2);
+      lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,0.85)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      o.shadowBlur = 0; o.globalCompositeOperation = 'lighter'; o.fillStyle = lg; o.globalAlpha = alpha * 0.8; o.fillText(text, 0, 0);
+    }
     o.restore();
+    if (opt.hit !== false) once('title:' + text + ':' + a.toFixed(2), (window.__T || 0) + (a - t) + 0.02, opt.small ? 'impactS' : 'impact');
   }
   function sub(text, t, a, b, y, size) {
     if (t < a || t > b) return;
@@ -147,6 +164,7 @@
   function lowerThird(head, line, t, a, b) {
     if (t < a || t > b) return;
     var k = easeOut(seg(t, a, a + 0.5)), q = 1 - easeIn(seg(t, b - 0.4, b));
+    once('lt:' + head, (window.__T || 0) + (a - t), 'tick');
     var x = 64 - (1 - k) * 60, y = H - 150;
     o.save(); o.globalAlpha = q;
     o.fillStyle = 'rgba(0,0,0,0.55)'; roundRect(x - 18, y - 46, 560, 110, 18); o.fill();
@@ -159,6 +177,7 @@
   function island(icon, text, t, a, b, tone) {
     if (t < a || t > b) return;
     var k = seg(t, a, a + 0.55), q = seg(t, b - 0.35, b);
+    once('is:' + text, (window.__T || 0) + (a - t), 'pop');
     var spring = 1 + Math.sin(k * Math.PI * 1.5) * (1 - k) * 0.12;
     o.save();
     o.font = '600 22px Inter, sans-serif';
@@ -179,6 +198,7 @@
   function chat(name, text, mine, t, a, b, y) {
     if (t < a || t > b) return;
     var k = easeOut(seg(t, a, a + 0.35)), q = seg(t, b - 0.3, b);
+    once('ch:' + text, (window.__T || 0) + (a - t), 'bubble', 0, mine ? 0.4 : -0.4);
     o.save(); o.globalAlpha = 1 - q;
     o.font = '500 24px Inter, sans-serif';
     var w = o.measureText(text).width + 40, h = 50, x = mine ? W - 60 - w : 60;
@@ -208,6 +228,19 @@
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,' + strength + ')');
     o.fillStyle = g; o.fillRect(0, 0, W, H);
   }
+  // anamorphic lens flare: wide blue streak plus a warm core (additive)
+  function flare(x, y, k) {
+    if (k <= 0) return;
+    o.save(); o.globalCompositeOperation = 'lighter';
+    var g = o.createRadialGradient(x, y, 0, x, y, 160 * k + 40);
+    g.addColorStop(0, 'rgba(255,240,200,' + 0.75 * k + ')'); g.addColorStop(0.3, 'rgba(255,190,90,' + 0.25 * k + ')'); g.addColorStop(1, 'rgba(255,160,60,0)');
+    o.fillStyle = g; o.fillRect(x - 220, y - 220, 440, 440);
+    o.translate(x, y); o.scale(1, 0.035);
+    var s2 = o.createRadialGradient(0, 0, 0, 0, 0, 900 * k);
+    s2.addColorStop(0, 'rgba(150,200,255,' + 0.7 * k + ')'); s2.addColorStop(1, 'rgba(90,140,255,0)');
+    o.fillStyle = s2; o.fillRect(-900, -900, 1800, 1800);
+    o.restore();
+  }
   function fade(alpha) { if (alpha <= 0) return; o.fillStyle = 'rgba(0,0,0,' + clamp(alpha, 0, 1) + ')'; o.fillRect(0, 0, W, H); }
   function flash(alpha) { if (alpha <= 0) return; o.fillStyle = 'rgba(255,255,255,' + clamp(alpha, 0, 1) + ')'; o.fillRect(0, 0, W, H); }
 
@@ -222,8 +255,8 @@
       var p = tw(tb, lerp(8, 122, k), lerp(26, 46, k), lerp(11, 8, k)), tg = tw(tb, 168, 56, 3);
       return { tb: tb, balls: this.balls, cam: cam(p, tg, 38), overlay: function () {
         vignette(0.85); fade(1 - seg(lt, 0, 1.2));
-        title('TONIGHT,', lt, 0.8, 2.6, { size: 64, white: true, track: 8 });
-        title('THE TABLE IS YOURS.', lt, 2.7, 5.8, { size: 78, track: 2 });
+        title('TONIGHT,', lt, 0.8, 2.6, { size: 64, white: true, track: 8, hit: false });
+        title('THE TABLE IS YOURS.', lt, 2.7, 5.8, { size: 78, track: 2, small: true });
       } };
     } });
 
@@ -236,6 +269,7 @@
       this.shot = { dx: dx / l, dy: dy / l, power: 1, spinX: 0, spinY: -0.15 };
       this.run = new Run(POOL, clone(st.balls));
       this.strikeAt = 2.6;
+      snd(this.a + this.strikeAt - 2.5, 'riser', 2.5); snd(this.a + this.strikeAt, 'slowmo'); snd(this.a + this.strikeAt + 0.02, 'impact'); snd(this.a + this.strikeAt, 'duck', 1.6);
     },
     frame: function (t, lt, dt) {
       var tb = POOL, run = this.run, c0 = run.balls[0], d = this.shot;
@@ -261,8 +295,9 @@
       var lv = rollLevel(run);
       return { tb: tb, balls: run.balls, sinking: run.sinking, cam: c, aim: aim, roll: lv, overlay: function () {
         vignette(0.55);
-        flash(run.struck ? 0.45 * (1 - seg(since, 0, 0.35)) : 0);
-        title('BREAK IT OPEN', lt, this.strikeAt + 0.15, this.strikeAt + 2.6, { size: 104, from: 1.6 });
+        flash(run.struck ? 0.2 * (1 - seg(since, 0, 0.18)) : 0);
+        if (run.struck) flare(W / 2, H * 0.52, 0.55 * (1 - seg(since, 0, 0.7)));
+        title('BREAK IT OPEN', lt, this.strikeAt + 0.15, this.strikeAt + 2.6, { size: 104, from: 1.6, hit: false });
         lowerThird('Real 3D physics', 'True spin · real rolls · every collision simulated', lt, 8.2, 13.4);
         fade(1 - seg(lt, 0, 0.25));
       }.bind(this) };
@@ -293,7 +328,7 @@
       return { tb: tb, balls: run.balls, sinking: run.sinking, cam: c, aim: aim, roll: rollLevel(run), overlay: function () {
         vignette(0.5);
         lowerThird('Aim with two lines', 'Easy guide shows where both balls go', lt, 0.4, 2.9);
-        if (pot) { title('FEEL EVERY POT.', t, pot.t + 0.2, pot.t + 3.2, { size: 92 }); }
+        if (pot) { flare(W / 2, H * 0.42, 0.45 * (1 - seg(t, pot.t, pot.t + 0.8))); title('FEEL EVERY POT.', t, pot.t + 0.2, pot.t + 3.2, { size: 92 }); }
       } };
     } });
 
@@ -312,9 +347,9 @@
       return { tb: SNOOK, mode: 'snooker', felt: 'tournament', frame: 'f-rosewood', balls: this.run.balls, sinking: this.run.sinking,
         cam: orbit(SNOOK, a, lerp(260, 300, ease(lt / 8)), lerp(110, 150, ease(lt / 8)), 0, 44), roll: rollLevel(this.run), overlay: function () {
           vignette(0.55);
-          title('8-BALL', lt, 0.3, 7.6, { size: 70, y: H / 2 - 92 });
-          title('SNOOKER', lt, 1.1, 7.6, { size: 70, y: H / 2, white: true });
-          title('FUSION', lt, 1.9, 7.6, { size: 70, y: H / 2 + 92 });
+          title('8-BALL', lt, 0.3, 7.6, { size: 70, y: H / 2 - 92, small: true });
+          title('SNOOKER', lt, 1.1, 7.6, { size: 70, y: H / 2, white: true, small: true });
+          title('FUSION', lt, 1.9, 7.6, { size: 70, y: H / 2 + 92, small: true });
           sub('Three ways to play. One table to rule.', lt, 3.2, 7.6, H / 2 + 175, 28);
         } };
     } });
@@ -329,7 +364,7 @@
       return { tb: tb, felt: v[2], frame: v[3], balls: this.racks[i], cam: orbit(tb, a, lerp(200, 180, l2 / 2.5), lerp(95, 120, l2 / 2.5), 0, 42), overlay: function () {
         vignette(0.6);
         flash(0.35 * (1 - seg(l2, 0, 0.18)));
-        title('CLIMB THE VENUES', lt, 0.1, 9.8, { size: 46, y: 86, white: true, track: 6, from: 1 });
+        title('CLIMB THE VENUES', lt, 0.1, 9.8, { size: 46, y: 96, white: true, track: 6, from: 1, hit: false });
         lowerThird(v[0], v[1] + (i === 3 ? ' · championship table' : ''), l2, 0.15, 2.45);
       } };
     } });
@@ -342,6 +377,8 @@
       this.shot = findShot(tb, this.balls, 8, this.pocket, 0.5, 0.3);
       this.run = new Run(tb, clone(this.balls));
       this.strikeAt = 6.4;
+      for (var hb = 3.4; hb < this.strikeAt - 0.2; hb += 0.85) snd(this.a + hb, 'heart');
+      snd(this.a + this.strikeAt, 'duck', 1.2);
     },
     frame: function (t, lt, dt) {
       var tb = POOL, run = this.run, d = this.shot, c0 = this.balls[0];
@@ -367,7 +404,7 @@
         island('🔒', 'Pocket locked', lt, 3.0, 5.0, 'good');
         chat('Iron Mae', 'Big words. Let’s see the cue do the talking.', false, lt, 3.6, 6.2, 120);
         chat('You', 'Watch this. 😎', true, lt, 4.6, 6.4, 200);
-        if (won) { title('FRAME WON', t, won.t + 0.25, won.t + 3.4, { size: 110, from: 1.7 }); confetti(t, won.t + 0.2); }
+        if (won) { flare(W / 2, H * 0.45, 0.6 * (1 - seg(t, won.t, won.t + 1))); title('FRAME WON', t, won.t + 0.25, won.t + 3.4, { size: 110, from: 1.7 }); confetti(t, won.t + 0.2); }
       } };
     } });
 
@@ -386,7 +423,7 @@
     } });
 
   // 8 · end card on the black ball
-  S.push({ a: 70, b: 77, init: function () { this.balls = [ball(8, 112, 56), ball(0, 70, 66), ball(9, 150, 40), ball(2, 160, 78)]; },
+  S.push({ a: 70, b: 77, init: function () { snd(68.9, 'swell', 1.6); snd(70.5, 'duck', 2); this.balls = [ball(8, 112, 56), ball(0, 70, 66), ball(9, 150, 40), ball(2, 160, 78)]; },
     frame: function (t, lt) {
       var tb = POOL, k = ease(lt / 7), a = lerp(-0.6, 0.15, k);
       var c = cam([Math.sin(a) * lerp(74, 60, k), lerp(30, 24, k), Math.cos(a) * lerp(74, 60, k)], [0, -3, 0], 40);
@@ -411,19 +448,55 @@
   function sceneAt(t) { for (var i = 0; i < S.length; i++) if (t >= S[i].a && t < S[i].b) return i; return S.length - 1; }
   window.PROMO = {
     fps: FPS, duration: DUR, frames: Math.round(DUR * FPS),
-    renderFrame: function (f) {
+    renderFrame: function (f, logicOnly) {
       var t = f / FPS, dt = 1 / FPS, i = sceneAt(t), sc = S[i];
       if (i !== curScene) { curScene = i; sc.init(); }
       var fr = sc.frame(t, t - sc.a, dt);
+      if (logicOnly) {
+        window.__T = t;
+        if (f === 0) for (var sj = 1; sj < S.length; sj++) snd(S[sj].a - 0.28, 'whoosh', sj === 4 ? 0.7 : 1);
+        if (i === 4 && f % 75 === 0 && t > S[4].a + 1) snd(t - 0.2, 'whoosh', 0.6);
+        o.setTransform(SC, 0, 0, SC, 0, 0); if (fr.overlay) fr.overlay();
+        if (fr.roll !== undefined) sounds.push({ t: t, type: 'roll', speed: fr.roll, pan: 0 });
+        sounds.push({ t: t, type: 'room', speed: fr.room === undefined ? 0.35 : fr.room, pan: 0 });
+        return '';
+      }
       var tb = fr.tb, key = [tb.name, fr.mode || '8ball', fr.felt || 'royal', fr.frame || 'f-walnut'].join('|');
       if (key !== lastKey) { R.key = ''; lastKey = key; }
       R.layout(tb, fr.mode || '8ball', fr.felt || 'royal', fr.frame || 'f-walnut');
       if (fr.balls !== curState) { R.resetBalls(); curState = fr.balls; }
       R.draw({ balls: fr.balls, sinking: fr.sinking || [], cam: fr.cam, dt: dt, aim: fr.aim || null, needsCall: !!fr.needsCall, called: fr.called === undefined ? null : fr.called, cueSkin: 'classic' });
-      o.setTransform(1, 0, 0, 1, 0, 0);
-      o.drawImage(R.gl, 0, 0, W, H);
+      window.__T = t;
+      if (f === 0) for (var si = 1; si < S.length; si++) snd(S[si].a - 0.28, 'whoosh', si === 4 ? 0.7 : 1);
+      if (i === 4 && f % 75 === 0 && t > S[4].a + 1) snd(t - 0.2, 'whoosh', 0.6);
+      // grade: a touch of contrast, warmth and saturation
+      gc.setTransform(1, 0, 0, 1, 0, 0); gc.filter = 'contrast(1.12) saturate(1.15) brightness(1.03) sepia(0.06)';
+      gc.imageSmoothingQuality = 'high'; gc.drawImage(R.gl, 0, 0, OW, OH); gc.filter = 'none';
+      o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over';
+      // shallow depth of field: soft background, sharp subject
+      var fx = (fr.focus ? fr.focus[0] : 0.5) * OW, fy = (fr.focus ? fr.focus[1] : 0.55) * OH, fr2 = (fr.focus ? fr.focus[2] : 0.55) * OW;
+      o.filter = 'blur(' + (fr.blur === undefined ? 4 : fr.blur) + 'px)'; o.drawImage(gradeC, 0, 0); o.filter = 'none';
+      sc2.globalCompositeOperation = 'source-over'; sc2.clearRect(0, 0, OW, OH); sc2.drawImage(gradeC, 0, 0);
+      var m = sc2.createRadialGradient(fx, fy, fr2 * 0.35, fx, fy, fr2);
+      m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+      sc2.globalCompositeOperation = 'destination-in'; sc2.fillStyle = m; sc2.fillRect(0, 0, OW, OH);
+      o.drawImage(sharpC, 0, 0);
+      // bloom (Orton glow)
+      o.globalCompositeOperation = 'screen'; o.globalAlpha = 0.16; o.filter = 'blur(22px)'; o.drawImage(gradeC, 0, 0); o.filter = 'none';
+      o.globalAlpha = 1; o.globalCompositeOperation = 'source-over';
+      o.setTransform(SC, 0, 0, SC, 0, 0);
       if (fr.overlay) fr.overlay();
+      // letterbox (2:1), eased in after the opening and out for the end card
+      var lb = 40 * ease(seg(t, 0.4, 2)) * (1 - ease(seg(t, 69.6, 70.4)));
+      if (lb > 0.5) { o.fillStyle = '#000'; o.fillRect(0, 0, W, lb); o.fillRect(0, H - lb, W, lb); }
+      // film grain
+      o.setTransform(1, 0, 0, 1, 0, 0);
+      o.globalCompositeOperation = 'overlay'; o.globalAlpha = 0.07;
+      var pat = o.createPattern(grain, 'repeat'), ox = (rnd(f) * 256) | 0, oy = (rnd(f + 7) * 256) | 0;
+      o.translate(-ox, -oy); o.fillStyle = pat; o.fillRect(0, 0, OW + 256, OH + 256);
+      o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1;
       if (fr.roll !== undefined) sounds.push({ t: t, type: 'roll', speed: fr.roll, pan: 0 });
+      sounds.push({ t: t, type: 'room', speed: fr.room === undefined ? 0.35 : fr.room, pan: 0 });
       return out.toDataURL('image/jpeg', 0.92);
     },
     sounds: function () { return sounds; },
