@@ -162,6 +162,8 @@
       step = 0; next = now + 0.08;
       timer = setInterval(tick, 40); tick();
     },
+    /** schedule pending notes now (for offline rendering, where timers don't track the audio clock) */
+    pump: function () { if (cur >= 0) tick(); },
     setVolume: function (v) { VOL = v; if (bus && cur >= 0) bus.gain.setTargetAtTime(v * (TRACKS[cur].gain || 1), ctx.currentTime, 0.3); }
   };
 })();

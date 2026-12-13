@@ -2,3 +2,4 @@
 node_modules/
 *.log
 dist/
+pocket-clash/tools/promo/out/

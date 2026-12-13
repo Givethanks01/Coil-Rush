@@ -504,7 +504,10 @@
   Renderer3D.prototype.updateCamera = function (scene) {
     var cam = this.camera, ov = this.ov, t = this.table, R = t.R;
     var c = scene.cam, want;
-    if (c && c.mode === 'look') {
+    if (c && c.mode === 'free') {        // scripted camera (used by the promo renderer)
+      want = { pos: new T.Vector3(c.pos[0], c.pos[1], c.pos[2]), target: new T.Vector3(c.target[0], c.target[1], c.target[2]), up: new T.Vector3(0, 1, 0), fov: c.fov || 40, shift: 0, look: true };
+      if (c.snap) this.cur = null;
+    } else if (c && c.mode === 'look') {
       var cp = Math.cos(c.pitch), ly = Math.max(-78, Math.sin(c.pitch) * c.dist);
       want = { pos: new T.Vector3(Math.sin(c.yaw) * cp * c.dist, ly, Math.cos(c.yaw) * cp * c.dist), target: new T.Vector3(0, c.pitch < 0 ? -10 : 0, 0), up: new T.Vector3(0, 1, 0), fov: this.rot ? 55 : 42, shift: 0, look: true };
     } else if (c && c.mode === 'orbit') {
