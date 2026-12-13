@@ -139,6 +139,7 @@
     var woodMat = new T.MeshPhongMaterial({ map: woodTex(FR), shininess: FR.lacquer ? 30 : 14, specular: 0x0c0c0c });
     var metalMat = new T.MeshPhongMaterial({ color: new T.Color(M[2]), specular: new T.Color(M[2]), shininess: 30, emissive: FR.glow ? new T.Color(FR.glow).multiplyScalar(0.35) : 0x000000 });
     var black = new T.MeshBasicMaterial({ color: 0x020202 });
+    var liner = new T.MeshLambertMaterial({ color: 0x2a1c12, side: T.BackSide });
     // bed
     var bed = new T.Mesh(new T.BoxGeometry(L + cush * 2, 4, W + cush * 2), feltMat);
     bed.position.set(0, -2, 0); bed.receiveShadow = true; g.add(bed);
@@ -181,7 +182,7 @@
     floor.rotation.x = -Math.PI / 2; floor.position.y = -85; floor.receiveShadow = true; g.add(floor);
     // pockets: dark holes through bed and rail, with metal caps
     t.pockets.forEach(function (p) {
-      var hole = new T.Mesh(new T.CylinderGeometry(p.r * 1.08, p.r * 1.08, rh + 0.4, 32), black);
+      var hole = new T.Mesh(new T.CylinderGeometry(p.r * 1.08, p.r * 1.08, rh + 0.4, 32, 1, false), [liner, black, black]);
       hole.position.set(X(p.x), rh / 2 - 0.15, Z(p.y)); g.add(hole);
       var cap = new T.Mesh(new T.RingGeometry(p.r * 1.08, p.r * (p.corner ? 1.85 : 1.6), 40, 1, p.corner ? 0 : 0, Math.PI * 2), metalMat);
       cap.rotation.x = -Math.PI / 2; cap.position.set(X(p.x), rh + 0.06, Z(p.y)); g.add(cap);
@@ -279,6 +280,7 @@
     var t = this.table, cam = this.camera, w = this.w, h = this.h;
     cam.aspect = w / h; cam.fov = this.rot ? 46 : 38; cam.updateProjectionMatrix();
     var tilt = this.view === 'top' ? 0.001 : (this.rot ? 0.5 : 0.62); // radians from vertical
+    var baseFov = cam.fov;
     var hw = (t.L / 2 + t.R * 5.5), hd = (t.W / 2 + t.R * 5.5);
     var pts = [];
     [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) { pts.push(new T.Vector3(a * hw, 0, b * hd)); pts.push(new T.Vector3(a * hw, t.R * 1.6, b * hd)); }); });
@@ -302,6 +304,8 @@
     cam.setViewOffset(w, h, 0, -shift * h / 2, w, h);
     cam.updateProjectionMatrix();
     this.camBase = cam.position.clone();
+    this.ov = { pos: cam.position.clone(), target: new T.Vector3(0, 0, 0), up: cam.up.clone(), fov: baseFov, shift: shift };
+    this.cur = null; // snap on the next frame
   };
 
   Renderer3D.prototype.toWorld = function (px, py) {
@@ -409,9 +413,10 @@
     }
 
     // camera shake
+    this.updateCamera(scene);
     var sh = window.PCFX.shakeOffset();
-    this.camera.position.copy(this.camBase);
-    this.camera.position.x += sh.x * 0.15; this.camera.position.z += sh.y * 0.15;
+    this.camera.position.x += sh.x * 0.12; this.camera.position.z += sh.y * 0.12;
+    this.camera.updateMatrixWorld();
     this.renderer.render(this.scene, this.camera);
 
     // screen-space effects on the overlay
@@ -422,6 +427,33 @@
   };
 
   Renderer3D.prototype.setView = function (v) { this.view = v; this.key = ''; };
+
+  /** Camera: 'follow' sits low behind the cue ball looking down the aim line;
+   *  otherwise the fitted overview. Moves are eased so cuts feel like a camera operator. */
+  Renderer3D.prototype.updateCamera = function (scene) {
+    var cam = this.camera, ov = this.ov, t = this.table, R = t.R;
+    var c = scene.cam, want;
+    if (this.view === 'follow' && c && c.mode === 'follow') {
+      var back = this.rot ? 78 : 66, up = this.rot ? 36 : 30, ahead = this.rot ? 55 : 50;
+      var bx = c.x - t.L / 2, bz = c.y - t.W / 2;
+      want = {
+        pos: new T.Vector3(bx - c.dx * back, R + up, bz - c.dy * back),
+        target: new T.Vector3(bx + c.dx * ahead, 0, bz + c.dy * ahead),
+        up: new T.Vector3(0, 1, 0), fov: this.rot ? 62 : 50, shift: 0
+      };
+    } else want = ov;
+    this.followActive = want !== ov;
+    var dt = Math.min(0.1, scene.dt || 0.016);
+    if (!this.cur) this.cur = { pos: want.pos.clone(), target: want.target.clone(), up: want.up.clone(), fov: want.fov, shift: want.shift };
+    var k = 1 - Math.exp(-dt * (this.followActive ? 7 : 3.2));
+    var cur = this.cur;
+    cur.pos.lerp(want.pos, k); cur.target.lerp(want.target, k); cur.up.lerp(want.up, k).normalize();
+    cur.fov += (want.fov - cur.fov) * k; cur.shift += (want.shift - cur.shift) * k;
+    cam.position.copy(cur.pos); cam.up.copy(cur.up); cam.lookAt(cur.target);
+    cam.fov = cur.fov;
+    cam.setViewOffset(this.w, this.h, 0, -cur.shift * this.h / 2, this.w, this.h);
+    cam.updateProjectionMatrix();
+  };
 
   window.PCRender3D = {
     Renderer: Renderer3D,

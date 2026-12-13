@@ -1,19 +1,40 @@
-/* Pocket Clash — synthesized sound (no audio files): clicks, pockets, crowd, coins. */
+/* Pocket Clash — synthesized sound (no audio files).
+ * Table sounds are modelled, not beeps: phenolic balls ring at a few high,
+ * fast-decaying resonances; the leather tip is a soft, mid "thock"; cushions
+ * are damped rubber; pockets rattle and the ball runs down the return; a
+ * rolling rumble follows the speed of the balls; a small room adds echo. */
 (function () {
   'use strict';
-  var ctx = null, master = null, enabled = true, last = {}, noise = null;
+  var ctx = null, master = null, enabled = true, last = {}, noise = null, out = null, verb = null, rollG = null, rollF = null;
 
   function ensure() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0.8;
-    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4;
-    master.connect(comp); comp.connect(ctx.destination);
+    out = ctx.createGain(); out.gain.value = 0.85;
+    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = 0.002;
+    out.connect(comp); comp.connect(ctx.destination);
     noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     var d = noise.getChannelData(0);
     for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    // a small wooden room: short, dark, exponentially decaying stereo tail
+    var len = Math.round(ctx.sampleRate * 0.9), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var b = ir.getChannelData(ch), lp = 0;
+      for (i = 0; i < len; i++) { var e = Math.pow(1 - i / len, 3.2); lp += 0.25 * ((Math.random() * 2 - 1) - lp); b[i] = lp * e * (i < 30 ? i / 30 : 1); }
+    }
+    verb = ctx.createConvolver(); verb.buffer = ir;
+    var wet = ctx.createGain(); wet.gain.value = 0.28;
+    verb.connect(wet); wet.connect(out);
+    master = ctx.createGain(); master.gain.value = 1;
+    master.connect(out); master.connect(verb);
+    // rolling rumble: looping brown-ish noise through a low band, gain driven by ball speed
+    var rs = ctx.createBufferSource(); rs.buffer = noise; rs.loop = true; rs.playbackRate.value = 0.5;
+    rollF = ctx.createBiquadFilter(); rollF.type = 'bandpass'; rollF.frequency.value = 180; rollF.Q.value = 0.8;
+    var rl = ctx.createBiquadFilter(); rl.type = 'lowpass'; rl.frequency.value = 900;
+    rollG = ctx.createGain(); rollG.gain.value = 0;
+    rs.connect(rollF); rollF.connect(rl); rl.connect(rollG); rollG.connect(master); rs.start();
     return ctx;
   }
   function ok() { return enabled && ensure(); }
@@ -36,6 +57,28 @@
     s.connect(f); f.connect(g); g.connect(master);
     s.start(t, Math.random()); s.stop(t + dur + 0.05);
   }
+  // a struck resonant body: a few partials with independent fast decays
+  function modes(list, vol, when, pan) {
+    var t = ctx.currentTime + (when || 0), dest = master;
+    if (pan && ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); p.connect(master); dest = p; }
+    list.forEach(function (m) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(m[0] * (0.97 + Math.random() * 0.06), t);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * m[1]), t + 0.0008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + m[2]);
+      o.connect(g); g.connect(dest); o.start(t); o.stop(t + m[2] + 0.02);
+    });
+    return dest;
+  }
+  function hiss(freq, q, vol, dur, when, type, dest) {
+    var t = ctx.currentTime + (when || 0), s = ctx.createBufferSource(); s.buffer = noise;
+    var f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.0006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(dest || master);
+    s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.03);
+  }
   function throttle(key, ms) {
     var n = performance.now();
     if (n - (last[key] || 0) < ms) return false;
@@ -45,32 +88,54 @@
   window.PCAudio = {
     unlock: ensure,
     set enabled(v) { enabled = v; }, get enabled() { return enabled; },
-    cue: function (speed) {
+    /** speed in cm/s; pan -1..1 (left..right of the table) */
+    cue: function (speed, pan) {
       if (!ok()) return;
-      var v = Math.min(1, 0.25 + speed / 500);
-      burst(1800, 1.2, v * 0.5, 0.035);       // leather tip
-      tone(520, v * 0.35, 0.05, 'triangle');   // wooden knock
+      var v = Math.min(1, 0.18 + speed / 700);
+      // chalked leather tip on phenolic: soft attack, mid "thock", a little shaft knock
+      var d = modes([[1150, 0.55, 0.035], [2300, 0.3, 0.02], [420, 0.35, 0.05]], v * 0.6, 0, pan);
+      hiss(2600, 0.9, v * 0.35, 0.018, 0, 'bandpass', d);
+      if (speed > 350) hiss(5000, 1, v * 0.15, 0.012, 0, 'highpass', d);
     },
-    ball: function (speed) {
-      if (speed < 6 || !ok() || !throttle('ball', 14)) return;
-      var v = Math.min(1, speed / 260);
-      // phenolic resin balls: a sharp, bright, very short click
-      tone(3600 + Math.random() * 900, v * 0.55, 0.035, 'sine');
-      tone(6800 + Math.random() * 600, v * 0.2, 0.02, 'sine');
-      burst(5200, 2, v * 0.35, 0.025);
+    ball: function (speed, pan) {
+      if (speed < 4 || !ok() || !throttle('ball', 10)) return;
+      var v = Math.min(1, Math.pow(speed / 380, 0.75));
+      // phenolic-resin balls: a hard, glassy click — bright partials that die in tens of ms,
+      // brighter and longer the harder the hit
+      var k = 0.6 + 0.4 * v;
+      var d = modes([[3150, 1, 0.022 + 0.03 * k], [4930, 0.55, 0.016 + 0.02 * k], [7420, 0.3, 0.01 + 0.012 * k], [10900, 0.12 * k, 0.008]], v * 0.5, 0, pan);
+      hiss(6000, 0.7, v * 0.3, 0.006, 0, 'highpass', d);
     },
-    rail: function (speed) {
-      if (speed < 12 || !ok() || !throttle('rail', 22)) return;
-      var v = Math.min(0.9, speed / 420);
-      burst(240, 1.4, v * 0.7, 0.11, 0, 'lowpass');
-      tone(130, v * 0.35, 0.1, 'sine');
+    rail: function (speed, pan) {
+      if (speed < 10 || !ok() || !throttle('rail', 18)) return;
+      var v = Math.min(1, speed / 450);
+      // rubber cushion over a wooden rail: damped low thud, slight woody knock on hard hits
+      var d = modes([[95, 0.8, 0.09], [190, 0.4, 0.06], [620, 0.25 * v, 0.03]], v * 0.55, 0, pan);
+      hiss(420, 0.7, v * 0.45, 0.07, 0, 'lowpass', d);
+      if (speed > 250) hiss(1500, 2, v * 0.12, 0.02, 0, 'bandpass', d);
     },
-    pot: function () {
+    pot: function (pan) {
       if (!ok()) return;
-      burst(900, 3, 0.35, 0.05);                     // jaw clip
-      burst(300, 1, 0.55, 0.18, 0.03, 'lowpass');     // drop
-      tone(150, 0.4, 0.18, 'sine', 0.04, 70);
-      for (var i = 0; i < 4; i++) burst(500 + i * 120, 4, 0.12, 0.05, 0.12 + i * 0.07); // rolling down the return
+      // jaw contact, drop into the pocket liner, then the ball runs down the return rails
+      var d = modes([[2400, 0.5, 0.02], [3700, 0.25, 0.015]], 0.25, 0, pan);
+      modes([[260, 0.9, 0.14], [520, 0.4, 0.08], [880, 0.25, 0.05]], 0.5, 0.045, pan);
+      hiss(500, 0.8, 0.35, 0.12, 0.045, 'lowpass', d);
+      for (var i = 0; i < 5; i++) {
+        var w = 0.2 + i * 0.09 + Math.random() * 0.03, g = 0.22 * Math.pow(0.78, i);
+        modes([[330 + Math.random() * 60, 1, 0.06], [760 + Math.random() * 90, 0.4, 0.035]], g, w, pan);
+      }
+      // rumble through the return channel
+      var t = ctx.currentTime + 0.25, s2 = ctx.createBufferSource(); s2.buffer = noise; s2.playbackRate.value = 0.6;
+      var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 260; f.Q.value = 1.2;
+      var g2 = ctx.createGain(); g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.18, t + 0.08); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      s2.connect(f); f.connect(g2); g2.connect(master); s2.start(t, Math.random()); s2.stop(t + 1);
+    },
+    /** continuous rolling noise; level = total speed of moving balls (cm/s) */
+    rolling: function (level) {
+      if (!ctx || !rollG) return;
+      var v = enabled ? Math.min(1, Math.sqrt(Math.max(0, level) / 900)) : 0;
+      rollG.gain.setTargetAtTime(v * 0.22, ctx.currentTime, 0.05);
+      rollF.frequency.setTargetAtTime(140 + v * 160, ctx.currentTime, 0.08);
     },
     ui: function () { if (ok()) tone(1500, 0.12, 0.04, 'sine'); },
     coin: function (n) {

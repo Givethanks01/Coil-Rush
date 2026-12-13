@@ -192,7 +192,8 @@
   // ---------------------------------------------------------------- game session
   var cv = $('#cv');
   var R = window.PCRender3D && window.PCRender3D.supported() ? new window.PCRender3D.Renderer(cv) : new window.PCRender.Renderer(cv);
-  if (R.setView) R.setView(profile.view === 'top' ? 'top' : '3d');
+  if (profile.view !== 'top' && profile.view !== '3d') profile.view = 'follow';
+  if (R.setView) R.setView(profile.view);
   var G = {
     kind: null, mode: '8ball', state: null, me: 0, seq: 0, phase: 'idle',
     ang: 0, power: 0, spinX: 0, spinY: 0, called: null,
@@ -412,23 +413,28 @@
     G.lastShot = { pre: pre, shot: shot };
     G.phase = 'anim'; G.clockEnd = 0; G.oppAim = null;
     setControls(false);
-    Audio.cue(sim.events[0].speed);
+    Audio.cue(sim.events[0].speed, panAt(balls[0].x, balls[0].y));
   }
 
+  function panAt(x, y) {
+    if (!R.toScreen || !R.w) return 0;
+    var p = R.toScreen(x, y);
+    return Math.max(-0.8, Math.min(0.8, (p.x / R.w) * 2 - 1)) * 0.7;
+  }
   function processEvents(sim, from, quiet) {
     for (var i = from; i < sim.events.length; i++) {
       var e = sim.events[i], b;
       if (e.type === 'hit') {
-        Audio.ball(e.speed);
-        if (quiet) continue;
         var A = ballById(sim.balls, e.a), B = ballById(sim.balls, e.b);
+        Audio.ball(e.speed, panAt((A.x + B.x) / 2, (A.y + B.y) / 2));
+        if (quiet) continue;
         FX.hit((A.x + B.x) / 2, (A.y + B.y) / 2, e.speed);
         if (e.speed > 380) FX.shake(Math.min(7, e.speed / 120));
-      } else if (e.type === 'rail') Audio.rail(e.speed);
+      } else if (e.type === 'rail') { b = ballById(sim.balls, e.a); Audio.rail(e.speed, b ? panAt(b.x, b.y) : 0); }
       else if (e.type === 'pot') {
-        Audio.pot();
         b = ballById(sim.balls, e.a);
         var pk = sim.t.pockets[e.pocket];
+        Audio.pot(panAt(pk.x, pk.y));
         G.sinking.push({ id: b.id, kind: b.kind, n: b.n, colour: b.colour, x: pk.x, y: pk.y, age: 0 });
         if (quiet) continue;
         FX.pocket(pk.x, pk.y, b.id !== 0);
@@ -571,6 +577,7 @@
         if (dp < p.r * 2.6) { G.called = i; Audio.ui(); sendAim(true); return; }
       }
     }
+    if (R.followActive) { drag = { type: 'turn', x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, w: w }; return; }
     drag = { type: 'aim' };
     aimToward(w);
   });
@@ -583,9 +590,13 @@
       G.placeBad = !Rules.placeOK(st, x, y);
       if (!G.placeBad) drag.good = { x: x, y: y };
       sendAim();
+    } else if (drag.type === 'turn') {
+      G.ang += (e.clientX - drag.x) * 0.0032 * (e.pointerType === 'mouse' ? 0.8 : 1);
+      drag.x = e.clientX; sendAim();
     } else aimToward(w);
   });
-  function endDrag() {
+  function endDrag(e) {
+    if (drag && drag.type === 'turn' && e && Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 8) aimToward(drag.w);
     if (drag && drag.type === 'place' && G.placeBad) {
       G.state.balls[0].x = drag.good.x; G.state.balls[0].y = drag.good.y; G.placeBad = false;
       if (!Rules.placeOK(G.state, drag.good.x, drag.good.y)) { var c = Rules.defaultCue(G.state); G.state.balls[0].x = c.x; G.state.balls[0].y = c.y; }
@@ -597,6 +608,7 @@
   cv.addEventListener('pointercancel', endDrag);
 
   function aimToward(w) {
+    if (!w || w.x < -900) return;
     var cue = G.state.balls[0], dx = w.x - cue.x, dy = w.y - cue.y;
     if (dx * dx + dy * dy < table().R * table().R * 0.25) return;
     G.ang = Math.atan2(dy, dx);
@@ -747,12 +759,12 @@
   $('#btn-menu').onclick = function () { $('#menu').classList.toggle('hidden'); syncMenu(); };
   function syncMenu() {
     $('#m-sound').textContent = 'Sound: ' + (profile.sound ? 'on' : 'off');
-    $('#m-view').textContent = 'Camera: ' + (!R.setView ? '2D' : profile.view === 'top' ? 'Top down' : '3D');
+    $('#m-view').textContent = 'Camera: ' + (!R.setView ? '2D' : profile.view === 'top' ? 'Top down' : profile.view === '3d' ? 'Overview' : 'Behind the cue ball');
     $('#m-guide').textContent = 'Aim guide: ' + (G.kind === 'online' ? 'two lines (same for both)' : guideMode() === 'easy' ? 'Easy · two lines' : 'Hard · one line');
   }
   $('#m-view').onclick = function () {
     if (!R.setView) return toast('3D needs WebGL on this device');
-    profile.view = profile.view === 'top' ? '3d' : 'top'; saveProfile(); R.setView(profile.view); syncMenu();
+    profile.view = profile.view === 'follow' ? '3d' : profile.view === '3d' ? 'top' : 'follow'; saveProfile(); R.setView(profile.view); syncMenu();
   };
   $('#m-sound').onclick = function () { profile.sound = !profile.sound; Audio.enabled = profile.sound; saveProfile(); syncMenu(); };
   $('#m-guide').onclick = function () {
@@ -1019,6 +1031,16 @@
 
   // ---------------------------------------------------------------- main loop
   var lastT = performance.now();
+  // follow cam: behind the cue ball while someone aims (and through the stroke),
+  // overview while the balls run, while placing ball in hand, and for calling the 8
+  function camFor(aim, balls) {
+    var st = G.state;
+    if (!aim || !st || G.replay || (G.anim && !G.follow)) return { mode: 'overview' };
+    if (st.inHand && G.phase === 'aim') return { mode: 'overview' };
+    if (Rules.needsCall(st) && G.called === null && G.phase === 'aim') return { mode: 'overview' };
+    var c = aim.origin || balls[0];
+    return { mode: 'follow', x: c.x, y: c.y, dx: aim.dx, dy: aim.dy };
+  }
   function frame(now) {
     var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
     if (G.state && $('#game').classList.contains('active')) {
@@ -1075,8 +1097,11 @@
       G.sinking.forEach(function (s) { s.age += dt; });
       G.sinking = G.sinking.filter(function (s) { return s.age < 0.4; });
       var st = G.state;
+      var rollLvl = 0;
+      if (G.anim || G.replay) balls.forEach(function (bb) { if (bb.on) rollLvl += Math.sqrt(bb.vx * bb.vx + bb.vy * bb.vy); });
+      if (Audio.rolling) Audio.rolling(rollLvl);
       R.draw({
-        dt: dt, balls: balls, aim: aim, sinking: G.sinking, cueSkin: profile.cue,
+        cam: camFor(aim, balls), dt: dt, balls: balls, aim: aim, sinking: G.sinking, cueSkin: profile.cue,
         zone: !G.anim && !G.replay && st.inHand && !st.over && G.phase !== 'over' ? st.inHand : null,
         placeBad: G.placeBad, needsCall: !G.anim && !G.replay && Rules.needsCall(st) && (G.phase === 'aim' || G.phase === 'wait' || G.phase === 'ai'),
         called: G.called, legal: G.phase === 'aim' ? legal(st) : null, showHints: G.kind === 'trick' || (G.kind !== 'online' && guideMode() === 'easy')
