@@ -9,11 +9,11 @@
   var FX = window.PCFX, CH = window.PCChallenges;
   // [id, name, price in coins, level needed] — cosmetic only, every cue plays the same
   var CUE_SHOP = [['classic', 'Classic', 0, 1], ['maple', 'Maple', 300, 1], ['ebony', 'Ebony Gold', 900, 2], ['neon', 'Neon', 1800, 4], ['carbon', 'Carbon', 3500, 6], ['dragon', 'Dragon', 7500, 9]];
-  var FELT_SHOP = [['emerald', 'Emerald', 0, 1], ['royal', 'Royal Blue', 250, 1], ['crimson', 'Crimson', 600, 2], ['charcoal', 'Charcoal', 900, 3], ['violet', 'Violet', 1500, 5], ['tournament', 'Tournament', 3000, 7]];
+  var FELT_SHOP = [['royal', 'Royal Blue', 0, 1], ['emerald', 'Emerald', 0, 1], ['crimson', 'Crimson', 600, 2], ['charcoal', 'Charcoal', 900, 3], ['violet', 'Violet', 1500, 5], ['tournament', 'Tournament', 3000, 7]];
   var FRAME_SHOP = [['f-walnut', 'Walnut & Brass', 0, 1], ['f-oak', 'Golden Oak', 300, 1], ['f-ebony', 'Ebony Chrome', 800, 2], ['f-mahogany', 'Mahogany Gold', 1600, 3], ['f-rosewood', 'Rosewood', 2400, 5], ['f-arctic', 'Arctic Lacquer', 3500, 6], ['f-neon', 'Neon Night', 6000, 8]];
   var VENUES = [
-    { id: 'pub', name: 'The Corner Pub', desc: 'Friendly locals, sticky floors. Free to play.', fee: 0, prize: 60, ai: 1, rival: 'Dusty Jo', felt: 'emerald', frame: 'f-oak', balls: ['#f2c12e', '#d8262b', '#111'], bg: 'linear-gradient(135deg,#3b2414,#1d120a)' },
-    { id: 'backroom', name: 'The Back Room', desc: 'Cash games under one bare bulb. The Hustler doesn’t miss easy ones.', fee: 100, prize: 250, ai: 2, rival: 'Slick Vinnie', felt: 'royal', frame: 'f-ebony', balls: ['#1f4fc4', '#f07c1a', '#138a46'], bg: 'linear-gradient(135deg,#14254a,#0a1226)', level: 1 },
+    { id: 'pub', name: 'The Corner Pub', desc: 'Friendly locals, sticky floors. Free to play.', fee: 0, prize: 60, ai: 1, rival: 'Dusty Jo', felt: 'royal', frame: 'f-oak', balls: ['#f2c12e', '#d8262b', '#111'], bg: 'linear-gradient(135deg,#3b2414,#1d120a)' },
+    { id: 'backroom', name: 'The Back Room', desc: 'Cash games under one bare bulb. The Hustler doesn’t miss easy ones.', fee: 100, prize: 250, ai: 2, rival: 'Slick Vinnie', felt: 'emerald', frame: 'f-ebony', balls: ['#1f4fc4', '#f07c1a', '#138a46'], bg: 'linear-gradient(135deg,#14254a,#0a1226)', level: 1 },
     { id: 'velvet', name: 'Velvet Club', desc: 'Red leather and high rollers. Master-level opponent.', fee: 400, prize: 1000, ai: 3, rival: 'The Countess', felt: 'crimson', frame: 'f-mahogany', balls: ['#5b2a86', '#d8262b', '#f2c12e'], bg: 'linear-gradient(135deg,#4a0f1d,#22060d)', level: 2 },
     { id: 'grand', name: 'The Grand Hall', desc: 'Championship table, short aim guide. Only the best walk out richer.', fee: 1500, prize: 4000, ai: 3, rival: 'Iron Mae', felt: 'tournament', frame: 'f-rosewood', short: true, balls: ['#111', '#f2c12e', '#1f4fc4'], bg: 'linear-gradient(135deg,#0f3f37,#06201c)', level: 4 }
   ];
@@ -21,10 +21,12 @@
 
   var profile = loadProfile();
   function loadProfile() {
-    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'emerald', frame: 'f-walnut', sound: true, guide: 'easy', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0 };
+    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'royal', frame: 'f-walnut', sound: true, guide: 'easy', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'royal', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0 };
     try { var s = JSON.parse(localStorage.getItem('pc_profile_v1')); if (s) for (var k in s) d[k] = s[k]; } catch (e) { /* ignore */ }
     if (d.guide !== 'easy' && d.guide !== 'hard') d.guide = d.guide === 'short' ? 'hard' : 'easy';
-    if (!d.owned) d.owned = ['classic', 'emerald'];
+    if (!d.owned) d.owned = ['classic', 'royal', 'emerald'];
+    // royal blue became the house cloth: move players still on the old default over once
+    if (!d.blueDefault) { if (d.felt === 'emerald') d.felt = 'royal'; if (d.owned.indexOf('royal') < 0) d.owned.push('royal'); d.blueDefault = true; }
     if (d.owned.indexOf(d.cue) < 0) d.owned.push(d.cue);
     if (d.owned.indexOf(d.felt) < 0) d.owned.push(d.felt);
     if (!d.frame) d.frame = 'f-walnut';
@@ -1198,9 +1200,13 @@
       G.sinking.forEach(function (s) { s.age += dt; });
       G.sinking = G.sinking.filter(function (s) { return s.age < 0.4; });
       var st = G.state;
-      var rollLvl = 0;
-      if (G.anim || G.replay) balls.forEach(function (bb) { if (bb.on) rollLvl += Math.sqrt(bb.vx * bb.vx + bb.vy * bb.vy); });
-      if (Audio.rolling) Audio.rolling(rollLvl);
+      var rollLvl = 0, rollTop = 0, rx = 0, ry = 0;
+      if (G.anim || G.replay) balls.forEach(function (bb) {
+        if (!bb.on) return;
+        var sp = Math.sqrt(bb.vx * bb.vx + bb.vy * bb.vy);
+        rollLvl += sp; rx += bb.x * sp; ry += bb.y * sp; if (sp > rollTop) rollTop = sp;
+      });
+      if (Audio.rolling) Audio.rolling(rollLvl, rollLvl > 1 ? panAt(rx / rollLvl, ry / rollLvl) : 0, rollTop);
       R.draw({
         cam: camFor(aim, balls), dt: dt, balls: balls, aim: aim, sinking: G.sinking, cueSkin: profile.cue,
         zone: !G.anim && !G.replay && st.inHand && !st.over && G.phase !== 'over' ? st.inHand : null,

@@ -130,7 +130,7 @@
     if (this.tableGroup) { this.scene.remove(this.tableGroup); }
     if (this.ballGroup) { this.scene.remove(this.ballGroup); }
     var g = new T.Group(), L = t.L, W = t.W, R = t.R;
-    var F = R2.FELTS[felt] || R2.FELTS.emerald, FR = R2.FRAMES[frame] || R2.FRAMES['f-walnut'], M = R2.METALS[FR.metal];
+    var F = R2.FELTS[felt] || R2.FELTS.royal, FR = R2.FRAMES[frame] || R2.FRAMES['f-walnut'], M = R2.METALS[FR.metal];
     var cush = R * 1.3, rail = R * 4.2, ch = R * 1.35, rh = R * 1.6;
     function X(x) { return x - L / 2; }
     function Z(y) { return y - W / 2; }

@@ -91,7 +91,7 @@
     var c = bg.getContext('2d');
     this.apply(c, dpr);
     var L = t.L, W = t.W, R = t.R, rail = this.rail;
-    var F = FELTS[this.felt] || FELTS.emerald;
+    var F = FELTS[this.felt] || FELTS.royal;
     var FR = FRAMES[this.frame] || FRAMES['f-walnut'], M = METALS[FR.metal];
     this.drawFrame(c, FR, M);
     // cushions: one continuous rubber band around the bed, cut by the pockets

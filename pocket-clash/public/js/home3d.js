@@ -71,7 +71,7 @@
   R.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   var st, sim = null, wait = 0, angle = 0.6;
 
-  function tableStyle() { var p = profile(); return { felt: p.felt || 'emerald', frame: p.frame || 'f-walnut' }; }
+  function tableStyle() { var p = profile(); return { felt: p.felt || 'royal', frame: p.frame || 'f-walnut' }; }
 
   function rack() {
     st = Rules.newGame('8ball', (Math.random() * 2147483647) | 0, ['A', 'B']);

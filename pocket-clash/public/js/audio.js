@@ -5,7 +5,7 @@
  * rolling rumble follows the speed of the balls; a small room adds echo. */
 (function () {
   'use strict';
-  var ctx = null, master = null, enabled = true, last = {}, noise = null, out = null, verb = null, rollG = null, rollF = null;
+  var ctx = null, master = null, enabled = true, last = {}, noise = null, out = null, verb = null, rollG = null, rollF = null, roll = null;
 
   function ensure() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
@@ -29,12 +29,28 @@
     verb.connect(wet); wet.connect(out);
     master = ctx.createGain(); master.gain.value = 1;
     master.connect(out); master.connect(verb);
-    // rolling rumble: looping brown-ish noise through a low band, gain driven by ball speed
-    var rs = ctx.createBufferSource(); rs.buffer = noise; rs.loop = true; rs.playbackRate.value = 0.5;
-    rollF = ctx.createBiquadFilter(); rollF.type = 'bandpass'; rollF.frequency.value = 180; rollF.Q.value = 0.8;
-    var rl = ctx.createBiquadFilter(); rl.type = 'lowpass'; rl.frequency.value = 900;
+    // Rolling: a ball on cloth over slate is mostly a deep, soft rumble (the bed resonating),
+    // a faint papery hiss from the cloth nap that rises with speed, and a slow wobble at the
+    // ball's turning rate from tiny imperfections. All of it follows the balls across the stereo field.
+    var brown = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), bd = brown.getChannelData(0), lb = 0;
+    for (i = 0; i < bd.length; i++) { lb = (lb + 0.02 * (Math.random() * 2 - 1)) / 1.02; bd[i] = lb * 3.5; }
+    roll = {};
+    roll.pan = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
+    roll.am = ctx.createGain(); roll.am.gain.value = 1;
+    roll.am.connect(roll.pan); roll.pan.connect(master);
+    var rs = ctx.createBufferSource(); rs.buffer = brown; rs.loop = true;
+    rollF = ctx.createBiquadFilter(); rollF.type = 'lowpass'; rollF.frequency.value = 160; rollF.Q.value = 0.5;
+    var bedRes = ctx.createBiquadFilter(); bedRes.type = 'peaking'; bedRes.frequency.value = 92; bedRes.Q.value = 2.2; bedRes.gain.value = 7;
+    var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 38;
     rollG = ctx.createGain(); rollG.gain.value = 0;
-    rs.connect(rollF); rollF.connect(rl); rl.connect(rollG); rollG.connect(master); rs.start();
+    rs.connect(rollF); rollF.connect(bedRes); bedRes.connect(hp); hp.connect(rollG); rollG.connect(roll.am); rs.start();
+    var cs = ctx.createBufferSource(); cs.buffer = noise; cs.loop = true; cs.playbackRate.value = 0.7;
+    roll.clothF = ctx.createBiquadFilter(); roll.clothF.type = 'bandpass'; roll.clothF.frequency.value = 1400; roll.clothF.Q.value = 0.6;
+    roll.clothG = ctx.createGain(); roll.clothG.gain.value = 0;
+    cs.connect(roll.clothF); roll.clothF.connect(roll.clothG); roll.clothG.connect(roll.am); cs.start();
+    roll.lfo = ctx.createOscillator(); roll.lfo.frequency.value = 6;
+    roll.depth = ctx.createGain(); roll.depth.gain.value = 0;
+    roll.lfo.connect(roll.depth); roll.depth.connect(roll.am.gain); roll.lfo.start();
     return ctx;
   }
   function ok() { return enabled && ensure(); }
@@ -163,11 +179,18 @@
       s2.connect(f); f.connect(g2); g2.connect(master); s2.start(t, Math.random()); s2.stop(t + 1);
     },
     /** continuous rolling noise; level = total speed of moving balls (cm/s) */
-    rolling: function (level) {
+    /** level: summed ball speed (cm/s); pan: where the moving balls are (-1..1); top: fastest ball (cm/s) */
+    rolling: function (level, pan, top) {
       if (!ctx || !rollG) return;
-      var v = enabled ? Math.min(1, Math.sqrt(Math.max(0, level) / 900)) : 0;
-      rollG.gain.setTargetAtTime(v * 0.22, ctx.currentTime, 0.05);
-      rollF.frequency.setTargetAtTime(140 + v * 160, ctx.currentTime, 0.08);
+      var now = ctx.currentTime, v = enabled ? Math.min(1, Math.sqrt(Math.max(0, level) / 900)) : 0;
+      rollG.gain.setTargetAtTime(v * 0.34, now, 0.06);
+      rollF.frequency.setTargetAtTime(110 + v * 300, now, 0.08);
+      roll.clothG.gain.setTargetAtTime(0.06 * Math.pow(v, 1.6), now, 0.05);
+      roll.clothF.frequency.setTargetAtTime(900 + v * 1500, now, 0.08);
+      // turning rate of the fastest ball (ball circumference ~ 22.6 cm)
+      roll.lfo.frequency.setTargetAtTime(Math.max(1.5, Math.min(26, (top || 0) / 22.6)), now, 0.05);
+      roll.depth.gain.setTargetAtTime(0.18 * v, now, 0.06);
+      if (roll.pan.pan) roll.pan.pan.setTargetAtTime(Math.max(-0.8, Math.min(0.8, pan || 0)), now, 0.08);
     },
     ui: function () { if (ok()) tone(1500, 0.12, 0.04, 'sine'); },
     coin: function (n) {
