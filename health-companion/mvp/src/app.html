@@ -139,7 +139,7 @@ body:not(.frame) #island.idle{opacity:0;pointer-events:none}
 .h2 button,.h2 a{color:var(--tint);font-size:17px}
 .list{margin:0 16px;background:var(--cell);border-radius:10px;overflow:hidden}
 .cell{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;position:relative;width:100%;color:var(--label);font-size:17px;line-height:22px;--inset:16px}
-.cell.ico{--inset:57px}.cell.mono{--inset:68px}
+.cell.ico{--inset:57px}.cell.lead{--inset:68px}
 .cell:not(:last-child):after{content:"";position:absolute;right:0;bottom:0;left:var(--inset);height:.5px;background:var(--sep)}
 button.cell:active,a.cell:active,label.cell:active{background:var(--press)}
 .cell .tx{flex:1;padding:11px 0;display:flex;flex-direction:column;gap:1px}
@@ -398,7 +398,7 @@ function cell(o) {
   const tag = o.href ? 'a' : (o.tag || (o.act || o.data ? 'button' : 'div'));
   const attrs = (o.href ? ` href="${o.href}"` + (o.ext ? ' target="_blank" rel="noopener"' : '') : '') + (o.act ? ` data-act="${o.act}"` : '') + (o.data || '');
   const lead = o.icon ? `<span class="sq" style="--c:var(--${o.c || 'gray'})">${ic(o.icon)}</span>` : (o.lead || '');
-  return `<${tag} class="cell ${o.icon ? 'ico' : ''} ${o.lead ? 'mono' : ''} ${o.cls || ''}"${attrs}>${lead}<span class="tx"><span>${o.html ?? esc(o.title)}</span>${o.sub ? `<small>${o.subHtml ? o.sub : esc(o.sub)}</small>` : ''}</span>` +
+  return `<${tag} class="cell ${o.icon ? 'ico' : ''} ${o.lead ? 'lead' : ''} ${o.cls || ''}"${attrs}>${lead}<span class="tx"><span>${o.html ?? esc(o.title)}</span>${o.sub ? `<small>${o.subHtml ? o.sub : esc(o.sub)}</small>` : ''}</span>` +
     (o.val != null ? `<span class="val">${o.valHtml ? o.val : esc(o.val)}</span>` : '') + (o.right || '') + (o.check ? CHECK : '') + (o.ext ? EXT : o.chev ? CHEV : '') + `</${tag}>`;
 }
 const list = (cells, head, foot) => (head ? `<div class="sh">${esc(head)}</div>` : '<div class="gap"></div>') + `<div class="list">${cells.join('')}</div>` + (foot ? `<div class="sf">${esc(foot)}</div>` : '');
