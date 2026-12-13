@@ -1198,4 +1198,5 @@
   }
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () { });
   window.PocketClash = G; // handy for debugging
+  window.PocketClashData = { VENUES: VENUES };
 })();

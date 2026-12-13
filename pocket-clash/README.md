@@ -12,6 +12,7 @@ An original real-time billiards game that combines the speed of online 8-ball wi
 - **Offline:** play vs the computer (Rookie, Hustler or Master) or pass & play on one device.
 - **Feel:** draw, stun, follow and side spin; pocket jaws that can rattle a ball; modelled sound (glassy ball clicks that get brighter on harder hits, a leather tip strike, damped rubber cushions, pocket drops that run down the ball return, a rolling rumble that follows ball speed, stereo position and room echo); exact instant replay of the last shot.
 - **Progression:** Elo rating, XP and levels, streaks, best break, and cosmetic unlocks.
+- **3D home screen:** a live 3D table (your equipped cloth and frame) breaks a rack on a loop with the real physics while the camera circles it; tap it for a quick game. Game modes show rendered 3D balls, each venue card shows its own 3D table, and cards tilt toward your finger and press down like physical buttons.
 - **Competitive play:** ranks from Bronze to Grand Master driven by your rating, with promotion and demotion moments. Venue games are best-of-3 matches (race to 2) against a named rival for each venue (Dusty Jo, Slick Vinnie, The Countess, Iron Mae), who taunts your fouls and reacts to your big shots. Forfeiting a match costs rating.
 - **Big, readable balls:** ball radius is 3.6 cm on both tables (pockets scaled to match), larger than real-world scale so the game reads well on a phone.
 - **Coins and venues:** four venues, each with its own cloth, computer opponent, entry fee and prize, from the free Corner Pub to the Grand Hall, which allows only the one-line guide. Coins come from wins, big shots and a daily reward with a streak, and buy cosmetic cues, cloths and table frames (walnut, oak, ebony, mahogany, rosewood, arctic lacquer, neon) in the shop.
@@ -75,7 +76,7 @@ pocket-clash/
             ai.js       computer opponent: geometric shot search + physics look-ahead
             challenges.js  trick-shot levels and their rules
   server/   server.js   static files + WebSocket rooms, matchmaking, shot clock, reconnects
-  public/   index.html, css/, js/ (render.js canvas renderer, balls3d.js sphere shading, fx.js effects, game.js controller, net.js, audio.js), PWA files
+  public/   index.html, css/, js/ (render3d.js WebGL table, home3d.js 3D home screen, render.js 2D fallback renderer, balls3d.js sphere shading, fx.js effects, game.js controller, net.js, audio.js), PWA files
   test/     run-tests.js, ai-match.js, solve-challenges.js, smoke.js
   tools/    build-single.js  offline single-file build (dist/pocket-clash.html)
 ```

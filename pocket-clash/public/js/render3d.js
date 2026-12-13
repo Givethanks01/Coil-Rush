@@ -61,7 +61,7 @@
     return t;
   }
   Renderer3D.prototype.ballTex = function (b) {
-    var col = R2.ballColour(b), key = b.kind + '|' + (b.n || '') + '|' + col;
+    var col = R2.ballColour(b), key = b.kind + '|' + (b.n || '') + '|' + col + '|' + (b.label || '');
     if (this.texCache[key]) return this.texCache[key];
     var tex = canvasTex(512, 256, function (c, w, h) {
       var stripe = b.kind === 'stripe';
@@ -71,7 +71,7 @@
         c.fillStyle = '#d32020';
         [[0.25, 0.5], [0.75, 0.5], [0, 0.5], [0.5, 0.5]].forEach(function (p) { c.beginPath(); c.arc(p[0] * w, p[1] * h, 9, 0, Math.PI * 2); c.fill(); });
       }
-      var num = b.n || (b.kind === 'eight' ? 8 : 0);
+      var num = b.label || b.n || (b.kind === 'eight' ? 8 : 0);
       if (num) {
         [0.25, 0.75].forEach(function (u) {
           c.fillStyle = '#f7f4ea'; c.beginPath(); c.arc(u * w, h / 2, h * 0.16, 0, Math.PI * 2); c.fill();
@@ -433,7 +433,9 @@
   Renderer3D.prototype.updateCamera = function (scene) {
     var cam = this.camera, ov = this.ov, t = this.table, R = t.R;
     var c = scene.cam, want;
-    if (this.view === 'follow' && c && c.mode === 'follow') {
+    if (c && c.mode === 'orbit') {
+      want = { pos: new T.Vector3(Math.sin(c.a) * c.r, c.h, Math.cos(c.a) * c.r), target: new T.Vector3(0, -4, 0), up: new T.Vector3(0, 1, 0), fov: 34, shift: 0 };
+    } else if (this.view === 'follow' && c && c.mode === 'follow') {
       var back = this.rot ? 78 : 66, up = this.rot ? 36 : 30, ahead = this.rot ? 55 : 50;
       var bx = c.x - t.L / 2, bz = c.y - t.W / 2;
       want = {
