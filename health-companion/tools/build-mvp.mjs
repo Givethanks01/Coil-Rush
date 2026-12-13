@@ -12,6 +12,7 @@ const out = read('mvp/src/app.html')
   .replace('/*__STRINGS__*/null', () => json('shared/strings.json'))
   .replace('/*__LOC__*/null', () => json('shared/nigeria-locations.json'))
   .replace('/*__DISC__*/null', () => json('shared/discover.json'))
+  .replace('/*__COND__*/null', () => json('shared/conditions.json'))
   .replace('/*__ICONS__*/{}', () => json('mvp/src/icons.json'));
 writeFileSync(join(root, 'mvp/ilera-mvp.html'), out);
 console.log('wrote mvp/ilera-mvp.html', (out.length / 1024).toFixed(0) + ' KB');

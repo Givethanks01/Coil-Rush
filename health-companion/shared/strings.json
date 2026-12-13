@@ -1286,5 +1286,152 @@
   "yo": "Àkọsílẹ̀ ara ẹni",
   "ha": "Bayanan kai",
   "ig": "Profaịlụ"
+ },
+ "tab_conditions": {
+  "en": "Conditions",
+  "pcm": "Sickness",
+  "yo": "Àìsàn",
+  "ha": "Cututtuka",
+  "ig": "Ọrịa"
+ },
+ "cond_title": {
+  "en": "Conditions",
+  "pcm": "Common sickness",
+  "yo": "Àwọn àìsàn",
+  "ha": "Cututtuka",
+  "ig": "Ọrịa"
+ },
+ "cond_sub": {
+  "en": "Common illnesses, explained",
+  "pcm": "Sickness wey common, explained well",
+  "yo": "Àwọn àìsàn tó wọ́pọ̀, ní àlàyé",
+  "ha": "Cututtukan da suka fi yawa, a bayyane",
+  "ig": "Ọrịa ndị a na-ahụkarị, a kọwara ha"
+ },
+ "cond_today": {
+  "en": "Today's spotlight",
+  "pcm": "Today own",
+  "yo": "Ti òní",
+  "ha": "Na yau",
+  "ig": "Nke taa"
+ },
+ "new_tomorrow": {
+  "en": "A new one every day",
+  "pcm": "New one go show tomorrow",
+  "yo": "Òmíràn yóò dé lọ́la",
+  "ha": "Wani sabo gobe",
+  "ig": "Ọhụrụ ọzọ ga-abịa echi"
+ },
+ "grp_women": {
+  "en": "Women",
+  "pcm": "Women",
+  "yo": "Obìnrin",
+  "ha": "Mata",
+  "ig": "Ụmụ nwanyị"
+ },
+ "grp_men": {
+  "en": "Men",
+  "pcm": "Men",
+  "yo": "Ọkùnrin",
+  "ha": "Maza",
+  "ig": "Ụmụ nwoke"
+ },
+ "grp_kids": {
+  "en": "Kids",
+  "pcm": "Pikin dem",
+  "yo": "Ọmọdé",
+  "ha": "Yara",
+  "ig": "Ụmụaka"
+ },
+ "grp_adults": {
+  "en": "Adults",
+  "pcm": "Big people",
+  "yo": "Àgbàlagbà",
+  "ha": "Manya",
+  "ig": "Ndị okenye"
+ },
+ "c_about": {
+  "en": "What it is",
+  "pcm": "Wetin e be",
+  "yo": "Kí ni",
+  "ha": "Menene shi",
+  "ig": "Ihe ọ bụ"
+ },
+ "c_signs": {
+  "en": "Common signs",
+  "pcm": "Signs wey common",
+  "yo": "Àmì tó wọ́pọ̀",
+  "ha": "Alamomin da aka saba",
+  "ig": "Ihe ịrịba ama"
+ },
+ "c_care": {
+  "en": "What helps",
+  "pcm": "Wetin dey help",
+  "yo": "Ohun tó ń ràn lọ́wọ́",
+  "ha": "Abin da ke taimakawa",
+  "ig": "Ihe na-enyere aka"
+ },
+ "c_doctor": {
+  "en": "See a doctor if",
+  "pcm": "Go see doctor if",
+  "yo": "Lọ rí dókítà bí",
+  "ha": "Je wurin likita idan",
+  "ig": "Hụ dọkịta ma ọ bụrụ"
+ },
+ "c_know": {
+  "en": "Good to know",
+  "pcm": "E good make you know",
+  "yo": "Ó dára láti mọ̀",
+  "ha": "Yana da kyau a sani",
+  "ig": "Ọ dị mma ịma"
+ },
+ "c_usually": {
+  "en": "Usual first answer",
+  "pcm": "Wetin we dey usually talk first",
+  "yo": "Ìdáhùn àkọ́kọ́ tó wọ́pọ̀",
+  "ha": "Amsar farko da aka saba",
+  "ig": "Azịza mbụ a na-enyekarị"
+ },
+ "c_check": {
+  "en": "Check symptoms now",
+  "pcm": "Check your symptoms now",
+  "yo": "Ṣàyẹ̀wò àmì àìsàn báyìí",
+  "ha": "Duba alamomi yanzu",
+  "ig": "Lelee ihe mgbaàmà ugbu a"
+ },
+ "c_search": {
+  "en": "Search conditions",
+  "pcm": "Find sickness",
+  "yo": "Wá àìsàn",
+  "ha": "Nemi cuta",
+  "ig": "Chọọ ọrịa"
+ },
+ "c_note": {
+  "en": "General information, not a diagnosis. If you're worried, see a health worker.",
+  "pcm": "Na general information, no be diagnosis. If e dey worry you, see health worker.",
+  "yo": "Ìmọ̀ gbogbogbò ni, kì í ṣe àyẹ̀wò àìsàn. Bí ó bá ń dà ọ́ láàmú, rí òṣìṣẹ́ ìlera.",
+  "ha": "Bayani ne na gaba ɗaya, ba ganewar cuta ba. Idan kana damuwa, ga ma'aikacin lafiya.",
+  "ig": "Ozi izugbe, ọ bụghị nchọpụta ọrịa. Ọ bụrụ na ọ na-echegbu gị, hụ onye ọrụ ahụike."
+ },
+ "c_also": {
+  "en": "Also affects",
+  "pcm": "E still dey affect",
+  "yo": "Ó tún ń kan",
+  "ha": "Har ila yau yana shafar",
+  "ig": "Ọ na-emetụtakwa"
+ },
+ "history_day": {
+  "en": "Today in health history",
+  "pcm": "Health history for today",
+  "yo": "Ìtàn ìlera òní",
+  "ha": "Tarihin lafiya na yau",
+  "ig": "Akụkọ ahụike taa"
+ },
+ "c_none": {
+  "en": "No match",
+  "pcm": "We no see am",
+  "yo": "Kò sí èyí tó bá a mu",
+  "ha": "Ba a samu ba",
+  "ig": "Ahụghị ya"
  }
 }

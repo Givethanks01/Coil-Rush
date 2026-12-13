@@ -34,6 +34,7 @@ health-companion/
 │   ├── strings.json        UI text (5 languages)
 │   ├── nigeria-locations.json  37 states, 774 LGAs, zones, capitals, main public hospitals, specialties, directories
 │   ├── discover.json       weekly remedies, facts, medicine milestones, outbreak heroes, seasonal outbreak watch
+│   ├── conditions.json     Conditions tab: 24 common illnesses for women, men, kids and adults
 │   └── engine.js           triage engine + free-text parser (web)
 ├── mvp/
 │   ├── ilera-mvp.html      ← THE MVP: one self-contained file, works offline, open in any browser
@@ -43,8 +44,9 @@ health-companion/
 │   ├── Ilera/              App, Core (engine, models), Design (glass system), Views
 │   └── IleraTests/         Swift Testing suite, mirrors the JS tests
 ├── tools/i18n/            Hausa + Igbo source tables; `python3 tools/i18n/apply.py` merges them into shared/*.json
+├── tools/content/          conditions.py → shared/conditions.json (edit the text here, then run it)
 ├── tests/engine.test.mjs   50 rule and language tests for the engine (incl. Hausa/Igbo parsing and false-positive checks)
-├── tests/data.test.mjs     checks 774 LGAs vs INEC counts, remedies, facts, 5-language strings
+├── tests/data.test.mjs     checks 774 LGAs vs INEC counts, remedies, facts, conditions, 5-language strings
 └── tools/build-mvp.mjs     rebuilds mvp/ilera-mvp.html from shared/ + src/
 ```
 
@@ -57,10 +59,13 @@ health-companion/
 - **Danger signs first.** WHO IMCI-style red flags are always asked before symptoms. Any red flag goes straight to "Go to hospital now". Pregnancy and newborn signs appear only when they apply.
 - **20 common symptoms** with age-, duration-, severity- and temperature-aware rules.
 - **Result screen:** level hero card and 4-step ladder, *why* (every rule that fired), *what to do now*, *go to hospital at once if…*, read-aloud for low-literacy users, share/copy.
-- **Family profiles** (age in years and months, pregnancy, long-term conditions and allergies).
+- **Conditions tab:** plain-language guides to 24 common illnesses, grouped **Women · Men · Kids · Adults**, with search. Includes H. pylori and stomach ulcer, vaginal yeast infection, menstrual cramps, UTI, bacterial vaginosis, fibroids, gonorrhoea and chlamydia, jock itch, enlarged prostate, groin hernia, erection problems, malaria, diarrhoea, pneumonia, measles, chickenpox, worms, ringworm, typhoid, high blood pressure, diabetes, hepatitis B and piles. Each guide covers what it is, common signs, what helps, when to see a doctor, when to go to hospital now, prevention, a myth-buster and its sources, with the usual first answer (home care → hospital) and a *Check symptoms now* button that opens the triage with the right symptoms. One condition is in the spotlight each day.
+- **Family profiles** (age in years and months, pregnancy, long-term conditions and allergies), now under Settings › Family.
 - **Symptom diary:** checks are saved automatically (with undo). You can also add notes such as temperature, medicine given or observations. There's a 14-day temperature chart and a **doctor summary** to copy or share.
 - **Care:** emergency numbers for 7 countries (NG, GH, KE, ZA, IN, PK, BD), nearest hospital, clinic and pharmacy links, pharmacy referral code, teleconsult booking, and a Family plan.
 - English / Pidgin / Yoruba / Hausa / Igbo switch everywhere (Hausa hooked letters ɓ ɗ ƙ ƴ and Igbo dotted vowels are normalised, so people can type with or without them), plus light/dark mode.
+
+**Discover is one-a-day (v5).** It no longer lists all the history at once. It shows the home remedy of the week, **one** piece of health history a day (alternating a medicine breakthrough and an outbreak hero), **one** health fact a day and the seasonal outbreak watch. Tomorrow brings the next one.
 
 **Native iPhone look (v3).** The MVP is built to look and behave like a real iOS app, not a web page:
 - On a desktop it runs inside a life-size iPhone frame with a live status bar, Dynamic Island and home indicator. A side panel has demo buttons for each notification type and a dark-mode switch. On a phone it fills the screen and respects the safe areas.
@@ -113,6 +118,7 @@ An LLM layer should come **after** the medical partner signs off. It would rephr
 - [ ] Replace the demo teleconsult slots and prices with real partners (licensed doctors, MDCN verification), and add payments (Paystack/Flutterwave on web, StoreKit for subscriptions on iOS).
 - [ ] Pharmacy referral backend: code lookup, partner list and fee tracking.
 - [ ] Verify each state's listed hospitals (names change as FMCs become teaching hospitals) and agree on partner facilities per LGA.
+- [ ] Clinician review of the Conditions guides (`tools/content/conditions.py`) and native-speaker review of their local-language names; translate the guide bodies.
 - [ ] Clinician review of the Discover remedies and seasonal guidance; translate Discover bodies into Pidgin, Yoruba, Hausa and Igbo (titles already are).
 - [ ] Android: the web MVP works now. For native, port `engine.js` logic and reuse the same JSON.
 

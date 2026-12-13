@@ -6,6 +6,7 @@ import Foundation
 struct ContentTests {
     let loc = NigeriaLocations.load(from: .main)
     let disc = DiscoverContent.load(from: .main)
+    let cond = ConditionsContent.load(from: .main)
 
     @Test func allStatesAndLGAs() {
         #expect(loc.states.count == 37)
@@ -28,5 +29,21 @@ struct ContentTests {
         #expect(decNorth.contains("lassa") && decNorth.contains("harmattan"))
         #expect(!disc.seasons(month: 3, region: "south").map(\.id).contains("csm"))
         #expect(disc.seasons(month: 3, region: "north").map(\.id).contains("csm"))
+    }
+
+    @Test func conditionsCoverEveryGroup() {
+        for g in ConditionsContent.groupOrder { #expect(cond.inGroup(g).count >= 5) }
+        for id in ["hpylori", "yeast", "cramps", "gono"] { #expect(cond.conditions.contains { $0.id == id }) }
+        #expect(cond.conditions.allSatisfy { ["en", "pcm", "yo", "ha", "ig"].allSatisfy { l in $0.name[l] != nil } })
+    }
+
+    @Test func oneHistoryItemAndSpotlightPerDay() {
+        let morning = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 14, hour: 7))!
+        let evening = morning.addingTimeInterval(14 * 3600)
+        let tomorrow = morning.addingTimeInterval(86_400)
+        #expect(disc.historyOfTheDay(morning).id == disc.historyOfTheDay(evening).id)
+        #expect(disc.historyOfTheDay(morning).id != disc.historyOfTheDay(tomorrow).id)
+        #expect(cond.spotlight(date: morning).id != cond.spotlight(date: tomorrow).id)
+        #expect(disc.history.count == disc.inventions.count + disc.heroes.count)
     }
 }

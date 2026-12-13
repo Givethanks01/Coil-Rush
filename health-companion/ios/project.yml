@@ -25,6 +25,8 @@ targets:
         buildPhase: resources
       - path: ../shared/discover.json
         buildPhase: resources
+      - path: ../shared/conditions.json
+        buildPhase: resources
     info:
       path: Ilera/Info.plist
       properties:
@@ -34,7 +36,7 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, yo]
+        CFBundleLocalizations: [en, yo, ha, ig]
         NSLocationWhenInUseUsageDescription: Ilera uses your location only to find the nearest hospital, clinic or pharmacy. It is never stored or shared.
     settings:
       base:

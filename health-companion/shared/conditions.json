@@ -1,0 +1,1072 @@
+{
+ "version": "1.0.0",
+ "note": "General health information for the Conditions tab, written from WHO, NHS, CDC and NCDC guidance. Not a diagnosis. Needs clinician review before launch; local-language names need native-speaker review.",
+ "groups": {
+  "women": {
+   "icon": "flower-2",
+   "sf": "figure.dress.line.vertical.figure",
+   "c": "pink"
+  },
+  "men": {
+   "icon": "person-standing",
+   "sf": "figure.stand",
+   "c": "blue"
+  },
+  "kids": {
+   "icon": "baby",
+   "sf": "figure.and.child.holdinghands",
+   "c": "orange"
+  },
+  "adults": {
+   "icon": "users",
+   "sf": "person.2.fill",
+   "c": "teal"
+  }
+ },
+ "conditions": [
+  {
+   "id": "hpylori",
+   "groups": [
+    "women",
+    "men",
+    "adults"
+   ],
+   "icon": "microscope",
+   "sf": "allergens",
+   "c": "orange",
+   "level": 2,
+   "sym": [
+    "belly",
+    "vomiting"
+   ],
+   "name": {
+    "en": "H. pylori & stomach ulcer",
+    "pcm": "H. pylori & ulcer for belle",
+    "yo": "H. pylori àti ọgbẹ́ inú",
+    "ha": "H. pylori da gyambon ciki",
+    "ig": "H. pylori na ọnya afọ"
+   },
+   "about": "H. pylori is a germ that lives in the lining of the stomach. Many people carry it without problems, but it is the most common cause of stomach ulcers and long-lasting gastritis. It spreads through contaminated food, water and saliva. It affects men and women.",
+   "signs": [
+    "Burning or gnawing pain in the upper belly, often worse when hungry or at night",
+    "Bloating, frequent burping or feeling full quickly",
+    "Nausea or poor appetite",
+    "Pain that eases for a while after eating or taking an antacid"
+   ],
+   "care": [
+    "Get tested: a stool antigen test or breath test confirms it. Blood antibody tests can stay positive after a cure, so they are not used to check treatment.",
+    "Treatment is a 14-day combination of two antibiotics and a stomach-acid medicine, prescribed by a doctor. Take every dose, even when you feel better.",
+    "Avoid pain medicines like ibuprofen, diclofenac and aspirin; use paracetamol for pain instead.",
+    "Small regular meals, less alcohol and no smoking help the stomach heal. An antacid from the pharmacist can ease pain while you wait to be seen."
+   ],
+   "doctor": [
+    "Belly pain keeps coming back or lasts more than 2 weeks",
+    "You are over 45 with new stomach symptoms, or you are losing weight without trying",
+    "Antacids are no longer helping"
+   ],
+   "urgent": "Go now for vomiting blood or \"coffee grounds\", black tarry stool, sudden severe belly pain, or fainting.",
+   "prevent": [
+    "Drink safe water and wash hands before eating and after the toilet",
+    "Don't share chewed food or spoons with babies"
+   ],
+   "know": "Buying antibiotics without a test rarely clears H. pylori and makes the germ resistant. Finish the full prescribed course, then re-test about 4 weeks later.",
+   "source": "WHO; NHS; American College of Gastroenterology 2024 guideline"
+  },
+  {
+   "id": "yeast",
+   "groups": [
+    "women"
+   ],
+   "icon": "flower-2",
+   "sf": "leaf.fill",
+   "c": "pink",
+   "level": 1,
+   "sym": [],
+   "name": {
+    "en": "Vaginal yeast infection",
+    "pcm": "Yeast infection (toilet infection)",
+    "yo": "Àkóràn yeast obìnrin",
+    "ha": "Ciwon yeast na mata",
+    "ig": "Ọrịa yeast nke nwanyị"
+   },
+   "about": "A very common overgrowth of Candida, a yeast that normally lives in the vagina. It is not a sexually transmitted infection. It is more likely after antibiotics, in pregnancy, with diabetes, or with tight, damp clothing.",
+   "signs": [
+    "Itching and soreness around the vagina",
+    "Thick, white discharge, often like cottage cheese, with little or no smell",
+    "Stinging when passing urine or during sex",
+    "Redness or swelling of the vulva"
+   ],
+   "care": [
+    "A pharmacist can give an antifungal pessary or cream (such as clotrimazole) or a single fluconazole tablet. Most cases clear within a week.",
+    "If you are pregnant, use the pessary or cream only; don't take fluconazole tablets. Ask a pharmacist or doctor first.",
+    "Wear loose cotton underwear and change out of wet clothes quickly.",
+    "Wash with plain water only. Don't douche or use scented soaps, antiseptic or salt inside the vagina."
+   ],
+   "doctor": [
+    "It is your first time, or you are not sure it is thrush",
+    "The discharge smells bad, is green, yellow or grey, or is blood-stained (this may be a different infection)",
+    "It comes back 4 or more times a year, or doesn't clear after one treatment",
+    "You are pregnant, under 16 or over 60, or you have diabetes"
+   ],
+   "urgent": "Go now if you have fever with pain low in the belly, or feel very unwell.",
+   "prevent": [
+    "Only take antibiotics when a health worker prescribes them",
+    "Keep blood sugar controlled if you have diabetes"
+   ],
+   "know": "Discharge itself is normal and changes through the month. Washing inside the vagina removes the \"good\" bacteria and makes infections more likely, not less.",
+   "source": "NHS; CDC STI Treatment Guidelines 2021; WHO"
+  },
+  {
+   "id": "cramps",
+   "groups": [
+    "women"
+   ],
+   "icon": "calendar-heart",
+   "sf": "calendar",
+   "c": "red",
+   "level": 0,
+   "sym": [
+    "belly"
+   ],
+   "name": {
+    "en": "Menstrual cramps",
+    "pcm": "Period pain",
+    "yo": "Inú rírun nígbà nǹkan oṣù",
+    "ha": "Ciwon ciki lokacin al'ada",
+    "ig": "Mgbu afọ n'oge nsọ nwanyị"
+   },
+   "about": "Cramping pain in the lower belly just before and during a period. It happens because the womb tightens to shed its lining. Most women have some period pain; it is often worst in the teenage years.",
+   "signs": [
+    "Cramping or aching in the lower belly that can spread to the back and thighs",
+    "Starts shortly before or with bleeding and lasts 1 to 3 days",
+    "Sometimes headache, nausea, tiredness or loose stools"
+   ],
+   "care": [
+    "Ibuprofen works best when taken at the first sign of pain, with food. Paracetamol is an option if you can't take ibuprofen. Don't take more than the packet says.",
+    "Warmth helps: a hot water bottle wrapped in a cloth, or a warm bath.",
+    "Gentle exercise such as walking or stretching, and rest.",
+    "Drink water; cut down on alcohol and smoking, which can make pain worse."
+   ],
+   "doctor": [
+    "Pain is so bad you miss school or work, or painkillers don't help",
+    "Pain is new or much worse than before, especially after age 25",
+    "Very heavy bleeding (soaking a pad every hour), bleeding between periods or after sex",
+    "Pain during sex or at times other than your period (these can be signs of fibroids, endometriosis or infection)"
+   ],
+   "urgent": "Go now for sudden severe pain with a missed period or a positive pregnancy test, fainting, or fever with pain and smelly discharge.",
+   "prevent": [
+    "Track your periods in the Diary so you can plan ahead and show a doctor the pattern"
+   ],
+   "know": "Period pain bad enough to stop daily life is not something to \"just endure\". Hormonal contraceptives and other treatments from a doctor can help a lot.",
+   "source": "NHS; American College of Obstetricians and Gynecologists"
+  },
+  {
+   "id": "uti",
+   "groups": [
+    "women",
+    "adults"
+   ],
+   "icon": "droplet",
+   "sf": "drop.fill",
+   "c": "yellow",
+   "level": 2,
+   "sym": [
+    "urine"
+   ],
+   "name": {
+    "en": "Urinary tract infection (UTI)",
+    "pcm": "Infection for urine (UTI)",
+    "yo": "Àkóràn ọ̀nà ìtọ̀ (UTI)",
+    "ha": "Ciwon mafitsara (UTI)",
+    "ig": "Ọrịa ụzọ mamịrị (UTI)"
+   },
+   "about": "An infection of the bladder, usually caused by gut bacteria getting into the urinary tube. Women get UTIs far more often than men because the tube is shorter. A UTI in a man, a child or a pregnant woman always needs a doctor.",
+   "signs": [
+    "Burning or pain when passing urine",
+    "Needing to pass urine often and urgently, but only a little comes out",
+    "Cloudy, bad-smelling or bloody urine",
+    "Pain low in the belly"
+   ],
+   "care": [
+    "Drink plenty of water to keep urine pale.",
+    "Paracetamol or ibuprofen can ease pain.",
+    "A clinic can test your urine. Antibiotics should be prescribed after a check: the right one depends on the germ.",
+    "Don't hold urine for long; pass urine after sex."
+   ],
+   "doctor": [
+    "Symptoms don't improve in 2 days, or come back",
+    "You are pregnant, male, or the patient is a child",
+    "You have diabetes or a weak immune system"
+   ],
+   "urgent": "Go now for fever or shivering, pain in the back or side below the ribs, vomiting, or confusion: the infection may have reached the kidneys.",
+   "prevent": [
+    "Wipe from front to back after the toilet",
+    "Drink enough water through the day"
+   ],
+   "know": "Many \"UTI\" symptoms are caused by other infections, including STIs. A urine test avoids the wrong antibiotic.",
+   "source": "NHS; WHO"
+  },
+  {
+   "id": "bv",
+   "groups": [
+    "women"
+   ],
+   "icon": "flask-conical",
+   "sf": "testtube.2",
+   "c": "purple",
+   "level": 2,
+   "sym": [],
+   "name": {
+    "en": "Bacterial vaginosis (BV)",
+    "pcm": "BV (discharge wey dey smell)",
+    "yo": "Bacterial vaginosis (BV)",
+    "ha": "Bacterial vaginosis (BV)",
+    "ig": "Bacterial vaginosis (BV)"
+   },
+   "about": "An imbalance of the normal bacteria in the vagina. It is the most common cause of unusual discharge in women of childbearing age. It is not caused by poor hygiene and is not classed as an STI, though it is linked with sex.",
+   "signs": [
+    "Thin grey or white discharge",
+    "A strong fishy smell, often worse after sex or during a period",
+    "Usually no itching or soreness (this helps tell it apart from thrush)"
+   ],
+   "care": [
+    "It needs antibiotics (usually metronidazole) prescribed by a health worker after a check.",
+    "Don't drink alcohol while taking metronidazole and for 2 days after.",
+    "Avoid douching, perfumed soaps and bubble baths."
+   ],
+   "doctor": [
+    "You have a new or unusual discharge or smell",
+    "You are pregnant: BV can affect pregnancy and should be treated",
+    "It keeps coming back"
+   ],
+   "urgent": "Go now for fever with pain low in the belly.",
+   "prevent": [
+    "Wash the outside only, with plain water",
+    "Use condoms"
+   ],
+   "know": "Washing more doesn't cure BV and often makes it worse.",
+   "source": "CDC STI Treatment Guidelines 2021; NHS"
+  },
+  {
+   "id": "fibroids",
+   "groups": [
+    "women"
+   ],
+   "icon": "circle-dot",
+   "sf": "circle.circle",
+   "c": "indigo",
+   "level": 2,
+   "sym": [
+    "belly"
+   ],
+   "name": {
+    "en": "Fibroids",
+    "pcm": "Fibroid",
+    "yo": "Fibroid inú ilé ọmọ",
+    "ha": "Fibroid a mahaifa",
+    "ig": "Fibroid n'akpanwa"
+   },
+   "about": "Non-cancerous growths in the muscle of the womb. They are very common, especially in Black women, and many cause no symptoms at all.",
+   "signs": [
+    "Heavy or long periods, sometimes with clots",
+    "A swollen belly, pressure, or needing to pass urine often",
+    "Back or leg pain, or pain during sex",
+    "Tiredness and dizziness from anaemia (low blood) due to heavy bleeding"
+   ],
+   "care": [
+    "An ultrasound scan confirms fibroids.",
+    "Paracetamol or ibuprofen for pain; iron-rich foods (beans, leafy greens, liver) and iron tablets if a health worker advises.",
+    "Treatment depends on size and symptoms: medicines, procedures or surgery. Many need no treatment."
+   ],
+   "doctor": [
+    "Periods are heavy enough to soak a pad every 1 to 2 hours",
+    "You feel tired, breathless or dizzy (possible anaemia)",
+    "You are trying to get pregnant and have fibroids"
+   ],
+   "urgent": "Go now for very heavy bleeding with dizziness or fainting, or sudden severe belly pain.",
+   "prevent": [
+    "There is no proven way to prevent fibroids; regular check-ups catch problems early"
+   ],
+   "know": "Fibroids are not caused by sex, witchcraft or anything a woman did. Herbal mixtures do not shrink them.",
+   "source": "NHS; WHO"
+  },
+  {
+   "id": "gono",
+   "groups": [
+    "men",
+    "women"
+   ],
+   "icon": "shield-alert",
+   "sf": "cross.case.fill",
+   "c": "blue",
+   "level": 2,
+   "sym": [
+    "urine"
+   ],
+   "name": {
+    "en": "Gonorrhoea & chlamydia",
+    "pcm": "Gonorrhoea & chlamydia (drip)",
+    "yo": "Àtọ̀sí (gonorrhoea) àti chlamydia",
+    "ha": "Ciwon sanyi (gonorrhoea) da chlamydia",
+    "ig": "Gonorrhoea na chlamydia"
+   },
+   "about": "Two of the most common sexually transmitted infections. In men they usually infect the urine tube (urethritis). Women often have no symptoms but can be left with infertility if untreated.",
+   "signs": [
+    "Pus-like white, yellow or green drip from the penis",
+    "Burning when passing urine",
+    "Pain or swelling in the testicles",
+    "Often no symptoms at all, especially in women"
+   ],
+   "care": [
+    "Go to a clinic for a test. Both are cured with the right antibiotics (often an injection plus tablets).",
+    "Your sex partner(s) need treatment too, even without symptoms, or you will catch it again.",
+    "No sex until you and your partner have finished treatment and 7 days have passed.",
+    "Ask for an HIV and syphilis test at the same visit."
+   ],
+   "doctor": [
+    "You have any discharge, burning or genital sore",
+    "A partner tells you they have an STI"
+   ],
+   "urgent": "Go now for a painful, swollen testicle with fever, or (in women) fever with severe pain low in the belly.",
+   "prevent": [
+    "Use condoms every time",
+    "Get tested when you have a new partner"
+   ],
+   "know": "Gonorrhoea is now resistant to many common antibiotics. Pharmacy \"drip\" cocktails often fail and hide the infection while it keeps spreading.",
+   "source": "WHO STI guidelines 2024; CDC STI Treatment Guidelines 2021"
+  },
+  {
+   "id": "jockitch",
+   "groups": [
+    "men",
+    "adults"
+   ],
+   "icon": "sparkles",
+   "sf": "allergens",
+   "c": "yellow",
+   "level": 1,
+   "sym": [
+    "rash"
+   ],
+   "name": {
+    "en": "Jock itch (groin fungus)",
+    "pcm": "Itching for groin (jock itch)",
+    "yo": "Ìyún itan (jock itch)",
+    "ha": "Kaikayin cinya (jock itch)",
+    "ig": "Ọkọ n'apata (jock itch)"
+   },
+   "about": "A fungal skin infection of the groin and inner thighs, related to ringworm and athlete's foot. It thrives in heat, sweat and tight clothing.",
+   "signs": [
+    "Red or brown itchy rash in the groin or inner thighs, with a raised edge",
+    "Skin may flake, peel or crack",
+    "Often worse after sweating or exercise"
+   ],
+   "care": [
+    "A pharmacist can give an antifungal cream (such as clotrimazole, miconazole or terbinafine). Use it for 1 to 2 weeks after the rash clears.",
+    "Keep the area clean and dry; dry the groin last with a separate towel.",
+    "Wear loose cotton underwear and change it daily.",
+    "Treat athlete's foot at the same time so it doesn't spread back."
+   ],
+   "doctor": [
+    "No better after 2 weeks of cream",
+    "The rash spreads, oozes, or you have diabetes"
+   ],
+   "urgent": "Get urgent care if the skin becomes hot, swollen and very painful, or you have a fever.",
+   "prevent": [
+    "Don't share towels or underwear",
+    "Change out of sweaty clothes quickly"
+   ],
+   "know": "Steroid creams and \"mixed\" creams sold for itching can make fungal rashes spread and thin the skin. Use a plain antifungal unless a health worker advises otherwise.",
+   "source": "NHS; American Academy of Dermatology"
+  },
+  {
+   "id": "prostate",
+   "groups": [
+    "men"
+   ],
+   "icon": "droplets",
+   "sf": "figure.stand",
+   "c": "teal",
+   "level": 2,
+   "sym": [
+    "urine"
+   ],
+   "name": {
+    "en": "Enlarged prostate",
+    "pcm": "Big prostate",
+    "yo": "Prostate tó wú",
+    "ha": "Kumburin prostate",
+    "ig": "Prostate toro eto"
+   },
+   "about": "The prostate gland grows larger with age and can press on the urine tube. This is very common in men over 50 and is not cancer, but prostate cancer can cause the same signs, so it should be checked.",
+   "signs": [
+    "Weak flow, or straining to start passing urine",
+    "Waking at night to pass urine",
+    "Feeling the bladder hasn't fully emptied",
+    "Dribbling at the end"
+   ],
+   "care": [
+    "See a doctor for a check, which may include a urine test, a PSA blood test and an examination.",
+    "Cut down on drinks in the evening, and on alcohol and caffeine.",
+    "Medicines from a doctor can shrink the prostate or relax the muscles."
+   ],
+   "doctor": [
+    "Any change in passing urine, especially over age 50",
+    "Blood in the urine or semen",
+    "Black men and men with a father or brother who had prostate cancer: ask about checks from age 45"
+   ],
+   "urgent": "Go now if you cannot pass urine at all and your lower belly is swollen and painful.",
+   "prevent": [
+    "Stay active and keep a healthy weight"
+   ],
+   "know": "Prostate cancer is common in Nigerian men and is often found late. Caught early, it is very treatable.",
+   "source": "NHS; WHO/IARC GLOBOCAN"
+  },
+  {
+   "id": "hernia",
+   "groups": [
+    "men",
+    "adults",
+    "kids"
+   ],
+   "icon": "circle-dot",
+   "sf": "circle.dashed",
+   "c": "brown",
+   "level": 2,
+   "sym": [
+    "belly"
+   ],
+   "name": {
+    "en": "Groin hernia",
+    "pcm": "Hernia for groin",
+    "yo": "Hernia ní ìtan",
+    "ha": "Hernia (gwaiwa)",
+    "ig": "Hernia n'ukwu"
+   },
+   "about": "A bulge where part of the bowel or fat pushes through a weak spot in the belly wall, usually in the groin. It is much more common in men and can be present in babies.",
+   "signs": [
+    "A soft lump in the groin or scrotum that may go away when lying down",
+    "Aching or dragging feeling, worse when lifting, coughing or straining"
+   ],
+   "care": [
+    "See a doctor: hernias don't heal on their own, and a simple operation fixes them.",
+    "Avoid heavy lifting and straining until it is repaired.",
+    "Eat fibre and drink water to avoid constipation."
+   ],
+   "doctor": [
+    "Any new lump in the groin or scrotum"
+   ],
+   "urgent": "Go now if the lump becomes hard, painful, red, or won't go back, especially with vomiting or a swollen belly: the bowel may be trapped.",
+   "prevent": [
+    "Lift with your legs, not your back",
+    "Treat a long-lasting cough"
+   ],
+   "know": "Tying the groin or \"pushing it back\" with local remedies does not cure a hernia and can hide a dangerous trapped bowel.",
+   "source": "NHS"
+  },
+  {
+   "id": "ed",
+   "groups": [
+    "men"
+   ],
+   "icon": "heart",
+   "sf": "heart.fill",
+   "c": "red",
+   "level": 2,
+   "sym": [],
+   "name": {
+    "en": "Erection problems",
+    "pcm": "Wahala to stand (erection)",
+    "yo": "Ìṣòro okó láti le",
+    "ha": "Rashin ƙarfin maza",
+    "ig": "Nsogbu ike nwoke"
+   },
+   "about": "Being unable to get or keep an erection firm enough for sex. It is common, especially after 40, and is often an early sign of heart disease, diabetes or high blood pressure.",
+   "signs": [
+    "Trouble getting an erection",
+    "Losing the erection too soon",
+    "Less interest in sex"
+   ],
+   "care": [
+    "See a doctor: checking blood pressure, sugar and cholesterol is part of treatment.",
+    "Stop smoking, cut down alcohol, be active and keep a healthy weight.",
+    "Effective prescription medicines exist. Don't buy unlabelled \"power\" mixtures, which can contain dangerous doses."
+   ],
+   "doctor": [
+    "It has gone on for more than a few weeks",
+    "You also have chest pain on exertion, diabetes or high blood pressure"
+   ],
+   "urgent": "Go now for an erection that lasts more than 4 hours, or chest pain after taking an erection medicine.",
+   "prevent": [
+    "Healthy heart habits protect erections too"
+   ],
+   "know": "Never take erection pills with nitrate heart medicines: the combination can cause a fatal drop in blood pressure.",
+   "source": "NHS; American Urological Association"
+  },
+  {
+   "id": "malaria_kids",
+   "groups": [
+    "kids"
+   ],
+   "icon": "thermometer",
+   "sf": "thermometer.medium",
+   "c": "orange",
+   "level": 2,
+   "sym": [
+    "fever"
+   ],
+   "name": {
+    "en": "Malaria in children",
+    "pcm": "Malaria for pikin",
+    "yo": "Ibà ọmọdé",
+    "ha": "Zazzaɓin cizon sauro ga yara",
+    "ig": "Ịba nwa (malaria)"
+   },
+   "about": "A parasite spread by mosquito bites at night. Children under 5 are at highest risk of severe malaria, which can kill within a day.",
+   "signs": [
+    "Fever, shivering or sweating",
+    "Poor feeding, vomiting or diarrhoea",
+    "Unusual tiredness or irritability"
+   ],
+   "care": [
+    "Test the same day: a rapid malaria test (RDT) at a clinic, health centre or pharmacy.",
+    "If positive, give the full 3-day ACT course (such as artemether-lumefantrine) at the right dose for weight.",
+    "Paracetamol for fever, light clothing, and plenty of fluids or breast milk."
+   ],
+   "doctor": [
+    "Any fever in a child under 5 needs a malaria test the same day",
+    "Fever lasting more than 2 days, or returning after treatment"
+   ],
+   "urgent": "Go now for convulsions, very sleepy or hard to wake, can't drink or breastfeed, vomiting everything, fast or difficult breathing, yellow eyes, or very pale palms.",
+   "prevent": [
+    "Sleep under an insecticide-treated net every night",
+    "Clear standing water near the home",
+    "Ask about the malaria vaccine (R21 or RTS,S) for young children where it is offered"
+   ],
+   "know": "Not every fever is malaria. A test before treatment avoids missing pneumonia, typhoid or meningitis.",
+   "source": "WHO Guidelines for Malaria 2024; NMEP Nigeria"
+  },
+  {
+   "id": "diarrhoea_kids",
+   "groups": [
+    "kids"
+   ],
+   "icon": "droplets",
+   "sf": "drop.triangle.fill",
+   "c": "brown",
+   "level": 1,
+   "sym": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "name": {
+    "en": "Diarrhoea & dehydration",
+    "pcm": "Running stomach for pikin",
+    "yo": "Ìgbẹ́ gbuuru ọmọdé",
+    "ha": "Gudawa ga yara",
+    "ig": "Afọ ọsịsa nwa"
+   },
+   "about": "Three or more watery stools in a day. The danger is dehydration: losing too much water and salt, which can be deadly for babies.",
+   "signs": [
+    "Watery stools, with or without vomiting",
+    "Signs of dehydration: dry mouth, few wet nappies, no tears, sunken eyes, very thirsty"
+   ],
+   "care": [
+    "Give ORS after every loose stool: small sips or spoonfuls, often. If there is no sachet, see the home-made ORS remedy.",
+    "Give zinc tablets for 10 to 14 days (a pharmacist can advise the dose).",
+    "Keep breastfeeding and keep feeding normal food.",
+    "Don't give anti-diarrhoea medicines or antibiotics unless a health worker prescribes them."
+   ],
+   "doctor": [
+    "Diarrhoea lasts more than 14 days, or there is blood in the stool",
+    "The child is under 6 months, or has a fever"
+   ],
+   "urgent": "Go now if the child is very sleepy, can't drink, has sunken eyes, the skin goes back very slowly when pinched, or vomits everything.",
+   "prevent": [
+    "Wash hands with soap after the toilet and before food",
+    "Drink safe water",
+    "Rotavirus vaccine"
+   ],
+   "know": "ORS and zinc together save more children's lives from diarrhoea than any other treatment.",
+   "source": "WHO/UNICEF"
+  },
+  {
+   "id": "pneumonia",
+   "groups": [
+    "kids"
+   ],
+   "icon": "wind",
+   "sf": "lungs.fill",
+   "c": "blue",
+   "level": 3,
+   "sym": [
+    "cough",
+    "breathing",
+    "fever"
+   ],
+   "name": {
+    "en": "Pneumonia",
+    "pcm": "Pneumonia (chest infection)",
+    "yo": "Àkóràn ẹ̀dọ̀fóró (pneumonia)",
+    "ha": "Namoniya",
+    "ig": "Ọrịa akpa ume (pneumonia)"
+   },
+   "about": "An infection of the lungs. It is the biggest infectious killer of children under 5 worldwide, and Nigeria has more child pneumonia deaths than any other country.",
+   "signs": [
+    "Cough with fast breathing",
+    "Chest pulling in (the lower chest sinks in when breathing in)",
+    "Fever, poor feeding"
+   ],
+   "care": [
+    "Count breaths for a full minute while the child is calm. Fast breathing is 50 or more (2 to 12 months) or 40 or more (1 to 5 years).",
+    "Fast breathing needs a health worker today: pneumonia is treated with antibiotics (often amoxicillin).",
+    "Keep breastfeeding and giving fluids."
+   ],
+   "doctor": [
+    "Cough with fast breathing",
+    "Cough for more than 2 weeks"
+   ],
+   "urgent": "Go now for chest pulling in, grunting, blue lips, can't drink, convulsions, or very sleepy.",
+   "prevent": [
+    "Full vaccination (PCV, Hib, measles, whooping cough)",
+    "Exclusive breastfeeding for 6 months",
+    "Cook outside or with clean fuel: indoor smoke harms children's lungs"
+   ],
+   "know": "Cough syrups don't treat pneumonia. Counting breaths is the fastest way to tell a cold from something serious.",
+   "source": "WHO; UNICEF"
+  },
+  {
+   "id": "measles",
+   "groups": [
+    "kids"
+   ],
+   "icon": "shield-plus",
+   "sf": "syringe.fill",
+   "c": "red",
+   "level": 2,
+   "sym": [
+    "rash",
+    "fever"
+   ],
+   "name": {
+    "en": "Measles",
+    "pcm": "Measles",
+    "yo": "Measles",
+    "ha": "Kyanda",
+    "ig": "Measles"
+   },
+   "about": "A highly contagious virus. It can cause pneumonia, blindness, brain swelling and death, especially in malnourished children. Two doses of vaccine protect almost everyone.",
+   "signs": [
+    "High fever, cough, runny nose and red, watery eyes",
+    "Then a red-brown blotchy rash starting on the face and spreading down",
+    "Small white spots inside the cheeks"
+   ],
+   "care": [
+    "See a health worker: the child should get vitamin A doses.",
+    "Keep the child away from others, especially babies and pregnant women, until 4 days after the rash starts.",
+    "Fluids, food, paracetamol for fever, and clean the eyes gently."
+   ],
+   "doctor": [
+    "Any child with fever and rash"
+   ],
+   "urgent": "Go now for difficult breathing, convulsions, very sleepy, can't drink, or cloudy eyes.",
+   "prevent": [
+    "Measles vaccine at 9 months and again at 15 months (Nigeria's schedule)"
+   ],
+   "know": "Nigeria has some of the world's largest measles outbreaks. Check your child's vaccine card.",
+   "source": "WHO; NPHCDA Nigeria"
+  },
+  {
+   "id": "chickenpox",
+   "groups": [
+    "kids"
+   ],
+   "icon": "circle-dot",
+   "sf": "circle.grid.3x3.fill",
+   "c": "pink",
+   "level": 0,
+   "sym": [
+    "rash",
+    "fever"
+   ],
+   "name": {
+    "en": "Chickenpox",
+    "pcm": "Chickenpox",
+    "yo": "Chickenpox",
+    "ha": "Ƙyasfi",
+    "ig": "Chickenpox"
+   },
+   "about": "A common, very itchy virus rash in children. It is usually mild in children but can be serious in babies, adults, pregnant women and people with weak immunity.",
+   "signs": [
+    "Itchy red spots that turn into fluid-filled blisters, then scabs",
+    "Mild fever and feeling unwell"
+   ],
+   "care": [
+    "Paracetamol for fever. Never give ibuprofen or aspirin with chickenpox.",
+    "Calamine lotion and loose cotton clothes for itching; keep nails short.",
+    "Keep the child home until all spots have crusted over (about 5 days)."
+   ],
+   "doctor": [
+    "The child is under 1 month, or has a weak immune system",
+    "Spots become red, hot, swollen and painful (infected)",
+    "A pregnant woman or newborn has been in contact"
+   ],
+   "urgent": "Go now for difficult breathing, a stiff neck, unusual drowsiness, or the child seems very ill.",
+   "prevent": [
+    "A chickenpox vaccine is available privately"
+   ],
+   "know": "Ibuprofen in chickenpox is linked to serious skin infections. Paracetamol is the safer choice.",
+   "source": "NHS"
+  },
+  {
+   "id": "worms",
+   "groups": [
+    "kids",
+    "adults"
+   ],
+   "icon": "worm",
+   "sf": "ladybug.fill",
+   "c": "green",
+   "level": 1,
+   "sym": [
+    "belly"
+   ],
+   "name": {
+    "en": "Intestinal worms",
+    "pcm": "Worm for belle",
+    "yo": "Aràn inú",
+    "ha": "Tsutsar ciki",
+    "ig": "Ikpuru afọ"
+   },
+   "about": "Roundworm, hookworm and whipworm spread through soil contaminated with stool. They steal nutrients, causing anaemia and poor growth in children.",
+   "signs": [
+    "Belly pain, poor appetite",
+    "Tiredness, pale skin (anaemia)",
+    "Itchy bottom at night (threadworm)",
+    "Sometimes worms seen in the stool"
+   ],
+   "care": [
+    "A single dose of albendazole or mebendazole from a pharmacist treats most worms (children over 1 year).",
+    "Where worms are common, WHO advises deworming children from age 1 every 6 to 12 months.",
+    "Wash hands and trim nails to stop re-infection."
+   ],
+   "doctor": [
+    "Child under 1 year, or pregnant woman",
+    "Worms keep coming back, or there is weight loss or blood in the stool"
+   ],
+   "urgent": "Go now for a swollen, hard, painful belly with vomiting.",
+   "prevent": [
+    "Wear shoes outside",
+    "Use a toilet; wash hands with soap",
+    "Wash fruit and vegetables"
+   ],
+   "know": "Deworming twice a year is cheap and helps children grow and learn better.",
+   "source": "WHO"
+  },
+  {
+   "id": "ringworm",
+   "groups": [
+    "kids"
+   ],
+   "icon": "circle-dot",
+   "sf": "circle.dotted",
+   "c": "yellow",
+   "level": 1,
+   "sym": [
+    "rash"
+   ],
+   "name": {
+    "en": "Ringworm",
+    "pcm": "Ringworm",
+    "yo": "Ringworm",
+    "ha": "Makero",
+    "ig": "Ringworm"
+   },
+   "about": "A fungal infection of the skin or scalp (not a worm). It is very common in school children and spreads by touch, combs and caps.",
+   "signs": [
+    "Round, scaly, itchy patch with a clearer centre",
+    "On the scalp: scaly bald patches, broken hairs"
+   ],
+   "care": [
+    "Skin: an antifungal cream from the pharmacist for 2 to 4 weeks.",
+    "Scalp ringworm needs antifungal tablets from a health worker: creams don't reach the hair roots.",
+    "Don't share combs, caps, towels or clippers; wash them."
+   ],
+   "doctor": [
+    "Scalp ringworm",
+    "Patches spreading or not better after 2 weeks of cream"
+   ],
+   "urgent": "Get care soon for a painful, swollen, pus-filled scalp patch (kerion).",
+   "prevent": [
+    "Keep skin dry",
+    "Clean barber clippers between people"
+   ],
+   "know": "Mixed steroid creams make ringworm spread and harder to treat.",
+   "source": "NHS; WHO"
+  },
+  {
+   "id": "malaria",
+   "groups": [
+    "adults"
+   ],
+   "icon": "bug",
+   "sf": "ant.fill",
+   "c": "orange",
+   "level": 1,
+   "sym": [
+    "fever",
+    "headache"
+   ],
+   "name": {
+    "en": "Malaria",
+    "pcm": "Malaria",
+    "yo": "Ibà",
+    "ha": "Zazzaɓin cizon sauro",
+    "ig": "Ịba"
+   },
+   "about": "A parasite spread by night-biting mosquitoes. Nigeria carries more of the world's malaria than any other country.",
+   "signs": [
+    "Fever, chills and sweats",
+    "Headache and body pain",
+    "Tiredness, nausea or vomiting"
+   ],
+   "care": [
+    "Test first: a rapid test (RDT) or blood film at a pharmacy, lab or clinic.",
+    "If positive, take a full 3-day ACT course (such as artemether-lumefantrine) with fatty food or milk.",
+    "Paracetamol for fever; rest and drink fluids."
+   ],
+   "doctor": [
+    "You are pregnant",
+    "No better after 2 days of treatment",
+    "Fever returns after treatment"
+   ],
+   "urgent": "Go now for confusion, convulsions, very weak, can't keep anything down, yellow eyes, dark urine, or difficult breathing.",
+   "prevent": [
+    "Sleep under a treated net",
+    "Clear standing water",
+    "Repellent in the evening"
+   ],
+   "know": "Chloroquine and single-drug treatments no longer work well in Nigeria. Use ACTs.",
+   "source": "WHO Guidelines for Malaria 2024; NMEP Nigeria"
+  },
+  {
+   "id": "typhoid",
+   "groups": [
+    "adults",
+    "kids"
+   ],
+   "icon": "glass-water",
+   "sf": "drop.degreesign.fill",
+   "c": "brown",
+   "level": 2,
+   "sym": [
+    "fever",
+    "belly"
+   ],
+   "name": {
+    "en": "Typhoid fever",
+    "pcm": "Typhoid",
+    "yo": "Ibà jẹ̀funjẹ̀fun (typhoid)",
+    "ha": "Taifot (typhoid)",
+    "ig": "Ọrịa typhoid"
+   },
+   "about": "A bacterial infection spread through food and water contaminated with stool. Fever climbs slowly over days.",
+   "signs": [
+    "Fever rising day by day, lasting a week or more",
+    "Headache, weakness, belly pain",
+    "Constipation or diarrhoea, poor appetite"
+   ],
+   "care": [
+    "See a doctor: diagnosis needs a blood or stool culture. The Widal test often gives false results and leads to unnecessary antibiotics.",
+    "If confirmed, take the full antibiotic course prescribed.",
+    "Fluids, rest, soft food; paracetamol for fever."
+   ],
+   "doctor": [
+    "Fever for more than 3 days that isn't malaria"
+   ],
+   "urgent": "Go now for severe belly pain or a hard swollen belly, vomiting blood, black stool, or confusion: these can mean a bowel complication.",
+   "prevent": [
+    "Drink safe water; boil it if unsure",
+    "Wash hands; eat food served hot",
+    "Typhoid vaccine"
+   ],
+   "know": "\"Malaria and typhoid\" is diagnosed far more often than it is real. Ask for proper tests before taking strong antibiotics.",
+   "source": "WHO; NCDC"
+  },
+  {
+   "id": "bp",
+   "groups": [
+    "adults"
+   ],
+   "icon": "heart-pulse",
+   "sf": "heart.text.square.fill",
+   "c": "red",
+   "level": 2,
+   "sym": [
+    "headache",
+    "dizzy"
+   ],
+   "name": {
+    "en": "High blood pressure",
+    "pcm": "High BP",
+    "yo": "Ẹ̀jẹ̀ ríru",
+    "ha": "Hawan jini",
+    "ig": "Ọbara mgbali elu"
+   },
+   "about": "Blood pressure that stays at 140/90 or higher. It usually has no symptoms but is the leading cause of stroke, heart failure and kidney failure. About 1 in 3 Nigerian adults has it, and most don't know.",
+   "signs": [
+    "Usually none",
+    "Sometimes headaches, dizziness or nosebleeds when very high"
+   ],
+   "care": [
+    "Check your BP at least once a year from age 18 (pharmacies and health centres can do it).",
+    "If high, take medicines every day as prescribed, even when you feel fine. Don't stop without your doctor.",
+    "Less salt and seasoning cubes, more vegetables and fruit, regular walking, less alcohol, no smoking."
+   ],
+   "doctor": [
+    "BP 140/90 or above on two checks",
+    "Side effects from BP medicines"
+   ],
+   "urgent": "Go now for BP 180/120 or above with chest pain, breathlessness, weakness on one side, trouble speaking, or severe headache with confusion.",
+   "prevent": [
+    "Keep salt under one teaspoon a day",
+    "Stay active, keep a healthy weight"
+   ],
+   "know": "Feeling well doesn't mean your BP is normal. Many people stop medicines when they feel better: that's how strokes happen.",
+   "source": "WHO; Nigerian Hypertension Society"
+  },
+  {
+   "id": "diabetes",
+   "groups": [
+    "adults"
+   ],
+   "icon": "candy",
+   "sf": "cube.fill",
+   "c": "purple",
+   "level": 2,
+   "sym": [
+    "urine",
+    "weakness"
+   ],
+   "name": {
+    "en": "Type 2 diabetes",
+    "pcm": "Sugar (diabetes)",
+    "yo": "Àtọ̀gbẹ",
+    "ha": "Ciwon suga",
+    "ig": "Ọrịa shuga"
+   },
+   "about": "Blood sugar stays too high because the body doesn't use insulin well. It can damage the eyes, kidneys, nerves, feet and heart.",
+   "signs": [
+    "Passing urine often, very thirsty",
+    "Tiredness, blurred vision",
+    "Slow-healing sores, frequent infections (including thrush)",
+    "Often no symptoms early"
+   ],
+   "care": [
+    "Get a blood sugar test, especially if over 40, overweight, or diabetes runs in the family.",
+    "Take medicines as prescribed; check sugar as advised.",
+    "Fewer sugary drinks and less white rice and bread; more vegetables, beans and whole grains; walk every day.",
+    "Check your feet daily for cuts and sores."
+   ],
+   "doctor": [
+    "Symptoms above",
+    "A foot sore that isn't healing",
+    "Sugar readings often high"
+   ],
+   "urgent": "Go now for confusion, very drowsy, deep fast breathing, vomiting with high sugar, or sweating and shaking with low sugar that doesn't improve after eating something sweet.",
+   "prevent": [
+    "Stay active",
+    "Keep a healthy weight",
+    "Swap sugary drinks for water"
+   ],
+   "know": "Herbal \"sugar cures\" can't replace medicine. Stopping treatment can lead to blindness, amputation or kidney failure.",
+   "source": "WHO; IDF Diabetes Atlas"
+  },
+  {
+   "id": "hepb",
+   "groups": [
+    "adults"
+   ],
+   "icon": "shield-plus",
+   "sf": "syringe.fill",
+   "c": "yellow",
+   "level": 2,
+   "sym": [
+    "weakness"
+   ],
+   "name": {
+    "en": "Hepatitis B",
+    "pcm": "Hepatitis B",
+    "yo": "Àrùn ẹ̀dọ̀ Hepatitis B",
+    "ha": "Ciwon hanta B",
+    "ig": "Ọrịa imeju B"
+   },
+   "about": "A virus that attacks the liver, spread through blood, sex, and from mother to baby at birth. Many carriers feel well for years but can develop liver scarring or cancer. It is common in Nigeria.",
+   "signs": [
+    "Often none",
+    "Yellow eyes or skin, dark urine",
+    "Tiredness, belly pain, poor appetite"
+   ],
+   "care": [
+    "Get tested (HBsAg): it's a simple blood test.",
+    "If positive, see a doctor for liver checks; some people need daily medicine.",
+    "Avoid alcohol and herbal mixtures that can harm the liver.",
+    "Get your household and partner tested and vaccinated."
+   ],
+   "doctor": [
+    "Positive test",
+    "You are pregnant: your baby needs the vaccine within 24 hours of birth"
+   ],
+   "urgent": "Go now for yellow eyes with confusion, vomiting blood, or a swelling belly.",
+   "prevent": [
+    "Hepatitis B vaccine (given at birth in Nigeria)",
+    "Don't share razors, needles or toothbrushes",
+    "Use condoms"
+   ],
+   "know": "A safe, effective vaccine exists. If you were never vaccinated, ask about it after testing.",
+   "source": "WHO; NCDC"
+  },
+  {
+   "id": "piles",
+   "groups": [
+    "adults"
+   ],
+   "icon": "circle-dot",
+   "sf": "circle.fill",
+   "c": "brown",
+   "level": 1,
+   "sym": [],
+   "name": {
+    "en": "Piles (haemorrhoids)",
+    "pcm": "Pile",
+    "yo": "Jẹ̀díjẹ̀dí",
+    "ha": "Basur",
+    "ig": "Piles"
+   },
+   "about": "Swollen blood vessels in and around the bottom. Very common, often caused by straining from constipation, pregnancy or sitting long hours.",
+   "signs": [
+    "Bright red blood on tissue or in the toilet after a stool",
+    "Itching or soreness around the bottom",
+    "A lump near the bottom"
+   ],
+   "care": [
+    "Eat more fibre (vegetables, fruit, beans, oats) and drink plenty of water to soften stool.",
+    "Don't strain or sit on the toilet for long.",
+    "A pharmacist can suggest soothing creams or suppositories, and a stool softener if needed.",
+    "A warm (not hot) water sitz bath can ease pain."
+   ],
+   "doctor": [
+    "Bleeding that keeps happening or is dark",
+    "Over 50 with a change in bowel habit",
+    "Not better after a week of home care"
+   ],
+   "urgent": "Go now for heavy bleeding that won't stop, or dizziness.",
+   "prevent": [
+    "Fibre and water every day",
+    "Go when you need to; don't delay"
+   ],
+   "know": "Blood from the bottom isn't always piles. Persistent bleeding needs a doctor's check to rule out other causes.",
+   "source": "NHS"
+  }
+ ]
+}

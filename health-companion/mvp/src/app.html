@@ -222,6 +222,16 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .today .ey{font:600 13px/18px var(--font);text-transform:uppercase;opacity:.8;letter-spacing:.02em}
 .today h3{font:800 30px/34px var(--font);margin:4px 0 0;letter-spacing:-.02em;text-wrap:balance}
 .today .bt{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.28));font-size:15px;line-height:20px}
+.today.short{height:300px}
+.nextday{display:flex;align-items:center;gap:6px;margin-top:12px;font:600 13px/16px var(--font);color:var(--l2)}.nextday svg{width:15px;height:15px}
+.lvdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.lvchip{display:inline-block;font:500 14px/18px var(--font);padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lvchip::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px;box-shadow:0 0 0 2px #fff;vertical-align:1px}
+.prose ul{padding-left:22px;margin:0}
+.urgent,.know{display:flex;gap:12px;margin:22px 0 0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);--c:var(--red)}
+.know{--c:var(--purple)}
+.urgent>svg,.know>svg{flex:none;width:24px;height:24px;color:var(--c);margin-top:2px}
+.urgent b,.know b{color:var(--c);font-size:17px}.urgent p,.know p{margin:2px 0 0;font-size:16px;line-height:22px}
 .story{border-radius:16px;margin:0 16px;padding:16px;background:var(--cell)}
 .story p{margin:8px 0 0;font-size:17px;line-height:24px}
 .factq{font:700 22px/28px var(--font);margin:8px 0 10px;letter-spacing:-.01em}
@@ -333,6 +343,7 @@ const KB = /*__KB__*/null;
 const S = /*__STRINGS__*/null;
 const LOC = /*__LOC__*/null;
 const DISC = /*__DISC__*/null;
+const COND = /*__COND__*/null;
 const ICONS = /*__ICONS__*/{};
 const E = window.IleraEngine;
 const KEY = 'ilera.v1';
@@ -340,7 +351,8 @@ const LV = ['var(--green)', 'var(--blue)', 'var(--orange)', 'var(--red)'];
 const LANGS = [['en', 'English'], ['pcm', 'Pidgin'], ['yo', 'Yorùbá'], ['ha', 'Hausa'], ['ig', 'Igbo']];
 const DAYS = [[0, 'd_today'], [1, 'd_1'], [2, 'd_2'], [3, 'd_3'], [7, 'd_7'], [14, 'd_14']];
 const QUICK = ['fever', 'cough', 'diarrhoea', 'vomiting', 'headache', 'belly', 'rash', 'breathing'];
-const TABS = [['check', 'stethoscope'], ['diary', 'notebook-pen'], ['care', 'hospital'], ['discover', 'compass'], ['family', 'users']];
+const TABS = [['check', 'stethoscope'], ['diary', 'notebook-pen'], ['conditions', 'book-heart'], ['care', 'hospital'], ['discover', 'compass']];
+const GRP_BG = { women: '#FF7AA2,#C2185B 60%,#6E0F36', men: '#4D9BFF,#1D5FD1 60%,#0E2F6E', kids: '#FFAE5C,#E2661F 60%,#7A2E08', adults: '#18B3A4,#0B6F68 60%,#083F3B' };
 const SYM_C = { fever: 'orange', cough: 'teal', breathing: 'blue', throat: 'pink', headache: 'purple', diarrhoea: 'brown', vomiting: 'green', belly: 'orange', rash: 'pink', urine: 'yellow', weakness: 'indigo', cold: 'teal', ear: 'orange', eye: 'blue', chest: 'red', dizzy: 'purple', injury: 'red', bite: 'brown', tooth: 'mint', mood: 'indigo' };
 const MONO = [['#FF9F6E', '#F2683C'], ['#6CC4FF', '#2F8CF0'], ['#7EDC8F', '#34B35A'], ['#C79BFF', '#8F5BE8'], ['#FF8FB1', '#EE4D7A'], ['#62E0D2', '#0FA89A'], ['#FFD36B', '#F0A81F']];
 const SPEC_IC = { gp: ['stethoscope', 'blue'], paeds: ['baby', 'pink'], obgyn: ['heart-handshake', 'purple'], dental: ['smile', 'mint'], eye: ['eye', 'teal'], ent: ['ear', 'orange'], skin: ['sparkles', 'yellow'], mental: ['brain', 'indigo'], lab: ['flask-conical', 'green'], phc: ['house-plus', 'brown'] };
@@ -353,7 +365,8 @@ try { st = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}
 st.live = (st.live || []).filter(x => x.end > Date.now() - 6e4); st.reminders = st.reminders || [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 let tab = (location.hash || '#check').slice(1); if (!TABS.some(x => x[0] === tab)) tab = 'check';
-let flow = null, lastResult = null, diaryFilter = 'all', factOff = 0, sheetCtx = null;
+if (location.hash === '#family') setTimeout(() => familySheet(), 700);
+let flow = null, lastResult = null, diaryFilter = 'all', sheetCtx = null, condGroup = 'women', condQ = '';
 
 const t = k => (S[k] && (S[k][st.lang] || S[k].en)) || k;
 const L = o => (o && (o[st.lang] || o.en)) || '';
@@ -412,8 +425,8 @@ const navCfg = () => ({
   check: { title: t('app_name'), right: `<button class="sos" data-act="sos">${ic('phone')}${esc(t('sos'))}</button><button class="nbtn" data-act="settings" aria-label="${esc(t('settings'))}">${mono(prof(st.active), 32)}</button>` },
   diary: { title: t('diary_title'), right: `<button class="nbtn" data-act="report" aria-label="${esc(t('doctor_report'))}">${ic('file-text')}</button><button class="nbtn" data-act="addEntry" aria-label="${esc(t('add_entry'))}">${ic('plus')}</button>` },
   care: { title: t('care_title'), right: `<button class="sos" data-act="sos">${ic('phone')}${esc(t('sos'))}</button>` },
-  discover: { title: t('discover_title'), right: `<button class="nbtn" data-act="settings" aria-label="${esc(t('settings'))}">${mono(prof(st.active), 32)}</button>` },
-  family: { title: t('family_title'), right: `<button class="nbtn" data-act="addPerson" aria-label="${esc(t('add_person'))}">${ic('plus')}</button>` }
+  conditions: { title: t('cond_title'), right: `<button class="nbtn" data-act="settings" aria-label="${esc(t('settings'))}">${mono(prof(st.active), 32)}</button>` },
+  discover: { title: t('discover_title'), right: `<button class="nbtn" data-act="settings" aria-label="${esc(t('settings'))}">${mono(prof(st.active), 32)}</button>` }
 }[tab]);
 const largeTitle = (title, eb) => `<div class="lt">${eb ? `<div class="eb">${esc(eb)}</div>` : ''}<h1>${esc(title)}</h1></div>`;
 
@@ -525,51 +538,97 @@ function remedyProse(r) {
     <p style="color:var(--l2);font-size:13px;margin:18px 0 0">${esc(t('source'))}: ${esc(r.source)}</p>`;
 }
 
+const HIST = (() => { const out = [], n = Math.max(DISC.inventions.length, DISC.heroes.length);
+  for (let i = 0; i < n; i++) { if (DISC.inventions[i]) out.push({ k: 'inv', x: DISC.inventions[i] }); if (DISC.heroes[i]) out.push({ k: 'her', x: DISC.heroes[i] }); } return out; })();
+const daily = (arr, off = 0) => arr[(dayOfYear(new Date()) + new Date().getFullYear() * 366 + off) % arr.length];
+function histCard(h) {
+  const x = h.x, inv = h.k === 'inv';
+  const head = inv ? `<div style="display:flex;gap:16px;align-items:center"><b class="year num">${x.year}</b><div><div style="font:600 17px/22px var(--font)">${esc(x.title)}</div><div style="color:var(--l2);font-size:15px">${esc(x.by)}</div></div></div>`
+    : `<div style="display:flex;gap:12px;align-items:center"><span class="mono" style="--a:#FFB28A;--b:#E2582F;width:48px;height:48px;font-size:20px">${esc(x.name.replace(/^(Dr|Prof)\s+/, '')[0])}</span><div><div style="font:600 17px/22px var(--font)">${esc(x.name)}</div><div style="color:var(--l2);font-size:15px">${esc(x.country)} · ${esc(x.outbreak)}</div></div></div>`;
+  return `<section class="card"><div class="ebr" style="--c:var(--${inv ? 'blue' : 'orange'})">${ic(inv ? 'history' : 'award')}${esc(t(inv ? 'invention_week' : 'hero_week'))}</div><div style="margin-top:10px">${head}</div>
+    <p style="margin:12px 0 0;font-size:15px;line-height:21px">${esc(x.story)}</p><div class="nextday">${ic('calendar-days')}${esc(t('new_tomorrow'))}</div></section>`;
+}
+
 function vDiscover() {
-  const now = new Date(), rem = weekly(DISC.remedies), inv = weekly(DISC.inventions), hero = weekly(DISC.heroes);
-  const fact = DISC.facts[(dayOfYear(now) + factOff) % DISC.facts.length];
+  const now = new Date(), rem = weekly(DISC.remedies), fact = daily(DISC.facts, 7);
   const so = st.country === 'NG' ? stateOf() : null, m = now.getMonth() + 1;
   const seas = DISC.seasonal.filter(x => x.months.includes(m) && (!so || x.regions.includes(so.region)));
   return largeTitle(t('discover_title'), dateEb()) + `<div class="gap"></div>
   <button class="today" data-act="remedy" data-rid="${rem.id}" style="background:linear-gradient(160deg,#18B3A4,#0B6F68 60%,#083F3B)">
     <span class="wm">${ic(rem.icon)}</span><div class="tp"><div class="ey">${esc(t('remedy_week'))} · ${esc(t('week_n'))} ${isoWeek(now)}</div><h3>${esc(L(rem.title))}</h3></div>
     <div class="bt"><b>${esc(t('good_for'))}</b> ${esc(rem.for)}</div></button>
+  ${h2(t('history_day'))}
+  ${histCard(daily(HIST))}
+  ${h2(t('fact_day'))}
+  <section class="card"><div class="ebr" style="--c:var(--purple)">${ic('lightbulb')}${esc(t('fact_day'))}</div><div class="factq">${esc(fact.text)}</div>
+    <div style="color:var(--l2);font-size:13px">${esc(fact.source)}</div></section>
   ${h2(t('season_watch'), so ? `<span style="color:var(--l2);font-size:15px">${esc(so.name)}</span>` : '')}
   ${seas.length ? seas.map(x => `<section class="card" style="margin-bottom:10px"><div class="ebr" style="--c:${LV[x.level]}">${ic('megaphone')}${esc(x.title)}${so && x.focus.includes(so.name) ? `<span class="r"><span class="tag" style="--c:var(--red)">${esc(so.name)} ↑</span></span>` : ''}</div>
       <p style="margin:8px 0 4px;font-size:15px;line-height:20px"><b>${esc(t('signs'))}:</b> ${esc(x.signs)}</p><p style="margin:0;font-size:15px;line-height:20px"><b>${esc(t('prevent'))}:</b> ${esc(x.prevent)}</p></section>`).join('')
     : `<section class="card"><p style="margin:0;color:var(--l2)">${esc(t('season_none'))}</p></section>`}
   <div class="sf" style="margin-top:-2px">${esc(t('season_note'))} <a href="https://ncdc.gov.ng" target="_blank" rel="noopener">ncdc.gov.ng</a></div>
-  ${h2(t('fact_day'))}
-  <section class="card"><div class="ebr" style="--c:var(--purple)">${ic('lightbulb')}${esc(t('fact_day'))}</div><div class="factq">${esc(fact.text)}</div>
-    <div style="display:flex;align-items:center;gap:10px"><span style="flex:1;color:var(--l2);font-size:13px">${esc(fact.source)}</span><button class="pillbtn" data-act="nextFact">${esc(t('next'))}</button></div></section>
-  ${h2(t('invention_week'))}
-  <section class="card"><div style="display:flex;gap:16px;align-items:center"><b class="year num">${inv.year}</b><div><div style="font:600 17px/22px var(--font)">${esc(inv.title)}</div><div style="color:var(--l2);font-size:15px">${esc(inv.by)}</div></div></div>
-    <p style="margin:12px 0 0;font-size:15px;line-height:21px">${esc(inv.story)}</p></section>
-  ${h2(t('hero_week'))}
-  <section class="card"><div style="display:flex;gap:12px;align-items:center"><span class="mono" style="--a:#FFB28A;--b:#E2582F;width:48px;height:48px;font-size:20px">${esc(hero.name.replace(/^(Dr|Prof)\s+/, '')[0])}</span><div><div style="font:600 17px/22px var(--font)">${esc(hero.name)}</div><div style="color:var(--l2);font-size:15px">${esc(hero.country)} · ${esc(hero.outbreak)}</div></div></div>
-    <p style="margin:12px 0 0;font-size:15px;line-height:21px">${esc(hero.story)}</p></section>
-  ${list([cell({ icon: 'leaf', c: 'green', title: t('all_remedies'), val: DISC.remedies.length, act: 'arch', data: ' data-arch="rem"', chev: 1 }),
-    cell({ icon: 'history', c: 'blue', title: t('all_inventions'), val: DISC.inventions.length, act: 'arch', data: ' data-arch="inv"', chev: 1 }),
-    cell({ icon: 'award', c: 'orange', title: t('all_heroes'), val: DISC.heroes.length, act: 'arch', data: ' data-arch="her"', chev: 1 }),
-    cell({ icon: 'lightbulb', c: 'purple', title: t('all_facts'), val: DISC.facts.length, act: 'arch', data: ' data-arch="fac"', chev: 1 })], t('see_all'))}
+  ${list([cell({ icon: 'leaf', c: 'green', title: t('all_remedies'), val: DISC.remedies.length, act: 'arch', data: ' data-arch="rem"', chev: 1 })])}
   <div class="sf" style="margin-top:20px">${esc(t('disclaimer'))}</div>`;
 }
 
-function vFamily() {
+/* ---------- conditions ---------- */
+const GRPS = ['women', 'men', 'kids', 'adults'];
+const cond = id => COND.conditions.find(c => c.id === id);
+function condCells(q) {
+  const k = E.norm(q || '');
+  const arr = k ? COND.conditions.filter(c => E.norm(Object.values(c.name).join(' ') + ' ' + c.about).includes(k)) : COND.conditions.filter(c => c.groups.includes(condGroup));
+  if (!arr.length) return `<div class="cell"><span class="tx"><span style="color:var(--l2)">${esc(t('c_none'))}</span></span></div>`;
+  return arr.map(c => cell({ icon: c.icon, c: c.c, title: L(c.name), sub: `<span class="lvdot" style="--c:${LV[c.level]}"></span>${esc(levelTitle(c.level))}`, subHtml: 1, data: ` data-cond="${c.id}"`, chev: 1 })).join('');
+}
+function vConditions() {
+  const c = daily(COND.conditions, 3), g = c.groups[0];
+  return largeTitle(t('cond_title'), t('cond_sub')) + `<div class="gap"></div>
+  <button class="today short" data-cond="${c.id}" style="background:linear-gradient(160deg,${GRP_BG[g]})">
+    <span class="wm">${ic(c.icon)}</span><div class="tp"><div class="ey">${esc(t('cond_today'))} · ${c.groups.map(x => esc(t('grp_' + x))).join(' · ')}</div><h3>${esc(L(c.name))}</h3></div>
+    <div class="bt">${esc(c.about.split(/(?<=\.)\s/)[0])}<div class="nextday" style="color:#fff;opacity:.85">${ic('calendar-days')}${esc(t('new_tomorrow'))}</div></div></button>
+  <div class="gap"></div>
+  <div class="search" style="margin:0 16px">${ic('search')}<input type="search" id="condQ" placeholder="${esc(t('c_search'))}" value="${esc(condQ)}" autocomplete="off" aria-label="${esc(t('c_search'))}"></div>
+  <div class="segwrap" id="condSeg" style="padding-top:12px" ${condQ ? 'hidden' : ''}>${seg(GRPS.map(x => [x, t('grp_' + x)]), condGroup, 'data-cgrp')}</div>
+  <div class="gap" style="height:12px"></div><div class="list" id="condList">${condCells(condQ)}</div>
+  <div class="sf">${esc(t('c_note'))}</div>`;
+}
+function condSheet(id) {
+  const c = cond(id); if (!c) return;
+  const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  openSheet({ bare: 1, body: `<div class="storyhero" style="background:linear-gradient(160deg,${GRP_BG[c.groups[0]]})"><span class="wm">${ic(c.icon)}</span>
+      <button class="x" data-act="close" aria-label="${esc(t('cancel'))}">${ic('x')}</button>
+      <div style="font:600 13px var(--font);text-transform:uppercase;opacity:.85;position:relative">${c.groups.map(x => esc(t('grp_' + x))).join(' · ')}</div><h2>${esc(L(c.name))}</h2>
+      ${st.lang !== 'en' && L(c.name) !== c.name.en ? `<div style="opacity:.85;position:relative;margin-top:2px">${esc(c.name.en)}</div>` : ''}
+      <div style="position:relative;margin-top:12px"><span class="lvchip" style="--c:${LV[c.level]}">${esc(t('c_usually'))}: <b>${esc(levelTitle(c.level))}</b></span></div></div>
+    <div class="prose">
+      <h4>${esc(t('c_about'))}</h4><p style="margin:0">${esc(c.about)}</p>
+      <h4>${esc(t('c_signs'))}</h4>${ul(c.signs)}
+      <h4>${esc(t('c_care'))}</h4><ol>${c.care.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      <h4>${esc(t('c_doctor'))}</h4>${ul(c.doctor)}
+      <div class="urgent">${ic('siren')}<div><b>${esc(levelTitle(3))}</b><p>${esc(c.urgent)}</p></div></div>
+      <h4>${esc(t('prevent'))}</h4>${ul(c.prevent)}
+      <div class="know">${ic('lightbulb')}<div><b>${esc(t('c_know'))}</b><p>${esc(c.know)}</p></div></div>
+      <p style="color:var(--l2);font-size:13px;margin:18px 0 0">${esc(t('source'))}: ${esc(c.source)}</p>
+    </div>
+    <div style="padding:20px 16px 0"><button class="btn" data-act="condCheck" data-cid="${c.id}">${esc(t('c_check'))}</button></div>
+    <div class="sf" style="margin-top:14px">${esc(t('c_note'))}</div><div class="gap"></div>` });
+}
+
+function familySheet() {
   const lim = st.plan === 'family' ? 8 : 2;
-  return largeTitle(t('family_title')) +
+  openSheet({ title: t('family_title'), left: null, right: { label: t('done'), act: 'close', bold: 1 }, body:
     list(st.profiles.map(p => { const n = st.entries.filter(e => e.pid === p.id).length;
       return cell({ lead: mono(p, 40), title: pname(p), sub: `${ageText(p.ageM)}${p.pregnant ? ' · ' + t('pregnant') : ''}${p.cond ? ' · ' + p.cond : ''}`, val: n ? String(n) : null, data: ` data-edit="${p.id}"`, chev: 1 }); })
       .concat(cell({ icon: 'user-plus', c: 'tint', title: t('add_person'), act: 'addPerson', cls: 'tintx', val: `${st.profiles.length}/${lim}` })), null, t('privacy')) +
     list([cell({ icon: 'crown', c: 'orange', title: t('plans_title'), val: t(st.plan === 'family' ? 'plan_family' : 'plan_free'), act: 'plans', chev: 1 }),
-      cell({ icon: 'bell', c: 'red', title: t('notifications'), val: st.notifs ? '✓' : t('off'), act: 'settings', chev: 1 })]);
+      cell({ icon: 'bell', c: 'red', title: t('notifications'), val: st.notifs ? '✓' : t('off'), act: 'settings', chev: 1 })]) + '<div class="gap"></div>' });
 }
 
 /* ---------- render ---------- */
 function render(keepScroll = true) {
   document.documentElement.lang = st.lang === 'pcm' ? 'en' : st.lang;
   const pg = $('#page'), y = keepScroll && render.tab === tab ? pg.scrollTop : 0;
-  const v = { check: vCheck, diary: vDiary, care: vCare, discover: vDiscover, family: vFamily }[tab];
+  const v = { check: vCheck, diary: vDiary, conditions: vConditions, care: vCare, discover: vDiscover }[tab];
   const nc = navCfg();
   $('#nav').innerHTML = `<div class="it">${esc(nc.title)}</div>${nc.right}`;
   pg.innerHTML = v();
@@ -871,7 +930,7 @@ function settingsSheet() {
       cell({ icon: 'megaphone', c: 'orange', title: t('preview_alert'), act: 'demoAlert', chev: 1 }),
       cell({ icon: 'video', c: 'green', title: t('preview_live'), act: 'demoConsult', chev: 1 }),
       cell({ icon: 'timer', c: 'orange', title: t('preview_recheck'), act: 'demoRecheck', chev: 1 })], t('notifications'), t('notif_preview') + ' · ' + t('demo_short'))}
-    ${list([cell({ icon: 'crown', c: 'orange', title: t('plans_title'), val: t(st.plan === 'family' ? 'plan_family' : 'plan_free'), act: 'plans', chev: 1 })])}
+    ${list([cell({ icon: 'users', c: 'teal', title: t('family_title'), val: String(st.profiles.length), act: 'family', chev: 1 }), cell({ icon: 'crown', c: 'orange', title: t('plans_title'), val: t(st.plan === 'family' ? 'plan_family' : 'plan_free'), act: 'plans', chev: 1 })])}
     ${list([cell({ title: t('clear_data'), cls: 'redx center', act: 'wipe' })], null, t('privacy'))}
     <div class="sf" style="text-align:center;margin-top:18px">Ilera MVP · triage rules v${KB.version}<br>${esc(t('disclaimer'))}</div>` });
   $('#cty').onchange = e => { st.country = e.target.value; save(); render(); settingsSheet(); };
@@ -1033,6 +1092,8 @@ document.addEventListener('click', ev => {
   if (d.state) return lgaSheet(d.state);
   if (d.lga !== undefined && d.st) { st.state = d.st; st.lga = d.lga; save(); closeSheet(); render(); island.flash({ icon: 'map-pinned', color: 'var(--blue)', title: t('your_area'), sub: areaText() }); return; }
   if (d.spec) return doctorSheet(d.spec);
+  if (d.cond) return condSheet(d.cond);
+  if (d.cgrp) { condGroup = d.cgrp; b.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); $('#condList').innerHTML = condCells(''); haptic(); return; }
   if (d.edit) return personSheet(d.edit);
   if (d.remoff) { st.reminders = st.reminders.filter(r => r.id !== d.remoff); save(); render(); return; }
   if (d.delperson) { st.profiles = st.profiles.filter(p => p.id !== d.delperson); st.entries = st.entries.filter(e => e.pid !== d.delperson); if (!prof(st.active) || st.active === d.delperson) st.active = st.profiles[0].id; save(); closeSheet(); render(); return; }
@@ -1073,7 +1134,8 @@ document.addEventListener('click', ev => {
       flow.step++; renderFlow('push');
     },
     area: () => areaSheet(), areaBack: () => areaSheet('pop'),
-    nextFact: () => { factOff++; render(); },
+    family: familySheet,
+    condCheck: () => { const c = cond(d.cid); closeSheet(); setTimeout(() => openFlow({ symptoms: c.sym.slice(), step: st.profiles.length > 1 ? 0 : 1 }), 350); },
     remedy: () => remedySheet(d.rid), arch: () => archSheet(d.arch),
     addEntry: entrySheet, saveEntry, report: reportSheet, book: bookSheet, pharmRef: pharmSheet, plans: plansSheet,
     upgrade: () => { st.plan = 'family'; save(); render(); closeSheet(); island.flash({ icon: 'crown', color: 'var(--orange)', title: t('plan_family'), sub: '✓' }); },
@@ -1090,6 +1152,7 @@ document.addEventListener('input', ev => {
   const id = ev.target.id;
   if (id === 'symQ' && flow) { flow.q = ev.target.value; filterSyms(); }
   if (id === 'areaQ') filterArea(ev.target.value);
+  if (id === 'condQ') { condQ = ev.target.value; $('#condList').innerHTML = condCells(condQ); $('#condSeg').hidden = !!condQ.trim(); }
   if (id === 'noteIn' && flow) flow.note = ev.target.value;
   if (id === 'tRange' && flow) { const v = +ev.target.value; flow.temp = v; ev.target.style.setProperty('--p', (v - 35) / 7 * 100 + '%'); const tv = $('#tVal'); tv.firstChild.textContent = v.toFixed(1); tv.classList.toggle('hot', v >= 38); }
 });

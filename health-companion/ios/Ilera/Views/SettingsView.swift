@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var confirmWipe = false
     @State private var showArea = false
+    @State private var showFamily = false
 
     var body: some View {
         @Bindable var app = app
@@ -31,6 +32,12 @@ struct SettingsView: View {
                     }
                 }
                 Section {
+                    Button { showFamily = true } label: {
+                        Label(app.t("family_title"), systemImage: "person.2.fill")
+                    }
+                    .foregroundStyle(.primary)
+                }
+                Section {
                     Text(app.t("disclaimer"))
                     Label(app.t("privacy"), systemImage: "lock.shield.fill")
                 }
@@ -47,6 +54,7 @@ struct SettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(role: .close) { dismiss() } } }
             .sheet(isPresented: $showArea) { AreaPickerView() }
+            .sheet(isPresented: $showFamily) { FamilyView() }
             .confirmationDialog(app.t("clear_data"), isPresented: $confirmWipe, titleVisibility: .visible) {
                 Button(app.t("delete"), role: .destructive) {
                     try? context.delete(model: DiaryEntry.self)

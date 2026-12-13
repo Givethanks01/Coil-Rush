@@ -15,7 +15,7 @@ struct IleraApp: App {
     }
 }
 
-enum AppTab: Hashable { case check, diary, care, discover, family }
+enum AppTab: Hashable { case check, diary, conditions, care, discover }
 
 struct RootView: View {
     @Environment(AppModel.self) private var app
@@ -28,9 +28,9 @@ struct RootView: View {
         TabView(selection: $tab) {
             Tab(app.t("tab_check"), systemImage: "stethoscope", value: AppTab.check) { CheckHomeView() }
             Tab(app.t("tab_diary"), systemImage: "list.bullet.clipboard", value: AppTab.diary) { DiaryView() }
+            Tab(app.t("tab_conditions"), systemImage: "book.pages", value: AppTab.conditions) { ConditionsView() }
             Tab(app.t("tab_care"), systemImage: "cross.case", value: AppTab.care) { CareView() }
             Tab(app.t("tab_discover"), systemImage: "safari", value: AppTab.discover) { DiscoverView() }
-            Tab(app.t("tab_family"), systemImage: "person.2", value: AppTab.family) { FamilyView() }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory {

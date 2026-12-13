@@ -5,6 +5,8 @@ const loc = require('../shared/nigeria-locations.json');
 const disc = require('../shared/discover.json');
 const strings = require('../shared/strings.json');
 const kb = require('../shared/triage-kb.json');
+const cond = require('../shared/conditions.json');
+const icons = require('../mvp/src/icons.json');
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };
 // Official per-state LGA counts (INEC): 774 in total.
 const LANGS = ['en', 'pcm', 'yo', 'ha', 'ig'];
@@ -27,5 +29,18 @@ for (const r of kb.redFlags) ok(LANGS.every(l => r.name[l]), `red flag ${r.id} t
 for (const [k, v] of Object.entries(kb.reasons)) ok(LANGS.every(l => v[l]), `reason ${k} translations`);
 for (const [k, v] of Object.entries(kb.levelText)) ok(LANGS.every(l => v.title[l] && v.summary[l]), `level ${k} translations`);
 ok(LANGS.every(l => kb.watchFor[l]?.length === kb.watchFor.en.length), 'watchFor translations');
-console.log(fail ? `${fail} failed` : `data OK: ${loc.states.length} states, 774 LGAs, ${disc.remedies.length} remedies, ${disc.facts.length} facts, ${disc.inventions.length} milestones, ${disc.heroes.length} heroes`);
+// Conditions tab
+const GRPS = ['women', 'men', 'kids', 'adults'];
+ok(new Set(cond.conditions.map(c => c.id)).size === cond.conditions.length, 'condition ids unique');
+for (const g of GRPS) ok(cond.conditions.filter(c => c.groups.includes(g)).length >= 5 && icons[cond.groups[g].icon], `group ${g} has 5+ conditions and an icon`);
+for (const c of cond.conditions) {
+  ok(LANGS.every(l => c.name[l]), `condition ${c.id} name in ${LANGS.length} languages`);
+  ok(c.groups.length && c.groups.every(g => GRPS.includes(g)), `condition ${c.id} groups`);
+  ok(icons[c.icon] && c.sf, `condition ${c.id} icons`);
+  ok([0, 1, 2, 3].includes(c.level), `condition ${c.id} level`);
+  ok(c.sym.every(id => kb.symptoms.some(s => s.id === id)), `condition ${c.id} symptoms exist`);
+  ok(c.about && c.signs.length >= 2 && c.care.length >= 2 && c.doctor.length >= 1 && c.urgent && c.prevent.length >= 1 && c.know && c.source, `condition ${c.id} complete`);
+}
+for (const id of ['hpylori', 'yeast', 'cramps', 'gono']) ok(cond.conditions.some(c => c.id === id), `condition ${id} present`);
+console.log(fail ? `${fail} failed` : `data OK: ${loc.states.length} states, 774 LGAs, ${disc.remedies.length} remedies, ${disc.facts.length} facts, ${disc.inventions.length} milestones, ${disc.heroes.length} heroes, ${cond.conditions.length} conditions`);
 process.exit(fail ? 1 : 0);

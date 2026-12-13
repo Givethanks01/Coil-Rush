@@ -3,6 +3,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from strings_ha_ig import S
 from kb_ha_ig import LEVELS, WATCH, RED, REASONS, SYM
+from strings_v4 import NEW
 root = os.path.join(os.path.dirname(__file__), '..', '..', 'shared')
 P = lambda f: os.path.join(root, f)
 def load(f): return json.load(open(P(f), encoding='utf8'))
@@ -15,7 +16,7 @@ s['feat2_s'].update(en='English, Pidgin, Yoruba, Hausa and Igbo, typed or read a
 s['translation_note'].update(en='Pidgin, Yoruba, Hausa and Igbo translations are being reviewed by native speakers.',
                              pcm='People wey sabi Pidgin, Yoruba, Hausa and Igbo dey check the translation.',
                              yo='Àwọn tó gbọ́ èdè náà ń ṣàyẹ̀wò ìtumọ̀ Pidgin, Yorùbá, Hausa àti Igbo.')
-missing = [k for k in s if k not in S]
+missing = [k for k in s if k not in S and k not in NEW]
 assert not missing, missing
 for k, (ha, ig) in S.items(): s[k]['ha'] = ha; s[k]['ig'] = ig
 dump('strings.json', s)

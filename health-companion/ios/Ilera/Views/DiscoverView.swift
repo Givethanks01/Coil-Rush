@@ -1,10 +1,9 @@
 import SwiftUI
 
-/// Discover: home remedy of the week, seasonal outbreak watch for the user's state, a daily health fact,
-/// a medicine breakthrough and an outbreak hero each week, plus browsable archives.
+/// Discover, kept short: home remedy of the week, one piece of health history a day (a medicine
+/// breakthrough or an outbreak hero), one health fact a day, and the seasonal outbreak watch.
 struct DiscoverView: View {
     @Environment(AppModel.self) private var app
-    @State private var factOffset = 0
     @State private var showArea = false
 
     private var content: DiscoverContent { app.discover }
@@ -12,9 +11,8 @@ struct DiscoverView: View {
 
     var body: some View {
         let remedy = content.weekly(content.remedies)
-        let invention = content.weekly(content.inventions)
-        let hero = content.weekly(content.heroes)
-        let fact = content.fact(offset: factOffset)
+        let history = content.historyOfTheDay()
+        let fact = content.factOfTheDay()
         let state = app.currentState
         let seasons = content.seasons(month: month, region: state?.region)
 
@@ -22,6 +20,19 @@ struct DiscoverView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     RemedyHero(remedy: remedy)
+
+                    SectionTitle(text: app.t("history_day"))
+                    switch history {
+                    case .invention(let invention): InventionCard(invention: invention)
+                    case .hero(let hero): HeroCard(hero: hero)
+                    }
+
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(app.t("fact_day")).font(.caption).foregroundStyle(.secondary)
+                        Text(fact.text).font(.title3.weight(.semibold))
+                        Text("\(app.t("source")): \(fact.source)").font(.caption).foregroundStyle(.secondary)
+                    }
+                    .glassCard()
 
                     SectionTitle(text: app.t("season_watch") + (state.map { " · \($0.label)" } ?? ""))
                     if app.inNigeria && state == nil { AreaCard { showArea = true } }
@@ -35,36 +46,6 @@ struct DiscoverView: View {
                     }
                     .font(.footnote).foregroundStyle(.secondary)
 
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(app.t("fact_day")).font(.caption).foregroundStyle(.secondary)
-                        Text(fact.text).font(.title3.weight(.semibold)).contentTransition(.opacity)
-                        HStack {
-                            Text("\(app.t("source")): \(fact.source)").font(.caption).foregroundStyle(.secondary)
-                            Spacer()
-                            Button { withAnimation(.smooth) { factOffset += 1 } } label: {
-                                Label(app.t("next"), systemImage: "arrow.clockwise")
-                            }
-                            .buttonStyle(.glass)
-                        }
-                    }
-                    .glassCard()
-
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(app.t("invention_week")).font(.caption).foregroundStyle(.secondary)
-                        HStack(alignment: .firstTextBaseline, spacing: 14) {
-                            Text(String(invention.year))
-                                .font(.system(size: 44, weight: .heavy, design: .rounded)).foregroundStyle(Color.ileraCoral)
-                            VStack(alignment: .leading) {
-                                Text(invention.title).font(.headline)
-                                Text(invention.by).font(.subheadline).foregroundStyle(.secondary)
-                            }
-                        }
-                        Text(invention.story)
-                    }
-                    .glassCard()
-
-                    HeroCard(hero: hero)
-
                     SectionTitle(text: app.t("all_remedies"))
                     ForEach(content.remedies) { r in
                         DisclosureGroup {
@@ -76,36 +57,6 @@ struct DiscoverView: View {
                                     Text(app.L(r.title)).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                                     Text(r.for).font(.caption).foregroundStyle(.secondary)
                                 }
-                            }
-                        }
-                        .tint(.primary)
-                        .glassCard(radius: 22, padding: 14)
-                    }
-
-                    SectionTitle(text: app.t("all_inventions"))
-                    VStack(alignment: .leading, spacing: 0) {
-                        ForEach(content.inventions) { i in
-                            HStack(alignment: .top, spacing: 14) {
-                                Text(String(i.year)).font(.headline).monospacedDigit().foregroundStyle(Color.ileraCoral).frame(width: 48, alignment: .leading)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(i.title).font(.subheadline.weight(.semibold))
-                                    Text(i.by).font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                            .padding(.vertical, 8)
-                            Divider().opacity(i.id == content.inventions.last?.id ? 0 : 1)
-                        }
-                    }
-                    .glassCard()
-
-                    SectionTitle(text: app.t("all_heroes"))
-                    ForEach(content.heroes) { h in
-                        DisclosureGroup {
-                            Text(h.story).padding(.top, 6)
-                        } label: {
-                            VStack(alignment: .leading) {
-                                Text(h.name).font(.subheadline.weight(.semibold))
-                                Text("\(h.country) · \(h.outbreak)").font(.caption).foregroundStyle(.secondary)
                             }
                         }
                         .tint(.primary)
@@ -200,6 +151,28 @@ struct SeasonCard: View {
     }
 }
 
+struct InventionCard: View {
+    @Environment(AppModel.self) private var app
+    let invention: DiscoverContent.Invention
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(app.t("invention_week")).font(.caption).foregroundStyle(.secondary)
+            HStack(alignment: .firstTextBaseline, spacing: 14) {
+                Text(String(invention.year))
+                    .font(.system(size: 44, weight: .heavy, design: .rounded)).foregroundStyle(Color.ileraCoral)
+                VStack(alignment: .leading) {
+                    Text(invention.title).font(.headline)
+                    Text(invention.by).font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+            Text(invention.story)
+            Label(app.t("new_tomorrow"), systemImage: "calendar").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+        }
+        .glassCard()
+    }
+}
+
 struct HeroCard: View {
     @Environment(AppModel.self) private var app
     let hero: DiscoverContent.Hero
@@ -218,6 +191,7 @@ struct HeroCard: View {
                 }
             }
             Text(hero.story)
+            Label(app.t("new_tomorrow"), systemImage: "calendar").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
         }
         .glassCard()
     }

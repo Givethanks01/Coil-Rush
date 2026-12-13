@@ -15,6 +15,7 @@ final class AppModel {
     let strings: [String: Localized]
     let locations: NigeriaLocations
     let discover: DiscoverContent
+    let conditions: ConditionsContent
     private let defaults = UserDefaults.standard
     private let speech = AVSpeechSynthesizer()
 
@@ -32,6 +33,7 @@ final class AppModel {
         strings = UIStrings.load(from: bundle)
         locations = NigeriaLocations.load(from: bundle)
         discover = DiscoverContent.load(from: bundle)
+        conditions = ConditionsContent.load(from: bundle)
         stateName = defaults.string(forKey: "state") ?? ""
         lga = defaults.string(forKey: "lga") ?? ""
         lang = Lang(rawValue: defaults.string(forKey: "lang") ?? "") ?? .en
