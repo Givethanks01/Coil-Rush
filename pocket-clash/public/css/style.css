@@ -442,3 +442,15 @@ body.di-on #game .hud .center { opacity: 0; transition: opacity .2s; }
 
 .music-chip { width: 38px; justify-content: center; font-size: 17px; font-weight: 800; color: #f5c542; }
 .music-chip.off { color: #ffffff55; text-decoration: line-through; }
+
+/* pause / play */
+.hud { padding-right: 100px; }
+.pause-btn { right: 54px; font-size: 13px; letter-spacing: -2px; font-weight: 900; }
+.pause-btn.on { background: linear-gradient(#ffd866, #e0a81e); color: #1b1405; letter-spacing: 0; font-size: 15px; }
+.pause-card { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.pause-card .pause-icon { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 900; letter-spacing: -3px; color: #1b1405; background: linear-gradient(#ffd866, #e0a81e); box-shadow: 0 0 0 6px #f5c54222; }
+.pause-card h2 { margin: 4px 0 0; }
+.pause-card .muted { margin: 0 0 6px; opacity: .7; }
+.pause-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pause-row button { padding: 11px; border-radius: 12px; background: #ffffff12; font-weight: 700; }
+#pause .ghost { padding: 10px; opacity: .8; }

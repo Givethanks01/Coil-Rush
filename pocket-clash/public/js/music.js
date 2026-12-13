@@ -1,7 +1,7 @@
 /* Pocket Clash — three original background tracks, synthesized live (no audio files).
  *   1. "Felt & Smoke"  — late-night lounge jazz: walking bass, brushes, electric piano, vibes
  *   2. "Neon Break"    — synthwave: four-on-the-floor, pulsing bass, arpeggios, warm pads
- *   3. "Last Frame"    — lo-fi: dusty drums, soft 9th chords, round bass, vinyl crackle
+ *   3. "Last Frame"    — lo-fi: soft drums, warm 9th chords, round bass
  * A small look-ahead scheduler queues notes a fraction of a second ahead on the Web Audio clock. */
 (function () {
   'use strict';
@@ -61,8 +61,8 @@
     hiss(t, soft ? 1400 : 1800, 0.7, v * (soft ? 0.5 : 0.8), soft ? 0.14 : 0.18, 'bandpass');
     osc('triangle', 190, t, 0.05, v * 0.5, { d: 0.05, s: 0.01, r: 0.03 });
   }
-  function hat(t, v, open) { hiss(t, 7500, 0.8, v, open ? 0.16 : 0.035); }
-  function brush(t, v) { hiss(t, 3500, 0.5, v, 0.16, 'bandpass', 0.03); }
+  function hat(t, v, open) { hiss(t, 8000, 1.2, v * 0.55, open ? 0.12 : 0.03); }
+  function brush(t, v) { hiss(t, 3200, 1.1, v * 0.5, 0.12, 'bandpass', 0.03); }
   function epiano(t, m, dur, v, pan) {        // electric piano: sine body, soft bell, slow decay
     var f = mf(m);
     osc('sine', f, t, dur, v, { a: 0.004, d: 1.2, s: 0.35, r: 0.35, pan: pan });
@@ -158,7 +158,7 @@
       cur = i;
       if (i < 0 || !TRACKS[i]) { bus.gain.linearRampToValueAtTime(0, now + 0.4); setTimeout(stopCrackle, 500); cur = -1; return; }
       bus.gain.linearRampToValueAtTime(VOL * (TRACKS[i].gain || 1), now + 1.2);
-      if (i === 2) startCrackle(); else stopCrackle();
+      stopCrackle(); // kept clean: no vinyl crackle under the music
       step = 0; next = now + 0.08;
       timer = setInterval(tick, 40); tick();
     },

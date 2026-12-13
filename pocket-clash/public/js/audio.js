@@ -30,7 +30,7 @@
     master = ctx.createGain(); master.gain.value = 1;
     master.connect(out); master.connect(verb);
     // Rolling: a ball on cloth over slate is mostly a deep, soft rumble (the bed resonating),
-    // a faint papery hiss from the cloth nap that rises with speed, and a slow wobble at the
+    // (a cloth-hiss layer exists but is kept silent so the table sounds clean), and a slow wobble at the
     // ball's turning rate from tiny imperfections. All of it follows the balls across the stereo field.
     var brown = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), bd = brown.getChannelData(0), lb = 0;
     for (i = 0; i < bd.length; i++) { lb = (lb + 0.02 * (Math.random() * 2 - 1)) / 1.02; bd[i] = lb * 3.5; }
@@ -208,9 +208,9 @@
     rolling: function (level, pan, top) {
       if (!ctx || !rollG) return;
       var now = ctx.currentTime, v = enabled ? Math.min(1, Math.sqrt(Math.max(0, level) / 900)) : 0;
-      rollG.gain.setTargetAtTime(v * 0.34, now, 0.06);
-      rollF.frequency.setTargetAtTime(110 + v * 300, now, 0.08);
-      roll.clothG.gain.setTargetAtTime(0.06 * Math.pow(v, 1.6), now, 0.05);
+      rollG.gain.setTargetAtTime(v < 0.03 ? 0 : v * 0.28, now, 0.06);
+      rollF.frequency.setTargetAtTime(100 + v * 220, now, 0.08);
+      roll.clothG.gain.setTargetAtTime(0, now, 0.05); // no cloth hiss: keeps the table quiet and clean
       roll.clothF.frequency.setTargetAtTime(900 + v * 1500, now, 0.08);
       // turning rate of the fastest ball (ball circumference ~ 22.6 cm)
       roll.lfo.frequency.setTargetAtTime(Math.max(1.5, Math.min(26, (top || 0) / 22.6)), now, 0.05);

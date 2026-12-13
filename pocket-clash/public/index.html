@@ -82,6 +82,7 @@
       <div class="pl" id="pl0"><div class="avatar" id="av0"><svg class="clock" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/></svg><span></span></div><div class="pinfo"><div class="pname"></div><div class="psub"></div><div class="pballs"></div></div></div>
       <div class="center"><div id="hud-mode"></div><div id="hud-msg"></div></div>
       <div class="pl right" id="pl1"><div class="pinfo"><div class="pname"></div><div class="psub"></div><div class="pballs"></div></div><div class="avatar" id="av1"><svg class="clock" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/></svg><span></span></div></div>
+      <button class="icon menu pause-btn" id="btn-pause" aria-label="Pause">❚❚</button>
       <button class="icon menu" id="btn-menu">⋯</button>
     </div>
     <canvas id="cv"></canvas>
@@ -139,6 +140,16 @@
 
   <canvas id="confetti"></canvas>
   <!-- RESULT -->
+  <div id="pause" class="modal hidden">
+    <div class="card pause-card">
+      <div class="pause-icon">❚❚</div>
+      <h2>Paused</h2>
+      <p class="muted" id="pause-sub">The table will wait for you.</p>
+      <button class="play big" id="p-resume">▶ Resume</button>
+      <div class="pause-row"><button id="p-sound">Sound: on</button><button id="p-music">♪ Music</button></div>
+      <button class="ghost" id="p-quit">Leave table</button>
+    </div>
+  </div>
   <div id="result" class="modal hidden">
     <div class="card">
       <div class="trophy" id="res-icon">🏆</div>

@@ -282,6 +282,8 @@
     goal.classList.toggle('hidden', G.kind !== 'trick');
     if (G.kind === 'trick') goal.textContent = CH.LEVELS[G.trick.level].hint + (G.trick.attempts > 1 ? ' · Attempt ' + G.trick.attempts : '');
     G.look = null; $('#cam-btn').classList.remove('on');
+    if (G.paused) { G.paused = null; modal('pause', false); }
+    $('#btn-pause').textContent = '❚❚'; $('#btn-pause').classList.remove('on'); $('#btn-pause').classList.toggle('hidden', G.kind === 'online');
     G.sinking = []; G.anim = null; G.replay = null; G.pendingState = null; G.stroke = null; G.follow = null; R.roll = {};
     G.run = { p: -1, n: 0 }; G.shotsBy = [0, 0];
     R.spheres.reset(); FX.clear();
@@ -778,7 +780,7 @@
 
   // keyboard
   window.addEventListener('keydown', function (e) {
-    if (!$('#game').classList.contains('active') || G.phase !== 'aim') return;
+    if (!$('#game').classList.contains('active') || G.phase !== 'aim' || G.paused) return;
     if (e.target && e.target.tagName === 'INPUT') return;
     var step = e.shiftKey ? 0.0015 : 0.012;
     if (e.key === 'ArrowLeft') { G.ang -= step; sendAim(); e.preventDefault(); }
@@ -892,6 +894,50 @@
     if (G.kind === 'online') NET.send({ t: 'concede' });
     else setState(Rules.concede(G.state, G.me));
   };
+  // ---- pause / play (offline games: the clocks, the computer and the balls all stop)
+  function canPause() { return G.state && G.kind !== 'online' && $('#game').classList.contains('active') && G.phase !== 'over'; }
+  function pauseGame(auto) {
+    if (G.paused) return;
+    if (!canPause()) { if (!auto && G.kind === 'online') toast('Online matches can’t be paused', 'foul'); return; }
+    G.paused = { at: performance.now(), music: window.PCMusic ? PCMusic.current : -1 };
+    if (window.PCMusic && PCMusic.current >= 0) PCMusic.play(-1);
+    $('#pause-sub').textContent = auto ? 'Paused while you were away.' : 'The table will wait for you.';
+    $('#p-sound').textContent = 'Sound: ' + (profile.sound ? 'on' : 'off');
+    $('#p-music').textContent = '♪ ' + (profile.music >= 0 && window.PCMusic ? PCMusic.names[profile.music] : 'Music off');
+    $('#btn-pause').textContent = '▶'; $('#btn-pause').classList.add('on');
+    $('#menu').classList.add('hidden'); $('#chat').classList.add('hidden');
+    modal('pause', true);
+  }
+  function resumeGame() {
+    var p = G.paused; if (!p) return;
+    var d = performance.now() - p.at;
+    if (G.clockEnd) G.clockEnd += d;
+    if (G.aiThinkStart) G.aiThinkStart += d;
+    if (G.stroke) G.stroke.t0 += d;
+    if (G.follow) G.follow.t0 += d;
+    if (G.aiAnim) G.aiAnim.t0 += d;
+    if (G.anim && G.anim.waitStart) G.anim.waitStart += d;
+    G.paused = null; lastT = performance.now();
+    if (window.PCMusic && profile.music >= 0) PCMusic.play(profile.music);
+    $('#btn-pause').textContent = '❚❚'; $('#btn-pause').classList.remove('on');
+    modal('pause', false); Audio.ui();
+  }
+  $('#btn-pause').onclick = function (e) { e.stopPropagation(); Audio.unlock(); if (G.paused) resumeGame(); else pauseGame(false); };
+  $('#p-resume').onclick = resumeGame;
+  $('#p-sound').onclick = function () { profile.sound = !profile.sound; Audio.enabled = profile.sound; saveProfile(); syncMenu(); $('#p-sound').textContent = 'Sound: ' + (profile.sound ? 'on' : 'off'); };
+  $('#p-music').onclick = function () {
+    profile.music = profile.music >= 2 ? -1 : (profile.music === undefined ? 0 : profile.music) + 1; saveProfile(); syncMusic();
+    $('#p-music').textContent = '♪ ' + (profile.music >= 0 && window.PCMusic ? PCMusic.names[profile.music] : 'Music off');
+  };
+  $('#p-quit').onclick = function () { G.paused = null; modal('pause', false); $('#btn-pause').textContent = '❚❚'; $('#btn-pause').classList.remove('on'); $('#m-quit').onclick(); };
+  document.addEventListener('visibilitychange', function () { if (document.hidden && canPause() && !G.paused) pauseGame(true); });
+  window.addEventListener('keydown', function (e) {
+    if (e.target && e.target.tagName === 'INPUT') return;
+    if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && $('#game').classList.contains('active')) {
+      if (G.paused) resumeGame(); else if (e.key !== 'Escape' || canPause()) pauseGame(false);
+      e.preventDefault();
+    }
+  });
   $('#m-quit').onclick = function () {
     $('#menu').classList.add('hidden');
     if (G.kind === 'online') { if (G.state && !G.state.over) NET.send({ t: 'concede' }); NET.send({ t: 'cancel' }); NET.forgetSeat(); }
@@ -1236,6 +1282,7 @@
   }
   function frame(now) {
     var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+    if (G.paused) { if (Audio.rolling) Audio.rolling(0, 0, 0); requestAnimationFrame(frame); return; }
     if (G.state && $('#game').classList.contains('active')) {
       R.layout(table(), G.state.mode, felt(), frameStyle());
       FX.update(dt);
