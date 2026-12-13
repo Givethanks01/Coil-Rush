@@ -32,21 +32,24 @@ can't disagree.
 
 ## Part 1. Put the server online (about 20 minutes)
 
-The server runs online matches, accounts and payments. The repo includes a
-`Dockerfile` and a `render.yaml` for **Render** (render.com). Any host that runs
-Docker works (Fly.io, Railway, a $5 VPS).
+The server runs online matches, accounts and payments. A `render.yaml` at
+the **top of the repo** sets it up on **Render** (render.com) in one click. Any
+Node or Docker host works too (Fly.io, Railway, a $5 VPS).
 
-1. Push this repo to GitHub (already done if you're reading this there).
-2. On **render.com**: **New → Blueprint → pick this repo**. It reads
-   `pocket-clash/render.yaml` and creates:
-   - a web service;
-   - a 1 GB disk mounted at `/data` for accounts.
-
-   Use a paid plan: free instances sleep and lose live matches.
-3. When it's live, open `https://YOUR-APP.onrender.com`. The game should load.
-   Open **Store → Your account → Get device code** to check accounts work.
-4. **Optional:** add your own domain in Render (Settings → Custom domain).
-5. Set **`PUBLIC_URL`** to your address, for example `https://pocketclash.com`.
+1. **Log in to render.com with GitHub.** Let Render see the
+   `givethanks01/coil-rush` repo when it asks.
+2. **Start the deploy.** Choose **New → Blueprint**, then pick the repo and the
+   branch that holds Pocket Clash. Render reads `render.yaml` and creates:
+   - a web service named `pocket-clash` (Starter plan, about $7 a month);
+   - a 1 GB disk for accounts.
+3. **Leave the two Stripe fields empty for now** (Part 2 fills them), then
+   click **Apply**. The first deploy takes a few minutes.
+4. **Check it.** Open the address Render shows, for example
+   `https://pocket-clash-xxxx.onrender.com`. The game should load.
+   `/healthz` should say `ok`, and `/api/config` should show `"payments":false`.
+5. **Optional:** add your own domain in Render (Settings → Custom domain).
+   Return links use your Render address automatically, so set `PUBLIC_URL` only
+   if you add a custom domain.
 
 **Without Render**
 ```
@@ -61,12 +64,14 @@ See `.env.example` for every setting.
 
 1. Create an account at **stripe.com**. Stay in **Test mode** (toggle top right) for now.
 2. **Developers → API keys:** copy the **Secret key** (`sk_test_…`). In Render,
-   set **`STRIPE_SECRET_KEY`** to it.
+   open the `pocket-clash` service → **Environment** and set **`STRIPE_SECRET_KEY`** to it.
+   Purchases work with this alone, because the game confirms each payment when the player returns.
+   The webhook in step 3 is a backup for players who close the tab mid-payment.
 3. **Developers → Webhooks → Add endpoint**:
    - URL: `https://YOUR-ADDRESS/api/stripe/webhook`
    - Events: `checkout.session.completed` and `checkout.session.async_payment_succeeded`
    - Save, then copy the **Signing secret** (`whsec_…`) into **`STRIPE_WEBHOOK_SECRET`**.
-4. Redeploy. The Store now shows the coin packs, offers and the Season Pass
+4. **Save changes** (Render redeploys). `/api/config` now shows `"payments":true`, and the Store shows the coin packs, offers and the Season Pass
    unlock button.
 5. **Test a purchase** with Stripe's test card `4242 4242 4242 4242`, any
    future date and any CVC. You land back in the game with a "Thank you!"

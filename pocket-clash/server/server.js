@@ -26,7 +26,7 @@ var RECONNECT_GRACE = 60 * 1000;
 // Accounts, cloud save and payments (see server/api.js). Payments switch on
 // when STRIPE_SECRET_KEY is set; accounts persist in DATA_DIR.
 var api = new Api(new Store(process.env.DATA_DIR || path.join(__dirname, '..', 'data')), {
-  stripeKey: process.env.STRIPE_SECRET_KEY, webhookSecret: process.env.STRIPE_WEBHOOK_SECRET, publicUrl: process.env.PUBLIC_URL
+  stripeKey: process.env.STRIPE_SECRET_KEY, webhookSecret: process.env.STRIPE_WEBHOOK_SECRET, publicUrl: process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL
 });
 process.on('SIGTERM', function () { api.store.flush(); process.exit(0); });
 process.on('SIGINT', function () { api.store.flush(); process.exit(0); });

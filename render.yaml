@@ -1,10 +1,12 @@
-# One-click deploy on Render (render.com → New → Blueprint → pick this repo).
-# Root directory: pocket-clash. Set the Stripe keys in the dashboard when you're ready to sell.
+# Render Blueprint for Pocket Clash (render.com → New → Blueprint → pick this repo).
+# The game lives in pocket-clash/; MotoMart in this repo is not deployed by this file.
 services:
   - type: web
     name: pocket-clash
-    runtime: docker
+    runtime: node
     rootDir: pocket-clash
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/server.js
     plan: starter
     healthCheckPath: /healthz
     disk:
@@ -12,10 +14,10 @@ services:
       mountPath: /data
       sizeGB: 1
     envVars:
+      - key: NODE_VERSION
+        value: "20"
       - key: DATA_DIR
         value: /data
-      - key: PUBLIC_URL
-        sync: false
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: STRIPE_WEBHOOK_SECRET
