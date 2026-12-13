@@ -207,6 +207,7 @@
   // ---------------------------------------------------------------- game session
   var cv = $('#cv');
   var R = window.PCRender3D && window.PCRender3D.supported() ? new window.PCRender3D.Renderer(cv) : new window.PCRender.Renderer(cv);
+  if (!R.setView) document.body.classList.add('no3d');
   if (profile.view !== 'top' && profile.view !== '3d') profile.view = 'follow';
   if (R.setView) R.setView(profile.view);
   var G = {
@@ -267,6 +268,7 @@
     var goal = $('#goal');
     goal.classList.toggle('hidden', G.kind !== 'trick');
     if (G.kind === 'trick') goal.textContent = CH.LEVELS[G.trick.level].hint + (G.trick.attempts > 1 ? ' · Attempt ' + G.trick.attempts : '');
+    G.look = null; $('#cam-btn').classList.remove('on');
     G.sinking = []; G.anim = null; G.replay = null; G.pendingState = null; G.stroke = null; G.follow = null; R.roll = {};
     G.run = { p: -1, n: 0 }; G.shotsBy = [0, 0];
     R.spheres.reset(); FX.clear();
@@ -398,6 +400,7 @@
 
   function shoot() {
     if (G.phase !== 'aim' || G.power < 0.02) return;
+    if (G.look) { G.look = null; $('#cam-btn').classList.remove('on'); }
     var st = G.state;
     if (st.inHand && !Rules.placeOK(st, st.balls[0].x, st.balls[0].y)) { toast('Place the cue ball in a free spot', 'foul'); return; }
     var shot = buildShot();
@@ -588,6 +591,7 @@
   cv.addEventListener('pointerdown', function (e) {
     Audio.unlock();
     $('#spin-pad').classList.add('hidden'); $('#emote-bar').classList.add('hidden'); $('#menu').classList.add('hidden');
+    if (G.look) { lookDown(e); return; }
     if (G.phase !== 'aim') return;
     var w = evtWorld(e), st = G.state, t = table(), cue = st.balls[0];
     cv.setPointerCapture(e.pointerId);
@@ -604,6 +608,7 @@
     aimToward(w);
   });
   cv.addEventListener('pointermove', function (e) {
+    if (G.look) { lookMove(e); return; }
     if (!drag || G.phase !== 'aim') return;
     var w = evtWorld(e), st = G.state;
     if (drag.type === 'place') {
@@ -618,6 +623,7 @@
     } else aimToward(w);
   });
   function endDrag(e) {
+    if (e && lookPtrs[e.pointerId]) { delete lookPtrs[e.pointerId]; lookPinch = 0; }
     if (drag && drag.type === 'turn' && e && Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 8) aimToward(drag.w);
     if (drag && drag.type === 'place' && G.placeBad) {
       G.state.balls[0].x = drag.good.x; G.state.balls[0].y = drag.good.y; G.placeBad = false;
@@ -627,6 +633,46 @@
     drag = null;
   }
   cv.addEventListener('pointerup', endDrag);
+  // ---- 360 camera: drag to circle the table and tilt from overhead down to below the rails,
+  // pinch or scroll to zoom. Shooting still works; taking a shot returns to the play camera.
+  var lookPtrs = {}, lookPinch = 0;
+  function lookDist(t) { return Math.max(t.L, t.W * 1.6) * (R.rot ? 1.85 : 1.05); }
+  function setLook(on) {
+    if (on && !R.setView) return toast('360° view needs 3D on this device');
+    if (on) {
+      var t = table(), a = G.ang || 0;
+      G.look = { yaw: Math.atan2(-Math.cos(a), -Math.sin(a)), pitch: 0.55, dist: lookDist(t) };
+      toast('360°: drag to look · pinch to zoom');
+    } else G.look = null;
+    lookPtrs = {}; lookPinch = 0;
+    $('#cam-btn').classList.toggle('on', !!G.look);
+    Audio.ui();
+  }
+  function lookDown(e) {
+    cv.setPointerCapture(e.pointerId);
+    lookPtrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    lookPinch = 0;
+  }
+  function lookMove(e) {
+    var p = lookPtrs[e.pointerId]; if (!p) return;
+    var ids = Object.keys(lookPtrs), L = G.look, t = table();
+    if (ids.length >= 2) {
+      p.x = e.clientX; p.y = e.clientY;
+      var a = lookPtrs[ids[0]], b = lookPtrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lookPinch) L.dist = P.clamp(L.dist * lookPinch / d, lookDist(t) * 0.35, lookDist(t) * 1.8);
+      lookPinch = d; return;
+    }
+    L.yaw -= (e.clientX - p.x) * 0.006;
+    L.pitch = P.clamp(L.pitch + (e.clientY - p.y) * 0.005, -0.45, 1.5);
+    p.x = e.clientX; p.y = e.clientY;
+  }
+  cv.addEventListener('wheel', function (e) {
+    if (!G.look) return;
+    e.preventDefault();
+    var t = table();
+    G.look.dist = P.clamp(G.look.dist * Math.exp(e.deltaY * 0.0012), lookDist(t) * 0.35, lookDist(t) * 1.8);
+  }, { passive: false });
+  $('#cam-btn').onclick = function () { setLook(!G.look); };
   cv.addEventListener('pointercancel', endDrag);
 
   function aimToward(w) {
@@ -1089,6 +1135,7 @@
   // overview while the balls run, while placing ball in hand, and for calling the 8
   function camFor(aim, balls) {
     var st = G.state;
+    if (G.look) return { mode: 'look', yaw: G.look.yaw, pitch: G.look.pitch, dist: G.look.dist };
     if (!aim || !st || G.replay || (G.anim && !G.follow)) return { mode: 'overview' };
     if (st.inHand && G.phase === 'aim') return { mode: 'overview' };
     if (Rules.needsCall(st) && G.called === null && G.phase === 'aim') return { mode: 'overview' };

@@ -108,11 +108,11 @@
     var dx = shot.dx, dy = shot.dy;
     var sY = clamp(shot.spinY || 0, -1, 1), sX = clamp(shot.spinX || 0, -1, 1);
     cue.vx = dx * v0; cue.vy = dy * v0;
-    // vertical spin: surface speed of rotation (natural roll at sY ~= 0.8)
-    var roll = 1.7 * v0 * sY;
+    // vertical spin: surface speed of rotation (natural roll at sY ~= 0.7)
+    var roll = 1.45 * v0 * sY;
     cue.sx = dx * roll; cue.sy = dy * roll;
     // side spin about the vertical axis (sign from cross(rightPerp, dir) = -1)
-    cue.w = -sX * v0 * 0.9;
+    cue.w = -sX * v0 * 0.76;
     this.events.push({ t: 0, type: 'cue', speed: v0 });
   };
 

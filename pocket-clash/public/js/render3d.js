@@ -490,7 +490,10 @@
   Renderer3D.prototype.updateCamera = function (scene) {
     var cam = this.camera, ov = this.ov, t = this.table, R = t.R;
     var c = scene.cam, want;
-    if (c && c.mode === 'orbit') {
+    if (c && c.mode === 'look') {
+      var cp = Math.cos(c.pitch), ly = Math.max(-78, Math.sin(c.pitch) * c.dist);
+      want = { pos: new T.Vector3(Math.sin(c.yaw) * cp * c.dist, ly, Math.cos(c.yaw) * cp * c.dist), target: new T.Vector3(0, c.pitch < 0 ? -10 : 0, 0), up: new T.Vector3(0, 1, 0), fov: this.rot ? 55 : 42, shift: 0, look: true };
+    } else if (c && c.mode === 'orbit') {
       want = { pos: new T.Vector3(Math.sin(c.a) * c.r, c.h, Math.cos(c.a) * c.r), target: new T.Vector3(0, -4, 0), up: new T.Vector3(0, 1, 0), fov: 34, shift: 0 };
     } else if (this.view === 'follow' && c && c.mode === 'follow') {
       var back = this.rot ? 78 : 66, up = this.rot ? 36 : 30, ahead = this.rot ? 55 : 50;
@@ -501,10 +504,10 @@
         up: new T.Vector3(0, 1, 0), fov: this.rot ? 62 : 50, shift: 0
       };
     } else want = ov;
-    this.followActive = want !== ov;
+    this.followActive = want !== ov && !want.look;
     var dt = Math.min(0.1, scene.dt || 0.016);
     if (!this.cur) this.cur = { pos: want.pos.clone(), target: want.target.clone(), up: want.up.clone(), fov: want.fov, shift: want.shift };
-    var k = 1 - Math.exp(-dt * (this.followActive ? 7 : 3.2));
+    var k = 1 - Math.exp(-dt * (want.look ? 10 : this.followActive ? 7 : 3.2));
     var cur = this.cur;
     cur.pos.lerp(want.pos, k); cur.target.lerp(want.target, k); cur.up.lerp(want.up, k).normalize();
     cur.fov += (want.fov - cur.fov) * k; cur.shift += (want.shift - cur.shift) * k;
