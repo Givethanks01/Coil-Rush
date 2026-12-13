@@ -3,3 +3,4 @@ node_modules/
 *.log
 dist/
 pocket-clash/tools/promo/out/
+pocket-clash/tools/promo/out-vertical/
