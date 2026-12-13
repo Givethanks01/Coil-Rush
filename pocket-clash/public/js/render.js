@@ -6,7 +6,9 @@
   var SNK_COL = { red: '#c3121a', yellow: '#f2d22e', green: '#13803e', brown: '#6b3b1d', blue: '#1d4fd0', pink: '#f28db3', black: '#111111' };
   var FELTS = {
     emerald: ['#1d8a4e', '#0f5a31'], royal: ['#2160b8', '#123a78'], crimson: ['#a3243a', '#621222'],
-    charcoal: ['#3e474d', '#1f2528'], violet: ['#6a3fb0', '#3b2170'], tournament: ['#1f7a6a', '#0f463d']
+    charcoal: ['#3e474d', '#1f2528'], violet: ['#6a3fb0', '#3b2170'], tournament: ['#1f7a6a', '#0f463d'],
+    // Season Pass exclusives
+    sunset: ['#c2532b', '#6e2414'], midnight: ['#1b2550', '#0a0f26']
   };
   var CUES = {
     classic: { shaft: ['#e9cf9b', '#c9a46b'], butt: ['#5a2f17', '#2e160a'], ring: '#d9d9d9' },
@@ -14,7 +16,11 @@
     ebony: { shaft: ['#efdcb3', '#cfb07c'], butt: ['#1a1a1a', '#000'], ring: '#f5c542' },
     neon: { shaft: ['#e6f7ff', '#a7dcf0'], butt: ['#ff2bd6', '#6a00ff'], ring: '#00ffd5' },
     carbon: { shaft: ['#d9d9d9', '#9a9a9a'], butt: ['#2b2b2b', '#111'], ring: '#ff5d5d' },
-    dragon: { shaft: ['#f6e4c0', '#d9b77d'], butt: ['#b3120f', '#3d0303'], ring: '#f5c542' }
+    dragon: { shaft: ['#f6e4c0', '#d9b77d'], butt: ['#b3120f', '#3d0303'], ring: '#f5c542' },
+    // Season Pass exclusives
+    aurora: { shaft: ['#f2fbff', '#bfe6f2'], butt: ['#18c29c', '#2a3d9e'], ring: '#b4ff6a' },
+    phantom: { shaft: ['#e4e4ea', '#a9a9b6'], butt: ['#3a2a5e', '#0c0816'], ring: '#c77dff' },
+    crown: { shaft: ['#fbeccc', '#e0bf7d'], butt: ['#7a0d2e', '#2a0210'], ring: '#ffd700' }
   };
 
   // Table frames: wood (3 stops), metal for corner caps and trims, inlay for sights and pinstripe

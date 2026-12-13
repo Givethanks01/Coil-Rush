@@ -6,6 +6,7 @@
   function url() {
     var q = new URLSearchParams(location.search).get('server');
     if (q) return q;
+    if (window.PC_SERVER) return window.PC_SERVER;
     if (window.PC_STANDALONE) return null;
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return null;
     return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host;

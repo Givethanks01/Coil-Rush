@@ -73,6 +73,12 @@ The 20 tests cover:
 
 Any Node 18+ host works (Render, Railway, Fly.io, a VPS). Start command: `npm start`. The server serves the game and the WebSocket on the same port. Health check: `/healthz`. Put it behind HTTPS so the game connects over `wss://`.
 
+## Making money and publishing
+
+- **Store, Season Pass, reward ads, accounts and Stripe payments** are built in. See [docs/MONETIZATION.md](docs/MONETIZATION.md) to switch them on.
+- **Web game sites (CrazyGames, Poki, itch.io):** run `npm run build:all` and follow [docs/PUBLISH-WEB-PORTALS.md](docs/PUBLISH-WEB-PORTALS.md) step by step.
+- **Docker / Render:** `Dockerfile` and `render.yaml` are included. Settings are listed in `.env.example`.
+
 ## Project layout
 
 ```

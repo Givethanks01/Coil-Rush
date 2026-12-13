@@ -297,6 +297,77 @@ test('server: authoritative play, turn enforcement, tamper resistance', function
   });
 });
 
+// ---- store, Season Pass and payments -----------------------------------
+var Catalog = require('../shared/catalog.js');
+test('season pass: monthly seasons, tiers and grants apply once', function () {
+  var s = Catalog.season(Date.UTC(2026, 11, 20));
+  assert.strictEqual(s.id, '2026-12'); assert.strictEqual(s.n, 1);
+  assert.strictEqual(Catalog.season(Date.UTC(2027, 1, 3)).n, 3);
+  assert.strictEqual(Catalog.tierOf(0), 0); assert.strictEqual(Catalog.tierOf(250), 2); assert.strictEqual(Catalog.tierOf(1e6), 30);
+  for (var t = 1; t <= 30; t++) ['free', 'prem'].forEach(function (k) { var r = Catalog.reward(k, t); assert.ok(r.coins > 0 || r.item); });
+  var prof = { coins: 10, owned: ['classic'] };
+  var r = Catalog.applyGrant(prof, { id: 'cs_1', sku: 'starter' });
+  assert.ok(r); assert.strictEqual(prof.coins, 5010); assert.ok(prof.noAds); assert.ok(prof.owned.indexOf('neon') >= 0);
+  assert.strictEqual(Catalog.applyGrant(prof, { id: 'cs_1', sku: 'starter' }), null, 'same grant twice is ignored');
+  Catalog.applyGrant(prof, { id: 'cs_2', sku: 'pass', season: Catalog.season().id });
+  assert.ok(prof.pass.premium);
+  // every exclusive item has a look in the renderer
+  var R = { CUES: {}, FELTS: {} };
+  var src = require('fs').readFileSync(require('path').join(__dirname, '../public/js/render.js'), 'utf8');
+  Catalog.EXCLUSIVE.cues.concat(Catalog.EXCLUSIVE.felts).forEach(function (it) { assert.ok(new RegExp('\\b' + it[0] + ':').test(src), it[0] + ' defined'); });
+});
+
+test('payments API: accounts, cloud save, checkout, webhook and redirect grant once', function () {
+  var Store = require('../server/store.js'), Api = require('../server/api.js'), http = require('http');
+  var calls = [], sessions = {};
+  var fakeStripe = function (key, method, path, params) {
+    calls.push([method, path]);
+    if (method === 'POST') { var id = 'cs_test_' + calls.length; sessions[id] = { id: id, url: 'https://checkout.stripe.test/' + id, payment_status: 'paid', metadata: params.metadata, client_reference_id: params.client_reference_id }; return Promise.resolve(sessions[id]); }
+    return Promise.resolve(sessions[path.split('/').pop()]);
+  };
+  var api = new Api(new Store(null), { stripeKey: 'sk_test', webhookSecret: 'whsec_x', stripe: fakeStripe });
+  var srv = http.createServer(function (q, r) { api.handle(q, r); });
+  function call(method, path, body, tok, headers) {
+    return new Promise(function (resolve, reject) {
+      var data = body === undefined ? '' : typeof body === 'string' ? body : JSON.stringify(body);
+      var h = Object.assign({ 'Content-Type': 'application/json' }, headers || {});
+      if (tok) h.Authorization = 'Bearer ' + tok;
+      var rq = http.request({ host: '127.0.0.1', port: srv.address().port, method: method, path: path, headers: h }, function (rs) {
+        var d = ''; rs.on('data', function (c) { d += c; }); rs.on('end', function () { resolve({ code: rs.statusCode, body: d ? JSON.parse(d) : null }); });
+      });
+      rq.on('error', reject); rq.end(data);
+    });
+  }
+  return new Promise(function (r) { srv.listen(0, '127.0.0.1', r); }).then(async function () {
+    var cfg = await call('GET', '/api/config'); assert.strictEqual(cfg.body.payments, true);
+    assert.strictEqual((await call('GET', '/api/me')).code, 401);
+    var a = (await call('POST', '/api/account')).body; assert.ok(a.token);
+    await call('PUT', '/api/profile', { profile: { coins: 77 }, savedAt: 5 }, a.token);
+    assert.strictEqual((await call('GET', '/api/me', undefined, a.token)).body.profile.coins, 77);
+    // device link
+    var code = (await call('POST', '/api/link', {}, a.token)).body.code;
+    var b = (await call('POST', '/api/link/claim', { code: code })).body;
+    assert.strictEqual(b.id, a.id); assert.strictEqual((await call('POST', '/api/link/claim', { code: code })).code, 404, 'codes are single use');
+    // checkout → redirect verify grants; webhook for the same session does not double-grant
+    var co = (await call('POST', '/api/checkout', { sku: 'coins_m' }, a.token)).body;
+    assert.ok(/^https:\/\/checkout\.stripe\.test\//.test(co.url));
+    var v = (await call('GET', '/api/checkout/verify?session_id=' + co.id, undefined, a.token)).body;
+    assert.strictEqual(v.paid, true); assert.strictEqual(v.grants.length, 1);
+    var ev = JSON.stringify({ type: 'checkout.session.completed', data: { object: sessions[co.id] } });
+    assert.strictEqual((await call('POST', '/api/stripe/webhook', ev, null, { 'Stripe-Signature': 't=1,v1=bad' })).code, 400, 'unsigned webhook refused');
+    var t = Math.floor(Date.now() / 1000), sig = require('crypto').createHmac('sha256', 'whsec_x').update(t + '.' + ev).digest('hex');
+    assert.strictEqual((await call('POST', '/api/stripe/webhook', ev, null, { 'Stripe-Signature': 't=' + t + ',v1=' + sig })).code, 200);
+    assert.strictEqual((await call('GET', '/api/me', undefined, b.token)).body.grants.length, 1, 'granted once, visible on linked device');
+    // other players can't claim your session; one-time items can't be bought twice
+    var c = (await call('POST', '/api/account')).body;
+    assert.strictEqual((await call('GET', '/api/checkout/verify?session_id=' + co.id, undefined, c.token)).code, 403);
+    var s1 = (await call('POST', '/api/checkout', { sku: 'noads' }, a.token)).body;
+    await call('GET', '/api/checkout/verify?session_id=' + s1.id, undefined, a.token);
+    assert.strictEqual((await call('POST', '/api/checkout', { sku: 'noads' }, a.token)).code, 409);
+    assert.strictEqual((await call('POST', '/api/checkout', { sku: 'free_money' }, a.token)).code, 400);
+  }).then(function () { srv.close(); }, function (e) { srv.close(); throw e; });
+});
+
 (async function () {
   for (var i = 0; i < queue.length; i++) {
     var name = queue[i][0];

@@ -1,0 +1,22 @@
+# One-click deploy on Render (render.com → New → Blueprint → pick this repo).
+# Root directory: pocket-clash. Set the Stripe keys in the dashboard when you're ready to sell.
+services:
+  - type: web
+    name: pocket-clash
+    runtime: docker
+    rootDir: pocket-clash
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: pocket-clash-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: PUBLIC_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false

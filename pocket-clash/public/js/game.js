@@ -10,6 +10,10 @@
   // [id, name, price in coins, level needed] — cosmetic only, every cue plays the same
   var CUE_SHOP = [['classic', 'Classic', 0, 1], ['maple', 'Maple', 300, 1], ['ebony', 'Ebony Gold', 900, 2], ['neon', 'Neon', 1800, 4], ['carbon', 'Carbon', 3500, 6], ['dragon', 'Dragon', 7500, 9]];
   var FELT_SHOP = [['royal', 'Royal Blue', 0, 1], ['emerald', 'Emerald', 0, 1], ['crimson', 'Crimson', 600, 2], ['charcoal', 'Charcoal', 900, 3], ['violet', 'Violet', 1500, 5], ['tournament', 'Tournament', 3000, 7]];
+  var CAT = window.PCCatalog, PF = window.PCPlatform;
+  // Season Pass exclusives: earned, never sold for coins (price -1, 5th field says where from)
+  CAT.EXCLUSIVE.cues.forEach(function (e) { CUE_SHOP.push([e[0], e[1], -1, 1, e[2]]); });
+  CAT.EXCLUSIVE.felts.forEach(function (e) { FELT_SHOP.push([e[0], e[1], -1, 1, e[2]]); });
   var FRAME_SHOP = [['f-walnut', 'Walnut & Brass', 0, 1], ['f-oak', 'Golden Oak', 300, 1], ['f-ebony', 'Ebony Chrome', 800, 2], ['f-mahogany', 'Mahogany Gold', 1600, 3], ['f-rosewood', 'Rosewood', 2400, 5], ['f-arctic', 'Arctic Lacquer', 3500, 6], ['f-neon', 'Neon Night', 6000, 8]];
   var VENUES = [
     { id: 'pub', name: 'The Corner Pub', desc: 'Friendly locals, sticky floors. Free to play.', fee: 0, prize: 60, ai: 1, rival: 'Dusty Jo', felt: 'royal', frame: 'f-oak', balls: ['#f2c12e', '#d8262b', '#111'], bg: 'linear-gradient(135deg,#3b2414,#1d120a)' },
@@ -21,7 +25,7 @@
 
   var profile = loadProfile();
   function loadProfile() {
-    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'royal', frame: 'f-walnut', sound: true, guide: 'easy', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'royal', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0, music: 0 };
+    var d = { name: 'Player' + Math.floor(100 + Math.random() * 900), xp: 0, rating: 1000, games: 0, wins: 0, streak: 0, bestStreak: 0, bestBreak: 0, cue: 'classic', felt: 'royal', frame: 'f-walnut', sound: true, guide: 'easy', mode: '8ball', aiLevel: 2, coins: 500, owned: ['classic', 'royal', 'emerald'], stars: {}, daily: '', dailyStreak: 0, trickShots: 0, music: 0, noAds: false, pass: null, applied: [], skus: [], adDay: '', adN: 0, savedAt: 0 };
     try { var s = JSON.parse(localStorage.getItem('pc_profile_v1')); if (s) for (var k in s) d[k] = s[k]; } catch (e) { /* ignore */ }
     if (d.guide !== 'easy' && d.guide !== 'hard') d.guide = d.guide === 'short' ? 'hard' : 'easy';
     if (!d.owned) d.owned = ['classic', 'royal', 'emerald'];
@@ -33,7 +37,11 @@
     if (d.owned.indexOf(d.frame) < 0) d.owned.push(d.frame);
     return d;
   }
-  function saveProfile() { try { localStorage.setItem('pc_profile_v1', JSON.stringify(profile)); } catch (e) { /* ignore */ } }
+  function saveProfile() {
+    profile.savedAt = Date.now();
+    try { localStorage.setItem('pc_profile_v1', JSON.stringify(profile)); } catch (e) { /* ignore */ }
+    if (PF) PF.cloud.push(profile);
+  }
   function level(xp) { return Math.floor(Math.sqrt((xp || 0) / 60)) + 1; }
   function levelXp(l) { return (l - 1) * (l - 1) * 60; }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
@@ -99,6 +107,7 @@
     $$('#guide-pick button').forEach(function (b) { b.classList.toggle('active', b.dataset.g === profile.guide); });
     $('#trick-sub').textContent = CH.LEVELS.length + ' levels · ' + totalStars() + '/' + CH.LEVELS.length * 3 + ' ★';
     $('#daily').classList.toggle('hidden', profile.daily === today());
+    $('#pass-dot').classList.toggle('hidden', !passClaimable());
     $('#daily-sub').textContent = 'Day ' + (Math.min(7, (profile.dailyStreak || 0) + 1)) + ' · ' + dailyAmount() + ' coins';
     var lv = level(profile.xp);
     $('#venues').innerHTML = VENUES.map(function (v, i) {
@@ -126,8 +135,9 @@
   $('#btn-online').onclick = function () { Audio.unlock(); openLobby(); };
   $('#btn-howto').onclick = function () { modal('howto', true); };
   $('#btn-profile').onclick = function () { openProfile(); };
-  $('#btn-shop').onclick = function () { openProfile(true); };
-  $('#btn-coins').onclick = function () { openProfile(true); };
+  $('#btn-shop').onclick = function () { Audio.unlock(); openStore(); };
+  $('#btn-coins').onclick = function () { Audio.unlock(); openStore(); };
+  $('#btn-pass').onclick = function () { Audio.unlock(); openPass(); };
   $('#btn-trick').onclick = function () { Audio.unlock(); openLevels(); };
   $('#daily').onclick = function () {
     Audio.unlock();
@@ -135,7 +145,7 @@
     var yesterday = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
     profile.dailyStreak = profile.daily === yesterday ? (profile.dailyStreak || 0) + 1 : 0;
     var amt = dailyAmount();
-    profile.daily = today(); saveProfile();
+    profile.daily = today(); addPassXp(20); saveProfile();
     addCoins(amt); Audio.coin(6); FX.confetti(1600);
     toast('+' + amt + ' coins! Come back tomorrow for more', 'good', 2600);
     refreshHome();
@@ -195,12 +205,14 @@
       el.innerHTML = '';
       list.forEach(function (it) {
         var d = document.createElement('button');
-        var owned = profile.owned.indexOf(it[0]) >= 0, locked = !owned && lv < it[3];
+        var owned = profile.owned.indexOf(it[0]) >= 0, excl = it[2] < 0, locked = !owned && !excl && lv < it[3];
         d.className = 'swatch' + (profile[key] === it[0] ? ' sel' : '') + (locked ? ' locked' : '');
         d.innerHTML = '<div class="sw" style="background:' + colorOf(it[0]) + '"></div>' + it[1] + '<br>' +
-          (owned ? '<small>' + (profile[key] === it[0] ? 'Equipped' : 'Owned') + '</small>' : locked ? '<small>🔒 Level ' + it[3] + '</small>' : coinHtml(it[2]));
+          (owned ? '<small>' + (profile[key] === it[0] ? 'Equipped' : 'Owned') + '</small>' : excl ? '<small class="excl">🎟 ' + it[4] + '</small>' : locked ? '<small>🔒 Level ' + it[3] + '</small>' : coinHtml(it[2]));
+        if (excl && !owned) d.classList.add('exclusive');
         d.onclick = function () {
           if (owned) { profile[key] = it[0]; saveProfile(); Audio.ui(); openProfile(shop); return; }
+          if (excl) { modal('profile', false); openPass(); return; }
           if (locked) return toast('Unlocks at level ' + it[3]);
           if (profile.coins < it[2]) { Audio.foul(); return toast('Need ' + fmt(it[2] - profile.coins) + ' more coins', 'foul'); }
           addCoins(-it[2]); profile.owned.push(it[0]); profile[key] = it[0]; saveProfile();
@@ -215,6 +227,192 @@
     modal('profile', true);
     if (shop) setTimeout(function () { $('#p-cues').scrollIntoView({ block: 'start' }); }, 30);
   }
+
+  // ---------------------------------------------------------------- store, Season Pass, accounts
+  // Everything sold is coins or cosmetics. Real-money buttons only appear where
+  // payments are set up and allowed (see public/js/platform.js).
+  var FREE_AD_COINS = 150, FREE_AD_DAILY = 5;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function addPassXp(n) {
+    profile.pass = CAT.passState(profile.pass);
+    var before = CAT.tierOf(profile.pass.xp);
+    profile.pass.xp += n;
+    var after = CAT.tierOf(profile.pass.xp);
+    if (after > before) setTimeout(function () { toast('🎟 Season Pass tier ' + after + '! Rewards waiting', 'good', 2800); }, 2400);
+  }
+  function passClaimable() {
+    var p = CAT.passState(profile.pass), t = CAT.tierOf(p.xp);
+    for (var i = 1; i <= t; i++) {
+      if (p.free.indexOf(i) < 0) return true;
+      if (p.premium && p.prem.indexOf(i) < 0) return true;
+    }
+    return false;
+  }
+
+  function applyGrants(grants) {
+    var got = [];
+    (grants || []).forEach(function (g) {
+      var r = CAT.applyGrant(profile, g);
+      if (r) { got.push(r); if (profile.skus.indexOf(g.sku) < 0) profile.skus.push(g.sku); }
+    });
+    if (!got.length) return;
+    saveProfile(); refreshHome();
+    Audio.coin(8); FX.confetti(2400);
+    toast('Thank you! ' + got.map(function (r) { return r.got; }).join(' + '), 'good', 3600);
+    if (!$('#store').classList.contains('hidden')) openStore();
+    if (!$('#pass').classList.contains('hidden')) openPass();
+  }
+
+  function buy(sku) {
+    Audio.ui();
+    PF.pay.buy(sku).then(function (r) { if (r && r.grant) applyGrants([r.grant]); })
+      .catch(function (e) { toast(String(e.message || 'Purchase failed'), 'foul', 3000); });
+  }
+
+  function freeCoins(btn) {
+    if (profile.adDay !== today()) { profile.adDay = today(); profile.adN = 0; }
+    if (profile.adN >= FREE_AD_DAILY) return toast('That’s all the free coins for today. Back tomorrow!');
+    if (btn) btn.disabled = true;
+    PF.ads.rewarded().then(function (ok) {
+      if (btn) btn.disabled = false;
+      if (!ok) return toast('Watch the whole ad to get the coins');
+      profile.adN++; addCoins(FREE_AD_COINS); Audio.coin(5);
+      toast('+' + FREE_AD_COINS + ' coins', 'good');
+      if (!$('#store').classList.contains('hidden')) openStore();
+    });
+  }
+
+  function openStore() {
+    var body = $('#st-body'), html = '';
+    var pass = CAT.passState(profile.pass), se = CAT.season();
+    html += '<button class="st-pass" id="st-pass"><span class="tk">🎟</span><span><b>Season ' + se.n + ' Pass</b><small>Tier ' + CAT.tierOf(pass.xp) + '/' + CAT.TIERS + ' · ' + Math.max(1, Math.ceil((se.ends - Date.now()) / 864e5)) + ' days left' + (pass.premium ? ' · Premium ✓' : '') + '</small></span><span class="go">Open</span></button>';
+    if (PF.ads.rewardedAvailable()) {
+      if (profile.adDay !== today()) { profile.adDay = today(); profile.adN = 0; }
+      var left = FREE_AD_DAILY - profile.adN;
+      html += '<button class="st-free" id="st-free"' + (left ? '' : ' disabled') + '><span class="tv">▶</span><span><b>Free coins</b><small>' + (left ? 'Watch a short ad · ' + left + ' left today' : 'Come back tomorrow') + '</small></span><span class="price"><span class="coin"></span>+' + FREE_AD_COINS + '</span></button>';
+    }
+    if (PF.pay.available()) {
+      var offers = ['starter', 'noads'].filter(function (k) { return profile.skus.indexOf(k) < 0 && !(k === 'noads' && profile.noAds); });
+      if (offers.length) {
+        html += '<h3 class="label">Offers</h3><div class="st-offers">' + offers.map(function (k) {
+          var it = CAT.SKUS[k];
+          return '<button class="st-offer ' + k + '" data-sku="' + k + '"><b>' + esc(it.name) + '</b><small>' + esc(it.blurb) + '</small><span class="buy">' + CAT.price(it.cents) + '</span></button>';
+        }).join('') + '</div>';
+      }
+      html += '<h3 class="label">Coins</h3><div class="st-packs">' + ['coins_s', 'coins_m', 'coins_l', 'coins_xl'].map(function (k, i) {
+        var it = CAT.SKUS[k];
+        return '<button class="st-pack" data-sku="' + k + '">' + (it.tag ? '<i class="tag">' + it.tag + '</i>' : '') + '<span class="pile p' + i + '">' + '<span class="coin"></span>'.repeat(i + 1) + '</span><b>' + fmt(it.coins) + '</b><small>' + esc(it.name) + '</small><span class="buy">' + CAT.price(it.cents) + '</span></button>';
+      }).join('') + '</div>';
+      if (PF.demo.pay) html += '<p class="st-note">Demo store: purchases are simulated, nothing is charged.</p>';
+    }
+    html += '<button class="play wide st-cos" id="st-cos"><b>Cues, cloths &amp; frames</b><small>Spend coins on new looks. Cosmetic only, every cue plays the same.</small></button>';
+    if (PF.cloud.online()) {
+      html += '<h3 class="label">Your account</h3><div class="st-acct"><p>Purchases and progress are saved to your account. Playing on another phone or computer? Get a code here and enter it there.</p>' +
+        '<div class="st-row"><button class="chip" id="st-code">Get device code</button><span id="st-code-out" class="code-out"></span></div>' +
+        '<div class="st-row"><input id="st-claim" maxlength="6" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="chip" id="st-claim-go">Use code</button></div></div>';
+    }
+    body.innerHTML = html;
+    $('#st-pass').onclick = function () { modal('store', false); openPass(); };
+    if ($('#st-free')) $('#st-free').onclick = function () { freeCoins($('#st-free')); };
+    $$('#st-body [data-sku]').forEach(function (b) { b.onclick = function () { buy(b.dataset.sku); }; });
+    $('#st-cos').onclick = function () { modal('store', false); openProfile(true); };
+    if ($('#st-code')) {
+      $('#st-code').onclick = function () {
+        PF.cloud.linkCode().then(function (c) { $('#st-code-out').textContent = c + ' · valid 15 min'; }, function () { toast('Could not reach the server', 'foul'); });
+      };
+      $('#st-claim-go').onclick = function () {
+        var c = $('#st-claim').value.trim().toUpperCase();
+        if (c.length !== 6) return toast('Codes have 6 letters and numbers');
+        PF.cloud.claim(c).then(function (me) {
+          if (me && me.profile) { for (var k in me.profile) profile[k] = me.profile[k]; }
+          applyGrants(me && me.grants); saveProfile(); refreshHome(); openStore();
+          toast('Account moved to this device', 'good');
+        }, function (e) { toast(String(e.message || 'Code not found'), 'foul'); });
+      };
+    }
+    modal('store', true);
+  }
+
+  function rewardHtml(r) {
+    if (r.coins) return '<span class="coin"></span>' + fmt(r.coins);
+    var sw = r.kind === 'cue' ? window.PCRender.CUES[r.item] : window.PCRender.FELTS[r.item];
+    var bg = r.kind === 'cue' ? 'linear-gradient(90deg,' + sw.butt[0] + ' 0 45%,' + sw.ring + ' 45% 52%,' + sw.shaft[0] + ' 52%)' : 'radial-gradient(' + sw[0] + ',' + sw[1] + ')';
+    return '<span class="rw-sw ' + r.kind + '" style="background:' + bg + '"></span>' + esc(r.name);
+  }
+  function claim(track, t) {
+    var p = profile.pass, list = track === 'free' ? p.free : p.prem;
+    if (list.indexOf(t) >= 0 || t > CAT.tierOf(p.xp) || (track === 'prem' && !p.premium)) return false;
+    var r = CAT.reward(track, t);
+    list.push(t);
+    if (r.coins) profile.coins += r.coins;
+    else if (profile.owned.indexOf(r.item) < 0) profile.owned.push(r.item);
+    return r;
+  }
+  function openPass() {
+    profile.pass = CAT.passState(profile.pass);
+    var p = profile.pass, se = CAT.season(), tier = CAT.tierOf(p.xp), canBuy = !p.premium && PF.pay.available();
+    var showPrem = p.premium || PF.pay.available();
+    var into = p.xp - tier * CAT.TIER_XP, days = Math.max(1, Math.ceil((se.ends - Date.now()) / 864e5));
+    var html = '<div class="ps-head"><div><b>Season ' + se.n + '</b><small>' + days + ' days left · earn pass XP from every match</small></div><div class="ps-tier"><small>Tier</small><b>' + tier + '</b></div></div>' +
+      '<div class="xpbar ps-xp"><div style="width:' + (tier >= CAT.TIERS ? 100 : Math.round(100 * into / CAT.TIER_XP)) + '%"></div></div>' +
+      '<small class="ps-sub">' + (tier >= CAT.TIERS ? 'Season complete!' : (CAT.TIER_XP - into) + ' XP to tier ' + (tier + 1) + ' · win ≈ 60 XP, loss 20, trick shot 25, daily reward 20') + '</small>';
+    if (canBuy) html += '<button class="st-offer pass-buy" data-sku="pass"><b>Unlock Premium</b><small>' + esc(CAT.SKUS.pass.blurb) + '. Rewards you’ve already reached unlock right away.</small><span class="buy">' + CAT.price(CAT.SKUS.pass.cents) + '</span></button>';
+    html += '<div class="ps-cols' + (showPrem ? '' : ' free-only') + '"><span></span><span>Free</span>' + (showPrem ? '<span>Premium' + (p.premium ? ' ✓' : ' 🔒') + '</span>' : '') + '</div><div class="ps-list">';
+    for (var t = 1; t <= CAT.TIERS; t++) {
+      var reached = t <= tier;
+      var cell = function (track) {
+        var got = (track === 'free' ? p.free : p.prem).indexOf(t) >= 0;
+        var ok = reached && !got && (track === 'free' || p.premium);
+        return '<button class="rw ' + track + (got ? ' got' : ok ? ' ready' : '') + '" data-tr="' + track + '" data-t="' + t + '"' + (ok ? '' : ' disabled') + '>' + rewardHtml(CAT.reward(track, t)) + (got ? '<i>✓</i>' : ok ? '<i>Claim</i>' : '') + '</button>';
+      };
+      html += '<div class="ps-row' + (reached ? ' reached' : '') + (t === tier + 1 ? ' next' : '') + (showPrem ? '' : ' free-only') + '"><b class="tn">' + t + '</b>' + cell('free') + (showPrem ? cell('prem') : '') + '</div>';
+    }
+    html += '</div>';
+    if (passClaimable()) html += '<button class="play primary wide ps-all" id="ps-all"><b>Claim all rewards</b></button>';
+    $('#pass-body').innerHTML = html;
+    $('#pass-title').textContent = 'Season Pass';
+    $$('#pass-body .rw.ready').forEach(function (b) {
+      b.onclick = function () {
+        var r = claim(b.dataset.tr, +b.dataset.t);
+        if (!r) return;
+        saveProfile(); Audio.coin(r.coins ? 4 : 7);
+        toast(r.coins ? '+' + fmt(r.coins) + ' coins' : 'Unlocked ' + r.name + '! Equip it in Cues & cloths', 'good', 2600);
+        if (!r.coins) FX.confetti(1400);
+        refreshHome(); openPass();
+      };
+    });
+    if ($('#ps-all')) $('#ps-all').onclick = function () {
+      var coins = 0, items = [];
+      for (var i = 1; i <= tier; i++) ['free', 'prem'].forEach(function (tr) { var r = claim(tr, i); if (r) { if (r.coins) coins += r.coins; else items.push(r.name); } });
+      saveProfile(); Audio.coin(8); FX.confetti(1800); refreshHome();
+      toast([coins ? '+' + fmt(coins) + ' coins' : '', items.join(', ')].filter(Boolean).join(' + '), 'good', 3200);
+      openPass();
+    };
+    if ($('#pass-body [data-sku]')) $('#pass-body [data-sku]').onclick = function () { buy('pass'); };
+    modal('pass', true);
+    var nx = $('#pass-body .ps-row.next') || $('#pass-body .ps-row.reached:last-of-type');
+    if (nx) setTimeout(function () { nx.scrollIntoView({ block: 'center' }); }, 30);
+  }
+
+  // ---- start-up: portal SDK, cloud save, returning from checkout
+  PF.onMute(function (m) {
+    var c = Audio.context && Audio.context();
+    try { if (c) { if (m) c.suspend(); else c.resume(); } } catch (e) { /* ignore */ }
+  });
+  PF.ready.then(function () { PF.loadingDone(); refreshHome(); });
+  PF.cloud.start().then(function (me) {
+    if (me) {
+      if (me.profile && (me.profile.savedAt || 0) > (profile.savedAt || 0)) { for (var k in me.profile) profile[k] = me.profile[k]; }
+      applyGrants(me.grants);
+      saveProfile(); refreshHome();
+    }
+    return PF.pay.returnFromCheckout();
+  }).then(function (r) {
+    if (!r) return;
+    if (r.cancelled) toast('Purchase cancelled. You weren’t charged.');
+    else if (r.grants) applyGrants(r.grants);
+  });
 
   // ---------------------------------------------------------------- game session
   var cv = $('#cv');
@@ -245,7 +443,12 @@
 
   function table() { return Rules.tableOf(G.state); }
 
+  // A natural ad break between matches (never before the first one, never for "Remove ads")
   function startLocal(kind) {
+    if (!G.played) { startLocalNow(kind); return; }
+    PF.ads.breakNow(profile.noAds).then(function () { startLocalNow(kind); });
+  }
+  function startLocalNow(kind) {
     G.kind = kind; G.mode = profile.mode;
     var names = kind === 'ai' ? [profile.name, G.venue && G.venue.rival ? G.venue.rival : AI.LEVELS[profile.aiLevel].name + ' Bot'] : ['Player 1', 'Player 2'];
     if (kind !== 'ai' || !G.venue) G.match = null;
@@ -267,7 +470,7 @@
   }
 
   function enterGame(st) {
-    show('game');
+    show('game'); PF.gameplayStart();
     modal('result', false);
     $('#menu').classList.add('hidden');
     $('#m-concede').classList.toggle('hidden', G.kind === 'local');
@@ -906,7 +1109,7 @@
     $('#p-music').textContent = '♪ ' + (profile.music >= 0 && window.PCMusic ? PCMusic.names[profile.music] : 'Music off');
     $('#btn-pause').textContent = '▶'; $('#btn-pause').classList.add('on');
     $('#menu').classList.add('hidden'); $('#chat').classList.add('hidden');
-    modal('pause', true);
+    modal('pause', true); PF.gameplayStop();
   }
   function resumeGame() {
     var p = G.paused; if (!p) return;
@@ -920,7 +1123,7 @@
     G.paused = null; lastT = performance.now();
     if (window.PCMusic && profile.music >= 0) PCMusic.play(profile.music);
     $('#btn-pause').textContent = '❚❚'; $('#btn-pause').classList.remove('on');
-    modal('pause', false); Audio.ui();
+    modal('pause', false); Audio.ui(); PF.gameplayStart();
   }
   $('#btn-pause').onclick = function (e) { e.stopPropagation(); Audio.unlock(); if (G.paused) resumeGame(); else pauseGame(false); };
   $('#p-resume').onclick = resumeGame;
@@ -942,7 +1145,7 @@
     $('#menu').classList.add('hidden');
     if (G.kind === 'online') { if (G.state && !G.state.over) NET.send({ t: 'concede' }); NET.send({ t: 'cancel' }); NET.forgetSeat(); }
     G.phase = 'idle'; G.state = null; G.anim = null; G.aiGen = null;
-    show('home'); refreshHome();
+    PF.gameplayStop(); show('home'); refreshHome();
   };
   // ---- table chat: quick lines or free text; online it goes through the server,
   // against the computer the rival answers in character
@@ -1022,7 +1225,21 @@
 
   // ---------------------------------------------------------------- results
   function showResult(o) {
+    G.played = (G.played || 0) + 1; PF.gameplayStop();
+    if (o.coins && o.icon !== '😤') PF.happy();
     setTimeout(function () {
+      var dbl = $('#btn-double');
+      dbl.classList.toggle('hidden', !(o.coins > 0 && PF.ads.rewardedAvailable()));
+      dbl.disabled = false;
+      dbl.onclick = function () {
+        dbl.disabled = true;
+        PF.ads.rewarded().then(function (ok) {
+          if (!ok) { dbl.disabled = false; toast('Watch the whole ad to double your coins'); return; }
+          addCoins(o.coins); dbl.classList.add('hidden'); Audio.coin(6);
+          var b = $('#res-coins b'); b.textContent = '+' + fmt(o.coins * 2);
+          toast('Coins doubled! +' + fmt(o.coins), 'good');
+        });
+      };
       $('#res-icon').textContent = o.icon;
       $('#res-title').textContent = o.title;
       $('#res-reason').textContent = o.reason || '';
@@ -1078,7 +1295,7 @@
       if (st.mode !== '8ball') xp += Math.floor(st.players[G.me].score / 5);
       var before = level(profile.xp);
       profile.rating = Math.max(100, profile.rating + dr);
-      profile.xp += xp; profile.games++;
+      profile.xp += xp; profile.games++; addPassXp(xp);
       if (won) { profile.wins++; profile.streak++; profile.bestStreak = Math.max(profile.bestStreak, profile.streak); } else profile.streak = 0;
       if (st.best) profile.bestBreak = Math.max(profile.bestBreak, st.best[G.me] || 0);
       var coins = 0;
@@ -1109,7 +1326,7 @@
       var stars = CH.stars(att), old = profile.stars[i] || 0;
       var coins = old ? Math.max(0, stars - old) * 40 : 60 + stars * 40;
       if (stars > old) profile.stars[i] = stars;
-      profile.coins += coins; profile.xp += old ? 5 : 25; saveProfile();
+      profile.coins += coins; profile.xp += old ? 5 : 25; addPassXp(old ? 5 : 25); saveProfile();
       Audio.win(); FX.confetti(2600);
       var last = i + 1 >= CH.LEVELS.length;
       showResult({ icon: '🎯', title: 'Level ' + (i + 1) + ' cleared!', reason: att === 1 ? 'First try!' : 'Cleared in ' + att + ' attempts', stars: stars, coins: coins, again: last ? 'Play again' : 'Next level ▶', home: 'Levels', delay: 700 });

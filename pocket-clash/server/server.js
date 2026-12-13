@@ -16,11 +16,20 @@ var crypto = require('crypto');
 var WebSocket = require('ws');
 var P = require('../shared/physics.js');
 var Rules = require('../shared/rules.js');
+var Store = require('./store.js');
+var Api = require('./api.js');
 
 var PORT = +process.env.PORT || 8080;
 var ROOT = path.join(__dirname, '..', 'public');
 var SHARED = path.join(__dirname, '..', 'shared');
 var RECONNECT_GRACE = 60 * 1000;
+// Accounts, cloud save and payments (see server/api.js). Payments switch on
+// when STRIPE_SECRET_KEY is set; accounts persist in DATA_DIR.
+var api = new Api(new Store(process.env.DATA_DIR || path.join(__dirname, '..', 'data')), {
+  stripeKey: process.env.STRIPE_SECRET_KEY, webhookSecret: process.env.STRIPE_WEBHOOK_SECRET, publicUrl: process.env.PUBLIC_URL
+});
+process.on('SIGTERM', function () { api.store.flush(); process.exit(0); });
+process.on('SIGINT', function () { api.store.flush(); process.exit(0); });
 var MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png'
@@ -30,6 +39,7 @@ var MIME = {
 var server = http.createServer(function (req, res) {
   var url = decodeURIComponent((req.url || '/').split('?')[0]);
   if (url === '/healthz') { res.writeHead(200); res.end('ok'); return; }
+  if (url.indexOf('/api/') === 0) { api.handle(req, res); return; }
   var base = ROOT, rel = url;
   if (url.indexOf('/shared/') === 0) { base = SHARED; rel = url.slice('/shared'.length); }
   if (rel.endsWith('/')) rel += 'index.html';
@@ -305,4 +315,4 @@ setInterval(function () {
 if (require.main === module) {
   server.listen(PORT, function () { console.log('Pocket Clash running on http://localhost:' + PORT); });
 }
-module.exports = { server: server, wss: wss, rooms: rooms };
+module.exports = { server: server, wss: wss, rooms: rooms, api: api };

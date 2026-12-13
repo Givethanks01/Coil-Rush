@@ -49,7 +49,8 @@
       <button class="feature" id="btn-local"><b>Pass &amp; play</b><small>Two players, one device</small></button>
     </div>
     <div class="row2 small">
-      <button class="chip" id="btn-shop">🛒 Cue shop</button>
+      <button class="chip" id="btn-shop">🛒 Store</button>
+      <button class="chip pass-chip" id="btn-pass">🎟 Season Pass<i id="pass-dot" class="dot hidden"></i></button>
       <button class="chip" id="btn-howto">How to play</button>
     </div>
     <footer class="home-foot"><span id="home-stats"></span></footer>
@@ -160,6 +161,7 @@
       <div class="res-stats" id="res-stats"></div>
       <div class="row">
         <button class="play primary" id="btn-rematch"><b>Rematch</b></button>
+        <button class="play ad-btn hidden" id="btn-double"><b>▶ Double coins</b><small>Watch a short ad</small></button>
         <button class="play" id="btn-res-replay"><b>Replay last shot</b></button>
         <button class="play" id="btn-home"><b>Home</b></button>
       </div>
@@ -179,6 +181,22 @@
       <div class="swatches" id="p-felts"></div>
       <h3 class="label">Table frames</h3>
       <div class="swatches" id="p-frames"></div>
+    </div>
+  </div>
+
+  <!-- STORE -->
+  <div id="store" class="modal hidden">
+    <div class="card wide store-card">
+      <header class="bar"><h2>Store</h2><button class="icon" data-close>✕</button></header>
+      <div id="st-body"></div>
+    </div>
+  </div>
+
+  <!-- SEASON PASS -->
+  <div id="pass" class="modal hidden">
+    <div class="card wide pass-card">
+      <header class="bar"><h2 id="pass-title">Season Pass</h2><button class="icon" data-close>✕</button></header>
+      <div id="pass-body"></div>
     </div>
   </div>
 
@@ -213,6 +231,7 @@
 <script src="../shared/rules.js"></script>
 <script src="../shared/ai.js"></script>
 <script src="../shared/challenges.js"></script>
+<script src="../shared/catalog.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/music.js"></script>
 <script src="js/fx.js"></script>
@@ -221,6 +240,7 @@
 <script src="js/vendor/three.min.js"></script>
 <script src="js/render3d.js"></script>
 <script src="js/net.js"></script>
+<script src="js/platform.js"></script>
 <script src="js/game.js"></script>
 <script src="js/home3d.js"></script>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
