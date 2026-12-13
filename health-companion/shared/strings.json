@@ -2,921 +2,1289 @@
  "app_name": {
   "en": "Ilera",
   "pcm": "Ilera",
-  "yo": "Ìlera"
+  "yo": "Ìlera",
+  "ha": "Ilera",
+  "ig": "Ilera"
  },
  "tagline": {
   "en": "Your first answer when someone feels sick",
   "pcm": "First answer when sickness catch person",
-  "yo": "Ìdáhùn àkọ́kọ́ nígbà tí ara kò bá yá"
+  "yo": "Ìdáhùn àkọ́kọ́ nígbà tí ara kò bá yá",
+  "ha": "Amsarka ta farko idan wani ba shi da lafiya",
+  "ig": "Azịza mbụ gị mgbe mmadụ na-arịa ọrịa"
  },
  "tab_check": {
   "en": "Check",
   "pcm": "Check",
-  "yo": "Àyẹ̀wò"
+  "yo": "Àyẹ̀wò",
+  "ha": "Duba",
+  "ig": "Nyocha"
  },
  "tab_diary": {
   "en": "Diary",
   "pcm": "Diary",
-  "yo": "Ìwé-ìrántí"
+  "yo": "Ìwé-ìrántí",
+  "ha": "Littafi",
+  "ig": "Akwụkwọ"
  },
  "tab_care": {
   "en": "Care",
   "pcm": "Care",
-  "yo": "Ìtọ́jú"
+  "yo": "Ìtọ́jú",
+  "ha": "Kulawa",
+  "ig": "Nlekọta"
  },
  "tab_family": {
   "en": "Family",
   "pcm": "Family",
-  "yo": "Ẹbí"
+  "yo": "Ẹbí",
+  "ha": "Iyali",
+  "ig": "Ezinụlọ"
  },
  "greeting": {
   "en": "How is everyone feeling?",
   "pcm": "How una body dey?",
-  "yo": "Báwo ni ara gbogbo yín?"
+  "yo": "Báwo ni ara gbogbo yín?",
+  "ha": "Yaya jikin kowa yake?",
+  "ig": "Kedu ka onye ọ bụla si eme?"
  },
  "ask_placeholder": {
   "en": "Describe it in your own words…",
   "pcm": "Talk how e dey do am…",
-  "yo": "Ṣàlàyé rẹ̀ ní ọ̀rọ̀ ara rẹ…"
+  "yo": "Ṣàlàyé rẹ̀ ní ọ̀rọ̀ ara rẹ…",
+  "ha": "Bayyana shi da kalmominka…",
+  "ig": "Kọwaa ya n'okwu nke gị…"
  },
  "ask_go": {
   "en": "Start check",
   "pcm": "Start check",
-  "yo": "Bẹ̀rẹ̀ àyẹ̀wò"
+  "yo": "Bẹ̀rẹ̀ àyẹ̀wò",
+  "ha": "Fara dubawa",
+  "ig": "Malite nyocha"
  },
  "ask_examples": {
   "en": "e.g. “my son has had a fever and cough for 2 days”",
   "pcm": "e.g. “my pikin body dey hot and e dey cough since 2 days”",
-  "yo": "àpẹẹrẹ: “ọmọ mi ní ibà àti ikọ́ fún ọjọ́ méjì”"
+  "yo": "àpẹẹrẹ: “ọmọ mi ní ibà àti ikọ́ fún ọjọ́ méjì”",
+  "ha": "misali: “ɗana yana da zazzaɓi da tari tsawon kwana 2”",
+  "ig": "dịka: “nwa m nwere ahụ ọkụ na ụkwara ụbọchị 2”"
  },
  "who_is_sick": {
   "en": "Who is sick?",
   "pcm": "Who dey sick?",
-  "yo": "Ta ló ń ṣàìsàn?"
+  "yo": "Ta ló ń ṣàìsàn?",
+  "ha": "Wane ne ba shi da lafiya?",
+  "ig": "Onye na-arịa ọrịa?"
  },
  "danger_title": {
   "en": "Any of these right now?",
   "pcm": "Any of these dey happen now?",
-  "yo": "Ṣé èyíkéyìí nínú ìwọ̀nyí ń ṣẹlẹ̀ báyìí?"
+  "yo": "Ṣé èyíkéyìí nínú ìwọ̀nyí ń ṣẹlẹ̀ báyìí?",
+  "ha": "Akwai ɗaya daga cikin waɗannan yanzu?",
+  "ig": "Ọ nwere nke ọ bụla n'ime ndị a ugbu a?"
  },
  "danger_sub": {
   "en": "Danger signs come first. Tap any that apply.",
   "pcm": "Danger sign first. Touch anyone wey dey.",
-  "yo": "Àwọn àmì ewu ló kọ́kọ́. Tẹ èyí tó bá wà."
+  "yo": "Àwọn àmì ewu ló kọ́kọ́. Tẹ èyí tó bá wà.",
+  "ha": "Alamomin haɗari suna farko. Danna duk wanda ya shafa.",
+  "ig": "Ihe ịrịba ama ihe egwu na-ebu ụzọ. Pịa nke ọ bụla metụtara."
  },
  "none_of_these": {
   "en": "None of these",
   "pcm": "None of dem",
-  "yo": "Kò sí èyíkéyìí"
+  "yo": "Kò sí èyíkéyìí",
+  "ha": "Babu ko ɗaya",
+  "ig": "Ọ dịghị nke ọ bụla"
  },
  "symptoms_title": {
   "en": "What's happening?",
   "pcm": "Wetin dey happen?",
-  "yo": "Kí ló ń ṣẹlẹ̀?"
+  "yo": "Kí ló ń ṣẹlẹ̀?",
+  "ha": "Me ke faruwa?",
+  "ig": "Gịnị na-eme?"
  },
  "symptoms_sub": {
   "en": "Pick all that apply.",
   "pcm": "Pick everything wey dey.",
-  "yo": "Yan gbogbo èyí tó bá wà."
+  "yo": "Yan gbogbo èyí tó bá wà.",
+  "ha": "Zaɓi duk waɗanda suka shafa.",
+  "ig": "Họrọ ihe niile metụtara."
  },
  "details_title": {
   "en": "A few details",
   "pcm": "Small details",
-  "yo": "Àlàyé díẹ̀"
+  "yo": "Àlàyé díẹ̀",
+  "ha": "Wasu ƙarin bayani",
+  "ig": "Nkọwa ole na ole"
  },
  "days": {
   "en": "How long?",
   "pcm": "How long e don be?",
-  "yo": "Ó ti pẹ́ tó?"
+  "yo": "Ó ti pẹ́ tó?",
+  "ha": "Tun yaushe?",
+  "ig": "Kemgbe ole?"
  },
  "d_today": {
   "en": "Today",
   "pcm": "Today",
-  "yo": "Lónìí"
+  "yo": "Lónìí",
+  "ha": "Yau",
+  "ig": "Taa"
  },
  "d_1": {
   "en": "1 day",
   "pcm": "1 day",
-  "yo": "Ọjọ́ 1"
+  "yo": "Ọjọ́ 1",
+  "ha": "Kwana 1",
+  "ig": "Ụbọchị 1"
  },
  "d_2": {
   "en": "2 days",
   "pcm": "2 days",
-  "yo": "Ọjọ́ 2"
+  "yo": "Ọjọ́ 2",
+  "ha": "Kwana 2",
+  "ig": "Ụbọchị 2"
  },
  "d_3": {
   "en": "3–6 days",
   "pcm": "3–6 days",
-  "yo": "Ọjọ́ 3–6"
+  "yo": "Ọjọ́ 3–6",
+  "ha": "Kwana 3–6",
+  "ig": "Ụbọchị 3–6"
  },
  "d_7": {
   "en": "1–2 weeks",
   "pcm": "1–2 weeks",
-  "yo": "Ọ̀sẹ̀ 1–2"
+  "yo": "Ọ̀sẹ̀ 1–2",
+  "ha": "Mako 1–2",
+  "ig": "Izu 1–2"
  },
  "d_14": {
   "en": "2+ weeks",
   "pcm": "Pass 2 weeks",
-  "yo": "Ju ọ̀sẹ̀ 2 lọ"
+  "yo": "Ju ọ̀sẹ̀ 2 lọ",
+  "ha": "Fiye da mako 2",
+  "ig": "Karịa izu 2"
  },
  "severity": {
   "en": "How bad is it?",
   "pcm": "How e strong reach?",
-  "yo": "Báwo ló ṣe le tó?"
+  "yo": "Báwo ló ṣe le tó?",
+  "ha": "Yaya tsananinsa?",
+  "ig": "Ọ dị njọ ole?"
  },
  "sev_1": {
   "en": "Mild",
   "pcm": "Small",
-  "yo": "Díẹ̀"
+  "yo": "Díẹ̀",
+  "ha": "Kaɗan",
+  "ig": "Obere"
  },
  "sev_1_sub": {
   "en": "Can do normal things",
   "pcm": "E fit still do im things",
-  "yo": "Ó ṣì ń ṣe nǹkan déédéé"
+  "yo": "Ó ṣì ń ṣe nǹkan déédéé",
+  "ha": "Ana iya yin ayyukan yau da kullum",
+  "ig": "Ọ ka na-eme ihe ọ na-eme kwa ụbọchị"
  },
  "sev_2": {
   "en": "Moderate",
   "pcm": "Medium",
-  "yo": "Àárín"
+  "yo": "Àárín",
+  "ha": "Matsakaici",
+  "ig": "Etiti"
  },
  "sev_2_sub": {
   "en": "Hard to do normal things",
   "pcm": "E hard am to do im things",
-  "yo": "Ó ṣòro láti ṣe nǹkan"
+  "yo": "Ó ṣòro láti ṣe nǹkan",
+  "ha": "Yana da wuya a yi ayyukan yau da kullum",
+  "ig": "O siri ike ime ihe kwa ụbọchị"
  },
  "sev_3": {
   "en": "Severe",
   "pcm": "Strong well well",
-  "yo": "Líle"
+  "yo": "Líle",
+  "ha": "Mai tsanani",
+  "ig": "Ọ dị njọ nke ukwuu"
  },
  "sev_3_sub": {
   "en": "Can't do normal things",
   "pcm": "E no fit do anything",
-  "yo": "Kò lè ṣe nǹkan kan"
+  "yo": "Kò lè ṣe nǹkan kan",
+  "ha": "Ba za a iya yin ayyukan yau da kullum ba",
+  "ig": "Ọ pụghị ime ihe kwa ụbọchị"
  },
  "temp": {
   "en": "Temperature (if measured)",
   "pcm": "Temperature (if you check am)",
-  "yo": "Ìwọ̀n ooru ara (bí ẹ bá wọ̀n ọ́n)"
+  "yo": "Ìwọ̀n ooru ara (bí ẹ bá wọ̀n ọ́n)",
+  "ha": "Zafin jiki (idan an auna)",
+  "ig": "Okpomọkụ ahụ (ọ bụrụ na atụrụ ya)"
  },
  "temp_unknown": {
   "en": "Not measured",
   "pcm": "I never check",
-  "yo": "N kò wọ̀n ọ́n"
+  "yo": "N kò wọ̀n ọ́n",
+  "ha": "Ba a auna ba",
+  "ig": "Atụghị ya"
  },
  "notes": {
   "en": "Anything else? (medicines taken, etc.)",
   "pcm": "Anything again? (medicine wey e don take…)",
-  "yo": "Nǹkan mìíràn? (òògùn tí a ti lò…)"
+  "yo": "Nǹkan mìíràn? (òògùn tí a ti lò…)",
+  "ha": "Wani abu kuma? (magungunan da aka sha, da sauransu)",
+  "ig": "Ihe ọzọ? (ọgwụ e riri, wdg.)"
  },
  "see_result": {
   "en": "See advice",
   "pcm": "See advice",
-  "yo": "Wo ìmọ̀ràn"
+  "yo": "Wo ìmọ̀ràn",
+  "ha": "Duba shawara",
+  "ig": "Hụ ndụmọdụ"
  },
  "next": {
   "en": "Next",
   "pcm": "Next",
-  "yo": "Tẹ̀síwájú"
+  "yo": "Tẹ̀síwájú",
+  "ha": "Gaba",
+  "ig": "Ọzọ"
  },
  "back": {
   "en": "Back",
   "pcm": "Back",
-  "yo": "Padà"
+  "yo": "Padà",
+  "ha": "Baya",
+  "ig": "Azụ"
  },
  "done": {
   "en": "Done",
   "pcm": "Done",
-  "yo": "Ó ti parí"
+  "yo": "Ó ti parí",
+  "ha": "An gama",
+  "ig": "Emechaala"
  },
  "cancel": {
   "en": "Cancel",
   "pcm": "Cancel",
-  "yo": "Fagilé"
+  "yo": "Fagilé",
+  "ha": "Soke",
+  "ig": "Kagbuo"
  },
  "save": {
   "en": "Save",
   "pcm": "Save",
-  "yo": "Fipamọ́"
+  "yo": "Fipamọ́",
+  "ha": "Ajiye",
+  "ig": "Chekwaa"
  },
  "why": {
   "en": "Why this advice",
   "pcm": "Why we talk am",
-  "yo": "Ìdí ìmọ̀ràn yìí"
+  "yo": "Ìdí ìmọ̀ràn yìí",
+  "ha": "Dalilin wannan shawara",
+  "ig": "Ihe kpatara ndụmọdụ a"
  },
  "what_to_do": {
   "en": "What to do now",
   "pcm": "Wetin to do now",
-  "yo": "Ohun tí ẹ máa ṣe báyìí"
+  "yo": "Ohun tí ẹ máa ṣe báyìí",
+  "ha": "Abin da za a yi yanzu",
+  "ig": "Ihe ị ga-eme ugbu a"
  },
  "watch_for": {
   "en": "Go to hospital at once if",
   "pcm": "Go hospital sharp sharp if",
-  "yo": "Ẹ lọ sí ilé ìwòsàn lẹ́sẹ̀kẹsẹ̀ bí"
+  "yo": "Ẹ lọ sí ilé ìwòsàn lẹ́sẹ̀kẹsẹ̀ bí",
+  "ha": "Je asibiti nan take idan",
+  "ig": "Gaa ụlọ ọgwụ ozugbo ma ọ bụrụ"
  },
  "saved_diary": {
   "en": "Saved to diary",
   "pcm": "E don enter diary",
-  "yo": "A ti fi pamọ́ sínú ìwé-ìrántí"
+  "yo": "A ti fi pamọ́ sínú ìwé-ìrántí",
+  "ha": "An ajiye a littafi",
+  "ig": "Echekwara n'akwụkwọ"
  },
  "save_diary": {
   "en": "Save to diary",
   "pcm": "Save for diary",
-  "yo": "Fi pamọ́ sínú ìwé-ìrántí"
+  "yo": "Fi pamọ́ sínú ìwé-ìrántí",
+  "ha": "Ajiye a littafi",
+  "ig": "Chekwaa n'akwụkwọ"
  },
  "read_aloud": {
   "en": "Read aloud",
   "pcm": "Read am loud",
-  "yo": "Kà á sókè"
+  "yo": "Kà á sókè",
+  "ha": "Karanta da ƙarfi",
+  "ig": "Gụọ ya n'olu dara ụda"
  },
  "call_emergency": {
   "en": "Call emergency",
   "pcm": "Call emergency",
-  "yo": "Pe pàjáwìrì"
+  "yo": "Pe pàjáwìrì",
+  "ha": "Kira agajin gaggawa",
+  "ig": "Kpọọ enyemaka mberede"
  },
  "find_hospital": {
   "en": "Nearest hospital",
   "pcm": "Hospital wey near",
-  "yo": "Ilé ìwòsàn tó súnmọ́"
+  "yo": "Ilé ìwòsàn tó súnmọ́",
+  "ha": "Asibiti mafi kusa",
+  "ig": "Ụlọ ọgwụ kacha nso"
  },
  "find_pharmacy": {
   "en": "Nearest pharmacy",
   "pcm": "Pharmacy wey near",
-  "yo": "Ilé òògùn tó súnmọ́"
+  "yo": "Ilé òògùn tó súnmọ́",
+  "ha": "Kantin magani mafi kusa",
+  "ig": "Ụlọ ahịa ọgwụ kacha nso"
  },
  "find_clinic": {
   "en": "Nearest clinic",
   "pcm": "Clinic wey near",
-  "yo": "Ilé ìwòsàn kékeré tó súnmọ́"
+  "yo": "Ilé ìwòsàn kékeré tó súnmọ́",
+  "ha": "Asibitin shan magani mafi kusa",
+  "ig": "Ụlọ ọgwụ obere kacha nso"
  },
  "talk_doctor": {
   "en": "Talk to a doctor",
   "pcm": "Talk to doctor",
-  "yo": "Bá dókítà sọ̀rọ̀"
+  "yo": "Bá dókítà sọ̀rọ̀",
+  "ha": "Yi magana da likita",
+  "ig": "Gwa dọkịta okwu"
  },
  "new_check": {
   "en": "New check",
   "pcm": "New check",
-  "yo": "Àyẹ̀wò tuntun"
+  "yo": "Àyẹ̀wò tuntun",
+  "ha": "Sabon dubawa",
+  "ig": "Nyocha ọhụrụ"
  },
  "disclaimer": {
   "en": "Ilera gives general guidance, not a diagnosis. It does not replace a doctor. If you are worried, get care.",
   "pcm": "Ilera dey give general advice, e no be diagnosis. E no fit replace doctor. If you dey worry, go find care.",
-  "yo": "Ìlera ń fúnni ní ìmọ̀ràn gbogbogbò, kì í ṣe ìdánilójú àìsàn. Kò rọ́pò dókítà. Bí ọkàn yín kò bá balẹ̀, ẹ wá ìtọ́jú."
+  "yo": "Ìlera ń fúnni ní ìmọ̀ràn gbogbogbò, kì í ṣe ìdánilójú àìsàn. Kò rọ́pò dókítà. Bí ọkàn yín kò bá balẹ̀, ẹ wá ìtọ́jú.",
+  "ha": "Ilera tana ba da shawara gabaɗaya, ba gano cuta ba. Ba ta maye gurbin likita ba. Idan kana cikin damuwa, nemi kulawa.",
+  "ig": "Ilera na-enye ndụmọdụ izugbe, ọ bụghị nchọpụta ọrịa. Ọ naghị anọchi dọkịta. Ọ bụrụ na ị na-echegbu onwe gị, chọọ nlekọta."
  },
  "consent_title": {
   "en": "Before you start",
   "pcm": "Before you start",
-  "yo": "Kí ẹ tó bẹ̀rẹ̀"
+  "yo": "Kí ẹ tó bẹ̀rẹ̀",
+  "ha": "Kafin ka fara",
+  "ig": "Tupu ị malite"
  },
  "consent_ok": {
   "en": "I understand",
   "pcm": "I don understand",
-  "yo": "Ó yé mi"
+  "yo": "Ó yé mi",
+  "ha": "Na fahimta",
+  "ig": "Aghọtala m"
  },
  "emergency": {
   "en": "Emergency",
   "pcm": "Emergency",
-  "yo": "Pàjáwìrì"
+  "yo": "Pàjáwìrì",
+  "ha": "Gaggawa",
+  "ig": "Mberede"
  },
  "diary_title": {
   "en": "Symptom diary",
   "pcm": "Sickness diary",
-  "yo": "Ìwé-ìrántí àìsàn"
+  "yo": "Ìwé-ìrántí àìsàn",
+  "ha": "Littafin alamomin rashin lafiya",
+  "ig": "Akwụkwọ ihe mgbaàmà"
  },
  "diary_empty": {
   "en": "No entries yet. Run a check or add a note, and it shows up here for the doctor.",
   "pcm": "Nothing dey here yet. Do check or add note, e go show here for doctor.",
-  "yo": "Kò sí nǹkan kan síbí. Ṣe àyẹ̀wò tàbí kọ àkọsílẹ̀, yóò hàn níbí fún dókítà."
+  "yo": "Kò sí nǹkan kan síbí. Ṣe àyẹ̀wò tàbí kọ àkọsílẹ̀, yóò hàn níbí fún dókítà.",
+  "ha": "Babu abin da aka rubuta tukuna. Yi dubawa ko ƙara bayani, zai bayyana a nan don likita.",
+  "ig": "Ọ dịbeghị ihe e dere. Mee nyocha ma ọ bụ tinye ndetu, ọ ga-apụta ebe a maka dọkịta."
  },
  "add_entry": {
   "en": "Add entry",
   "pcm": "Add entry",
-  "yo": "Fi àkọsílẹ̀ kún un"
+  "yo": "Fi àkọsílẹ̀ kún un",
+  "ha": "Ƙara bayani",
+  "ig": "Tinye ndetu"
  },
  "entry_note": {
   "en": "Note",
   "pcm": "Note",
-  "yo": "Àkọsílẹ̀"
+  "yo": "Àkọsílẹ̀",
+  "ha": "Bayani",
+  "ig": "Ndetu"
  },
  "entry_meds": {
   "en": "Medicine given",
   "pcm": "Medicine wey e take",
-  "yo": "Òògùn tí a fún un"
+  "yo": "Òògùn tí a fún un",
+  "ha": "Maganin da aka bayar",
+  "ig": "Ọgwụ e nyere"
  },
  "doctor_report": {
   "en": "Doctor summary",
   "pcm": "Summary for doctor",
-  "yo": "Àkópọ̀ fún dókítà"
+  "yo": "Àkópọ̀ fún dókítà",
+  "ha": "Taƙaitawa don likita",
+  "ig": "Nchịkọta maka dọkịta"
  },
  "copy": {
   "en": "Copy",
   "pcm": "Copy",
-  "yo": "Ṣe ẹ̀dà"
+  "yo": "Ṣe ẹ̀dà",
+  "ha": "Kwafi",
+  "ig": "Detuo"
  },
  "copied": {
   "en": "Copied",
   "pcm": "E don copy",
-  "yo": "A ti ṣe ẹ̀dà"
+  "yo": "A ti ṣe ẹ̀dà",
+  "ha": "An kwafa",
+  "ig": "Edetuola"
  },
  "share": {
   "en": "Share",
   "pcm": "Share",
-  "yo": "Pín"
+  "yo": "Pín",
+  "ha": "Raba",
+  "ig": "Kesaa"
  },
  "delete": {
   "en": "Delete",
   "pcm": "Delete",
-  "yo": "Pa rẹ́"
+  "yo": "Pa rẹ́",
+  "ha": "Goge",
+  "ig": "Hichapụ"
  },
  "temp_trend": {
   "en": "Temperature, last 14 days",
   "pcm": "Temperature for last 14 days",
-  "yo": "Ooru ara, ọjọ́ 14 sẹ́yìn"
+  "yo": "Ooru ara, ọjọ́ 14 sẹ́yìn",
+  "ha": "Zafin jiki, kwanaki 14 da suka wuce",
+  "ig": "Okpomọkụ ahụ, ụbọchị 14 gara aga"
  },
  "care_title": {
   "en": "Get care",
   "pcm": "Find care",
-  "yo": "Wá ìtọ́jú"
+  "yo": "Wá ìtọ́jú",
+  "ha": "Nemi kulawa",
+  "ig": "Chọta nlekọta"
  },
  "nearby": {
   "en": "Near you",
   "pcm": "Near you",
-  "yo": "Nítòsí yín"
+  "yo": "Nítòsí yín",
+  "ha": "Kusa da kai",
+  "ig": "Nso gị"
  },
  "telemed": {
   "en": "Teleconsult",
   "pcm": "Doctor for phone",
-  "yo": "Dókítà lórí fóònù"
+  "yo": "Dókítà lórí fóònù",
+  "ha": "Ganin likita ta waya",
+  "ig": "Dọkịta na ekwentị"
  },
  "telemed_sub": {
   "en": "Video or phone call with a licensed doctor, usually within 30 minutes.",
   "pcm": "Video or phone call with correct doctor, usually inside 30 minutes.",
-  "yo": "Ìpè fídíò tàbí fóònù pẹ̀lú dókítà tó ní ìwé àṣẹ, láàárín ìṣẹ́jú 30 lọ́pọ̀ ìgbà."
+  "yo": "Ìpè fídíò tàbí fóònù pẹ̀lú dókítà tó ní ìwé àṣẹ, láàárín ìṣẹ́jú 30 lọ́pọ̀ ìgbà.",
+  "ha": "Kiran bidiyo ko waya da likita mai lasisi, yawanci cikin minti 30.",
+  "ig": "Oku vidiyo ma ọ bụ ekwentị na dọkịta nwere ikike, ọtụtụ mgbe n'ime nkeji 30."
  },
  "book": {
   "en": "Book",
   "pcm": "Book",
-  "yo": "Ṣètò"
+  "yo": "Ṣètò",
+  "ha": "Yi rajista",
+  "ig": "Debe oge"
  },
  "pay_book": {
   "en": "Pay & book",
   "pcm": "Pay & book",
-  "yo": "Sanwó kí o ṣètò"
+  "yo": "Sanwó kí o ṣètò",
+  "ha": "Biya ka yi rajista",
+  "ig": "Kwụọ ụgwọ ma debe oge"
  },
  "booked": {
   "en": "Request sent",
   "pcm": "Request don go",
-  "yo": "A ti fi ìbéèrè ránṣẹ́"
+  "yo": "A ti fi ìbéèrè ránṣẹ́",
+  "ha": "An aika buƙata",
+  "ig": "Ezigara arịrịọ"
  },
  "demo_note": {
   "en": "Demo: sample slots and prices. Real doctors appear once medical partners are onboard.",
   "pcm": "Demo: na sample time and price. Real doctors go show when medical partners join.",
-  "yo": "Àpẹẹrẹ ni: àkókò àti iye owó àpẹẹrẹ. Àwọn dókítà gidi yóò hàn nígbà tí àwọn alábàáṣiṣẹ́pọ̀ bá dé."
+  "yo": "Àpẹẹrẹ ni: àkókò àti iye owó àpẹẹrẹ. Àwọn dókítà gidi yóò hàn nígbà tí àwọn alábàáṣiṣẹ́pọ̀ bá dé.",
+  "ha": "Gwaji: lokuta da farashi samfuri ne. Likitoci na gaske za su bayyana idan abokan aikin lafiya sun shigo.",
+  "ig": "Ngosi: oge na ọnụahịa bụ ihe atụ. Ezigbo ndị dọkịta ga-apụta ozugbo ndị mmekọ ahụike banyere."
  },
  "pharmacy_ref": {
   "en": "Pharmacy referral",
   "pcm": "Pharmacy referral",
-  "yo": "Ìtọ́kasí ilé òògùn"
+  "yo": "Ìtọ́kasí ilé òògùn",
+  "ha": "Shawarar kantin magani",
+  "ig": "Ntụnye ụlọ ahịa ọgwụ"
  },
  "pharmacy_ref_sub": {
   "en": "Show this code at a partner pharmacy to get your check summary and a discount.",
   "pcm": "Show this code for partner pharmacy make dem see your check and give you discount.",
-  "yo": "Fi kóòdù yìí han ní ilé òògùn alábàáṣiṣẹ́pọ̀ láti rí àkópọ̀ àyẹ̀wò àti ẹ̀dínwó."
+  "yo": "Fi kóòdù yìí han ní ilé òògùn alábàáṣiṣẹ́pọ̀ láti rí àkópọ̀ àyẹ̀wò àti ẹ̀dínwó.",
+  "ha": "Nuna wannan lamba a kantin magani abokin aiki don samun taƙaitawar dubawarka da rangwame.",
+  "ig": "Gosi koodu a n'ụlọ ahịa ọgwụ mmekọ iji nweta nchịkọta nyocha gị na mbelata ọnụahịa."
  },
  "family_title": {
   "en": "Family",
   "pcm": "Family",
-  "yo": "Ẹbí"
+  "yo": "Ẹbí",
+  "ha": "Iyali",
+  "ig": "Ezinụlọ"
  },
  "add_person": {
   "en": "Add person",
   "pcm": "Add person",
-  "yo": "Fi ènìyàn kún un"
+  "yo": "Fi ènìyàn kún un",
+  "ha": "Ƙara mutum",
+  "ig": "Tinye mmadụ"
  },
  "name": {
   "en": "Name",
   "pcm": "Name",
-  "yo": "Orúkọ"
+  "yo": "Orúkọ",
+  "ha": "Suna",
+  "ig": "Aha"
  },
  "age": {
   "en": "Age",
   "pcm": "Age",
-  "yo": "Ọjọ́ orí"
+  "yo": "Ọjọ́ orí",
+  "ha": "Shekaru",
+  "ig": "Afọ"
  },
  "years": {
   "en": "years",
   "pcm": "years",
-  "yo": "ọdún"
+  "yo": "ọdún",
+  "ha": "shekaru",
+  "ig": "afọ"
  },
  "months": {
   "en": "months",
   "pcm": "months",
-  "yo": "oṣù"
+  "yo": "oṣù",
+  "ha": "watanni",
+  "ig": "ọnwa"
  },
  "pregnant": {
   "en": "Pregnant",
   "pcm": "Get belle",
-  "yo": "Aboyún"
+  "yo": "Aboyún",
+  "ha": "Mai ciki",
+  "ig": "Dị ime"
  },
  "conditions": {
   "en": "Long-term conditions / allergies",
   "pcm": "Sickness wey e get before / allergy",
-  "yo": "Àìsàn pípẹ́ / ẹ̀hun"
+  "yo": "Àìsàn pípẹ́ / ẹ̀hun",
+  "ha": "Cututtuka na dogon lokaci / rashin jituwa da magani",
+  "ig": "Ọrịa ogologo oge / ihe na-adịghị ya mma"
  },
  "plans_title": {
   "en": "Ilera Family",
   "pcm": "Ilera Family",
-  "yo": "Ìlera Ẹbí"
+  "yo": "Ìlera Ẹbí",
+  "ha": "Ilera Iyali",
+  "ig": "Ilera Ezinụlọ"
  },
  "plan_free": {
   "en": "Free",
   "pcm": "Free",
-  "yo": "Ọ̀fẹ́"
+  "yo": "Ọ̀fẹ́",
+  "ha": "Kyauta",
+  "ig": "N'efu"
  },
  "plan_family": {
   "en": "Family",
   "pcm": "Family",
-  "yo": "Ẹbí"
+  "yo": "Ẹbí",
+  "ha": "Iyali",
+  "ig": "Ezinụlọ"
  },
  "per_month": {
   "en": "/month",
   "pcm": "/month",
-  "yo": "/oṣù"
+  "yo": "/oṣù",
+  "ha": "/wata",
+  "ig": "/ọnwa"
  },
  "upgrade": {
   "en": "Upgrade",
   "pcm": "Upgrade",
-  "yo": "Gbéga"
+  "yo": "Gbéga",
+  "ha": "Haɓaka",
+  "ig": "Kwalite"
  },
  "current_plan": {
   "en": "Current plan",
   "pcm": "Your plan now",
-  "yo": "Ètò yín lọ́wọ́lọ́wọ́"
+  "yo": "Ètò yín lọ́wọ́lọ́wọ́",
+  "ha": "Tsarin yanzu",
+  "ig": "Atụmatụ ugbu a"
  },
  "settings": {
   "en": "Settings",
   "pcm": "Settings",
-  "yo": "Ètò"
+  "yo": "Ètò",
+  "ha": "Saituna",
+  "ig": "Ntọala"
  },
  "language": {
   "en": "Language",
   "pcm": "Language",
-  "yo": "Èdè"
+  "yo": "Èdè",
+  "ha": "Harshe",
+  "ig": "Asụsụ"
  },
  "country": {
   "en": "Country",
   "pcm": "Country",
-  "yo": "Orílẹ̀-èdè"
+  "yo": "Orílẹ̀-èdè",
+  "ha": "Ƙasa",
+  "ig": "Mba"
  },
  "clear_data": {
   "en": "Delete all data on this device",
   "pcm": "Delete everything for this phone",
-  "yo": "Pa gbogbo dátà rẹ́ lórí ẹ̀rọ yìí"
+  "yo": "Pa gbogbo dátà rẹ́ lórí ẹ̀rọ yìí",
+  "ha": "Goge duk bayanai a wannan wayar",
+  "ig": "Hichapụ data niile na ekwentị a"
  },
  "privacy": {
   "en": "Your health data stays on this device unless you share it.",
   "pcm": "Your health info dey only for this phone unless you share am.",
-  "yo": "Dátà ìlera yín wà lórí ẹ̀rọ yìí nìkan àyàfi tí ẹ bá pín in."
+  "yo": "Dátà ìlera yín wà lórí ẹ̀rọ yìí nìkan àyàfi tí ẹ bá pín in.",
+  "ha": "Bayanan lafiyarka suna nan a wannan wayar sai dai idan ka raba su.",
+  "ig": "Data ahụike gị na-anọ na ekwentị a ma ọ bụrụ na ị kesaghị ya."
  },
  "translation_note": {
-  "en": "Pidgin and Yoruba translations are being reviewed by native speakers.",
-  "pcm": "Native speakers still dey check the Pidgin and Yoruba.",
-  "yo": "Àwọn tó gbọ́ èdè náà ń ṣàyẹ̀wò ìtumọ̀ Pidgin àti Yorùbá."
+  "en": "Pidgin, Yoruba, Hausa and Igbo translations are being reviewed by native speakers.",
+  "pcm": "People wey sabi Pidgin, Yoruba, Hausa and Igbo dey check the translation.",
+  "yo": "Àwọn tó gbọ́ èdè náà ń ṣàyẹ̀wò ìtumọ̀ Pidgin, Yorùbá, Hausa àti Igbo.",
+  "ha": "Masu jin harshen suna duba fassarar Pidgin, Yoruba, Hausa da Igbo.",
+  "ig": "Ndị na-asụ asụsụ ndị a na-enyocha ntụgharị Pidgin, Yoruba, Hausa na Igbo."
  },
  "me": {
   "en": "Me",
   "pcm": "Me",
-  "yo": "Èmi"
+  "yo": "Èmi",
+  "ha": "Ni",
+  "ig": "Mụ"
  },
  "result_for": {
   "en": "Advice for",
   "pcm": "Advice for",
-  "yo": "Ìmọ̀ràn fún"
+  "yo": "Ìmọ̀ràn fún",
+  "ha": "Shawara ga",
+  "ig": "Ndụmọdụ maka"
  },
  "recent": {
   "en": "Recent checks",
   "pcm": "Last checks",
-  "yo": "Àyẹ̀wò àìpẹ́"
+  "yo": "Àyẹ̀wò àìpẹ́",
+  "ha": "Dubawa na baya-bayan nan",
+  "ig": "Nyocha ndị na-adịbeghị anya"
  },
  "matched": {
   "en": "We picked up",
   "pcm": "We catch",
-  "yo": "A rí"
+  "yo": "A rí",
+  "ha": "Mun gano",
+  "ig": "Anyị hụrụ"
  },
  "tab_discover": {
   "en": "Discover",
   "pcm": "Discover",
-  "yo": "Ìmọ̀"
+  "yo": "Ìmọ̀",
+  "ha": "Gano",
+  "ig": "Chọpụta"
  },
  "discover_title": {
   "en": "Discover",
   "pcm": "Learn something",
-  "yo": "Kọ́ ẹ̀kọ́ ìlera"
+  "yo": "Kọ́ ẹ̀kọ́ ìlera",
+  "ha": "Gano",
+  "ig": "Chọpụta"
  },
  "remedy_week": {
   "en": "Home remedy of the week",
   "pcm": "Home remedy for this week",
-  "yo": "Ìtọ́jú ilé ti ọ̀sẹ̀ yìí"
+  "yo": "Ìtọ́jú ilé ti ọ̀sẹ̀ yìí",
+  "ha": "Maganin gida na mako",
+  "ig": "Ọgwụgwọ ụlọ nke izu"
  },
  "fact_day": {
   "en": "Health fact of the day",
   "pcm": "Health fact for today",
-  "yo": "Òtítọ́ ìlera ti òní"
+  "yo": "Òtítọ́ ìlera ti òní",
+  "ha": "Gaskiyar lafiya ta yau",
+  "ig": "Eziokwu ahụike nke taa"
  },
  "invention_week": {
   "en": "Medicine breakthrough",
   "pcm": "Big discovery for medicine",
-  "yo": "Àwárí ńlá nínú ìṣègùn"
+  "yo": "Àwárí ńlá nínú ìṣègùn",
+  "ha": "Babban ci gaban magani",
+  "ig": "Ọganihu ọgwụ"
  },
  "hero_week": {
   "en": "Outbreak hero",
   "pcm": "Doctor wey fight outbreak",
-  "yo": "Akọni àjàkálẹ̀ àrùn"
+  "yo": "Akọni àjàkálẹ̀ àrùn",
+  "ha": "Gwarzon yaƙi da annoba",
+  "ig": "Dike ọrịa na-efe efe"
  },
  "season_watch": {
   "en": "Outbreak watch for your area",
   "pcm": "Outbreak watch for your area",
-  "yo": "Ìṣọ́ àjàkálẹ̀ àrùn ní agbègbè yín"
+  "yo": "Ìṣọ́ àjàkálẹ̀ àrùn ní agbègbè yín",
+  "ha": "Lura da annoba a yankinka",
+  "ig": "Nlezi ọrịa na-efe efe n'obodo gị"
  },
  "season_none": {
   "en": "No major seasonal outbreak expected this month. Keep up nets, handwashing and vaccines.",
   "pcm": "No big seasonal outbreak this month. Continue net, hand wash and vaccine.",
-  "yo": "Kò sí àjàkálẹ̀ àrùn ńlá tí a ń retí lóṣù yìí. Ẹ máa lo àwọ̀n, ẹ máa fọ ọwọ́, ẹ sì máa gba abẹ́rẹ́ àjẹsára."
+  "yo": "Kò sí àjàkálẹ̀ àrùn ńlá tí a ń retí lóṣù yìí. Ẹ máa lo àwọ̀n, ẹ máa fọ ọwọ́, ẹ sì máa gba abẹ́rẹ́ àjẹsára.",
+  "ha": "Ba a tsammanin babbar annoba ta lokaci a wannan wata. Ci gaba da gidan sauro, wanke hannu da allurar rigakafi.",
+  "ig": "A tụghị anya nnukwu ọrịa oge n'ọnwa a. Na-eji ụgbụ anwụnta, na-asa aka, na-agba ọgwụ mgbochi."
  },
  "season_note": {
   "en": "Seasonal guidance from past years, not live alerts. For live updates see NCDC.",
   "pcm": "Na guide from past years, no be live alert. For live update check NCDC.",
-  "yo": "Ìtọ́sọ́nà láti ọdún tó kọjá ni, kì í ṣe ìkìlọ̀ lọ́wọ́lọ́wọ́. Fún ìròyìn tuntun, ẹ wo NCDC."
+  "yo": "Ìtọ́sọ́nà láti ọdún tó kọjá ni, kì í ṣe ìkìlọ̀ lọ́wọ́lọ́wọ́. Fún ìròyìn tuntun, ẹ wo NCDC.",
+  "ha": "Shawarar lokaci daga shekarun baya, ba faɗakarwa ta kai tsaye ba. Don labarai na yanzu duba NCDC.",
+  "ig": "Ndụmọdụ oge sitere n'afọ gara aga, ọ bụghị ọkwa ugbu a. Maka ozi ọhụrụ lee NCDC."
  },
  "signs": {
   "en": "Signs",
   "pcm": "Signs",
-  "yo": "Àmì"
+  "yo": "Àmì",
+  "ha": "Alamomi",
+  "ig": "Ihe mgbaàmà"
  },
  "prevent": {
   "en": "Prevent it",
   "pcm": "How to prevent am",
-  "yo": "Bí a ṣe lè dènà rẹ̀"
+  "yo": "Bí a ṣe lè dènà rẹ̀",
+  "ha": "Yadda za a kauce",
+  "ig": "Otu e si egbochi ya"
  },
  "when_not": {
   "en": "Don't",
   "pcm": "No do",
-  "yo": "Ẹ má ṣe"
+  "yo": "Ẹ má ṣe",
+  "ha": "Kada ka",
+  "ig": "Emela"
  },
  "get_help": {
   "en": "Get help if",
   "pcm": "Find help if",
-  "yo": "Ẹ wá ìrànlọ́wọ́ bí"
+  "yo": "Ẹ wá ìrànlọ́wọ́ bí",
+  "ha": "Nemi taimako idan",
+  "ig": "Chọọ enyemaka ma ọ bụrụ"
  },
  "good_for": {
   "en": "Good for",
   "pcm": "E good for",
-  "yo": "Ó dára fún"
+  "yo": "Ó dára fún",
+  "ha": "Yana da kyau ga",
+  "ig": "Ọ dị mma maka"
  },
  "source": {
   "en": "Source",
   "pcm": "Source",
-  "yo": "Orísun"
+  "yo": "Orísun",
+  "ha": "Tushe",
+  "ig": "Isi mmalite"
  },
  "all_remedies": {
   "en": "All home remedies",
   "pcm": "All home remedy",
-  "yo": "Gbogbo ìtọ́jú ilé"
+  "yo": "Gbogbo ìtọ́jú ilé",
+  "ha": "Duk magungunan gida",
+  "ig": "Ọgwụgwọ ụlọ niile"
  },
  "all_inventions": {
   "en": "Medicine timeline",
   "pcm": "Medicine timeline",
-  "yo": "Ìtàn ìṣègùn"
+  "yo": "Ìtàn ìṣègùn",
+  "ha": "Tarihin magani",
+  "ig": "Akụkọ ọgwụ"
  },
  "all_heroes": {
   "en": "Outbreak heroes",
   "pcm": "Outbreak heroes",
-  "yo": "Àwọn akọni àjàkálẹ̀ àrùn"
+  "yo": "Àwọn akọni àjàkálẹ̀ àrùn",
+  "ha": "Gwarazan yaƙi da annoba",
+  "ig": "Ndị dike ọrịa na-efe efe"
  },
  "all_facts": {
   "en": "More health facts",
   "pcm": "More health facts",
-  "yo": "Àwọn òtítọ́ ìlera míì"
+  "yo": "Àwọn òtítọ́ ìlera míì",
+  "ha": "Ƙarin gaskiyar lafiya",
+  "ig": "Eziokwu ahụike ndị ọzọ"
  },
  "week_n": {
   "en": "Week",
   "pcm": "Week",
-  "yo": "Ọ̀sẹ̀"
+  "yo": "Ọ̀sẹ̀",
+  "ha": "Mako",
+  "ig": "Izu"
  },
  "your_area": {
   "en": "Your area",
   "pcm": "Your area",
-  "yo": "Agbègbè yín"
+  "yo": "Agbègbè yín",
+  "ha": "Yankinka",
+  "ig": "Mpaghara gị"
  },
  "set_area": {
   "en": "Set your state and LGA",
   "pcm": "Choose your state and LGA",
-  "yo": "Yan ìpínlẹ̀ àti ìjọba ìbílẹ̀ yín"
+  "yo": "Yan ìpínlẹ̀ àti ìjọba ìbílẹ̀ yín",
+  "ha": "Zaɓi jiharka da ƙaramar hukuma",
+  "ig": "Họrọ steeti gị na LGA"
  },
  "change": {
   "en": "Change",
   "pcm": "Change",
-  "yo": "Yí padà"
+  "yo": "Yí padà",
+  "ha": "Canza",
+  "ig": "Gbanwee"
  },
  "state": {
   "en": "State",
   "pcm": "State",
-  "yo": "Ìpínlẹ̀"
+  "yo": "Ìpínlẹ̀",
+  "ha": "Jiha",
+  "ig": "Steeti"
  },
  "lga": {
   "en": "Local government (LGA)",
   "pcm": "Local government (LGA)",
-  "yo": "Ìjọba ìbílẹ̀ (LGA)"
+  "yo": "Ìjọba ìbílẹ̀ (LGA)",
+  "ha": "Ƙaramar hukuma (LGA)",
+  "ig": "Ọchịchị ime obodo (LGA)"
  },
  "search_lga": {
   "en": "Search LGA…",
   "pcm": "Find LGA…",
-  "yo": "Wá ìjọba ìbílẹ̀…"
+  "yo": "Wá ìjọba ìbílẹ̀…",
+  "ha": "Nemi ƙaramar hukuma…",
+  "ig": "Chọọ LGA…"
  },
  "main_hospitals": {
   "en": "Main public hospitals in",
   "pcm": "Big government hospital for",
-  "yo": "Àwọn ilé ìwòsàn ìjọba pàtàkì ní"
+  "yo": "Àwọn ilé ìwòsàn ìjọba pàtàkì ní",
+  "ha": "Manyan asibitocin gwamnati a",
+  "ig": "Isi ụlọ ọgwụ gọọmenti na"
  },
  "verify_note": {
   "en": "Check opening hours and services before you travel.",
   "pcm": "Confirm opening time and service before you go.",
-  "yo": "Ẹ ṣàyẹ̀wò àkókò àti iṣẹ́ wọn kí ẹ tó rìnrìn àjò."
+  "yo": "Ẹ ṣàyẹ̀wò àkókò àti iṣẹ́ wọn kí ẹ tó rìnrìn àjò.",
+  "ha": "Duba lokutan buɗewa da ayyuka kafin ka tafi.",
+  "ig": "Lelee oge mmeghe na ọrụ tupu ị gaa."
  },
  "find_doctor": {
   "en": "Find a doctor",
   "pcm": "Find doctor",
-  "yo": "Wá dókítà"
+  "yo": "Wá dókítà",
+  "ha": "Nemi likita",
+  "ig": "Chọta dọkịta"
  },
  "find_doctor_sub": {
   "en": "Pick a type of care. We'll search your LGA, or you can talk to a doctor online now.",
   "pcm": "Pick the kind care. We go search your LGA, or talk to doctor online now.",
-  "yo": "Yan irú ìtọ́jú. A ó wá a ní ìjọba ìbílẹ̀ yín, tàbí kí ẹ bá dókítà sọ̀rọ̀ lórí ayélujára báyìí."
+  "yo": "Yan irú ìtọ́jú. A ó wá a ní ìjọba ìbílẹ̀ yín, tàbí kí ẹ bá dókítà sọ̀rọ̀ lórí ayélujára báyìí.",
+  "ha": "Zaɓi irin kulawa. Za mu nema a ƙaramar hukumarka, ko ka yi magana da likita ta intanet yanzu.",
+  "ig": "Họrọ ụdị nlekọta. Anyị ga-achọ na LGA gị, ma ọ bụ gwa dọkịta okwu n'ịntanetị ugbu a."
  },
  "official": {
   "en": "Official directories",
   "pcm": "Government directory",
-  "yo": "Àkọsílẹ̀ ìjọba"
+  "yo": "Àkọsílẹ̀ ìjọba",
+  "ha": "Kundayen hukuma",
+  "ig": "Ndepụta gọọmenti"
  },
  "verify_doctor": {
   "en": "Verify a doctor's licence",
   "pcm": "Check if doctor get licence",
-  "yo": "Ṣàyẹ̀wò ìwé àṣẹ dókítà"
+  "yo": "Ṣàyẹ̀wò ìwé àṣẹ dókítà",
+  "ha": "Tabbatar da lasisin likita",
+  "ig": "Nyochaa ikike dọkịta"
  },
  "primary_care": {
   "en": "Primary health centre",
   "pcm": "Primary health centre",
-  "yo": "Ilé ìwòsàn alákọ̀ọ́bẹ̀rẹ̀"
+  "yo": "Ilé ìwòsàn alákọ̀ọ́bẹ̀rẹ̀",
+  "ha": "Cibiyar lafiya a matakin farko",
+  "ig": "Ụlọ ahụike mbụ"
  },
  "search_in": {
   "en": "Search in",
   "pcm": "Search for",
-  "yo": "Wá ní"
+  "yo": "Wá ní",
+  "ha": "Nema a",
+  "ig": "Chọọ na"
  },
  "open_map": {
   "en": "Open map",
   "pcm": "Open map",
-  "yo": "Ṣí máàpù"
+  "yo": "Ṣí máàpù",
+  "ha": "Buɗe taswira",
+  "ig": "Mepee maapụ"
  },
  "partners_title": {
   "en": "Partner with Ilera",
   "pcm": "Partner with Ilera",
-  "yo": "Bá Ìlera ṣiṣẹ́ pọ̀"
+  "yo": "Bá Ìlera ṣiṣẹ́ pọ̀",
+  "ha": "Yi haɗin gwiwa da Ilera",
+  "ig": "Soro Ilera rụkọọ ọrụ"
  },
  "welcome_title": {
   "en": "Welcome to Ilera",
   "pcm": "Welcome to Ilera",
-  "yo": "Ẹ káàbọ̀ sí Ìlera"
+  "yo": "Ẹ káàbọ̀ sí Ìlera",
+  "ha": "Barka da zuwa Ilera",
+  "ig": "Nnọọ na Ilera"
  },
  "feat1_t": {
   "en": "Know how urgent it is",
   "pcm": "Know how serious e be",
-  "yo": "Mọ bí ó ti le tó"
+  "yo": "Mọ bí ó ti le tó",
+  "ha": "San yadda gaggawar take",
+  "ig": "Mara otú o si dị ngwa"
  },
  "feat1_s": {
   "en": "Home care, pharmacist, doctor today or hospital now — in under a minute.",
   "pcm": "Care for house, pharmacist, doctor today or hospital now — before one minute.",
-  "yo": "Ìtọ́jú nílé, apòògùn, dókítà lónìí tàbí ilé ìwòsàn báyìí — láàárín ìṣẹ́jú kan."
+  "yo": "Ìtọ́jú nílé, apòògùn, dókítà lónìí tàbí ilé ìwòsàn báyìí — láàárín ìṣẹ́jú kan.",
+  "ha": "Kulawa a gida, kantin magani, likita yau ko asibiti yanzu — cikin ƙasa da minti ɗaya.",
+  "ig": "Nlekọta n'ụlọ, onye ọgwụ, dọkịta taa ma ọ bụ ụlọ ọgwụ ugbu a — n'ime otu nkeji."
  },
  "feat2_t": {
   "en": "In your language",
   "pcm": "For your language",
-  "yo": "Ní èdè yín"
+  "yo": "Ní èdè yín",
+  "ha": "Da harshenka",
+  "ig": "N'asụsụ gị"
  },
  "feat2_s": {
-  "en": "English, Pidgin and Yoruba, typed or read aloud.",
-  "pcm": "English, Pidgin and Yoruba, type am or make e read am for you.",
-  "yo": "Gẹ̀ẹ́sì, Pidgin àti Yorùbá, kíkọ tàbí kíkà sókè."
+  "en": "English, Pidgin, Yoruba, Hausa and Igbo, typed or read aloud.",
+  "pcm": "English, Pidgin, Yoruba, Hausa and Igbo, type am or make e read am for you.",
+  "yo": "Gẹ̀ẹ́sì, Pidgin, Yorùbá, Hausa àti Igbo, kíkọ tàbí kíkà sókè.",
+  "ha": "Turanci, Pidgin, Yoruba, Hausa da Igbo, rubutu ko karantawa da ƙarfi.",
+  "ig": "Bekee, Pidgin, Yoruba, Hausa na Igbo, ide ma ọ bụ ịgụ n'olu."
  },
  "feat3_t": {
   "en": "A diary for your doctor",
   "pcm": "Diary for your doctor",
-  "yo": "Ìwé-ìrántí fún dókítà yín"
+  "yo": "Ìwé-ìrántí fún dókítà yín",
+  "ha": "Littafi don likitanka",
+  "ig": "Akwụkwọ maka dọkịta gị"
  },
  "feat3_s": {
   "en": "Temperatures, medicines and reminders for the whole family.",
   "pcm": "Temperature, medicine and reminder for the whole family.",
-  "yo": "Ooru ara, òògùn àti ìránnilétí fún gbogbo ẹbí."
+  "yo": "Ooru ara, òògùn àti ìránnilétí fún gbogbo ẹbí.",
+  "ha": "Zafin jiki, magunguna da tunatarwa ga dukan iyali.",
+  "ig": "Okpomọkụ, ọgwụ na ncheta maka ezinụlọ niile."
  },
  "continue": {
   "en": "Continue",
   "pcm": "Continue",
-  "yo": "Tẹ̀síwájú"
+  "yo": "Tẹ̀síwájú",
+  "ha": "Ci gaba",
+  "ig": "Gaa n'ihu"
  },
  "notifications": {
   "en": "Notifications",
   "pcm": "Notifications",
-  "yo": "Ìfitónilétí"
+  "yo": "Ìfitónilétí",
+  "ha": "Sanarwa",
+  "ig": "Ọkwa"
  },
  "allow_notifs": {
   "en": "Allow notifications",
   "pcm": "Allow notifications",
-  "yo": "Gba ìfitónilétí láàyè"
+  "yo": "Gba ìfitónilétí láàyè",
+  "ha": "Bada izinin sanarwa",
+  "ig": "Kwe ka ọkwa bata"
  },
  "notif_preview": {
   "en": "Preview",
   "pcm": "Preview",
-  "yo": "Àpẹẹrẹ"
+  "yo": "Àpẹẹrẹ",
+  "ha": "Samfuri",
+  "ig": "Ihe ngosi"
  },
  "preview_med": {
   "en": "Medicine reminder",
   "pcm": "Medicine reminder",
-  "yo": "Ìránnilétí òògùn"
+  "yo": "Ìránnilétí òògùn",
+  "ha": "Tunatarwar magani",
+  "ig": "Ncheta ọgwụ"
  },
  "preview_alert": {
   "en": "Outbreak alert",
   "pcm": "Outbreak alert",
-  "yo": "Ìkìlọ̀ àjàkálẹ̀ àrùn"
+  "yo": "Ìkìlọ̀ àjàkálẹ̀ àrùn",
+  "ha": "Faɗakarwar annoba",
+  "ig": "Ọkwa ọrịa na-efe efe"
  },
  "preview_live": {
   "en": "Doctor call (Live Activity)",
   "pcm": "Doctor call (Live Activity)",
-  "yo": "Ìpè dókítà (Live Activity)"
+  "yo": "Ìpè dókítà (Live Activity)",
+  "ha": "Kiran likita (Live Activity)",
+  "ig": "Oku dọkịta (Live Activity)"
  },
  "preview_recheck": {
   "en": "Temperature recheck (Live Activity)",
   "pcm": "Check temperature again (Live Activity)",
-  "yo": "Ìwọ̀n ooru lẹ́ẹ̀kan sí i (Live Activity)"
+  "yo": "Ìwọ̀n ooru lẹ́ẹ̀kan sí i (Live Activity)",
+  "ha": "Sake auna zafi (Live Activity)",
+  "ig": "Tụgharịa okpomọkụ (Live Activity)"
  },
  "recheck_temp": {
   "en": "Remind me to recheck temperature",
   "pcm": "Remind me to check temperature again",
-  "yo": "Rán mi létí láti wọn ooru ara lẹ́ẹ̀kan sí i"
+  "yo": "Rán mi létí láti wọn ooru ara lẹ́ẹ̀kan sí i",
+  "ha": "Tunatar da ni in sake auna zafin jiki",
+  "ig": "Chetara m ka m tụgharịa okpomọkụ"
  },
  "recheck_title": {
   "en": "Recheck temperature",
   "pcm": "Check temperature again",
-  "yo": "Wọn ooru ara lẹ́ẹ̀kan sí i"
+  "yo": "Wọn ooru ara lẹ́ẹ̀kan sí i",
+  "ha": "Sake auna zafin jiki",
+  "ig": "Tụgharịa okpomọkụ ahụ"
  },
  "remind_me": {
   "en": "Remind me",
   "pcm": "Remind me",
-  "yo": "Rán mi létí"
+  "yo": "Rán mi létí",
+  "ha": "Tunatar da ni",
+  "ig": "Chetara m"
  },
  "off": {
   "en": "Off",
   "pcm": "Off",
-  "yo": "Pa á"
+  "yo": "Pa á",
+  "ha": "A kashe",
+  "ig": "Gbanyụọ"
  },
  "reminder_title": {
   "en": "Medicine time",
   "pcm": "Time for medicine",
-  "yo": "Àkókò òògùn"
+  "yo": "Àkókò òògùn",
+  "ha": "Lokacin magani",
+  "ig": "Oge ọgwụ"
  },
  "live_consult": {
   "en": "Video consult",
   "pcm": "Video consult",
-  "yo": "Ìpè fídíò dókítà"
+  "yo": "Ìpè fídíò dókítà",
+  "ha": "Ganin likita ta bidiyo",
+  "ig": "Nkwurịta vidiyo"
  },
  "starts_in": {
   "en": "Starts in",
   "pcm": "E go start in",
-  "yo": "Yóò bẹ̀rẹ̀ ní"
+  "yo": "Yóò bẹ̀rẹ̀ ní",
+  "ha": "Zai fara cikin",
+  "ig": "Ọ ga-amalite na"
  },
  "join": {
   "en": "Join",
   "pcm": "Join",
-  "yo": "Darapọ̀"
+  "yo": "Darapọ̀",
+  "ha": "Shiga",
+  "ig": "Banye"
  },
  "doctor_ready": {
   "en": "Your doctor is ready",
   "pcm": "Your doctor don ready",
-  "yo": "Dókítà yín ti ṣetán"
+  "yo": "Dókítà yín ti ṣetán",
+  "ha": "Likitanka ya shirya",
+  "ig": "Dọkịta gị adịla njikere"
  },
  "good_morning": {
   "en": "Good morning",
   "pcm": "Good morning",
-  "yo": "Ẹ káàárọ̀"
+  "yo": "Ẹ káàárọ̀",
+  "ha": "Ina kwana",
+  "ig": "Ụtụtụ ọma"
  },
  "good_afternoon": {
   "en": "Good afternoon",
   "pcm": "Good afternoon",
-  "yo": "Ẹ káàsán"
+  "yo": "Ẹ káàsán",
+  "ha": "Barka da rana",
+  "ig": "Ehihie ọma"
  },
  "good_evening": {
   "en": "Good evening",
   "pcm": "Good evening",
-  "yo": "Ẹ kúùrọ̀lẹ́"
+  "yo": "Ẹ kúùrọ̀lẹ́",
+  "ha": "Barka da yamma",
+  "ig": "Mgbede ọma"
  },
  "common_symptoms": {
   "en": "Common symptoms",
   "pcm": "Common sickness",
-  "yo": "Àmì àìsàn tó wọ́pọ̀"
+  "yo": "Àmì àìsàn tó wọ́pọ̀",
+  "ha": "Alamomi na yau da kullum",
+  "ig": "Ihe mgbaàmà a na-ahụkarị"
  },
  "see_all": {
   "en": "See all",
   "pcm": "See all",
-  "yo": "Wo gbogbo rẹ̀"
+  "yo": "Wo gbogbo rẹ̀",
+  "ha": "Duba duka",
+  "ig": "Hụ ha niile"
  },
  "latest": {
   "en": "Latest",
   "pcm": "Latest",
-  "yo": "Tuntun jù"
+  "yo": "Tuntun jù",
+  "ha": "Na ƙarshe",
+  "ig": "Nke ikpeazụ"
  },
  "urgency": {
   "en": "Urgency",
   "pcm": "How urgent",
-  "yo": "Bí ó ti yá tó"
+  "yo": "Bí ó ti yá tó",
+  "ha": "Gaggawa",
+  "ig": "Ngwa ngwa"
  },
  "read": {
   "en": "Read",
   "pcm": "Read",
-  "yo": "Kà á"
+  "yo": "Kà á",
+  "ha": "Karanta",
+  "ig": "Gụọ"
  },
  "measured": {
   "en": "Measured",
   "pcm": "I check am",
-  "yo": "A wọ̀n ọ́n"
+  "yo": "A wọ̀n ọ́n",
+  "ha": "An auna",
+  "ig": "Atụrụ ya"
  },
  "step_of": {
   "en": "of",
   "pcm": "of",
-  "yo": "nínú"
+  "yo": "nínú",
+  "ha": "cikin",
+  "ig": "n'ime"
  },
  "add": {
   "en": "Add",
   "pcm": "Add",
-  "yo": "Fi kún un"
+  "yo": "Fi kún un",
+  "ha": "Ƙara",
+  "ig": "Tinye"
  },
  "whole_state": {
   "en": "Whole state",
   "pcm": "Whole state",
-  "yo": "Gbogbo ìpínlẹ̀"
+  "yo": "Gbogbo ìpínlẹ̀",
+  "ha": "Dukan jiha",
+  "ig": "Steeti niile"
  },
  "states": {
   "en": "States",
   "pcm": "States",
-  "yo": "Àwọn ìpínlẹ̀"
+  "yo": "Àwọn ìpínlẹ̀",
+  "ha": "Jihohi",
+  "ig": "Steeti"
  },
  "consult_booked": {
   "en": "Consult booked",
   "pcm": "Consult don book",
-  "yo": "A ti ṣètò ìpè dókítà"
+  "yo": "A ti ṣètò ìpè dókítà",
+  "ha": "An yi rajistar ganin likita",
+  "ig": "Edebere oge dọkịta"
  },
  "last14": {
   "en": "Last 14 days",
   "pcm": "Last 14 days",
-  "yo": "Ọjọ́ 14 sẹ́yìn"
+  "yo": "Ọjọ́ 14 sẹ́yìn",
+  "ha": "Kwanaki 14 da suka wuce",
+  "ig": "Ụbọchị 14 gara aga"
  },
  "search": {
   "en": "Search",
   "pcm": "Search",
-  "yo": "Wá"
+  "yo": "Wá",
+  "ha": "Nema",
+  "ig": "Chọọ"
  },
  "checks_word": {
   "en": "Checks",
   "pcm": "Checks",
-  "yo": "Àyẹ̀wò"
+  "yo": "Àyẹ̀wò",
+  "ha": "Dubawa",
+  "ig": "Nyocha"
  },
  "max_temp": {
   "en": "Highest",
   "pcm": "Highest",
-  "yo": "Èyí tó ga jù"
+  "yo": "Èyí tó ga jù",
+  "ha": "Mafi girma",
+  "ig": "Kacha elu"
  },
  "entries_word": {
   "en": "Entries",
   "pcm": "Entries",
-  "yo": "Àkọsílẹ̀"
+  "yo": "Àkọsílẹ̀",
+  "ha": "Bayanai",
+  "ig": "Ndetu"
  },
  "sos": {
   "en": "SOS",
   "pcm": "SOS",
-  "yo": "SOS"
+  "yo": "SOS",
+  "ha": "SOS",
+  "ig": "SOS"
  },
  "reminders": {
   "en": "Medicine reminders",
   "pcm": "Medicine reminders",
-  "yo": "Ìránnilétí òògùn"
+  "yo": "Ìránnilétí òògùn",
+  "ha": "Tunatarwar magani",
+  "ig": "Ncheta ọgwụ"
  },
  "demo_short": {
   "en": "Demo",
   "pcm": "Demo",
-  "yo": "Àpẹẹrẹ"
+  "yo": "Àpẹẹrẹ",
+  "ha": "Gwaji",
+  "ig": "Ngosi"
  },
  "profile": {
   "en": "Profile",
   "pcm": "Profile",
-  "yo": "Àkọsílẹ̀ ara ẹni"
+  "yo": "Àkọsílẹ̀ ara ẹni",
+  "ha": "Bayanan kai",
+  "ig": "Profaịlụ"
  }
 }

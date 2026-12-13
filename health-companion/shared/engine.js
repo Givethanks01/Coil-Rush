@@ -34,30 +34,32 @@
   }
 
   function norm(s) {
-    return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    return (s || '').toLowerCase().replace(/ɓ/g, 'b').replace(/ɗ/g, 'd').replace(/ƙ/g, 'k').replace(/ƴ/g, 'y').replace(/['’]/g, '')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9.\s]/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
-  // Free text in English, Pidgin or Yoruba (with or without tone marks) -> pre-filled check.
+  // Free text in English, Pidgin, Yoruba, Hausa or Igbo (with or without tone marks) -> pre-filled check.
   function parse(kb, text) {
     const t = ' ' + norm(text) + ' ';
     const symptoms = [];
     for (const s of kb.symptoms) {
-      const kws = [].concat(s.kw.en, s.kw.pcm, s.kw.yo).map(norm).filter(k => k.length > 2);
+      const kws = [].concat(...Object.values(s.kw)).map(norm).filter(k => k.length > 2);
       if (kws.some(k => t.includes(' ' + k + ' ') || t.includes(' ' + k) && k.length > 4)) symptoms.push(s.id);
     }
     let days = null;
-    const d = t.match(/(\d+)\s*(day|days|dey|ojo|week|weeks|wk|ose)/);
-    const d2 = !d && t.match(/\b(ojo|ose)\s*(\d+)/);
-    if (d) days = /w|ose/.test(d[2]) ? +d[1] * 7 : +d[1];
-    else if (d2) days = d2[1] === 'ose' ? +d2[2] * 7 : +d2[2];
-    if (/\b(yesterday|ana)\b/.test(t)) days = days ?? 1;
-    if (/\b(today|this morning|lonii|today today)\b/.test(t)) days = days ?? 0;
+    const WK = /^(week|weeks|wk|ose|mako|makonni|izu)$/;
+    const d = t.match(/(\d+)\s*(days|day|dey|ojo|weeks|week|wk|ose|kwanaki|kwana|makonni|mako|ubochi|izu)\b/);
+    const d2 = !d && t.match(/\b(ojo|ose|kwanaki|kwana|makonni|mako|ubochi|izu)\s*(\d+)/);
+    if (d) days = WK.test(d[2]) ? +d[1] * 7 : +d[1];
+    else if (d2) days = WK.test(d2[1]) ? +d2[2] * 7 : +d2[2];
+    if (/\b(yesterday|ana|jiya|unyaahu)\b/.test(t)) days = days ?? 1;
+    if (/\b(today|this morning|lonii|today today|yau|taa)\b/.test(t)) days = days ?? 0;
     let temp = null;
     const m = t.match(/\b(3[5-9]|4[0-2])(\.\d)?\s*(c|deg|degrees)?\b/);
     if (m && (m[3] || m[2])) temp = parseFloat(m[1] + (m[2] || ''));
-    const child = /\b(son|daughter|baby|child|kid|pikin|omo|omo mi|my boy|my girl)\b/.test(t);
-    const elder = /\b(mum|mom|mother|dad|father|grandma|grandpa|mama|papa|baba|iya|grandmother|grandfather)\b/.test(t);
+    const child = /\b(son|daughter|baby|child|kid|pikin|omo|omo mi|my boy|my girl|yaro|yarinya|jariri|dana|diyata|nwa|nwa m|nwatakiri)\b/.test(t);
+    const elder = /\b(mum|mom|mother|dad|father|grandma|grandpa|mama|papa|baba|iya|grandmother|grandfather|mahaifiya|mahaifi|kaka|tsoho|tsohuwa|nne|nna|nne nne|nna nna|nna ochie)\b/.test(t);
     return { symptoms, days, temp, hint: child ? 'child' : elder ? 'elder' : null };
   }
 

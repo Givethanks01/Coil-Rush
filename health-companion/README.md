@@ -1,6 +1,6 @@
 # Ilera: a health first-answer companion
 
-When someone in the family feels sick, Ilera gives a fast, safe first answer in **English, Nigerian Pidgin or Yoruba**. The answer is one of four levels:
+When someone in the family feels sick, Ilera gives a fast, safe first answer in **English, Nigerian Pidgin, Yoruba, Hausa or Igbo**. The answer is one of four levels:
 
 | Level | Meaning | What the app offers next |
 |---|---|---|
@@ -30,8 +30,8 @@ It's built for families in Nigeria, the rest of Africa and South Asia, especiall
 ```
 health-companion/
 ├── shared/                 ← one source of truth, used by BOTH apps
-│   ├── triage-kb.json      symptoms, danger signs, rules, care advice, emergency numbers (3 languages)
-│   ├── strings.json        UI text (3 languages)
+│   ├── triage-kb.json      symptoms, danger signs, rules, care advice, emergency numbers (5 languages)
+│   ├── strings.json        UI text (5 languages)
 │   ├── nigeria-locations.json  37 states, 774 LGAs, zones, capitals, main public hospitals, specialties, directories
 │   ├── discover.json       weekly remedies, facts, medicine milestones, outbreak heroes, seasonal outbreak watch
 │   └── engine.js           triage engine + free-text parser (web)
@@ -42,8 +42,9 @@ health-companion/
 │   ├── project.yml         XcodeGen spec (bundles shared/*.json into the app)
 │   ├── Ilera/              App, Core (engine, models), Design (glass system), Views
 │   └── IleraTests/         Swift Testing suite, mirrors the JS tests
-├── tests/engine.test.mjs   35 rule and language tests for the engine
-├── tests/data.test.mjs     checks 774 LGAs vs INEC counts, remedies, facts, 3-language strings
+├── tools/i18n/            Hausa + Igbo source tables; `python3 tools/i18n/apply.py` merges them into shared/*.json
+├── tests/engine.test.mjs   50 rule and language tests for the engine (incl. Hausa/Igbo parsing and false-positive checks)
+├── tests/data.test.mjs     checks 774 LGAs vs INEC counts, remedies, facts, 5-language strings
 └── tools/build-mvp.mjs     rebuilds mvp/ilera-mvp.html from shared/ + src/
 ```
 
@@ -59,7 +60,7 @@ health-companion/
 - **Family profiles** (age in years and months, pregnancy, long-term conditions and allergies).
 - **Symptom diary:** checks are saved automatically (with undo). You can also add notes such as temperature, medicine given or observations. There's a 14-day temperature chart and a **doctor summary** to copy or share.
 - **Care:** emergency numbers for 7 countries (NG, GH, KE, ZA, IN, PK, BD), nearest hospital, clinic and pharmacy links, pharmacy referral code, teleconsult booking, and a Family plan.
-- English / Pidgin / Yoruba switch everywhere, plus light/dark mode.
+- English / Pidgin / Yoruba / Hausa / Igbo switch everywhere (Hausa hooked letters ɓ ɗ ƙ ƴ and Igbo dotted vowels are normalised, so people can type with or without them), plus light/dark mode.
 
 **Native iPhone look (v3).** The MVP is built to look and behave like a real iOS app, not a web page:
 - On a desktop it runs inside a life-size iPhone frame with a live status bar, Dynamic Island and home indicator. A side panel has demo buttons for each notification type and a dark-mode switch. On a phone it fills the screen and respects the safe areas.
@@ -106,13 +107,13 @@ An LLM layer should come **after** the medical partner signs off. It would rephr
 ## Before launch (honest checklist)
 
 - [ ] **Clinical sign-off.** A medical partner must review every rule and care line in `triage-kb.json` and own its version. Run a validation study against nurse triage.
-- [ ] **Native-speaker review** of all Pidgin and Yoruba text (marked in-app as under review).
+- [ ] **Native-speaker review** of all Pidgin, Yoruba, Hausa and Igbo text. Hausa and Igbo were machine-drafted and must be reviewed by native speakers with clinical knowledge before launch (marked in-app as under review).
 - [ ] **Regulation:** NAFDAC/NHIA position on software as a medical device, NDPA 2023 data protection, and the equivalents in each market. Terms and medical disclaimer reviewed by counsel.
 - [ ] Confirm the **emergency numbers** with local authorities. Lagos uses 767/112; other states differ.
 - [ ] Replace the demo teleconsult slots and prices with real partners (licensed doctors, MDCN verification), and add payments (Paystack/Flutterwave on web, StoreKit for subscriptions on iOS).
 - [ ] Pharmacy referral backend: code lookup, partner list and fee tracking.
 - [ ] Verify each state's listed hospitals (names change as FMCs become teaching hospitals) and agree on partner facilities per LGA.
-- [ ] Clinician review of the Discover remedies and seasonal guidance; translate Discover bodies into Pidgin and Yoruba (titles already are).
+- [ ] Clinician review of the Discover remedies and seasonal guidance; translate Discover bodies into Pidgin, Yoruba, Hausa and Igbo (titles already are).
 - [ ] Android: the web MVP works now. For native, port `engine.js` logic and reuse the same JSON.
 
 ## Business model (as built into the UI)

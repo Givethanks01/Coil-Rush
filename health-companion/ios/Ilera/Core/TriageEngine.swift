@@ -55,10 +55,13 @@ enum TriageEngine {
         return TriageResult(level: level, levelKey: kb.level(level).key, reasons: reasons, flags: x.redFlags)
     }
 
-    // MARK: Free text (English, Pidgin, Yoruba, with or without tone marks)
+    // MARK: Free text (English, Pidgin, Yoruba, Hausa, Igbo, with or without tone marks)
 
     static func normalize(_ s: String) -> String {
-        let folded = s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).lowercased()
+        let hooked = s.lowercased().replacingOccurrences(of: "ɓ", with: "b").replacingOccurrences(of: "ɗ", with: "d")
+            .replacingOccurrences(of: "ƙ", with: "k").replacingOccurrences(of: "ƴ", with: "y")
+            .replacingOccurrences(of: "'", with: "").replacingOccurrences(of: "’", with: "")
+        let folded = hooked.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).lowercased()
         let mapped = folded.unicodeScalars.map { u -> Character in
             let c = Character(u)
             return (("a"..."z").contains(c) || ("0"..."9").contains(c) || c == ".") ? c : " "
@@ -75,18 +78,19 @@ enum TriageEngine {
                 out.symptoms.append(s.id)
             }
         }
-        if let m = firstMatch(#"(\d+)\s*(day|days|dey|ojo|week|weeks|wk|ose)"#, in: t), let n = Int(m[0]) {
-            out.days = (m[1].hasPrefix("w") || m[1] == "ose") ? n * 7 : n
-        } else if let m = firstMatch(#"\b(ojo|ose)\s*(\d+)"#, in: t), let n = Int(m[1]) {
-            out.days = m[0] == "ose" ? n * 7 : n
+        let weeks: Set<String> = ["week", "weeks", "wk", "ose", "mako", "makonni", "izu"]
+        if let m = firstMatch(#"(\d+)\s*(days|day|dey|ojo|weeks|week|wk|ose|kwanaki|kwana|makonni|mako|ubochi|izu)\b"#, in: t), let n = Int(m[0]) {
+            out.days = weeks.contains(m[1]) ? n * 7 : n
+        } else if let m = firstMatch(#"\b(ojo|ose|kwanaki|kwana|makonni|mako|ubochi|izu)\s*(\d+)"#, in: t), let n = Int(m[1]) {
+            out.days = weeks.contains(m[0]) ? n * 7 : n
         }
-        if out.days == nil, firstMatch(#"\b(yesterday|ana)\b"#, in: t) != nil { out.days = 1 }
-        if out.days == nil, firstMatch(#"\b(today|this morning|lonii)\b"#, in: t) != nil { out.days = 0 }
+        if out.days == nil, firstMatch(#"\b(yesterday|ana|jiya|unyaahu)\b"#, in: t) != nil { out.days = 1 }
+        if out.days == nil, firstMatch(#"\b(today|this morning|lonii|yau|taa)\b"#, in: t) != nil { out.days = 0 }
         if let m = firstMatch(#"\b(3[5-9]|4[0-2])(\.\d)?\s*(c|deg|degrees)?\b"#, in: t), !(m[1].isEmpty && m[2].isEmpty) {
             out.temperature = Double(m[0] + m[1])
         }
-        if firstMatch(#"\b(son|daughter|baby|child|kid|pikin|omo|my boy|my girl)\b"#, in: t) != nil { out.hint = .child }
-        else if firstMatch(#"\b(mum|mom|mother|dad|father|grandma|grandpa|mama|papa|baba|iya|grandmother|grandfather)\b"#, in: t) != nil { out.hint = .elder }
+        if firstMatch(#"\b(son|daughter|baby|child|kid|pikin|omo|my boy|my girl|yaro|yarinya|jariri|dana|diyata|nwa|nwatakiri)\b"#, in: t) != nil { out.hint = .child }
+        else if firstMatch(#"\b(mum|mom|mother|dad|father|grandma|grandpa|mama|papa|baba|iya|grandmother|grandfather|mahaifiya|mahaifi|kaka|tsoho|tsohuwa|nne|nna|nna ochie)\b"#, in: t) != nil { out.hint = .elder }
         return out
     }
 

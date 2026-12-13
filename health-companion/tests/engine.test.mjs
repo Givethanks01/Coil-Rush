@@ -53,6 +53,21 @@ p('Ara mi gbóná, orí ń fọ́ mi', ['fever', 'headache']);
 p('ara mi gbona ori n fo mi', ['fever', 'headache']);
 p('Ọmọ mi ní ikọ́ àti ibà fún ọjọ́ 3', ['cough', 'fever'], { days: 3, hint: 'child' });
 p('temperature 39.5 and vomiting', ['vomiting', 'fever'], { temp: 39.5 });
+// Hausa (with hooked letters ɓ ɗ ƙ and without) and Igbo (with and without dots)
+p('Ɗana yana da zazzaɓi da tari tsawon kwana 2', ['fever', 'cough'], { days: 2, hint: 'child' });
+p('dana yana da zazzabi da tari kwana 2', ['fever', 'cough'], { days: 2, hint: 'child' });
+p('Ina ciwon kai da amai tun jiya', ['headache', 'vomiting'], { days: 1 });
+p('Mahaifiya ta tana ciwon ƙirji', ['chest'], { hint: 'elder' });
+p('yarona yana gudawa mako 2', ['diarrhoea'], { days: 14 });
+p('Nwa m nwere ahụ ọkụ na ụkwara ụbọchị 3', ['fever', 'cough'], { days: 3, hint: 'child' });
+p('nwa m nwere ahu oku na ukwara ubochi 3', ['fever', 'cough'], { days: 3 });
+p('Isi na-awa m, afọ ọsịsa kemgbe unyaahụ', ['headache', 'diarrhoea'], { days: 1 });
+p('Nne m nwere obi mgbu', ['chest'], { hint: 'elder' });
+// No false positives on everyday Hausa / Igbo sentences
+for (const txt of ['Oko mi wa nile', 'Imi mi dara', 'Ina kwana, yaya aiki?', 'Mai ciki ce', 'Kedu ka ị mere? Afọ ọhụrụ', 'Ọ dị mma, daalụ']) {
+  const f = E.parse(kb, txt).symptoms;
+  if (f.length === 0) pass++; else { fail++; console.log('FALSE POSITIVE', txt, f); }
+}
 // No false positives on common Yoruba words
 const fp = E.parse(kb, 'Emi ati aya mi wa nile').symptoms;
 if (fp.length === 0) pass++; else { fail++; console.log('FALSE POSITIVE', fp); }

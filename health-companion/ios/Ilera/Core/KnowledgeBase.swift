@@ -1,6 +1,6 @@
 import Foundation
 
-/// A value keyed by language code: "en", "pcm" (Nigerian Pidgin), "yo" (Yoruba).
+/// A value keyed by language code: "en", "pcm" (Nigerian Pidgin), "yo" (Yoruba), "ha" (Hausa), "ig" (Igbo).
 typealias Localized = [String: String]
 typealias LocalizedList = [String: [String]]
 
@@ -107,16 +107,20 @@ struct CountryNumbers: Decodable, Identifiable, Sendable {
 }
 
 enum Lang: String, CaseIterable, Identifiable, Sendable {
-    case en, pcm, yo
+    case en, pcm, yo, ha, ig
     var id: String { rawValue }
     var label: String {
         switch self {
         case .en: "English"
         case .pcm: "Pidgin"
         case .yo: "Yorùbá"
+        case .ha: "Hausa"
+        case .ig: "Igbo"
         }
     }
-    var speechCode: String { self == .yo ? "yo-NG" : "en-NG" }
+    var speechCode: String {
+        switch self { case .yo: "yo-NG"; case .ha: "ha-NG"; case .ig: "ig-NG"; default: "en-NG" }
+    }
 }
 
 enum UIStrings {

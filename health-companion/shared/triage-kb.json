@@ -36,48 +36,64 @@
    "title": {
     "en": "Home care",
     "pcm": "Care am for house",
-    "yo": "Ìtọ́jú nílé"
+    "yo": "Ìtọ́jú nílé",
+    "ha": "Kulawa a gida",
+    "ig": "Lekọta ya n'ụlọ"
    },
    "summary": {
     "en": "This sounds safe to look after at home for now. Keep watching for danger signs.",
     "pcm": "E be like say you fit take care of am for house for now. Dey watch for danger sign.",
-    "yo": "Ó dàbí pé ẹ lè tọ́jú èyí nílé fún báyìí. Ẹ máa ṣọ́ àwọn àmì ewu."
+    "yo": "Ó dàbí pé ẹ lè tọ́jú èyí nílé fún báyìí. Ẹ máa ṣọ́ àwọn àmì ewu.",
+    "ha": "Wannan yana kama da abin da za a iya kula da shi a gida a yanzu. Ci gaba da lura da alamomin haɗari.",
+    "ig": "Nke a dị ka ihe a ga-elekọta n'ụlọ ugbu a. Na-elezi anya maka ihe ịrịba ama ihe egwu."
    }
   },
   "pharmacist": {
    "title": {
     "en": "See a pharmacist",
     "pcm": "Go see pharmacist",
-    "yo": "Lọ rí apòògùn"
+    "yo": "Lọ rí apòògùn",
+    "ha": "Je kantin magani",
+    "ig": "Hụ onye ọgwụ"
    },
    "summary": {
     "en": "Visit a licensed pharmacist today for a test or the right medicine. Tell them every symptom.",
     "pcm": "Go see correct pharmacist today make dem test you or give you correct medicine. Tell dem everything wey dey do you.",
-    "yo": "Ẹ lọ rí apòògùn tí ó ní ìwé àṣẹ lónìí fún àyẹ̀wò tàbí òògùn tó tọ́. Ẹ sọ gbogbo àmì àìsàn fún wọn."
+    "yo": "Ẹ lọ rí apòògùn tí ó ní ìwé àṣẹ lónìí fún àyẹ̀wò tàbí òògùn tó tọ́. Ẹ sọ gbogbo àmì àìsàn fún wọn.",
+    "ha": "Ziyarci ƙwararren mai kantin magani yau don gwaji ko maganin da ya dace. Faɗa masa duk alamomin.",
+    "ig": "Gaa hụ onye ọgwụ nwere ikike taa maka nyocha ma ọ bụ ọgwụ kwesịrị ekwesị. Gwa ya ihe mgbaàmà niile."
    }
   },
   "doctor": {
    "title": {
     "en": "See a doctor today",
     "pcm": "See doctor today",
-    "yo": "Rí dókítà lónìí"
+    "yo": "Rí dókítà lónìí",
+    "ha": "Ga likita yau",
+    "ig": "Hụ dọkịta taa"
    },
    "summary": {
     "en": "A doctor should check this within 24 hours, at a clinic or by teleconsult. Don't wait it out.",
     "pcm": "Make doctor check am before 24 hours, for clinic or for phone/video. No just siddon dey wait.",
-    "yo": "Dókítà gbọ́dọ̀ yẹ èyí wò láàárín wákàtí mẹ́rìnlélógún, ní ilé ìwòsàn tàbí lórí fóònù. Ẹ má ṣe dúró dè é."
+    "yo": "Dókítà gbọ́dọ̀ yẹ èyí wò láàárín wákàtí mẹ́rìnlélógún, ní ilé ìwòsàn tàbí lórí fóònù. Ẹ má ṣe dúró dè é.",
+    "ha": "Ya kamata likita ya duba wannan cikin awa 24, a asibiti ko ta waya. Kada ka jira.",
+    "ig": "Dọkịta kwesịrị inyocha nke a n'ime awa 24, n'ụlọ ọgwụ ma ọ bụ site na ekwentị. Echere ya."
    }
   },
   "hospital": {
    "title": {
     "en": "Go to hospital now",
     "pcm": "Go hospital now now",
-    "yo": "Lọ sí ilé ìwòsàn báyìí"
+    "yo": "Lọ sí ilé ìwòsàn báyìí",
+    "ha": "Je asibiti yanzu",
+    "ig": "Gaa ụlọ ọgwụ ugbu a"
    },
    "summary": {
     "en": "This could be an emergency. Go to the nearest hospital now or call emergency services. Don't wait.",
     "pcm": "This one fit be emergency. Go the hospital wey near you now now or call emergency. No wait at all.",
-    "yo": "Èyí lè jẹ́ pàjáwìrì. Ẹ lọ sí ilé ìwòsàn tó súnmọ́ yín báyìí tàbí kí ẹ pe iṣẹ́ pàjáwìrì. Ẹ má ṣe dúró."
+    "yo": "Èyí lè jẹ́ pàjáwìrì. Ẹ lọ sí ilé ìwòsàn tó súnmọ́ yín báyìí tàbí kí ẹ pe iṣẹ́ pàjáwìrì. Ẹ má ṣe dúró.",
+    "ha": "Wannan zai iya zama gaggawa. Je asibiti mafi kusa yanzu ko kira agajin gaggawa. Kada ka jira.",
+    "ig": "Nke a nwere ike ịbụ mberede. Gaa ụlọ ọgwụ kacha nso ugbu a ma ọ bụ kpọọ enyemaka mberede. Echela."
    }
   }
  },
@@ -102,6 +118,20 @@
    "Gìrì (ìfàsẹ́yìn ara)",
    "Kò lè mu nǹkan, tàbí ó ń bì gbogbo nǹkan",
    "Ó ń burú sí i dípò kí ó dára"
+  ],
+  "ha": [
+   "Wahalar numfashi ko numfashi da sauri sosai",
+   "Barci mai yawa, ruɗewa ko wuyar tashi",
+   "Farfaɗiya (girgizar jiki)",
+   "Ba ya iya sha, ko yana amai da komai",
+   "Yana ƙara muni maimakon samun sauƙi"
+  ],
+  "ig": [
+   "Ọ na-esiri ya ike iku ume ma ọ bụ na-eku ume ngwa ngwa",
+   "Ụra na-atụ ya nke ukwuu, mgbagwoju anya ma ọ bụ o siri ike ịkpọte ya",
+   "Ọdịdọ (ahụ na-ama jijiji)",
+   "Ọ pụghị ịṅụ ihe, ma ọ bụ na-agbọpụta ihe niile",
+   "Ọ na-aka njọ kama ịka mma"
   ]
  },
  "redFlags": [
@@ -112,7 +142,9 @@
    "name": {
     "en": "Struggling to breathe, very fast breathing or blue lips",
     "pcm": "E dey hard to breathe, e dey breathe too fast, or lips don turn blue",
-    "yo": "Ìṣòro mímí, mímí kíákíá jù, tàbí ètè tó ń di búlúù"
+    "yo": "Ìṣòro mímí, mímí kíákíá jù, tàbí ètè tó ń di búlúù",
+    "ha": "Wahalar numfashi, numfashi da sauri sosai ko leɓe sun yi shuɗi",
+    "ig": "Ọ na-esiri ike iku ume, iku ume ngwa ngwa ma ọ bụ egbugbere ọnụ na-acha anụnụ anụnụ"
    }
   },
   {
@@ -122,7 +154,9 @@
    "name": {
     "en": "Very sleepy, confused or hard to wake",
     "pcm": "E dey sleep anyhow, e dey confuse, or e hard to wake",
-    "yo": "Oorun pọ̀ jù, ọkàn dàrú, tàbí ó ṣòro láti jí"
+    "yo": "Oorun pọ̀ jù, ọkàn dàrú, tàbí ó ṣòro láti jí",
+    "ha": "Barci mai yawa, ruɗewa ko wuyar tashi",
+    "ig": "Ụra na-atụ ya nke ukwuu, mgbagwoju anya ma ọ bụ o siri ike ịkpọte ya"
    }
   },
   {
@@ -132,7 +166,9 @@
    "name": {
     "en": "Fits or convulsions",
     "pcm": "Jerking or convulsion",
-    "yo": "Gìrì tàbí ara tó ń gbọ̀n"
+    "yo": "Gìrì tàbí ara tó ń gbọ̀n",
+    "ha": "Farfaɗiya ko girgizar jiki",
+    "ig": "Ọdịdọ ma ọ bụ ahụ na-ama jijiji"
    }
   },
   {
@@ -142,7 +178,9 @@
    "name": {
     "en": "Can't drink or breastfeed, or vomits everything",
     "pcm": "E no fit drink or suck breast, or everything e chop e dey vomit",
-    "yo": "Kò lè mu omi tàbí ọmú, tàbí ó ń bì gbogbo nǹkan"
+    "yo": "Kò lè mu omi tàbí ọmú, tàbí ó ń bì gbogbo nǹkan",
+    "ha": "Ba ya iya sha ko shan nono, ko yana amai da komai",
+    "ig": "Ọ pụghị ịṅụ ihe ma ọ bụ ịṅụ ara, ma ọ bụ na-agbọpụta ihe niile"
    }
   },
   {
@@ -152,7 +190,9 @@
    "name": {
     "en": "Chest pain or tight pressure in the chest",
     "pcm": "Chest dey pain or e dey squeeze",
-    "yo": "Ìrora àyà tàbí àyà tó ń há"
+    "yo": "Ìrora àyà tàbí àyà tó ń há",
+    "ha": "Ciwon ƙirji ko matsewa a ƙirji",
+    "ig": "Mgbu obi ma ọ bụ ihe na-apịachi obi"
    }
   },
   {
@@ -162,7 +202,9 @@
    "name": {
     "en": "Face drooping, arm weakness or slurred speech",
     "pcm": "Face don bend, hand no get power, or talk don scatter",
-    "yo": "Ojú tó wọ́, apá tí kò lágbára, tàbí ọ̀rọ̀ tí kò yé"
+    "yo": "Ojú tó wọ́, apá tí kò lágbára, tàbí ọ̀rọ̀ tí kò yé",
+    "ha": "Fuska ta karkace, raunin hannu ko magana ta yi nauyi",
+    "ig": "Ihu ahụ dara n'otu akụkụ, aka adịghị ike ma ọ bụ okwu na-agbagọ"
    }
   },
   {
@@ -172,7 +214,9 @@
    "name": {
     "en": "Heavy bleeding that won't stop",
     "pcm": "Blood wey dey commot plenty and e no gree stop",
-    "yo": "Ẹ̀jẹ̀ púpọ̀ tí kò dúró"
+    "yo": "Ẹ̀jẹ̀ púpọ̀ tí kò dúró",
+    "ha": "Zubar jini mai yawa da ba ya tsayawa",
+    "ig": "Ọbara na-agba nke ukwuu na-adịghị akwụsị"
    }
   },
   {
@@ -182,7 +226,9 @@
    "name": {
     "en": "Stiff neck with fever, or a rash that doesn't fade when pressed",
     "pcm": "Neck don stiff with fever, or rash wey no dey fade when you press am",
-    "yo": "Ọrùn líle pẹ̀lú ibà, tàbí èéwo tí kò parẹ́ tí a bá tẹ̀ ẹ́"
+    "yo": "Ọrùn líle pẹ̀lú ibà, tàbí èéwo tí kò parẹ́ tí a bá tẹ̀ ẹ́",
+    "ha": "Wuya ta yi tauri tare da zazzaɓi, ko ƙuraje da ba sa ɓacewa idan an danna",
+    "ig": "Olu kwụ ọtọ ya na ahụ ọkụ, ma ọ bụ otiti na-adịghị apụ ma a pịa ya"
    }
   },
   {
@@ -192,7 +238,9 @@
    "name": {
     "en": "No urine for 8 hours, sunken eyes or very dry mouth",
     "pcm": "E never piss for 8 hours, eye don sink, or mouth don dry well well",
-    "yo": "Kò tọ̀ fún wákàtí mẹ́jọ, ojú tó jìn, tàbí ẹnu tó gbẹ púpọ̀"
+    "yo": "Kò tọ̀ fún wákàtí mẹ́jọ, ojú tó jìn, tàbí ẹnu tó gbẹ púpọ̀",
+    "ha": "Babu fitsari tsawon awa 8, idanu sun shige ko baki ya bushe sosai",
+    "ig": "Enweghị mamịrị awa 8, anya mikpuru ma ọ bụ ọnụ kpọrọ nkụ nke ukwuu"
    }
   },
   {
@@ -202,7 +250,9 @@
    "name": {
     "en": "Blood in vomit or stool, or black stool",
     "pcm": "Blood for vomit or for shit, or shit don black",
-    "yo": "Ẹ̀jẹ̀ nínú èébì tàbí ìgbẹ́, tàbí ìgbẹ́ dúdú"
+    "yo": "Ẹ̀jẹ̀ nínú èébì tàbí ìgbẹ́, tàbí ìgbẹ́ dúdú",
+    "ha": "Jini a cikin amai ko bayan gida, ko bayan gida baƙi",
+    "ig": "Ọbara n'agbọ ma ọ bụ nsị, ma ọ bụ nsị ojii"
    }
   },
   {
@@ -212,7 +262,9 @@
    "name": {
     "en": "Sudden, worst-ever headache or belly pain",
     "pcm": "Headache or belle pain wey come sudden and e worse pass anything",
-    "yo": "Orí fífọ́ tàbí inú rírun òjijì tó burú jù lọ"
+    "yo": "Orí fífọ́ tàbí inú rírun òjijì tó burú jù lọ",
+    "ha": "Ciwon kai ko ciwon ciki na farat ɗaya, mafi tsanani da aka taɓa ji",
+    "ig": "Isi mgbu ma ọ bụ afọ mgbu bịara na mberede, nke kacha njọ a hụtụrụla"
    }
   },
   {
@@ -222,7 +274,9 @@
    "name": {
     "en": "Swallowed poison or chemicals, or a snakebite",
     "pcm": "E don swallow poison or chemical, or snake bite am",
-    "yo": "Ó gbé májèlé tàbí kẹ́míkà mì, tàbí ejò bù ú jẹ"
+    "yo": "Ó gbé májèlé tàbí kẹ́míkà mì, tàbí ejò bù ú jẹ",
+    "ha": "Ya haɗiye guba ko sinadarai, ko maciji ya sare shi",
+    "ig": "Ilo nsi ma ọ bụ kemịkalụ, ma ọ bụ agwọ taa ya"
    }
   },
   {
@@ -232,7 +286,9 @@
    "name": {
     "en": "Thoughts of hurting themself",
     "pcm": "E dey think to harm imself",
-    "yo": "Èrò láti ṣe ara rẹ̀ léṣe"
+    "yo": "Èrò láti ṣe ara rẹ̀ léṣe",
+    "ha": "Tunanin cutar da kansa",
+    "ig": "Echiche imerụ onwe ya ahụ"
    }
   },
   {
@@ -245,7 +301,9 @@
    "name": {
     "en": "Pregnant with bleeding, bad headache, swelling or baby moving less",
     "pcm": "Belle woman wey dey bleed, strong headache, body dey swell, or pikin no dey move well",
-    "yo": "Aboyún tó ń ṣẹ̀jẹ̀, orí fífọ́ líle, ara wíwú, tàbí ọmọ inú tí kò rìn dáadáa"
+    "yo": "Aboyún tó ń ṣẹ̀jẹ̀, orí fífọ́ líle, ara wíwú, tàbí ọmọ inú tí kò rìn dáadáa",
+    "ha": "Mai ciki da zubar jini, ciwon kai mai tsanani, kumburi ko jariri ba ya motsi sosai",
+    "ig": "Onye dị ime nwere ọbara, isi mgbu siri ike, ọzịza ma ọ bụ nwa anaghị emegharị ahụ dị ka ọ na-eme"
    }
   },
   {
@@ -258,7 +316,9 @@
    "name": {
     "en": "Newborn with yellow skin or eyes",
     "pcm": "New born pikin wey skin or eye don yellow",
-    "yo": "Ọmọ tuntun tí ara tàbí ojú rẹ̀ pọ́n"
+    "yo": "Ọmọ tuntun tí ara tàbí ojú rẹ̀ pọ́n",
+    "ha": "Jariri mai launin rawaya a fata ko idanu",
+    "ig": "Nwa ọhụrụ nwere akpụkpọ ma ọ bụ anya na-acha odo odo"
    }
   }
  ],
@@ -266,97 +326,135 @@
   "r_redflag": {
    "en": "A danger sign was reported.",
    "pcm": "Danger sign dey.",
-   "yo": "Àmì ewu wà."
+   "yo": "Àmì ewu wà.",
+   "ha": "An ba da rahoton alamar haɗari.",
+   "ig": "Akọrọ ihe ịrịba ama ihe egwu."
   },
   "r_hightemp": {
    "en": "Temperature of 40 °C or more is dangerous.",
    "pcm": "Temperature wey reach 40 °C or pass am dey dangerous.",
-   "yo": "Ìwọ̀n ooru ara 40 °C tàbí jù bẹ́ẹ̀ lọ léwu."
+   "yo": "Ìwọ̀n ooru ara 40 °C tàbí jù bẹ́ẹ̀ lọ léwu.",
+   "ha": "Zafin jiki na 40 °C ko sama yana da haɗari.",
+   "ig": "Okpomọkụ 40 °C ma ọ bụ karịa dị ize ndụ."
   },
   "r_temp395": {
    "en": "Temperature is very high (39.5 °C or more).",
    "pcm": "Temperature high well well (39.5 °C or pass).",
-   "yo": "Ooru ara ga púpọ̀ (39.5 °C tàbí jù bẹ́ẹ̀ lọ)."
+   "yo": "Ooru ara ga púpọ̀ (39.5 °C tàbí jù bẹ́ẹ̀ lọ).",
+   "ha": "Zafin jiki ya yi yawa sosai (39.5 °C ko sama).",
+   "ig": "Okpomọkụ dị elu nke ukwuu (39.5 °C ma ọ bụ karịa)."
   },
   "r_baby_fever": {
    "en": "Any fever in a baby under 3 months needs a hospital.",
    "pcm": "Any fever for pikin wey never reach 3 months suppose go hospital.",
-   "yo": "Ibà èyíkéyìí lára ọmọ tí kò tíì pé oṣù mẹ́ta nílò ilé ìwòsàn."
+   "yo": "Ibà èyíkéyìí lára ọmọ tí kò tíì pé oṣù mẹ́ta nílò ilé ìwòsàn.",
+   "ha": "Duk zazzaɓi a jariri ƙasa da watanni 3 yana buƙatar asibiti.",
+   "ig": "Ahụ ọkụ ọ bụla na nwa ọhụrụ na-erubeghị ọnwa 3 chọrọ ụlọ ọgwụ."
   },
   "r_malaria_test": {
    "en": "In malaria areas, every fever should be tested (rapid test) before treatment.",
    "pcm": "For place wey malaria plenty, make dem test every fever before you take medicine.",
-   "yo": "Ní agbègbè ibà, a gbọ́dọ̀ ṣe àyẹ̀wò gbogbo ibà kí a tó lo òògùn."
+   "yo": "Ní agbègbè ibà, a gbọ́dọ̀ ṣe àyẹ̀wò gbogbo ibà kí a tó lo òògùn.",
+   "ha": "A wuraren maleriya, kowane zazzaɓi a gwada shi (gwajin gaggawa) kafin magani.",
+   "ig": "N'ebe ịba juru, a ga-anwale ahụ ọkụ ọ bụla (nyocha ngwa ngwa) tupu ọgwụgwọ."
   },
   "r_child_under5": {
    "en": "Children under 5 get sick fast, so they need a doctor sooner.",
    "pcm": "Pikin wey never reach 5 years fit sick quick, so dem need doctor sharp sharp.",
-   "yo": "Ọmọ tí kò tíì pé ọdún márùn-ún máa ń ṣàìsàn kíákíá, wọ́n nílò dókítà ní kùtùkùtù."
+   "yo": "Ọmọ tí kò tíì pé ọdún márùn-ún máa ń ṣàìsàn kíákíá, wọ́n nílò dókítà ní kùtùkùtù.",
+   "ha": "Yara ƙasa da shekara 5 suna saurin yin rashin lafiya, don haka suna buƙatar likita da wuri.",
+   "ig": "Ụmụaka na-erubeghị afọ 5 na-arịa ọrịa ngwa ngwa, ya mere ha chọrọ dọkịta ozugbo."
   },
   "r_infant": {
    "en": "Young babies need a doctor sooner.",
    "pcm": "Small pikin need doctor quick.",
-   "yo": "Ọmọ kékeré nílò dókítà kíákíá."
+   "yo": "Ọmọ kékeré nílò dókítà kíákíá.",
+   "ha": "Ƙananan jarirai suna buƙatar likita da wuri.",
+   "ig": "Ụmụ ọhụrụ chọrọ dọkịta ozugbo."
   },
   "r_elderly": {
    "en": "Older adults (65+) can get seriously ill faster.",
    "pcm": "Old people (65+) fit sick serious quick.",
-   "yo": "Àgbàlagbà (65+) lè ṣàìsàn líle kíákíá."
+   "yo": "Àgbàlagbà (65+) lè ṣàìsàn líle kíákíá.",
+   "ha": "Tsofaffi (65+) suna iya yin rashin lafiya mai tsanani da sauri.",
+   "ig": "Ndị agadi (65+) nwere ike ịrịa ọrịa siri ike ngwa ngwa."
   },
   "r_pregnant": {
    "en": "Pregnancy needs extra care. A doctor or midwife should check.",
    "pcm": "Belle woman need extra care. Make doctor or midwife check am.",
-   "yo": "Oyún nílò ìtọ́jú àfikún. Kí dókítà tàbí agbẹ̀bí yẹ̀ ẹ́ wò."
+   "yo": "Oyún nílò ìtọ́jú àfikún. Kí dókítà tàbí agbẹ̀bí yẹ̀ ẹ́ wò.",
+   "ha": "Ciki yana buƙatar ƙarin kulawa. Likita ko ungozoma ya duba.",
+   "ig": "Ime chọrọ nlekọta pụrụ iche. Dọkịta ma ọ bụ onye na-ele nne na nwa kwesịrị inyocha."
   },
   "r_long": {
    "en": "It has lasted longer than expected.",
    "pcm": "E don last pass as e suppose be.",
-   "yo": "Ó ti pẹ́ ju bí ó ti yẹ lọ."
+   "yo": "Ó ti pẹ́ ju bí ó ti yẹ lọ.",
+   "ha": "Ya daɗe fiye da yadda ake tsammani.",
+   "ig": "O teela karịa ka a tụrụ anya."
   },
   "r_severe": {
    "en": "It is severe and stopping normal activities.",
    "pcm": "E strong well well and e no let am do anything.",
-   "yo": "Ó le gidigidi, kò jẹ́ kí ó ṣe nǹkan kan."
+   "yo": "Ó le gidigidi, kò jẹ́ kí ó ṣe nǹkan kan.",
+   "ha": "Yana da tsanani kuma yana hana ayyukan yau da kullum.",
+   "ig": "Ọ dị njọ ma na-egbochi ọrụ kwa ụbọchị."
   },
   "r_cough_tb": {
    "en": "A cough for 2 weeks or more should be tested for TB.",
    "pcm": "Cough wey don pass 2 weeks, make dem test am for TB.",
-   "yo": "Ikọ́ tó ti pé ọ̀sẹ̀ méjì tàbí jù bẹ́ẹ̀ lọ nílò àyẹ̀wò TB."
+   "yo": "Ikọ́ tó ti pé ọ̀sẹ̀ méjì tàbí jù bẹ́ẹ̀ lọ nílò àyẹ̀wò TB.",
+   "ha": "Tari na mako 2 ko fiye a gwada shi don tarin fuka (TB).",
+   "ig": "Ụkwara izu 2 ma ọ bụ karịa kwesịrị nyocha maka ụkwara nta (TB)."
   },
   "r_with_fever": {
    "en": "Together with fever, this may be an infection that needs treatment.",
    "pcm": "As e join with fever, e fit be infection wey need treatment.",
-   "yo": "Pẹ̀lú ibà, ó lè jẹ́ àkóràn tó nílò ìtọ́jú."
+   "yo": "Pẹ̀lú ibà, ó lè jẹ́ àkóràn tó nílò ìtọ́jú.",
+   "ha": "Tare da zazzaɓi, wannan na iya zama kamuwa da cuta da ke buƙatar magani.",
+   "ig": "Ya na ahụ ọkụ, nke a nwere ike ịbụ ọrịa chọrọ ọgwụgwọ."
   },
   "r_prescription": {
    "en": "This usually needs a test and prescription medicine.",
    "pcm": "This one usually need test and prescription medicine.",
-   "yo": "Èyí sábà máa ń nílò àyẹ̀wò àti òògùn ìwé dókítà."
+   "yo": "Èyí sábà máa ń nílò àyẹ̀wò àti òògùn ìwé dókítà.",
+   "ha": "Wannan yawanci yana buƙatar gwaji da maganin da likita ya rubuta.",
+   "ig": "Nke a na-achọkarị nyocha na ọgwụ dọkịta dere."
   },
   "r_rabies": {
    "en": "Animal bites can spread rabies. Vaccines must start quickly.",
    "pcm": "Animal bite fit bring rabies. Dem must start injection quick.",
-   "yo": "Jíjẹ ẹranko lè mú àrùn ìgbóná (rabies) wá. Abẹ́rẹ́ àjẹsára gbọ́dọ̀ bẹ̀rẹ̀ kíákíá."
+   "yo": "Jíjẹ ẹranko lè mú àrùn ìgbóná (rabies) wá. Abẹ́rẹ́ àjẹsára gbọ́dọ̀ bẹ̀rẹ̀ kíákíá.",
+   "ha": "Cizon dabba na iya yaɗa cutar haukan kare. Dole a fara allura da sauri.",
+   "ig": "Ata anụmanụ nwere ike ibufe ọrịa nkịta ara. A ga-amalite ọgwụ mgbochi ngwa ngwa."
   },
   "r_emergency_sym": {
    "en": "This symptom can be an emergency.",
    "pcm": "This kind sickness fit be emergency.",
-   "yo": "Àmì àìsàn yìí lè jẹ́ pàjáwìrì."
+   "yo": "Àmì àìsàn yìí lè jẹ́ pàjáwìrì.",
+   "ha": "Wannan alamar na iya zama gaggawa.",
+   "ig": "Ihe mgbaàmà a nwere ike ịbụ mberede."
   },
   "r_mental": {
    "en": "Talking to a doctor or counsellor helps. You don't have to manage alone.",
    "pcm": "To talk to doctor or counsellor go help. You no need carry am alone.",
-   "yo": "Bíbá dókítà tàbí olùdámọ̀ràn sọ̀rọ̀ máa ṣe ìrànlọ́wọ́. O kò ní láti dá a nìkan gbé."
+   "yo": "Bíbá dókítà tàbí olùdámọ̀ràn sọ̀rọ̀ máa ṣe ìrànlọ́wọ́. O kò ní láti dá a nìkan gbé.",
+   "ha": "Yin magana da likita ko mai ba da shawara yana taimakawa. Ba sai ka jure kai kaɗai ba.",
+   "ig": "Ịgwa dọkịta ma ọ bụ onye ndụmọdụ okwu na-enyere aka. Ị gaghị anagide ya naanị gị."
   },
   "r_many": {
    "en": "Several symptoms together should be checked by a doctor.",
    "pcm": "Plenty sickness sign together, make doctor check am.",
-   "yo": "Àmì àìsàn púpọ̀ papọ̀ nílò àyẹ̀wò dókítà."
+   "yo": "Àmì àìsàn púpọ̀ papọ̀ nílò àyẹ̀wò dókítà.",
+   "ha": "Alamomi da yawa tare ya kamata likita ya duba su.",
+   "ig": "Ọtụtụ ihe mgbaàmà ọnụ kwesịrị ka dọkịta lelee ha."
   },
   "r_mild": {
    "en": "Symptoms are mild and recent.",
    "pcm": "E never too strong and e just start.",
-   "yo": "Àmì àìsàn kò le, ó sì ṣẹ̀ṣẹ̀ bẹ̀rẹ̀."
+   "yo": "Àmì àìsàn kò le, ó sì ṣẹ̀ṣẹ̀ bẹ̀rẹ̀.",
+   "ha": "Alamomin ba su da tsanani kuma sababbi ne.",
+   "ig": "Ihe mgbaàmà adịghị njọ ma ọ malitere nso nso a."
   }
  },
  "globalRules": [
@@ -417,7 +515,9 @@
    "name": {
     "en": "Fever / hot body",
     "pcm": "Body dey hot",
-    "yo": "Ibà / ara gbígbóná"
+    "yo": "Ibà / ara gbígbóná",
+    "ha": "Zazzaɓi / zafin jiki",
+    "ig": "Ahụ ọkụ / ịba"
    },
    "kw": {
     "en": [
@@ -441,6 +541,21 @@
      "ara gbona",
      "ara mi gbona",
      "ara mi n gbona"
+    ],
+    "ha": [
+     "zazzabi",
+     "zafin jiki",
+     "jiki yana zafi",
+     "jikina yana zafi",
+     "maleriya",
+     "masassara"
+    ],
+    "ig": [
+     "ahu oku",
+     "ahu na ekpo oku",
+     "ahu m na ekpo oku",
+     "iba",
+     "malaria"
     ]
    },
    "rules": [
@@ -496,6 +611,16 @@
      "Ẹ ṣe àyẹ̀wò ibà kíákíá lónìí kí ẹ tó lo òògùn ibà kankan.",
      "Ẹ mu omi púpọ̀, ẹ sinmi, ẹ wọ aṣọ fúyẹ́.",
      "Paracetamol lè dín ibà kù. Ẹ tẹ̀lé ìwọ̀n tó wà lórí páálí fún ọjọ́ orí. Ẹ má fún ọmọdé ní aspirin rárá."
+    ],
+    "ha": [
+     "A yi gwajin maleriya na gaggawa yau kafin a sha kowane maganin maleriya.",
+     "Sha ruwa da yawa, ka huta, ka sa tufafi masu sauƙi.",
+     "Paracetamol na iya rage zazzaɓi. Bi adadin da ke kan kwali bisa shekaru ko nauyi. Kada a ba yara aspirin."
+    ],
+    "ig": [
+     "Mee nyocha ịba ngwa ngwa taa tupu ị ṅụọ ọgwụ ịba ọ bụla.",
+     "Ṅụọ mmiri nke ọma, zuo ike, yikwasị uwe dị mfe.",
+     "Paracetamol nwere ike ibelata ahụ ọkụ. Soro ọnụọgụ dị na igbe dịka afọ ma ọ bụ ibu si dị. Enyela ụmụaka aspirin."
     ]
    }
   },
@@ -508,7 +633,9 @@
    "name": {
     "en": "Cough",
     "pcm": "Cough",
-    "yo": "Ikọ́"
+    "yo": "Ikọ́",
+    "ha": "Tari",
+    "ig": "Ụkwara"
    },
    "kw": {
     "en": [
@@ -527,6 +654,17 @@
      "ikọ",
      "mo n iko",
      "ikọ́"
+    ],
+    "ha": [
+     "tari",
+     "ina tari",
+     "yana tari",
+     "tarin"
+    ],
+    "ig": [
+     "ukwara",
+     "na akwa ukwara",
+     "ukwara nta"
     ]
    },
    "rules": [
@@ -583,6 +721,16 @@
      "Ohun mímu gbígbóná pẹ̀lú oyin lè dín ikọ́ kù (ẹ má fún ọmọ tí kò pé ọdún kan ní oyin).",
      "Ẹ sinmi, ẹ yẹra fún èéfín.",
      "Ẹ ṣọ́ mímí kíákíá tàbí ìṣòro mímí, pàápàá lára ọmọdé."
+    ],
+    "ha": [
+     "Abin sha mai ɗumi da zuma na iya sauƙaƙa tari (ba zuma ga ƙasa da shekara 1).",
+     "Ka huta ka nisanci hayaƙi.",
+     "Lura da numfashi mai sauri ko wahala, musamman ga yara."
+    ],
+    "ig": [
+     "Ihe ọṅụṅụ na-ekpo ọkụ nwere mmanụ aṅụ na-eme ka ụkwara dajụọ (enyela mmanụ aṅụ nwa na-erubeghị afọ 1).",
+     "Zuo ike ma zere anwụrụ ọkụ.",
+     "Lezie anya maka iku ume ngwa ngwa ma ọ bụ nke siri ike, karịsịa n'ụmụaka."
     ]
    }
   },
@@ -595,7 +743,9 @@
    "name": {
     "en": "Hard or fast breathing",
     "pcm": "E hard to breathe",
-    "yo": "Ìṣòro mímí"
+    "yo": "Ìṣòro mímí",
+    "ha": "Wahala ko saurin numfashi",
+    "ig": "Iku ume siri ike ma ọ bụ ngwa ngwa"
    },
    "kw": {
     "en": [
@@ -617,6 +767,20 @@
      "ko le mi",
      "emi kuru",
      "emi mi n kuru"
+    ],
+    "ha": [
+     "wahalar numfashi",
+     "numfashi",
+     "ba ya iya numfashi",
+     "sarkewar numfashi",
+     "nishi"
+    ],
+    "ig": [
+     "iku ume",
+     "ume na ekuru",
+     "enweghi ike iku ume",
+     "ume siri ike",
+     "ume na eku ngwa ngwa"
     ]
    },
    "rules": [],
@@ -632,6 +796,14 @@
     "yo": [
      "Ẹ jókòó ní títọ́, ẹ farabalẹ̀ bí ẹ ti ń lọ sí ilé ìwòsàn.",
      "Bí ó bá ní ẹ̀rọ asthma (inhaler), kí ó lò ó bí dókítà ti sọ lójú ọ̀nà."
+    ],
+    "ha": [
+     "Zauna a miƙe ka kwantar da hankali yayin da kake zuwa asibiti.",
+     "Idan yana da maganin asma na shaƙa, a yi amfani da shi kamar yadda aka rubuta a hanya."
+    ],
+    "ig": [
+     "Nọdụ ala kwụ ọtọ ma dajụọ obi mgbe ị na-aga ụlọ ọgwụ.",
+     "Ọ bụrụ na o nwere ọgwụ asma a na-eku, jiri ya dịka e dere n'ụzọ."
     ]
    }
   },
@@ -644,7 +816,9 @@
    "name": {
     "en": "Sore throat",
     "pcm": "Throat dey pain",
-    "yo": "Ọ̀fun dídùn"
+    "yo": "Ọ̀fun dídùn",
+    "ha": "Ciwon maƙogwaro",
+    "ig": "Akpịrị mgbu"
    },
    "kw": {
     "en": [
@@ -661,6 +835,15 @@
     "yo": [
      "ofun",
      "ofun n dun mi"
+    ],
+    "ha": [
+     "makogwaro",
+     "ciwon makogwaro"
+    ],
+    "ig": [
+     "akpiri",
+     "akpiri mgbu",
+     "akpiri na egbu m mgbu"
     ]
    },
    "rules": [
@@ -702,6 +885,16 @@
      "Ẹ fi omi gbígbóná oníyọ̀ ṣan ọ̀fun ní ìgbà díẹ̀ lójúmọ́.",
      "Ohun mímu gbígbóná àti oúnjẹ rírọ̀ ń ṣe ìrànlọ́wọ́.",
      "Ọ̀pọ̀ ọ̀fun dídùn máa ń sàn láàárín ọ̀sẹ̀ kan."
+    ],
+    "ha": [
+     "Kurkure baki da ruwan ɗumi mai gishiri sau da yawa a rana.",
+     "Abin sha mai ɗumi da abinci mai laushi suna taimakawa.",
+     "Yawancin ciwon maƙogwaro yana warkewa cikin mako guda."
+    ],
+    "ig": [
+     "Jiri mmiri ọkụ nwere nnu sachaa akpịrị ugboro ole na ole kwa ụbọchị.",
+     "Ihe ọṅụṅụ na-ekpo ọkụ na nri dị nro na-enyere aka.",
+     "Ọtụtụ akpịrị mgbu na-adị mma n'ime otu izu."
     ]
    }
   },
@@ -714,7 +907,9 @@
    "name": {
     "en": "Headache",
     "pcm": "Head dey pain",
-    "yo": "Orí fífọ́"
+    "yo": "Orí fífọ́",
+    "ha": "Ciwon kai",
+    "ig": "Isi mgbu"
    },
    "kw": {
     "en": [
@@ -732,6 +927,17 @@
      "ori fifo",
      "ori n fo mi",
      "ori dun"
+    ],
+    "ha": [
+     "ciwon kai",
+     "kaina yana ciwo",
+     "kai yana ciwo"
+    ],
+    "ig": [
+     "isi mgbu",
+     "isi owuwa",
+     "isi na awa m",
+     "isi na egbu m mgbu"
     ]
    },
    "rules": [
@@ -779,6 +985,16 @@
      "Ẹ mu omi, ẹ sinmi nínú yàrá tó parọ́rọ́ tí kò mọ́lẹ̀ jù.",
      "Paracetamol ní ìwọ̀n páálí lè ṣe ìrànlọ́wọ́.",
      "Ẹ ṣàyẹ̀wò ẹ̀jẹ̀ ríru (BP) ní ilé òògùn bí orí fífọ́ bá ń padà wá."
+    ],
+    "ha": [
+     "Sha ruwa, ka huta a ɗaki mai shiru da duhu.",
+     "Paracetamol bisa adadin kwali na iya taimakawa.",
+     "A auna hawan jini a kantin magani idan ciwon kai yana yawan dawowa."
+    ],
+    "ig": [
+     "Ṅụọ mmiri, zuo ike n'ime ụlọ dị jụụ ma gbaa ọchịchịrị.",
+     "Paracetamol dịka ọnụọgụ dị na igbe nwere ike inyere aka.",
+     "Tụọ ọbara mgbali elu n'ụlọ ahịa ọgwụ ma ọ bụrụ na isi mgbu na-alọghachi."
     ]
    }
   },
@@ -791,7 +1007,9 @@
    "name": {
     "en": "Diarrhoea / watery stool",
     "pcm": "Running stomach",
-    "yo": "Ìgbẹ́ gbuuru"
+    "yo": "Ìgbẹ́ gbuuru",
+    "ha": "Gudawa / zawo",
+    "ig": "Afọ ọsịsa"
    },
    "kw": {
     "en": [
@@ -811,6 +1029,16 @@
     "yo": [
      "igbe gbuuru",
      "gbuuru"
+    ],
+    "ha": [
+     "gudawa",
+     "zawo",
+     "ina zawo"
+    ],
+    "ig": [
+     "afo osisa",
+     "osisa",
+     "afo na asa m"
     ]
    },
    "rules": [
@@ -873,6 +1101,16 @@
      "Ẹ fún un ní ORS lẹ́yìn ìgbẹ́ gbuuru kọ̀ọ̀kan. Ẹ máa fún ọmọ lọ́mú nìṣó.",
      "Fún ọmọdé: òògùn zinc fún ọjọ́ 10 sí 14 ń ṣe ìrànlọ́wọ́. Ẹ béèrè lọ́wọ́ apòògùn.",
      "Ẹ fi ọṣẹ fọ ọwọ́, ẹ mu omi tó mọ́."
+    ],
+    "ha": [
+     "A ba ORS (ruwan gishiri da sukari) bayan kowane zawo. A ci gaba da shayar da jarirai nono.",
+     "Yara: allunan zinc na kwana 10 zuwa 14 suna taimakawa. Tambayi mai kantin magani.",
+     "Wanke hannu da sabulu ka sha ruwa mai tsabta."
+    ],
+    "ig": [
+     "Nye ORS (mmiri nnu na shuga) mgbe ọ bụla afọ sachara. Gaa n'ihu na-enye nwa ara.",
+     "Ụmụaka: mkpụrụ ọgwụ zinc ụbọchị 10 ruo 14 na-enyere aka. Jụọ onye ọgwụ.",
+     "Jiri ncha saa aka ma ṅụọ mmiri dị ọcha."
     ]
    }
   },
@@ -885,7 +1123,9 @@
    "name": {
     "en": "Vomiting",
     "pcm": "Vomiting",
-    "yo": "Èébì"
+    "yo": "Èébì",
+    "ha": "Amai",
+    "ig": "Agbọ"
    },
    "kw": {
     "en": [
@@ -906,6 +1146,17 @@
      "mo n bi",
      "bibi",
      "inu n ru"
+    ],
+    "ha": [
+     "amai",
+     "yana amai",
+     "ina amai",
+     "yin amai"
+    ],
+    "ig": [
+     "agbo",
+     "na agbo agbo",
+     "agbo agbo"
     ]
    },
    "rules": [
@@ -954,6 +1205,16 @@
      "Ẹ máa mu ORS tàbí omi díẹ̀díẹ̀ ní ìṣẹ́jú díẹ̀ kọ̀ọ̀kan.",
      "Ẹ jẹ́ kí inú sinmi fún wákàtí kan, lẹ́yìn náà ẹ jẹ oúnjẹ fúyẹ́.",
      "Bí kò bá lè mú omi dúró rárá, ẹ lọ sí ilé ìwòsàn."
+    ],
+    "ha": [
+     "Sha ORS ko ruwa kaɗan-kaɗan bayan 'yan mintuna.",
+     "Bari ciki ya huta na awa ɗaya, sannan gwada abinci mai sauƙi.",
+     "Je asibiti idan ba ya iya riƙe kowane ruwa."
+    ],
+    "ig": [
+     "Ṅụọ ORS ma ọ bụ mmiri ntakịrị ntakịrị nkeji ole na ole ọ bụla.",
+     "Hapụ afọ ka o zuo ike otu awa, wee nwaa nri dị mfe.",
+     "Gaa ụlọ ọgwụ ma ọ bụrụ na ọ pụghị ijide mmiri ọ bụla."
     ]
    }
   },
@@ -966,7 +1227,9 @@
    "name": {
     "en": "Stomach pain",
     "pcm": "Belle dey pain",
-    "yo": "Inú rírun"
+    "yo": "Inú rírun",
+    "ha": "Ciwon ciki",
+    "ig": "Afọ mgbu"
    },
    "kw": {
     "en": [
@@ -988,6 +1251,17 @@
      "inu n run mi",
      "inu dun",
      "ikun"
+    ],
+    "ha": [
+     "ciwon ciki",
+     "cikina yana ciwo",
+     "ciki yana ciwo",
+     "ciwon mara"
+    ],
+    "ig": [
+     "afo mgbu",
+     "afo na egbu m mgbu",
+     "afo na egbu"
     ]
    },
    "rules": [
@@ -1036,6 +1310,16 @@
      "Ẹ sinmi, ẹ máa mu omi díẹ̀díẹ̀. Ẹ jẹ oúnjẹ kékeré tí kò ní ata.",
      "Ẹ má lo òògùn ìrora bíi ibuprofen tàbí diclofenac nígbà tí inú bá ṣófo.",
      "Bí ìrora bá le tàbí tó bá dúró sí apá ọ̀tún nísàlẹ̀, ẹ lọ sí ilé ìwòsàn."
+    ],
+    "ha": [
+     "Ka huta ka sha ruwa kaɗan-kaɗan. Ci abinci kaɗan mara yaji.",
+     "Kada ka sha maganin ciwo kamar ibuprofen ko diclofenac a cikin ciki maras abinci.",
+     "Je asibiti idan ciwo ya yi tsanani ko ya zauna a ƙasan gefen dama."
+    ],
+    "ig": [
+     "Zuo ike ma ṅụọ mmiri ntakịrị ntakịrị. Rie obere nri na-enweghị ose.",
+     "Ezela ọgwụ mgbu dịka ibuprofen ma ọ bụ diclofenac n'afọ efu.",
+     "Gaa ụlọ ọgwụ ma ọ bụrụ na mgbu ahụ siri ike ma ọ bụ biri n'akụkụ aka nri nke ala."
     ]
    }
   },
@@ -1048,7 +1332,9 @@
    "name": {
     "en": "Rash or itchy skin",
     "pcm": "Rash or body dey scratch",
-    "yo": "Èéwo / ara yíyún"
+    "yo": "Èéwo / ara yíyún",
+    "ha": "Ƙuraje ko ƙaiƙayin fata",
+    "ig": "Otiti ma ọ bụ akpụkpọ na-eko"
    },
    "kw": {
     "en": [
@@ -1070,6 +1356,16 @@
      "eewo",
      "ara n yun mi",
      "yun mi"
+    ],
+    "ha": [
+     "kaikayi",
+     "kuraje",
+     "jikina yana kaikayi"
+    ],
+    "ig": [
+     "otiti",
+     "ahu na eko m",
+     "akpukpo ahu na eko"
     ]
    },
    "rules": [
@@ -1110,6 +1406,16 @@
      "Ẹ jẹ́ kí ara mọ́ kí ó sì gbẹ. Ẹ yẹra fún ọṣẹ tàbí ìpara tuntun.",
      "Apòògùn lè dámọ̀ràn antihistamine tàbí calamine fún yíyún.",
      "Ẹ má lo ìpara ìfọ́ra tàbí steroid láìsí ìmọ̀ràn."
+    ],
+    "ha": [
+     "Kiyaye fata da tsabta da bushewa. Guji sabon sabulu ko man shafawa.",
+     "Mai kantin magani zai iya ba da shawarar maganin antihistamine ko calamine don ƙaiƙayi.",
+     "Kada ka yi amfani da man bilicin ko man steroid ba tare da shawara ba."
+    ],
+    "ig": [
+     "Debe akpụkpọ ahụ ọcha ma kpọọ nkụ. Zere ncha ma ọ bụ ude ọhụrụ.",
+     "Onye ọgwụ nwere ike ịtụ aro antihistamine ma ọ bụ calamine maka ọkọ.",
+     "Ejila ude na-acha akpụkpọ ma ọ bụ ude steroid na-enweghị ndụmọdụ."
     ]
    }
   },
@@ -1122,7 +1428,9 @@
    "name": {
     "en": "Burning when passing urine",
     "pcm": "Piss dey burn",
-    "yo": "Ìtọ̀ tó ń jóni"
+    "yo": "Ìtọ̀ tó ń jóni",
+    "ha": "Zafi lokacin fitsari",
+    "ig": "Mamịrị na-ere ọkụ"
    },
    "kw": {
     "en": [
@@ -1141,6 +1449,16 @@
      "ito",
      "ito n jo mi",
      "toto"
+    ],
+    "ha": [
+     "fitsari",
+     "zafin fitsari",
+     "fitsari yana zafi"
+    ],
+    "ig": [
+     "mamiri",
+     "mamiri na ere oku",
+     "mamiri na egbu m mgbu"
     ]
    },
    "rules": [],
@@ -1159,6 +1477,16 @@
      "Ẹ mu omi púpọ̀.",
      "Àyẹ̀wò ìtọ̀ ni yóò fi àkóràn hàn. Ẹ má lo àjẹkù òògùn apakòkòrò.",
      "Aboyún àti àgbàlagbà gbọ́dọ̀ rí dókítà lọ́jọ́ kan náà."
+    ],
+    "ha": [
+     "Sha ruwa da yawa.",
+     "Gwajin fitsari yana tabbatar da cutar. Kada ka fara ragowar maganin ƙwayoyin cuta.",
+     "Mata masu ciki da tsofaffi a gan su a rana ɗaya."
+    ],
+    "ig": [
+     "Ṅụọ mmiri nke ọma.",
+     "Nyocha mamịrị na-egosi ọrịa ahụ. Amalitela ọgwụ nje fọdụrụ.",
+     "Ndị dị ime na ndị agadi kwesịrị ka a hụ ha n'otu ụbọchị ahụ."
     ]
    }
   },
@@ -1171,7 +1499,9 @@
    "name": {
     "en": "Body aches and tiredness",
     "pcm": "Body dey pain me, I weak",
-    "yo": "Ara ríro àti àárẹ̀"
+    "yo": "Ara ríro àti àárẹ̀",
+    "ha": "Ciwon jiki da gajiya",
+    "ig": "Ahụ mgbu na ike ọgwụgwụ"
    },
    "kw": {
     "en": [
@@ -1194,6 +1524,18 @@
      "ara n ro mi",
      "are mu mi",
      "ailera"
+    ],
+    "ha": [
+     "gajiya",
+     "ciwon jiki",
+     "rashin karfi",
+     "jikina yana ciwo"
+    ],
+    "ig": [
+     "ike gwuru",
+     "ahu mgbu",
+     "ike ogwugwu",
+     "ahu adighi m ike"
     ]
    },
    "rules": [
@@ -1227,6 +1569,16 @@
      "Ẹ sinmi, ẹ jẹun dáadáa, ẹ mu omi.",
      "Bí ibà bá wà, ẹ ṣe àyẹ̀wò ibà.",
      "Àárẹ̀ tó ju ọjọ́ díẹ̀ lọ nílò dókítà."
+    ],
+    "ha": [
+     "Ka huta, ka ci abinci mai kyau ka sha ruwa.",
+     "Idan akwai zazzaɓi, a yi gwajin maleriya.",
+     "Raunin da ya wuce 'yan kwanaki yana buƙatar likita."
+    ],
+    "ig": [
+     "Zuo ike, rie nri nke ọma ma ṅụọ mmiri.",
+     "Ọ bụrụ na e nwere ahụ ọkụ, mee nyocha ịba.",
+     "Adịghị ike karịrị ụbọchị ole na ole chọrọ dọkịta."
     ]
    }
   },
@@ -1239,7 +1591,9 @@
    "name": {
     "en": "Runny or blocked nose",
     "pcm": "Catarrh",
-    "yo": "Òtútù / imú dídí"
+    "yo": "Òtútù / imú dídí",
+    "ha": "Majina ko toshewar hanci",
+    "ig": "Imi na-agba ma ọ bụ imi mechiri"
    },
    "kw": {
     "en": [
@@ -1261,6 +1615,16 @@
      "otutu",
      "sin mi",
      "imu n san"
+    ],
+    "ha": [
+     "mura",
+     "majina",
+     "toshewar hanci",
+     "atishawa"
+    ],
+    "ig": [
+     "imi na agba",
+     "imi mechiri"
     ]
    },
    "rules": [
@@ -1294,6 +1658,16 @@
      "Ẹ sinmi, ẹ mu ohun mímu gbígbóná.",
      "Omi iyọ̀ sí imú ń ran ọmọ lọ́wọ́ láti mu ọmú.",
      "Òògùn apakòkòrò kì í wo òtútù lásán."
+    ],
+    "ha": [
+     "Ka huta ka sha ruwa mai ɗumi.",
+     "Digon ruwan gishiri a hanci yana taimaka wa jarirai su sha nono.",
+     "Maganin ƙwayoyin cuta ba ya maganin mura."
+    ],
+    "ig": [
+     "Zuo ike ma ṅụọ ihe ọṅụṅụ na-ekpo ọkụ.",
+     "Ntapụ mmiri nnu n'imi na-enyere ụmụ ọhụrụ aka ịṅụ ara.",
+     "Ọgwụ nje anaghị agwọ oyi nkịtị."
     ]
    }
   },
@@ -1306,7 +1680,9 @@
    "name": {
     "en": "Ear pain",
     "pcm": "Ear dey pain",
-    "yo": "Etí dídùn"
+    "yo": "Etí dídùn",
+    "ha": "Ciwon kunne",
+    "ig": "Ntị mgbu"
    },
    "kw": {
     "en": [
@@ -1322,6 +1698,16 @@
     "yo": [
      "eti",
      "eti n dun mi"
+    ],
+    "ha": [
+     "ciwon kunne",
+     "kunnena",
+     "kunne"
+    ],
+    "ig": [
+     "nti mgbu",
+     "nti na egbu m mgbu",
+     "nti"
     ]
    },
    "rules": [
@@ -1362,6 +1748,16 @@
      "Paracetamol ní ìwọ̀n páálí fún ìrora.",
      "Ẹ má fi epo, egbòogi tàbí nǹkan kankan sí etí.",
      "Ọyún tàbí omi tó ń jáde láti etí nílò dókítà."
+    ],
+    "ha": [
+     "Paracetamol bisa adadin kwali don ciwo.",
+     "Kada ka sa mai, ganye ko wani abu a cikin kunne.",
+     "Ruwa ko ƙuruji daga kunne yana buƙatar likita."
+    ],
+    "ig": [
+     "Paracetamol dịka ọnụọgụ dị na igbe maka mgbu.",
+     "Etinyela mmanụ, akwụkwọ ọgwụ ma ọ bụ ihe ọ bụla n'ime ntị.",
+     "Ọnyụ ma ọ bụ mmiri na-esi na ntị apụta chọrọ dọkịta."
     ]
    }
   },
@@ -1374,7 +1770,9 @@
    "name": {
     "en": "Red or painful eye",
     "pcm": "Eye dey red or pain",
-    "yo": "Ojú pípọ́n / ojú dídùn"
+    "yo": "Ojú pípọ́n / ojú dídùn",
+    "ha": "Jan ido ko ciwon ido",
+    "ig": "Anya na-acha uhie uhie ma ọ bụ na-egbu mgbu"
    },
    "kw": {
     "en": [
@@ -1393,6 +1791,17 @@
      "oju",
      "oju n dun mi",
      "oju pupa"
+    ],
+    "ha": [
+     "ciwon ido",
+     "jan ido",
+     "idona"
+    ],
+    "ig": [
+     "anya mgbu",
+     "anya na egbu m mgbu",
+     "anya uhie",
+     "anya"
     ]
    },
    "rules": [
@@ -1433,6 +1842,16 @@
      "Ẹ máa fọ ọwọ́. Ẹ má pín aṣọ ìnura lò.",
      "Ẹ fi omi tí a sè tí ó ti tutù nu ojú jẹ́ẹ́jẹ́ẹ́.",
      "Ẹ má fi ìtọ̀, wàrà ọmú tàbí egbòogi sí ojú rárá."
+    ],
+    "ha": [
+     "Wanke hannu akai-akai. Kada a raba tawul.",
+     "Tsaftace ido a hankali da ruwan da aka tafasa aka sanyaya.",
+     "Kada a taɓa sa fitsari, nono ko ganye a cikin ido."
+    ],
+    "ig": [
+     "Na-asa aka mgbe niile. Ekerịtala akwa nhicha ahụ.",
+     "Jiri mmiri e siri esi ma mee ka ọ jụọ hichaa anya nwayọ.",
+     "Etinyela mamịrị, mmiri ara ma ọ bụ akwụkwọ ọgwụ n'anya."
     ]
    }
   },
@@ -1445,7 +1864,9 @@
    "name": {
     "en": "Chest pain",
     "pcm": "Chest dey pain",
-    "yo": "Àyà dídùn"
+    "yo": "Àyà dídùn",
+    "ha": "Ciwon ƙirji",
+    "ig": "Mgbu obi"
    },
    "kw": {
     "en": [
@@ -1463,6 +1884,16 @@
      "aya n dun mi",
      "aya dun",
      "inu aya"
+    ],
+    "ha": [
+     "ciwon kirji",
+     "kirjina yana ciwo",
+     "kirji"
+    ],
+    "ig": [
+     "obi mgbu",
+     "mgbu obi",
+     "obi na egbu m mgbu"
     ]
    },
    "rules": [],
@@ -1478,6 +1909,14 @@
     "yo": [
      "Ẹ dá gbogbo iṣẹ́ dúró, ẹ jókòó.",
      "Ẹ lọ sí ilé ìwòsàn báyìí. Ẹ má wa ọkọ̀ fúnra yín."
+    ],
+    "ha": [
+     "Daina duk wani aiki ka zauna.",
+     "Je asibiti yanzu. Kada ka tuƙa mota da kanka."
+    ],
+    "ig": [
+     "Kwụsị ihe niile ị na-eme ma nọdụ ala.",
+     "Gaa ụlọ ọgwụ ugbu a. Akwọla ụgbọala n'onwe gị."
     ]
    }
   },
@@ -1490,7 +1929,9 @@
    "name": {
     "en": "Dizziness or fainting",
     "pcm": "Head dey turn / faint",
-    "yo": "Òòyì / dídákú"
+    "yo": "Òòyì / dídákú",
+    "ha": "Jiri ko suma",
+    "ig": "Isi na-agba gburugburu ma ọ bụ ịda mbà"
    },
    "kw": {
     "en": [
@@ -1511,6 +1952,18 @@
      "ooyi",
      "oyi n ko mi",
      "daku"
+    ],
+    "ha": [
+     "jiri",
+     "ina jiri",
+     "suma",
+     "ya suma"
+    ],
+    "ig": [
+     "isi na agba gburugburu",
+     "isi na agba",
+     "ida mba",
+     "dara mba"
     ]
    },
    "rules": [
@@ -1551,6 +2004,16 @@
      "Ẹ jókòó tàbí dùbúlẹ̀ títí yóò fi kọjá. Ẹ dìde díẹ̀díẹ̀.",
      "Ẹ mu omi, ẹ jẹ nǹkan.",
      "Ẹ ṣàyẹ̀wò ẹ̀jẹ̀ ríru àti ṣúgà ní ilé òògùn."
+    ],
+    "ha": [
+     "Zauna ko kwanta har sai ya wuce. Tashi a hankali.",
+     "Sha ruwa ka ci wani abu.",
+     "A auna hawan jini da sukarin jini a kantin magani."
+    ],
+    "ig": [
+     "Nọdụ ala ma ọ bụ dinara ruo mgbe ọ gafere. Bilie nwayọ.",
+     "Ṅụọ mmiri ma rie ihe.",
+     "Tụọ ọbara mgbali na shuga ọbara n'ụlọ ahịa ọgwụ."
     ]
    }
   },
@@ -1563,7 +2026,9 @@
    "name": {
     "en": "Cut, burn or injury",
     "pcm": "Wound, burn or injury",
-    "yo": "Ọgbẹ́, iná jó, tàbí ìfarapa"
+    "yo": "Ọgbẹ́, iná jó, tàbí ìfarapa",
+    "ha": "Yanka, ƙuna ko rauni",
+    "ig": "Ọnyá, ọkụ gbara ma ọ bụ mmerụ ahụ"
    },
    "kw": {
     "en": [
@@ -1588,6 +2053,19 @@
      "ina jo",
      "farapa",
      "egungun"
+    ],
+    "ha": [
+     "rauni",
+     "yanka",
+     "konewa",
+     "wuta ta kona",
+     "karaya"
+    ],
+    "ig": [
+     "onya",
+     "oku gbara",
+     "meruru ahu",
+     "okpukpu gbajiri"
     ]
    },
    "rules": [
@@ -1621,6 +2099,16 @@
      "Ọgbẹ́: ẹ fi aṣọ tó mọ́ tẹ̀ ẹ́ dáadáa, lẹ́yìn náà ẹ fi omi mímọ́ fọ̀ ọ́.",
      "Iná jó: ẹ fi omi tó ń ṣàn sí i fún ìṣẹ́jú 20. Ẹ má fi epo, ọṣẹ ìfọyín tàbí ẹyin sí i.",
      "Ọgbẹ́ jíjìn lè nílò ìrán àti abẹ́rẹ́ tetanus."
+    ],
+    "ha": [
+     "Yanka: danna da ƙarfi da kyalle mai tsabta, sannan a wanke da ruwa mai tsabta.",
+     "Ƙuna: sanyaya a ƙarƙashin ruwa mai gudu na minti 20. Kada a sa mai, man goge haƙori ko ƙwai.",
+     "Raunuka masu zurfi na iya buƙatar ɗinki da allurar tetanus."
+    ],
+    "ig": [
+     "Ọnyá: jiri akwa dị ọcha pịa ya ike, wee jiri mmiri dị ọcha saa ya.",
+     "Ọkụ gbara: mee ka ọ jụọ n'okpuru mmiri na-asọ nkeji 20. Etinyela mmanụ, ude eze ma ọ bụ akwa.",
+     "Ọnyá miri emi nwere ike ịchọ ịkpa ya na ọgwụ mgbochi tetanus."
     ]
    }
   },
@@ -1633,7 +2121,9 @@
    "name": {
     "en": "Animal bite",
     "pcm": "Animal bite",
-    "yo": "Ẹranko bù jẹ"
+    "yo": "Ẹranko bù jẹ",
+    "ha": "Cizon dabba",
+    "ig": "Anụmanụ tara"
    },
    "kw": {
     "en": [
@@ -1649,6 +2139,17 @@
     "yo": [
      "aja bu mi je",
      "bu je"
+    ],
+    "ha": [
+     "cizon kare",
+     "kare ya ciji",
+     "cizo",
+     "an ciji"
+    ],
+    "ig": [
+     "nkita tara",
+     "nkita tara m",
+     "anumanu tara"
     ]
    },
    "rules": [],
@@ -1664,6 +2165,14 @@
     "yo": [
      "Ẹ fi ọṣẹ àti omi tó ń ṣàn fọ ojú ọgbẹ́ náà fún ìṣẹ́jú 15.",
      "Ẹ rí dókítà lónìí nípa abẹ́rẹ́ rabies àti tetanus."
+    ],
+    "ha": [
+     "Wanke cizon da sabulu da ruwa mai gudu na minti 15.",
+     "Ga likita yau game da allurar haukan kare da tetanus."
+    ],
+    "ig": [
+     "Jiri ncha na mmiri na-asọ saa ebe ahụ e tara nkeji 15.",
+     "Hụ dọkịta taa maka ọgwụ mgbochi nkịta ara na tetanus."
     ]
    }
   },
@@ -1676,7 +2185,9 @@
    "name": {
     "en": "Toothache",
     "pcm": "Tooth dey pain",
-    "yo": "Eyín dídùn"
+    "yo": "Eyín dídùn",
+    "ha": "Ciwon haƙori",
+    "ig": "Eze mgbu"
    },
    "kw": {
     "en": [
@@ -1692,6 +2203,15 @@
     "yo": [
      "eyin n dun mi",
      "eyin dun"
+    ],
+    "ha": [
+     "ciwon hakori",
+     "hakorina yana ciwo",
+     "hakori"
+    ],
+    "ig": [
+     "eze mgbu",
+     "eze na egbu m mgbu"
     ]
    },
    "rules": [
@@ -1725,6 +2245,16 @@
      "Ẹ fi omi gbígbóná oníyọ̀ ṣan ẹnu.",
      "Apòògùn lè dámọ̀ràn òògùn ìrora.",
      "Ojú wíwú nílò onísègùn eyín tàbí dókítà kíákíá."
+    ],
+    "ha": [
+     "Kurkure baki da ruwan ɗumi mai gishiri.",
+     "Mai kantin magani zai iya ba da shawara kan maganin ciwo.",
+     "Kumburin fuska yana buƙatar likitan haƙori ko likita da wuri."
+    ],
+    "ig": [
+     "Jiri mmiri ọkụ nwere nnu sachaa ọnụ.",
+     "Onye ọgwụ nwere ike ịdụ gị ọdụ maka ọgwụ mgbu.",
+     "Ihu na-aza aza chọrọ dọkịta eze ma ọ bụ dọkịta ozugbo."
     ]
    }
   },
@@ -1737,7 +2267,9 @@
    "name": {
     "en": "Feeling low, anxious or can't sleep",
     "pcm": "Mind no settle, I dey worry, no fit sleep",
-    "yo": "Ìbànújẹ́, àníyàn, tàbí àìlèsùn"
+    "yo": "Ìbànújẹ́, àníyàn, tàbí àìlèsùn",
+    "ha": "Damuwa, fargaba ko rashin barci",
+    "ig": "Obi adịghị mma, nchekasị ma ọ bụ enweghị ụra"
    },
    "kw": {
     "en": [
@@ -1761,6 +2293,18 @@
      "aniyan",
      "ko le sun",
      "ironu"
+    ],
+    "ha": [
+     "damuwa",
+     "bakin ciki",
+     "rashin barci",
+     "fargaba"
+    ],
+    "ig": [
+     "nchekasi",
+     "obi ojoo",
+     "enweghi ura",
+     "ihi ura"
     ]
    },
    "rules": [],
@@ -1779,6 +2323,16 @@
      "Ẹ bá ẹnì kan tí ẹ fọkàn tán sọ̀rọ̀ lónìí.",
      "Ẹ máa sùn ní àkókò kan náà, ẹ dín ọtí kù.",
      "Bí ẹ bá ní èrò láti ṣe ara yín léṣe, ẹ lọ sí ilé ìwòsàn báyìí tàbí kí ẹ pe pàjáwìrì."
+    ],
+    "ha": [
+     "Yi magana da wanda ka amince da shi yau.",
+     "Kiyaye lokacin barci na yau da kullum ka rage barasa.",
+     "Idan kana da tunanin cutar da kanka, je asibiti yanzu ko kira agajin gaggawa."
+    ],
+    "ig": [
+     "Gwa onye ị tụkwasịrị obi okwu taa.",
+     "Na-ehi ụra n'otu oge kwa ụbọchị ma belata mmanya.",
+     "Ọ bụrụ na ị na-eche imerụ onwe gị ahụ, gaa ụlọ ọgwụ ugbu a ma ọ bụ kpọọ enyemaka mberede."
     ]
    }
   }

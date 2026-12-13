@@ -7,6 +7,7 @@ const strings = require('../shared/strings.json');
 const kb = require('../shared/triage-kb.json');
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };
 // Official per-state LGA counts (INEC): 774 in total.
+const LANGS = ['en', 'pcm', 'yo', 'ha', 'ig'];
 const official = { Abia:17, Adamawa:21, 'Akwa Ibom':31, Anambra:21, Bauchi:20, Bayelsa:8, Benue:23, Borno:27, 'Cross River':18, Delta:25, Ebonyi:13, Edo:18, Ekiti:16, Enugu:17, FCT:6, Gombe:11, Imo:27, Jigawa:27, Kaduna:23, Kano:44, Katsina:34, Kebbi:21, Kogi:21, Kwara:16, Lagos:20, Nasarawa:13, Niger:25, Ogun:20, Ondo:18, Osun:30, Oyo:33, Plateau:17, Rivers:23, Sokoto:23, Taraba:16, Yobe:17, Zamfara:14 };
 ok(loc.states.length === 37, '37 states incl. FCT');
 ok(loc.states.reduce((n, s) => n + s.lgas.length, 0) === 774, '774 LGAs');
@@ -16,11 +17,15 @@ for (const s of loc.states) {
   ok(s.capital && loc.zones[s.zone] && s.hospitals.length >= 1, `${s.name}: capital/zone/hospitals`);
   ok(s.lgas.every(l => !/\//.test(l) || /^(Abua|Askira|Itas|Kala|Koko|Kabba|Ogori|Ogba|Ogu|Opobo|Obio|Ohaji|Ihitte|Ise|Irepodun|Ile Oluji|Kolokuma|Yamaltu|Birnin Magaji|Urue|Ado-Odo)/.test(l)), `${s.name}: odd LGA name`);
 }
-for (const r of disc.remedies) ok(r.steps.length >= 2 && r.avoid && r.seek && r.source && r.title.en && r.title.pcm && r.title.yo, `remedy ${r.id}`);
+for (const r of disc.remedies) ok(r.steps.length >= 2 && r.avoid && r.seek && r.source && LANGS.every(l => r.title[l]), `remedy ${r.id}`);
 ok(new Set(disc.remedies.map(r => r.id)).size === disc.remedies.length, 'remedy ids unique');
 for (const f of disc.facts) ok(f.text && f.source, 'fact has source');
 for (const s of disc.seasonal) ok(s.months.every(m => m >= 1 && m <= 12) && s.focus.every(f => loc.states.some(x => x.name === f)), `season ${s.id}`);
-for (const [k, v] of Object.entries(strings)) ok(v.en && v.pcm && v.yo, `string ${k} in 3 languages`);
-for (const s of kb.symptoms) ok(s.name.en && s.name.pcm && s.name.yo && s.care.en.length === s.care.pcm.length && s.care.en.length === s.care.yo.length, `symptom ${s.id} translations`);
+for (const [k, v] of Object.entries(strings)) ok(LANGS.every(l => v[l]), `string ${k} in ${LANGS.length} languages`);
+for (const s of kb.symptoms) ok(LANGS.every(l => s.name[l] && s.care[l]?.length === s.care.en.length && s.kw[l]?.length), `symptom ${s.id} translations`);
+for (const r of kb.redFlags) ok(LANGS.every(l => r.name[l]), `red flag ${r.id} translations`);
+for (const [k, v] of Object.entries(kb.reasons)) ok(LANGS.every(l => v[l]), `reason ${k} translations`);
+for (const [k, v] of Object.entries(kb.levelText)) ok(LANGS.every(l => v.title[l] && v.summary[l]), `level ${k} translations`);
+ok(LANGS.every(l => kb.watchFor[l]?.length === kb.watchFor.en.length), 'watchFor translations');
 console.log(fail ? `${fail} failed` : `data OK: ${loc.states.length} states, 774 LGAs, ${disc.remedies.length} remedies, ${disc.facts.length} facts, ${disc.inventions.length} milestones, ${disc.heroes.length} heroes`);
 process.exit(fail ? 1 : 0);
