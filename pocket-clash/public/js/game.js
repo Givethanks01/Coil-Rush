@@ -12,10 +12,10 @@
   var FELT_SHOP = [['emerald', 'Emerald', 0, 1], ['royal', 'Royal Blue', 250, 1], ['crimson', 'Crimson', 600, 2], ['charcoal', 'Charcoal', 900, 3], ['violet', 'Violet', 1500, 5], ['tournament', 'Tournament', 3000, 7]];
   var FRAME_SHOP = [['f-walnut', 'Walnut & Brass', 0, 1], ['f-oak', 'Golden Oak', 300, 1], ['f-ebony', 'Ebony Chrome', 800, 2], ['f-mahogany', 'Mahogany Gold', 1600, 3], ['f-rosewood', 'Rosewood', 2400, 5], ['f-arctic', 'Arctic Lacquer', 3500, 6], ['f-neon', 'Neon Night', 6000, 8]];
   var VENUES = [
-    { id: 'pub', name: 'The Corner Pub', desc: 'Friendly locals, sticky floors. Free to play.', fee: 0, prize: 60, ai: 1, felt: 'emerald', frame: 'f-oak', balls: ['#f2c12e', '#d8262b', '#111'], bg: 'linear-gradient(135deg,#3b2414,#1d120a)' },
-    { id: 'backroom', name: 'The Back Room', desc: 'Cash games under one bare bulb. The Hustler doesn’t miss easy ones.', fee: 100, prize: 250, ai: 2, felt: 'royal', frame: 'f-ebony', balls: ['#1f4fc4', '#f07c1a', '#138a46'], bg: 'linear-gradient(135deg,#14254a,#0a1226)', level: 1 },
-    { id: 'velvet', name: 'Velvet Club', desc: 'Red leather and high rollers. Master-level opponent.', fee: 400, prize: 1000, ai: 3, felt: 'crimson', frame: 'f-mahogany', balls: ['#5b2a86', '#d8262b', '#f2c12e'], bg: 'linear-gradient(135deg,#4a0f1d,#22060d)', level: 2 },
-    { id: 'grand', name: 'The Grand Hall', desc: 'Championship table, short aim guide. Only the best walk out richer.', fee: 1500, prize: 4000, ai: 3, felt: 'tournament', frame: 'f-rosewood', short: true, balls: ['#111', '#f2c12e', '#1f4fc4'], bg: 'linear-gradient(135deg,#0f3f37,#06201c)', level: 4 }
+    { id: 'pub', name: 'The Corner Pub', desc: 'Friendly locals, sticky floors. Free to play.', fee: 0, prize: 60, ai: 1, rival: 'Dusty Jo', felt: 'emerald', frame: 'f-oak', balls: ['#f2c12e', '#d8262b', '#111'], bg: 'linear-gradient(135deg,#3b2414,#1d120a)' },
+    { id: 'backroom', name: 'The Back Room', desc: 'Cash games under one bare bulb. The Hustler doesn’t miss easy ones.', fee: 100, prize: 250, ai: 2, rival: 'Slick Vinnie', felt: 'royal', frame: 'f-ebony', balls: ['#1f4fc4', '#f07c1a', '#138a46'], bg: 'linear-gradient(135deg,#14254a,#0a1226)', level: 1 },
+    { id: 'velvet', name: 'Velvet Club', desc: 'Red leather and high rollers. Master-level opponent.', fee: 400, prize: 1000, ai: 3, rival: 'The Countess', felt: 'crimson', frame: 'f-mahogany', balls: ['#5b2a86', '#d8262b', '#f2c12e'], bg: 'linear-gradient(135deg,#4a0f1d,#22060d)', level: 2 },
+    { id: 'grand', name: 'The Grand Hall', desc: 'Championship table, short aim guide. Only the best walk out richer.', fee: 1500, prize: 4000, ai: 3, rival: 'Iron Mae', felt: 'tournament', frame: 'f-rosewood', short: true, balls: ['#111', '#f2c12e', '#1f4fc4'], bg: 'linear-gradient(135deg,#0f3f37,#06201c)', level: 4 }
   ];
   var EMOTES = ['Nice shot!', 'Good game', 'Unlucky!', 'Wow!', 'Thanks!', 'Oops', 'Hurry up 😅', 'Well played', '🔥', '😂', '😮', '👏'];
 
@@ -63,10 +63,23 @@
     clearTimeout(toastT); toastT = setTimeout(function () { t.className = 'toast'; }, ms || 2200);
   }
 
+  // competitive ranks from rating
+  var TIERS = [['Bronze', 0, '#d08b4f'], ['Silver', 950, '#cfd8e0'], ['Gold', 1100, '#f5c542'], ['Platinum', 1250, '#7fe0d6'], ['Diamond', 1400, '#8fb8ff'], ['Master', 1550, '#d08bff'], ['Grand Master', 1700, '#ff6b6b']];
+  function rankOf(r) {
+    var i = 0; while (i + 1 < TIERS.length && r >= TIERS[i + 1][1]) i++;
+    var lo = TIERS[i][1], hi = i + 1 < TIERS.length ? TIERS[i + 1][1] : lo + 200;
+    return { i: i, name: TIERS[i][0], color: TIERS[i][2], pct: Math.max(0, Math.min(1, (r - lo) / (hi - lo))), next: i + 1 < TIERS.length ? TIERS[i + 1][0] : null };
+  }
+  function rankHtml(r) { var k = rankOf(r); return '<span class="rank" style="--rk:' + k.color + '"><i></i>' + k.name + '</span>'; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function rivalSays(list, chance) {
+    if (G.kind !== 'ai' || !G.venue || Math.random() > (chance || 1)) return;
+    setTimeout(function () { bubble(1, pick(list)); }, 700);
+  }
   function totalStars() { var n = 0; for (var k in profile.stars) n += profile.stars[k]; return n; }
 
   function refreshHome() {
-    $('#home-level').textContent = 'Lv ' + level(profile.xp);
+    $('#home-level').innerHTML = rankHtml(profile.rating) + ' Lv ' + level(profile.xp);
     $('#home-avatar').textContent = profile.name.charAt(0).toUpperCase();
     var hc = $('#home-coins'); hc.textContent = fmt(profile.coins); hc.dataset.v = profile.coins;
     $('#home-stats').textContent = profile.name + ' · Rating ' + profile.rating + ' · ' + profile.wins + '/' + profile.games + ' wins' + (profile.streak > 1 ? ' · 🔥 ' + profile.streak + ' streak' : '');
@@ -133,7 +146,9 @@
       modal('venue-modal', false);
       if (v.fee) { addCoins(-v.fee); Audio.coin(2); }
       G.venue = v; profile.aiLevel = v.ai; saveProfile();
+      G.match = { target: 2, score: [0, 0], frame: 1 };
       startLocal('ai');
+      setTimeout(function () { FX.callout('Race to 2', 'vs ' + v.rival, 'cool'); }, 300);
     };
     modal('venue-modal', true);
   }
@@ -219,7 +234,8 @@
 
   function startLocal(kind) {
     G.kind = kind; G.mode = profile.mode;
-    var names = kind === 'ai' ? [profile.name, AI.LEVELS[profile.aiLevel].name + ' Bot'] : ['Player 1', 'Player 2'];
+    var names = kind === 'ai' ? [profile.name, G.venue && G.venue.rival ? G.venue.rival : AI.LEVELS[profile.aiLevel].name + ' Bot'] : ['Player 1', 'Player 2'];
+    if (kind !== 'ai' || !G.venue) G.match = null;
     G.ratings = [profile.rating, kind === 'ai' ? AI.LEVELS[profile.aiLevel].rating : 1000];
     var st = Rules.newGame(G.mode, (Math.random() * 2147483647) | 0, names);
     st.turn = G.breaker % 2; G.breaker++;
@@ -229,7 +245,7 @@
   }
 
   function startTrick(i) {
-    G.kind = 'trick'; G.mode = '8ball'; G.venue = null;
+    G.kind = 'trick'; G.mode = '8ball'; G.venue = null; G.match = null;
     var attempts = G.trick && G.trick.level === i ? G.trick.attempts + 1 : 1;
     G.trick = { level: i, attempts: attempts };
     G.me = 0; G.seq = 0; G.lastShot = null;
@@ -244,7 +260,8 @@
     $('#m-concede').classList.toggle('hidden', G.kind === 'local');
     $('#btn-emote').classList.toggle('hidden', G.kind !== 'online');
     $('#hud-mode').textContent = G.kind === 'trick' ? 'Trick Shot ' + (G.trick.level + 1) + ' · ' + CH.LEVELS[G.trick.level].name
-      : Rules.MODES[st.mode].label + (G.kind === 'ai' ? ' · ' + (G.venue ? G.venue.name : 'vs ' + AI.LEVELS[profile.aiLevel].name) : G.kind === 'online' ? ' · Online' : ' · Pass & play');
+      : Rules.MODES[st.mode].label + (G.kind === 'ai' ? ' · ' + (G.venue ? G.venue.name : 'vs ' + AI.LEVELS[profile.aiLevel].name) : G.kind === 'online' ? ' · Online' : ' · Pass & play')
+      + (G.match && G.kind === 'ai' ? ' · Frame ' + G.match.frame + ' · ' + G.match.score[0] + '–' + G.match.score[1] : '');
     $('#pl1').style.visibility = G.kind === 'trick' ? 'hidden' : '';
     $('#m-concede').classList.toggle('hidden', G.kind === 'local' || G.kind === 'trick');
     var goal = $('#goal');
@@ -267,7 +284,11 @@
     G.state = st;
     updateHud();
     if (!fresh && st.foul) { toast(st.foul.split(' · ')[0], 'foul'); Audio.foul(); FX.buzz([40, 40, 40]); }
-    void prev;
+    if (!fresh && prev && !st.over) {
+      if (st.foul && prev.turn === 0) rivalSays(['Thanks for that!', 'Ball in hand, cheers 😏', 'Nerves getting to you?', 'I\'ll take it.'], 0.6);
+      else if (prev.turn === 1 && st.turn === 1 && !st.foul) rivalSays(['Watch and learn.', 'Too easy.', 'Keep up!', 'Next.'], 0.3);
+      else if (prev.turn === 1 && st.turn === 0 && !st.foul) rivalSays(['Rolled off…', 'Your shot.', 'Unlucky me.', 'Hmm.'], 0.3);
+    }
     if (st.over) return endGame();
     beginTurn();
   }
@@ -501,6 +522,7 @@
         FX.callout(c.text, i === 0 && reward ? '+' + reward + ' coins' : who ? who.slice(0, -3) : null, c.tone);
       }, i * 650);
     });
+    if (mine && best >= 3 && pre.turn === 0) rivalSays(['Lucky!', 'Fluke!', 'Nice shot…', 'Not bad, kid.', 'Hm. Impressive.'], 0.7);
     if (reward) { addCoins(reward); profile.trickShots = (profile.trickShots || 0) + 1; saveProfile(); setTimeout(function () { Audio.coin(3); }, 400); }
     Audio.crowd(best >= 3 ? 'cheer' : 'applause', best >= 3 ? 0.9 : 0.5);
     FX.buzz([20, 30, 20]);
@@ -844,11 +866,28 @@
     G.phase = 'over'; G.clockEnd = 0;
     setControls(false);
     if (G.kind === 'trick') return endTrick(st);
+    if (G.kind === 'ai' && G.match && !G.match.pending) {
+      G.match.score[st.winner]++;
+      if (G.match.score[st.winner] < G.match.target) {
+        G.match.pending = true;
+        var mineF = st.winner === G.me;
+        if (mineF) { Audio.crowd('applause', 0.7); rivalSays(['Lucky frame.', 'That won\'t happen again.', 'Rack \'em.'], 0.9); }
+        else { Audio.lose(); rivalSays(['One more and I\'m done.', 'Better luck next frame.', 'Too easy.'], 0.9); }
+        showResult({ icon: mineF ? '🔥' : '😤', title: mineF ? 'Frame to you!' : 'Frame to ' + st.players[st.winner].name,
+          reason: (st.reason || '') + ' · Race to ' + G.match.target,
+          stats: [['Match', G.match.score[0] + '–' + G.match.score[1]], ['Next', 'Frame ' + (G.match.frame + 1)]],
+          again: 'Next frame ▶', home: 'Forfeit match', delay: 900 });
+        return;
+      }
+      G.match.done = true;
+    }
     var won = G.kind === 'local' ? null : st.winner === G.me;
     var o = { stats: [] };
+    var rankBefore = rankOf(profile.rating);
+    if (G.match && G.match.done) o.stats.push(['Match', G.match.score[0] + '–' + G.match.score[1]]);
     if (G.kind === 'local') { o.title = st.players[st.winner].name + ' wins!'; o.icon = '🏆'; }
     else {
-      o.title = won ? 'You win!' : 'You lose';
+      o.title = G.match && G.match.done ? (won ? 'Match won!' : 'Match lost') : won ? 'You win!' : 'You lose';
       o.icon = won ? '🏆' : '🎱';
       var opp = G.ratings[1 - G.me], exp = 1 / (1 + Math.pow(10, (opp - profile.rating) / 400));
       var dr = Math.round(32 * ((won ? 1 : 0) - exp));
@@ -866,6 +905,11 @@
       if (coins) { profile.coins += coins; o.coins = coins; }
       saveProfile();
       o.stats.push(['Rating', (dr >= 0 ? '+' : '') + dr]);
+      var rankAfter = rankOf(profile.rating);
+      o.stats.push(['Rank', '<span style="color:' + rankAfter.color + '">' + rankAfter.name + '</span>']);
+      if (rankAfter.i > rankBefore.i) setTimeout(function () { FX.callout('PROMOTED!', rankAfter.name, 'cool'); Audio.crowd('cheer', 0.8); }, 1000);
+      else if (rankAfter.i < rankBefore.i) setTimeout(function () { FX.callout('Demoted', rankAfter.name, 'bad'); }, 1000);
+      if (G.kind === 'ai' && G.venue) rivalSays(won ? ['Rematch. Now.', 'You got lucky.', 'Fine. You win this one.'] : ['Come back when you\'re ready.', 'Thanks for the coins!', 'Better luck next time.'], 1);
       o.stats.push(['XP', '+' + xp]);
       if (level(profile.xp) > before) { o.stats.push(['Level up!', level(profile.xp)]); setTimeout(function () { toast('Level ' + level(profile.xp) + '! New venues and items unlocked', 'good', 3000); }, 1400); }
       if (G.kind === 'ai' && G.venue && !won && G.venue.fee) o.reason = (st.reason || '') + ' · Entry fee lost';
@@ -900,14 +944,23 @@
       else startTrick(i);
       return;
     }
+    if (G.kind === 'ai' && G.match && G.match.pending) {
+      G.match.pending = false; G.match.frame++;
+      startLocal('ai');
+      setTimeout(function () { FX.callout('Frame ' + G.match.frame, G.match.score[0] + '–' + G.match.score[1], 'cool'); }, 300);
+      return;
+    }
     if (G.kind === 'ai' && G.venue) {
       if (profile.coins < G.venue.fee) { toast('Not enough coins for ' + G.venue.name, 'foul'); return; }
       if (G.venue.fee) addCoins(-G.venue.fee);
+      G.match = { target: 2, score: [0, 0], frame: 1 };
     }
     startLocal(G.kind);
   };
   $('#btn-home').onclick = function () {
     modal('result', false);
+    if (G.match && G.match.pending) { profile.games++; profile.streak = 0; profile.rating = Math.max(100, profile.rating - 12); saveProfile(); toast('Match forfeited', 'foul'); }
+    G.match = null;
     if (G.kind === 'online') { NET.send({ t: 'cancel' }); NET.forgetSeat(); }
     var wasTrick = G.kind === 'trick';
     G.phase = 'idle'; G.state = null; show('home'); refreshHome();
@@ -972,6 +1025,7 @@
     if (m.sync) resync(m.sync);
   });
   function onlineStart(room) {
+    G.match = null;
     G.kind = 'online'; G.mode = room.mode; G.me = room.you; G.seq = room.seq;
     G.ratings = room.players.map(function (p) { return p.rating; });
     G.lastShot = null;

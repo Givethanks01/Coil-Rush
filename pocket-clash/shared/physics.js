@@ -61,13 +61,13 @@
   var TABLES = {
     // 8 ft-class pool table, generous "online" pockets
     pool: makeTable({
-      name: 'pool', L: 224, W: 112, R: 2.858, corner: 8.9, side: 6.9,
+      name: 'pool', L: 224, W: 112, R: 3.6, corner: 11.2, side: 8.7,
       eBall: 0.95, eRail: 0.74, muSlide: 0.13, muRoll: 0.022, drag: 0.4,
       maxSpeed: 640, spinDecay: 55
     }),
     // 12 ft snooker table, tight pockets
     snooker: makeTable({
-      name: 'snooker', L: 356.9, W: 177.8, R: 2.625, corner: 6.6, side: 5.9,
+      name: 'snooker', L: 356.9, W: 177.8, R: 3.6, corner: 9.05, side: 8.1,
       eBall: 0.95, eRail: 0.76, muSlide: 0.13, muRoll: 0.018, drag: 0.3,
       maxSpeed: 760, spinDecay: 50
     })
