@@ -381,7 +381,7 @@
     if (G.kind === 'ai' && G.venue && G.venue.short) return 'hard';
     return profile.guide;
   }
-  function guideLen() { return G.kind === 'online' ? 38 : 70; }
+  function guideLen() { return G.kind === 'online' ? 32 : 42; }
   function aimFor(balls, dx, dy, power, spinX, spinY, show) {
     var pred = predict(balls, dx, dy), mode = guideMode(), a = { dx: dx, dy: dy, power: power, showGuide: show, guideLen: guideLen(), pred: pred, guideMode: mode };
     return a;

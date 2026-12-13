@@ -140,8 +140,16 @@
     var metalMat = new T.MeshPhongMaterial({ color: new T.Color(M[2]), specular: new T.Color(M[2]), shininess: 30, emissive: FR.glow ? new T.Color(FR.glow).multiplyScalar(0.35) : 0x000000 });
     var black = new T.MeshBasicMaterial({ color: 0x020202 });
     // real openings: every table surface is cut away inside each pocket mouth
-    var holeR = function (p) { return p.r * 1.06; };
-    var pc = t.pockets.map(function (p) { return new T.Vector3(X(p.x), Z(p.y), holeR(p)); });
+    // Visible pocket openings. Corner pockets sit on their capture circle; side pockets are cut
+    // back into the rail as a clean half-round notch whose front edge sits just behind the
+    // cushion noses, so the playing surface keeps a straight edge across the mouth.
+    var sideHalf = L / 2 - t.segs[0][2];
+    var vis = t.pockets.map(function (p) {
+      if (p.corner) return { x: X(p.x), z: Z(p.y), r: p.r * 1.06 };
+      var vr = sideHalf * 1.02, off = R * 0.12 + vr;
+      return { x: X(p.x), z: p.y < W / 2 ? Z(-off) : Z(W + off), r: vr };
+    });
+    var pc = vis.map(function (v) { return new T.Vector3(v.x, v.z, v.r); });
     while (pc.length < 6) pc.push(new T.Vector3(9999, 9999, 0));
     function holeify(mat) {
       mat.onBeforeCompile = function (sh) {
@@ -172,7 +180,16 @@
       g.add(nose);
     });
     // jaws (thin cushion blocks along each jaw segment)
-    t.segs.slice(6).forEach(function (sg) {
+    // side-pocket facings: the cushion ends are cut at the jaw angle (solid wedges, no thin walls)
+    t.segs.slice(14, 18).forEach(function (sg) {
+      var x0 = sg[0], y0 = sg[1], x1 = sg[2], y1 = sg[3], dep = Math.abs(y1 - y0), k = cush / dep;
+      var bx = x0 + (x1 - x0) * k, by = y0 + (y1 - y0) * k, out = x1 > x0 ? -1 : 1;
+      var sh = new T.Shape();
+      sh.moveTo(X(x0), Z(y0)); sh.lineTo(X(bx), Z(by)); sh.lineTo(X(x0) + out * cush * 0.6, Z(by)); sh.lineTo(X(x0) + out * cush * 0.6, Z(y0)); sh.closePath();
+      var w = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: ch, bevelEnabled: false }), cushMat);
+      w.rotation.x = Math.PI / 2; w.position.y = ch; w.receiveShadow = true; g.add(w);
+    });
+    t.segs.slice(6, 14).forEach(function (sg) {
       var x0 = sg[0], y0 = sg[1], x1 = sg[2], y1 = sg[3], len = Math.hypot(x1 - x0, y1 - y0);
       var j = new T.Mesh(new T.BoxGeometry(len, ch, 0.9), cushMat);
       j.position.set(X((x0 + x1) / 2), ch / 2, Z((y0 + y1) / 2));
@@ -200,8 +217,8 @@
     var pitMat = new T.MeshBasicMaterial({ color: 0x000000 });
     var lipMat = new T.MeshLambertMaterial({ color: 0x1a120c });
     t.pockets.forEach(function (p) {
-      var hr = holeR(p), top = rh + 0.02, bot = -1.9, depth = top - bot;
-      var px = X(p.x), pz = Z(p.y);
+      var v = vis[t.pockets.indexOf(p)], hr = v.r, top = rh + 0.02, bot = -1.9, depth = top - bot;
+      var px = v.x, pz = v.z;
       var wellG = new T.CylinderGeometry(hr, hr * 0.92, depth, 40, 4, true);
       var pos = wellG.attributes.position, cols = [];
       for (var k = 0; k < pos.count; k++) {
@@ -221,7 +238,7 @@
       var lip = new T.Mesh(new T.RingGeometry(hr, hr + 0.45, 40, 1, Math.atan2(-oz, ox) - span / 2 - 0.25, span + 0.5), lipMat);
       lip.rotation.x = -Math.PI / 2; lip.position.set(px, rh + 0.03, pz); g.add(lip);
       // metal cap: a horseshoe over the outer half of the hole only
-      var outer = hr * (p.corner ? 1.75 : 1.55);
+      var outer = hr * (p.corner ? 1.75 : 1.32);
       var cap = new T.Mesh(new T.RingGeometry(hr + 0.45, outer, 40, 1, Math.atan2(-oz, ox) - span / 2, span), metalMat);
       cap.rotation.x = -Math.PI / 2; cap.position.set(px, rh + 0.08, pz); g.add(cap);
       var band = new T.Mesh(new T.CylinderGeometry(outer, outer, 0.9, 40, 1, true, Math.atan2(ox, oz) - span / 2, span), metalMat);
