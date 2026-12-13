@@ -190,7 +190,9 @@
   }
 
   // ---------------------------------------------------------------- game session
-  var cv = $('#cv'), R = new window.PCRender.Renderer(cv);
+  var cv = $('#cv');
+  var R = window.PCRender3D && window.PCRender3D.supported() ? new window.PCRender3D.Renderer(cv) : new window.PCRender.Renderer(cv);
+  if (R.setView) R.setView(profile.view === 'top' ? 'top' : '3d');
   var G = {
     kind: null, mode: '8ball', state: null, me: 0, seq: 0, phase: 'idle',
     ang: 0, power: 0, spinX: 0, spinY: 0, called: null,
@@ -745,8 +747,13 @@
   $('#btn-menu').onclick = function () { $('#menu').classList.toggle('hidden'); syncMenu(); };
   function syncMenu() {
     $('#m-sound').textContent = 'Sound: ' + (profile.sound ? 'on' : 'off');
+    $('#m-view').textContent = 'Camera: ' + (!R.setView ? '2D' : profile.view === 'top' ? 'Top down' : '3D');
     $('#m-guide').textContent = 'Aim guide: ' + (G.kind === 'online' ? 'two lines (same for both)' : guideMode() === 'easy' ? 'Easy · two lines' : 'Hard · one line');
   }
+  $('#m-view').onclick = function () {
+    if (!R.setView) return toast('3D needs WebGL on this device');
+    profile.view = profile.view === 'top' ? '3d' : 'top'; saveProfile(); R.setView(profile.view); syncMenu();
+  };
   $('#m-sound').onclick = function () { profile.sound = !profile.sound; Audio.enabled = profile.sound; saveProfile(); syncMenu(); };
   $('#m-guide').onclick = function () {
     if (G.kind === 'online' || G.kind === 'trick' || (G.venue && G.venue.short)) return toast('The guide is fixed for this table');

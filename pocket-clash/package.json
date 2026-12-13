@@ -8,6 +8,13 @@
     "start": "node server/server.js",
     "test": "node test/run-tests.js"
   },
-  "engines": { "node": ">=18" },
-  "dependencies": { "ws": "^8.18.0" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "three": "0.149.0"
+  }
 }

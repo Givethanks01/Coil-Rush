@@ -354,3 +354,6 @@ body { font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Seg
   #hud-msg { white-space: normal; line-height: 1.2; border-radius: 12px; text-align: center; }
   .hud { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1fr); gap: 5px; }
 }
+
+/* 3D table canvas sits under the input/effects overlay */
+.gl3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
