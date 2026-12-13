@@ -139,7 +139,22 @@
     var woodMat = new T.MeshPhongMaterial({ map: woodTex(FR), shininess: FR.lacquer ? 30 : 14, specular: 0x0c0c0c });
     var metalMat = new T.MeshPhongMaterial({ color: new T.Color(M[2]), specular: new T.Color(M[2]), shininess: 30, emissive: FR.glow ? new T.Color(FR.glow).multiplyScalar(0.35) : 0x000000 });
     var black = new T.MeshBasicMaterial({ color: 0x020202 });
-    var liner = new T.MeshLambertMaterial({ color: 0x2a1c12, side: T.BackSide });
+    // real openings: every table surface is cut away inside each pocket mouth
+    var holeR = function (p) { return p.r * 1.06; };
+    var pc = t.pockets.map(function (p) { return new T.Vector3(X(p.x), Z(p.y), holeR(p)); });
+    while (pc.length < 6) pc.push(new T.Vector3(9999, 9999, 0));
+    function holeify(mat) {
+      mat.onBeforeCompile = function (sh) {
+        sh.uniforms.pcPockets = { value: pc };
+        sh.vertexShader = 'varying vec3 vPCW;\n' + sh.vertexShader.replace('#include <project_vertex>',
+          '#include <project_vertex>\n vPCW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = 'varying vec3 vPCW;\nuniform vec3 pcPockets[6];\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>',
+          '#include <clipping_planes_fragment>\n if (vPCW.y > -1.95) { for (int i = 0; i < 6; i++) { vec3 q = pcPockets[i]; if (distance(vPCW.xz, q.xy) < q.z) discard; } }');
+      };
+      mat.customProgramCacheKey = function () { return 'pcHole'; };
+      return mat;
+    }
+    holeify(feltMat); holeify(cushMat); holeify(woodMat);
     // bed
     var bed = new T.Mesh(new T.BoxGeometry(L + cush * 2, 4, W + cush * 2), feltMat);
     bed.position.set(0, -2, 0); bed.receiveShadow = true; g.add(bed);
@@ -152,7 +167,7 @@
       box.position.set(X((x0 + x1) / 2) + ox, ch / 2, Z((y0 + y1) / 2) + oz);
       box.receiveShadow = true; box.castShadow = false; g.add(box);
       // bright nose line
-      var nose = new T.Mesh(new T.BoxGeometry(horiz ? len : 0.35, 0.3, horiz ? 0.35 : len), new T.MeshLambertMaterial({ color: new T.Color(F[0]) }));
+      var nose = new T.Mesh(new T.BoxGeometry(horiz ? len : 0.35, 0.3, horiz ? 0.35 : len), holeify(new T.MeshLambertMaterial({ color: new T.Color(F[0]) })));
       nose.position.set(X((x0 + x1) / 2) + (horiz ? 0 : (x0 < L / 2 ? -0.17 : 0.17)), ch * 0.72, Z((y0 + y1) / 2) + (horiz ? (y0 < W / 2 ? -0.17 : 0.17) : 0));
       g.add(nose);
     });
@@ -180,12 +195,37 @@
     // floor
     var floor = new T.Mesh(new T.PlaneGeometry(3000, 3000), new T.MeshLambertMaterial({ color: 0x0b0806 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = -85; floor.receiveShadow = true; g.add(floor);
-    // pockets: dark holes through bed and rail, with metal caps
+    // pockets: a leather-lined well that fades to black, with metal caps on the outer edge only
+    var linerMat = new T.MeshLambertMaterial({ vertexColors: true, side: T.BackSide });
+    var pitMat = new T.MeshBasicMaterial({ color: 0x000000 });
+    var lipMat = new T.MeshLambertMaterial({ color: 0x1a120c });
     t.pockets.forEach(function (p) {
-      var hole = new T.Mesh(new T.CylinderGeometry(p.r * 1.08, p.r * 1.08, rh + 0.4, 32, 1, false), [liner, black, black]);
-      hole.position.set(X(p.x), rh / 2 - 0.15, Z(p.y)); g.add(hole);
-      var cap = new T.Mesh(new T.RingGeometry(p.r * 1.08, p.r * (p.corner ? 1.85 : 1.6), 40, 1, p.corner ? 0 : 0, Math.PI * 2), metalMat);
-      cap.rotation.x = -Math.PI / 2; cap.position.set(X(p.x), rh + 0.06, Z(p.y)); g.add(cap);
+      var hr = holeR(p), top = rh + 0.02, bot = -1.9, depth = top - bot;
+      var px = X(p.x), pz = Z(p.y);
+      var wellG = new T.CylinderGeometry(hr, hr * 0.92, depth, 40, 4, true);
+      var pos = wellG.attributes.position, cols = [];
+      for (var k = 0; k < pos.count; k++) {
+        var f = (pos.getY(k) + depth / 2) / depth; // 1 at the top, 0 at the bottom
+        var v = Math.pow(f, 1.6);
+        cols.push(0.2 * v, 0.13 * v, 0.08 * v);
+      }
+      wellG.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+      var well = new T.Mesh(wellG, linerMat);
+      well.position.set(px, bot + depth / 2, pz); g.add(well);
+      var pit = new T.Mesh(new T.CircleGeometry(hr, 40), pitMat);
+      pit.rotation.x = -Math.PI / 2; pit.position.set(px, bot + 0.02, pz); g.add(pit);
+      // outward direction of this pocket (away from the playing surface)
+      var ox = p.corner ? Math.sign(px) : 0, oz = p.corner ? Math.sign(pz) : Math.sign(pz) || 1;
+      var span = p.corner ? Math.PI * 1.15 : Math.PI * 1.0;
+      // thin leather lip round the rail part of the mouth
+      var lip = new T.Mesh(new T.RingGeometry(hr, hr + 0.45, 40, 1, Math.atan2(-oz, ox) - span / 2 - 0.25, span + 0.5), lipMat);
+      lip.rotation.x = -Math.PI / 2; lip.position.set(px, rh + 0.03, pz); g.add(lip);
+      // metal cap: a horseshoe over the outer half of the hole only
+      var outer = hr * (p.corner ? 1.75 : 1.55);
+      var cap = new T.Mesh(new T.RingGeometry(hr + 0.45, outer, 40, 1, Math.atan2(-oz, ox) - span / 2, span), metalMat);
+      cap.rotation.x = -Math.PI / 2; cap.position.set(px, rh + 0.08, pz); g.add(cap);
+      var band = new T.Mesh(new T.CylinderGeometry(outer, outer, 0.9, 40, 1, true, Math.atan2(ox, oz) - span / 2, span), metalMat);
+      band.position.set(px, rh - 0.37, pz); g.add(band);
     });
     // diamond sights
     var sightMat = new T.MeshPhongMaterial({ color: new T.Color(FR.inlay), shininess: 100, emissive: FR.glow ? new T.Color(FR.glow).multiplyScalar(0.6) : 0x000000 });
