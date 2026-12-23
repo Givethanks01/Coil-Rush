@@ -23,27 +23,36 @@ With the server running (needs Playwright):
 
 Speech and alarm output are checked through stand-ins, because a headless browser has no voices or speaker. Real sound, the real camera and Safari need a real phone.
 
-## Files
+## How it is laid out
+
+One home screen, one button. Who it is for, the decoy, activity and settings sit one tap away. Standard iPhone patterns throughout: system font, grouped lists, sheets, native pop-up menus, slide transitions, and light or dark from the phone's own setting. Colours are at the top of `css/app.css`; `--navy` is the only accent.
 
 | File | What it does |
 |---|---|
-| `js/store.js` | Data model (section 10), IndexedDB storage, PIN hash, sample profiles |
-| `js/photos.js` | Sample pictures and marked placeholders |
+| `js/store.js` | Data model (section 10), storage, code hash, sample people |
+| `js/photos.js` | Which pictures ship |
 | `js/decoys.js` | The four decoys and tap positions |
-| `js/narration.js` | Tones, script assembly, voices, alarm sound |
-| `js/camera.js` | Camera on when armed, one photo, camera off |
-| `js/app.js` | Owner screens, timer, reveal, owner pass, reports |
+| `js/narration.js` | Moods, script, voices, alarm sound |
+| `js/camera.js` | Camera on when a decoy opens, one photo, camera off |
+| `js/app.js` | Screens, timer, reveal, owner code, activity |
 
-### Adding the missing demo pictures
+Picture sources and rights are in `photos/SOURCES.md`. Only Marcus has pictures; Maya and Sofia show an initial until photos are added in the app.
 
-Only three generated photos ship (Marcus: selfie, lifestyle, caught). Everything else is a marked placeholder. To add one, save it as `photos/<slot>.jpg` and add the slot name to `FILES` in `js/photos.js`. Slots: `maya|marcus|sofia` + `-portrait|-selfie|-lifestyle|-dressed-up|-casual|-caught`, and `wallpaper`. For the camera roll, add the file name to `FILES` and `ROLL`. Contact pictures can be uploaded in the app.
+### Where this differs from the build package
+
+- Colour, type and wording are quieter than the brand sheet: navy and neutral instead of ink and lime, "Caught." instead of "CAUGHT."
+- Onboarding is one screen. The camera is asked for when a decoy first opens. How to exit is shown each time before a decoy opens.
+- There is no separate armed screen. Start opens a sheet, then the decoy, and the timer runs from there.
+- The reveal shows the photo full screen with their pictures in the corner. Facts appear one at a time as captions, not as a list. There is no scan ring.
+- Biometric unlock is not shown until there is a native app.
+- The camera roll uses public-domain photographs, not generated ones.
 
 ## Product notes (sections 11 and 12)
 
 - SnoopBack is a decoy the owner sets up on their own phone. It is a playful deterrent: not proof, not security, not a replacement for the phone lock. Use it only on a device you own and respect other people's privacy.
 - It cannot tell that someone unlocked the phone or who they are. The name in the reveal comes from the profile the owner chose. There is no face recognition, enrolment or matching.
 - It cannot see other apps, messages or photos, and cannot run in the background. Leaving the page pauses the timer and nothing is captured.
-- The camera is on only while a decoy is armed, with permission. The browser and phone camera indicators are untouched.
+- The camera is on only while a decoy is open, with permission. The browser and phone camera indicators are untouched.
 - When no camera photo exists, a sample labelled "Demo photo" is used. It is never presented as a real capture.
 - Alarm sound depends on volume, silent mode and browser. Timing is approximate.
 - Photos, facts, reports, tap positions and recordings stay in the browser's storage. Browsers can clear that storage. Delete controls remove the data.

@@ -5,9 +5,9 @@ import { url, sampleURL, sampleRoll } from './photos.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const DECOYS = {
-  messages: { name: 'Fake messages', first: 'messages:list' },
-  gallery: { name: 'Fake photo gallery', first: 'gallery:grid' },
-  notes: { name: 'Fake notes', first: 'notes:list' },
+  messages: { name: 'Messages', first: 'messages:list' },
+  gallery: { name: 'Photos', first: 'gallery:grid' },
+  notes: { name: 'Notes', first: 'notes:list' },
   home: { name: 'Home screen', first: 'home:home' },
 };
 const droid = () => S.settings.frame === 'android';

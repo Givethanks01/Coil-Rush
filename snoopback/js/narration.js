@@ -12,7 +12,7 @@ export const TONES = {
     outro: [n => `You could have just asked, ${n}. The answer was always you.`, n => `Keep looking, ${n}. It is you all the way down.`],
   },
   teasing: {
-    label: 'Teasing', sub: 'Nice try, bae.',
+    label: 'Teasing', sub: 'Nice try.',
     intro: [
       (n) => ['Well, well. Look who couldn’t resist.', `We know exactly who you are, ${n}. Somebody wrote it all down.`],
       (n) => [`Oh, ${n}. A few seconds. That is all it took.`, 'Were the messages good? They were fake.'],
@@ -30,7 +30,7 @@ export const TONES = {
     outro: [n => `${n}. Coming soon, to an apology near you.`, n => `${n} will return. We both know it.`],
   },
 };
-export const VOICES = { us: 'US English', uk: 'UK English', trailer: 'Dramatic trailer', 'owner-recorded': 'Owner-recorded' };
+export const VOICES = { us: 'American', uk: 'British', trailer: 'Film trailer', 'owner-recorded': 'My voice' };
 export const GOALS = {
   stop: ['Stop them', 'Shorter reveal. Turns alarm mode on.', 'Now put the phone down. Gently.'],
   catch: ['Catch them', 'Leans dramatic and points at the scan.', 'Smile. This is your close-up.'],
