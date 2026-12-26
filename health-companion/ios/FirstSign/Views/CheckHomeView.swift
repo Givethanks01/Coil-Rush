@@ -90,8 +90,8 @@ struct CheckHomeView: View {
             HStack(spacing: 10) {
                 Button { askFocused = false; voice = true } label: { Label(app.t("vc_speak"), systemImage: "mic.fill").frame(maxWidth: .infinity) }
                     .tint(.brandCoral).buttonStyle(.borderedProminent)
-                Button { text.trimmingCharacters(in: .whitespaces).isEmpty ? start(symptoms: []) : ask(text) } label: { Text(app.t("ask_go")).frame(maxWidth: .infinity) }
-                    .tint(.white).foregroundStyle(Color.brandInk).buttonStyle(.borderedProminent)
+                Button { text.trimmingCharacters(in: .whitespaces).isEmpty ? start(symptoms: []) : ask(text) } label: { Text(app.t("ask_go")).foregroundStyle(Color.brandInk).frame(maxWidth: .infinity) }
+                    .tint(.white).buttonStyle(.borderedProminent)
             }
             .buttonBorderShape(.capsule).controlSize(.large).fontWeight(.semibold)
         }
