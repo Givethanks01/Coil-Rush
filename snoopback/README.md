@@ -36,11 +36,12 @@ One home screen, one button. Who it is for, the decoy, activity and settings sit
 | `js/camera.js` | Camera on when a decoy opens, one photo, camera off |
 | `js/app.js` | Screens, timer, reveal, owner code, activity |
 
-Picture sources and rights are in `photos/SOURCES.md`. Only Marcus has pictures; Maya and Sofia show an initial until photos are added in the app.
+Picture sources and rights are in `photos/SOURCES.md`. Marcus is the only sample person. Someone added without photos shows an initial.
 
 ### Where this differs from the build package
 
-- Colour, type and wording are quieter than the brand sheet: navy and neutral instead of ink and lime, "Caught." instead of "CAUGHT."
+- The ink-and-lime brand is retired. The brand is now navy (`#1f3a5f`) on neutral, in the system font, with "Caught." instead of "CAUGHT."
+- Marcus is the only sample person.
 - Onboarding is one screen. The camera is asked for when a decoy first opens. How to exit is shown each time before a decoy opens.
 - There is no separate armed screen. Start opens a sheet, then the decoy, and the timer runs from there.
 - The reveal shows the photo full screen with their pictures in the corner. Facts appear one at a time as captions, not as a list. There is no scan ring.

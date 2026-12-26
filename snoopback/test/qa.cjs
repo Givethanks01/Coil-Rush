@@ -1,5 +1,5 @@
 // QA run for section 14. Usage: serve this folder on :8123, then run each part, in parallel if you like:
-//   for p in setup loop repeat decoys alarm alarm2 voices deletes denied layout; do node test/qa.cjs $p [screenshot dir] & done; wait
+//   for p in setup loop repeat decoys alarm alarm2 voices deletes denied upgrade layout; do node test/qa.cjs $p [screenshot dir] & done; wait
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const URL_ = 'http://localhost:8123/', part = process.argv[2], out = process.argv[3]; let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
@@ -43,13 +43,13 @@ const spy = () => {
   // profiles
   await shot(p, '05-profiles'); await over(p, 'profiles');
   const prof = await db(p, 'profiles') || await p.evaluate(async () => (await import('/js/store.js')).S.profiles);
-  ok(['Maya', 'Marcus', 'Sofia'].every((n, i) => prof[i].name === n && prof[i].photos.length === 5 && prof[i].caughtDemoPhoto), 'samples Maya, Marcus, Sofia with 5 photo slots + caught');
+  ok(prof.length === 1 && prof[0].name === 'Marcus' && prof[0].caughtDemoPhoto, 'Marcus is the only sample person');
   await a(p, 'newprofile'); await p.fill('#pname', 'Ada <b>x</b>'); await p.locator('[data-a="upphotos"]').setInputFiles([path.join(__dirname, '../photos/marcus-selfie.jpg'), path.join(__dirname, '../photos/marcus-lifestyle.jpg')]); await p.waitForFunction(() => document.querySelectorAll('.pgrid')[0].querySelectorAll('figure').length === 2);
   await a(p, 'autofill'); await p.locator('.fact input').first().fill('Edited fact one'); await a(p, 'factup', '1'); await p.waitForTimeout(150); await shot(p, '06-edit'); await over(p, 'edit');
-  let ada = (await db(p, 'profiles'))[3]; ok(ada.name === 'Ada <b>x</b>' && ada.photos.length === 2 && ada.facts[1] === 'Edited fact one', 'create, upload, auto-fill, edit and reorder facts');
+  let ada = (await db(p, 'profiles'))[1]; ok(ada.name === 'Ada <b>x</b>' && ada.photos.length === 2 && ada.facts[1] === 'Edited fact one', 'create, upload, auto-fill, edit and reorder facts');
   await a(p, 'delprofile'); await T(p, 'Delete profile'); await p.waitForTimeout(200);
-  ok((await db(p, 'profiles')).length === 3, 'delete profile removes it from storage');
-  await a(p, 'go', 'edit:maya'); await p.locator('[data-a="upphotos"]').setInputFiles(path.join(__dirname, '../photos/marcus-selfie.jpg')); await p.waitForTimeout(500);
+  ok((await db(p, 'profiles')).length === 1, 'delete profile removes it from storage');
+  await a(p, 'go', 'edit:marcus'); await p.locator('[data-a="upphotos"]').setInputFiles(path.join(__dirname, '../photos/marcus-selfie.jpg')); await p.waitForTimeout(500);
   ok((await db(p, 'profiles'))[0].photos.every(x => x.source === 'user-upload'), 'an upload replaces all samples for that profile');
   await p.locator('.back').click(); await a(p, 'pick', 'marcus'); await p.waitForSelector('.status'); ok(/Marcus/.test(await p.textContent('.status')), 'picking someone returns home with them chosen');
   await to(p, 'settings', 'notes'); const free = await p.textContent('.prose'); await shot(p, '08-notes'); await over(p, 'notes'); await to(p, 'settings'); ok(/Alarm mode · Trap photos · Quiet capture · Owner pass · Tap heatmap/.test(free) && /All free\. No Pro paywall\./.test(await p.textContent('.v-settings')), 'five free features listed, nothing locked');
@@ -73,7 +73,7 @@ const spy = () => {
   ok(await p.locator('video.cam').count() === 0, 'camera is off after the capture'); ok(await p.locator('.demo').count() === 0 && (await p.getAttribute('img.shot', 'src')).startsWith('data:image/jpeg'), 'captured photo shown full screen, not labelled demo');
   const caps = []; for (let i = 0; i < 40; i++) { const c = await p.textContent('#cap'); if (c && caps.at(-1) !== c) caps.push(c); await p.waitForTimeout(120); }
   const said = (await p.evaluate(() => __said)).map(x => x.text); ok(caps.length > 2 && caps.every(c => said.includes(c)), `captions match narration (${caps.length} checked)`);
-  ok(await p.locator('.show img').count() === 2 && await p.locator('.cap').count() === 1, 'their photos play in the corner'); const facts = await p.evaluate(async () => (await import('/js/store.js')).S.profiles[1].facts); ok(facts.some(f => said.some(x => x.includes(f))), 'their facts are captioned and spoken one at a time');
+  ok(await p.locator('.show img').count() === 2 && await p.locator('.cap').count() === 1, 'their photos play in the corner'); const facts = await p.evaluate(async () => (await import('/js/store.js')).S.profiles[0].facts); ok(facts.some(f => said.some(x => x.includes(f))), 'their facts are captioned and spoken one at a time');
   await leave(p); ok(await p.locator('.v-report').count() === 1, 'after a reveal the code opens that entry'); await p.waitForTimeout(200); await shot(p, '14-report'); await over(p, 'report');
   r = (await db(p, 'reports'))[0]; ok(r.tapCount === 6 && r.tapHeatmap.points.length === 6, `tap count correct (${r.tapCount} of 6)`); ok(r.durationSeconds >= 14 && r.durationSeconds <= 15, `duration ${r.durationSeconds}s`);
   ok(r.tapHeatmap.points.every(q => Object.keys(q).sort().join() === 'decoyScreenId,timestampMs,x,y' && q.x >= 0 && q.x <= 1 && q.y >= 0 && q.y <= 1), 'heatmap stores only x, y, timestamp, decoy screen'); ok(!r.trapPhotoIsDemo && r.trapPhoto.source === 'trap-capture' && r.profileId === 'marcus' && r.decoyType === 'messages' && r.alert.firedAt === r.triggeredAt, 'report and alert have the right profile, decoy, time and trap photo');
@@ -130,10 +130,15 @@ const spy = () => {
   await to(p, 'settings'); await a(p, 'wipe'); await p.locator('.sheet button').first().click(); await p.waitForSelector('.hero'); ok(!(await db(p, 'reports')) && !(await db(p, 'profiles')), 'delete all data empties storage');
   clean(p);
   },
+  async upgrade() {
+  p = await ready(); // a phone that saved the old samples: one untouched, one the owner edited
+  await p.evaluate(async () => { const { S, save } = await import('/js/store.js'), mk = (id, name, updatedAt) => ({ ...S.profiles[0], id, name, updatedAt, photos: S.profiles[0].photos }); S.profiles = [mk('maya', 'Maya', 0), S.profiles[0], mk('sofia', 'Sofia', 5)]; S.ui.profileId = 'maya'; await save('profiles', 'ui'); });
+  await p.reload(); await p.waitForSelector('.status'); const n = (await db(p, 'profiles')).map(x => x.id).join(); ok(n === 'marcus,sofia', 'untouched old samples removed, edited ones kept: ' + n); ok(/Marcus/.test(await p.textContent('.status')), 'home falls back to Marcus'); clean(p);
+  },
   async denied() {
   p = await ready([]); await a(p, 'ready'); await a(p, 'revealnow'); await p.waitForSelector('.acts'); await shot(p, '30-denied'); await T(p, 'Continue without it'); await p.waitForSelector('.reveal'); await p.waitForTimeout(3800); ok(await p.textContent('.demo') === 'Demo photo', 'camera denied: reveal completes with labelled demo photo'); await shot(p, '31-demo-reveal'); await over(p, 'demo reveal'); await leave(p); ok(await p.textContent('.trap i') === 'Demo photo', 'entry labels the demo photo'); await to(p, 'reports'); ok(/Demo photo/.test(await p.textContent('.rep')), 'list labels the demo photo');
   // someone with no pictures at all
-  await to(p, 'profiles'); await a(p, 'pick', 'maya'); await a(p, 'ready'); await a(p, 'revealnow'); await T(p, 'Continue without it'); await p.waitForTimeout(1800); await shot(p, '34-no-pictures'); await over(p, 'no pictures'); ok(await p.locator('.demo').count() === 1, 'no pictures: initial shown, still labelled'); await leave(p); ok(!p.errs.length, 'no console errors (denied) ' + p.errs.join(' | '));
+  await to(p, 'profiles'); await a(p, 'newprofile'); await p.fill('#pname', 'Maya'); await p.locator('#pname').blur(); await home(p); await a(p, 'ready'); await a(p, 'revealnow'); await T(p, 'Continue without it'); await p.waitForTimeout(1800); await shot(p, '34-no-pictures'); await over(p, 'no pictures'); ok(await p.locator('.demo').count() === 1, 'no pictures: initial shown, still labelled'); await leave(p); ok(!p.errs.length, 'no console errors (denied) ' + p.errs.join(' | '));
   // waits for the first tap
   await to(p, 'settings'); await pick(p, 'timerStart', 'first-tap'); await pick(p, 'timer', 5); await home(p); await a(p, 'ready'); await a(p, 'arm'); await T(p, 'Continue without it'); await p.waitForSelector('.scr'); await p.waitForTimeout(6000); ok(await p.locator('.reveal').count() === 0, 'first-tap mode waits'); await p.mouse.click(200, 300); await p.waitForSelector('.reveal', { timeout: 6000 }); ok(true, 'first-tap mode reveals after the first tap');
   },

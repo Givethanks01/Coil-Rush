@@ -22,11 +22,9 @@ export const uid = () => Date.now().toString(36) + Math.random().toString(36).sl
 const sample = (who, slot) => ({ id: `${who}-${slot}`, data: `sample:${who}-${slot}`, source: 'generated-sample', createdAt: 0 });
 const SLOTS = ['portrait', 'selfie', 'lifestyle', 'dressed-up', 'casual'];
 const FACTS = {
-  Maya: ['Loves suya after midnight', 'Has forty-one unread books and just ordered another', 'Cries at airport reunion videos', 'Says she is nearly ready. She is not nearly ready', 'Status: busted'],
   Marcus: ['Loves jollof', 'Says five minutes, means forty', 'Takes the last plantain and denies it', 'Knows every word of songs he claims to hate', 'Status: busted'],
-  Sofia: ['Loves iced coffee in any weather', 'Has never once lost at cards quietly', 'Sends voice notes longer than podcasts', 'Steals hoodies. Returns none', 'Status: busted'],
 };
-export const sampleProfiles = () => ['Maya', 'Marcus', 'Sofia'].map(name => {
+export const sampleProfiles = () => ['Marcus'].map(name => {
   const k = name.toLowerCase();
   return { id: k, name, photos: SLOTS.map(s => sample(k, s)), facts: [...FACTS[name]], caughtDemoPhoto: sample(k, 'caught'), createdAt: 0, updatedAt: 0 };
 });
@@ -54,6 +52,14 @@ const defaults = () => ({
 export const S = defaults();
 export let storageOK = true;
 
+// Earlier versions also shipped Maya and Sofia. Remove them only if the owner never changed or recorded anything for them.
+async function dropOldSamples() {
+  const old = { maya: 'Maya', sofia: 'Sofia' };
+  const keep = S.profiles.filter(p => !(old[p.id] === p.name && !p.updatedAt && p.photos.every(x => x.source === 'generated-sample') && !S.clips.some(c => c.profileId === p.id) && S.session?.profileId !== p.id));
+  if (keep.length === S.profiles.length) return;
+  S.profiles = keep; await save('profiles');
+  if (!keep.some(p => p.id === S.ui.profileId)) { S.ui.profileId = keep[0]?.id ?? null; await save('ui'); }
+}
 export async function load() {
   try {
     for (const k of Object.keys(S)) {
@@ -61,6 +67,7 @@ export async function load() {
       if (v === undefined) continue;
       S[k] = v && !Array.isArray(v) && S[k] ? { ...S[k], ...v } : v;
     }
+    await dropOldSamples();
   } catch { storageOK = false; }
   if (!S.settings.ownerPinHash) await setPin('1234', true);
 }
