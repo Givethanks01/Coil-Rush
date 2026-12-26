@@ -341,9 +341,9 @@
     "men",
     "adults"
    ],
-   "icon": "sparkles",
-   "sf": "allergens",
-   "c": "yellow",
+   "icon": "flame",
+   "sf": "flame.fill",
+   "c": "orange",
    "level": 1,
    "sym": [
     "rash"

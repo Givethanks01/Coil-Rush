@@ -151,7 +151,7 @@ add('gono', ['men', 'women'], 'shield-alert', 'cross.case.fill', 'blue', 'doctor
     'Gonorrhoea is now resistant to many common antibiotics. Pharmacy "drip" cocktails often fail and hide the infection while it keeps spreading.',
     'WHO STI guidelines 2024; CDC STI Treatment Guidelines 2021')
 
-add('jockitch', ['men', 'adults'], 'sparkles', 'allergens', 'yellow', 'pharm', ['rash'],
+add('jockitch', ['men', 'adults'], 'flame', 'flame.fill', 'orange', 'pharm', ['rash'],
     ('Jock itch (groin fungus)', 'Itching for groin (jock itch)', 'Ìyún itan (jock itch)', 'Kaikayin cinya (jock itch)', 'Ọkọ n\'apata (jock itch)'),
     'A fungal skin infection of the groin and inner thighs, related to ringworm and athlete\'s foot. It thrives in heat, sweat and tight clothing.',
     ['Red or brown itchy rash in the groin or inner thighs, with a raised edge',
