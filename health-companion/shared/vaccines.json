@@ -1,0 +1,237 @@
+{
+ "version": "1.0.0",
+ "source": "NPHCDA routine immunisation schedule; confirm dates with the child’s health card",
+ "diseases": {
+  "tb": {
+   "en": "Tuberculosis (TB)",
+   "pcm": "TB",
+   "yo": "Ikọ́ ẹ̀gbẹ (TB)",
+   "ha": "Tarin fuka (TB)",
+   "ig": "Ụkwara nta (TB)"
+  },
+  "polio": {
+   "en": "Polio",
+   "pcm": "Polio",
+   "yo": "Rọparọsẹ̀ (polio)",
+   "ha": "Shan inna (polio)",
+   "ig": "Pọliọ"
+  },
+  "hepb": {
+   "en": "Hepatitis B",
+   "pcm": "Hepatitis B",
+   "yo": "Hepatitis B",
+   "ha": "Ciwon hanta B",
+   "ig": "Hepatitis B"
+  },
+  "penta": {
+   "en": "Diphtheria, tetanus, whooping cough, hepatitis B, Hib",
+   "pcm": "Diphtheria, tetanus, whooping cough, hepatitis B, Hib",
+   "yo": "Diphtheria, tetanus, ikọ́ líle, hepatitis B, Hib",
+   "ha": "Makarau, tetanus, tarin shika, hepatitis B, Hib",
+   "ig": "Diphtheria, tetanus, ụkwara ogologo, hepatitis B, Hib"
+  },
+  "pcv": {
+   "en": "Pneumonia and meningitis",
+   "pcm": "Pneumonia and meningitis",
+   "yo": "Òtútù àyà àti meningitis",
+   "ha": "Ciwon huhu da sankarau",
+   "ig": "Oyi baa na meningitis"
+  },
+  "rota": {
+   "en": "Severe diarrhoea",
+   "pcm": "Bad purging",
+   "yo": "Ìgbẹ́ gbuuru líle",
+   "ha": "Gudawa mai tsanani",
+   "ig": "Oke afọ ọsịsa"
+  },
+  "measles": {
+   "en": "Measles and rubella",
+   "pcm": "Measles and rubella",
+   "yo": "Measles (èéyi) àti rubella",
+   "ha": "Ƙyanda da rubella",
+   "ig": "Akpata (measles) na rubella"
+  },
+  "yf": {
+   "en": "Yellow fever",
+   "pcm": "Yellow fever",
+   "yo": "Ibà pọ́njú",
+   "ha": "Shawara (yellow fever)",
+   "ig": "Yellow fever"
+  },
+  "mena": {
+   "en": "Meningitis A",
+   "pcm": "Meningitis A",
+   "yo": "Meningitis A",
+   "ha": "Sankarau A",
+   "ig": "Meningitis A"
+  },
+  "hpv": {
+   "en": "Cervical cancer",
+   "pcm": "Cervical cancer",
+   "yo": "Jẹjẹrẹ ọrùn ilé ọmọ",
+   "ha": "Ciwon dajin bakin mahaifa",
+   "ig": "Kansa ọnụ akpanwa"
+  }
+ },
+ "visits": [
+  {
+   "id": "birth",
+   "days": 0,
+   "doses": [
+    {
+     "id": "bcg",
+     "name": "BCG",
+     "for": "tb"
+    },
+    {
+     "id": "opv0",
+     "name": "OPV 0",
+     "for": "polio",
+     "untilDays": 14
+    },
+    {
+     "id": "hepb0",
+     "name": "Hepatitis B, birth dose",
+     "for": "hepb",
+     "untilDays": 14
+    }
+   ]
+  },
+  {
+   "id": "w6",
+   "days": 42,
+   "weeks": 6,
+   "doses": [
+    {
+     "id": "opv1",
+     "name": "OPV 1",
+     "for": "polio"
+    },
+    {
+     "id": "penta1",
+     "name": "Pentavalent 1",
+     "for": "penta"
+    },
+    {
+     "id": "pcv1",
+     "name": "PCV 1",
+     "for": "pcv"
+    },
+    {
+     "id": "rota1",
+     "name": "Rotavirus 1",
+     "for": "rota"
+    },
+    {
+     "id": "ipv1",
+     "name": "IPV 1",
+     "for": "polio"
+    }
+   ]
+  },
+  {
+   "id": "w10",
+   "days": 70,
+   "weeks": 10,
+   "doses": [
+    {
+     "id": "opv2",
+     "name": "OPV 2",
+     "for": "polio"
+    },
+    {
+     "id": "penta2",
+     "name": "Pentavalent 2",
+     "for": "penta"
+    },
+    {
+     "id": "pcv2",
+     "name": "PCV 2",
+     "for": "pcv"
+    },
+    {
+     "id": "rota2",
+     "name": "Rotavirus 2",
+     "for": "rota"
+    }
+   ]
+  },
+  {
+   "id": "w14",
+   "days": 98,
+   "weeks": 14,
+   "doses": [
+    {
+     "id": "opv3",
+     "name": "OPV 3",
+     "for": "polio"
+    },
+    {
+     "id": "penta3",
+     "name": "Pentavalent 3",
+     "for": "penta"
+    },
+    {
+     "id": "pcv3",
+     "name": "PCV 3",
+     "for": "pcv"
+    },
+    {
+     "id": "rota3",
+     "name": "Rotavirus 3",
+     "for": "rota"
+    },
+    {
+     "id": "ipv2",
+     "name": "IPV 2",
+     "for": "polio"
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "months": 9,
+   "doses": [
+    {
+     "id": "mr1",
+     "name": "Measles-rubella 1",
+     "for": "measles"
+    },
+    {
+     "id": "yf",
+     "name": "Yellow fever",
+     "for": "yf"
+    },
+    {
+     "id": "mena",
+     "name": "Meningitis A",
+     "for": "mena"
+    }
+   ]
+  },
+  {
+   "id": "m15",
+   "months": 15,
+   "doses": [
+    {
+     "id": "mr2",
+     "name": "Measles-rubella 2",
+     "for": "measles"
+    }
+   ]
+  },
+  {
+   "id": "y9",
+   "months": 108,
+   "years": 9,
+   "sex": "f",
+   "doses": [
+    {
+     "id": "hpv",
+     "name": "HPV",
+     "for": "hpv"
+    }
+   ]
+  }
+ ]
+}

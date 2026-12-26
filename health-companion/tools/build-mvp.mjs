@@ -7,7 +7,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => readFileSync(join(root, p), 'utf8');
 const json = p => JSON.stringify(JSON.parse(read(p))).replace(/</g, '\\u003c');
 const out = read('mvp/src/app.html')
-  .replace('/*__ENGINE__*/', () => read('shared/engine.js'))
+  .replace('/*__ENGINE__*/', () => read('shared/engine.js') + '\n' + read('shared/tracker.js') + '\n' + read('mvp/src/vendor/qr.min.js'))
+  .replace('/*__VAX__*/null', () => json('shared/vaccines.json'))
+  .replace('/*__MAP__*/null', () => json('shared/nigeria-map.json'))
   .replace('/*__KB__*/null', () => json('shared/triage-kb.json'))
   .replace('/*__STRINGS__*/null', () => json('shared/strings.json'))
   .replace('/*__LOC__*/null', () => json('shared/nigeria-locations.json'))

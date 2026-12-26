@@ -588,11 +588,11 @@
   "ig": "Dị ime"
  },
  "conditions": {
-  "en": "Long-term conditions / allergies",
-  "pcm": "Sickness wey e get before / allergy",
-  "yo": "Àìsàn pípẹ́ / ẹ̀hun",
-  "ha": "Cututtuka na dogon lokaci / rashin jituwa da magani",
-  "ig": "Ọrịa ogologo oge / ihe na-adịghị ya mma"
+  "en": "Long-term conditions",
+  "pcm": "Sickness wey don tey",
+  "yo": "Àìsàn ọlọ́jọ́ pípẹ́",
+  "ha": "Cututtuka na dogon lokaci",
+  "ig": "Ọrịa ogologo oge"
  },
  "plans_title": {
   "en": "FirstSign Family",
@@ -1433,5 +1433,509 @@
   "yo": "Kò sí èyí tó bá a mu",
   "ha": "Ba a samu ba",
   "ig": "Ahụghị ya"
+ },
+ "vc_title": {
+  "en": "Tell me what’s wrong",
+  "pcm": "Tell me wetin dey happen",
+  "yo": "Sọ ohun tó ń ṣẹlẹ̀ fún mi",
+  "ha": "Me ke damunka?",
+  "ig": "Gwa m ihe na-eme"
+ },
+ "vc_speak": {
+  "en": "Speak",
+  "pcm": "Talk",
+  "yo": "Sọ̀rọ̀",
+  "ha": "Yi magana",
+  "ig": "Kwuo okwu"
+ },
+ "vc_tap": {
+  "en": "Tap the circle and speak",
+  "pcm": "Tap the circle, then talk",
+  "yo": "Tẹ àyíká náà kí o sì sọ̀rọ̀",
+  "ha": "Taɓa da’irar ka yi magana",
+  "ig": "Metụ okirikiri ahụ ma kwuo okwu"
+ },
+ "vc_listening": {
+  "en": "Listening…",
+  "pcm": "I dey hear you…",
+  "yo": "Mò ń gbọ́…",
+  "ha": "Ina sauraro…",
+  "ig": "Ana m ege ntị…"
+ },
+ "vc_off": {
+  "en": "Voice isn’t available here. Type it, or tap an example.",
+  "pcm": "Voice no dey work here. Type am, or tap example.",
+  "yo": "Ohùn kò ṣiṣẹ́ níbí. Tẹ̀ ẹ́, tàbí yan àpẹẹrẹ kan.",
+  "ha": "Murya ba ta aiki a nan. Rubuta, ko ka taɓa misali.",
+  "ig": "Olu anaghị arụ ọrụ ebe a. Dee ya, ma ọ bụ metụ ihe atụ."
+ },
+ "vc_type": {
+  "en": "Type instead",
+  "pcm": "Type am instead",
+  "yo": "Tẹ̀ ẹ́ dípò",
+  "ha": "Rubuta maimakon haka",
+  "ig": "Dee ya kama"
+ },
+ "vc_try": {
+  "en": "Try saying",
+  "pcm": "You fit talk like this",
+  "yo": "Gbìyànjú láti sọ",
+  "ha": "Gwada cewa",
+  "ig": "Nwaa ikwu"
+ },
+ "vc_priv": {
+  "en": "Your phone’s own service turns speech into text. FirstSign keeps no recording.",
+  "pcm": "Your phone service dey change your voice to text. FirstSign no dey keep the recording.",
+  "yo": "Iṣẹ́ fóònù rẹ ló ń sọ ohùn di ọ̀rọ̀. FirstSign kì í tọ́jú ohùn náà.",
+  "ha": "Sabis ɗin wayarka ne ke mayar da murya rubutu. FirstSign ba ya adana muryar.",
+  "ig": "Ọrụ ekwentị gị na-agbanwe olu ka ọ bụrụ ederede. FirstSign anaghị edebe olu ahụ."
+ },
+ "hm_today": {
+  "en": "Today",
+  "pcm": "Today",
+  "yo": "Òní",
+  "ha": "Yau",
+  "ig": "Taa"
+ },
+ "hm_clear": {
+  "en": "Nothing due today",
+  "pcm": "Nothing dey to do today",
+  "yo": "Kò sí ohun tó yẹ lónìí",
+  "ha": "Babu abin da ya rage yau",
+  "ig": "Ọ dịghị ihe fọdụrụ taa"
+ },
+ "hm_tools": {
+  "en": "Health tools",
+  "pcm": "Health tools",
+  "yo": "Irinṣẹ́ ìlera",
+  "ha": "Kayan aikin lafiya",
+  "ig": "Ngwá ọrụ ahụike"
+ },
+ "hm_last": {
+  "en": "Last check",
+  "pcm": "Last check",
+  "yo": "Àyẹ̀wò tó kẹ́yìn",
+  "ha": "Duban ƙarshe",
+  "ig": "Nlele ikpeazụ"
+ },
+ "br_title": {
+  "en": "Count breaths",
+  "pcm": "Count breath",
+  "yo": "Ka ìmí",
+  "ha": "Ƙirga numfashi",
+  "ig": "Gụọ iku ume"
+ },
+ "br_sub": {
+  "en": "Fast breathing in a small child can mean pneumonia.",
+  "pcm": "If small pikin dey breathe fast, e fit be pneumonia.",
+  "yo": "Mímí kíákíá lára ọmọ kékeré lè jẹ́ àmì òtútù àyà.",
+  "ha": "Saurin numfashi a ƙaramin yaro na iya nufin ciwon huhu.",
+  "ig": "Iku ume ọsọ ọsọ na nwatakịrị nwere ike ịbụ oyi baa."
+ },
+ "br_how": {
+  "en": "Child calm, shirt lifted. Tap each time the chest rises, for one full minute.",
+  "pcm": "Make pikin calm, raise the cloth. Tap anytime the chest go up, for one full minute.",
+  "yo": "Kí ọmọ fara balẹ̀, gbé aṣọ sókè. Tẹ̀ ẹ́ nígbàkúùgbà tí àyà bá gbé sókè, fún ìṣẹ́jú kan gbáko.",
+  "ha": "Yaro ya natsu, a ɗaga riga. Taɓa duk lokacin da ƙirji ya tashi, tsawon minti ɗaya cikakke.",
+  "ig": "Ka nwata nọrọ jụụ, welie uwe. Metụ oge ọ bụla obi buliri elu, otu nkeji zuru ezu."
+ },
+ "br_tap": {
+  "en": "Tap each breath",
+  "pcm": "Tap every breath",
+  "yo": "Tẹ ìmí kọ̀ọ̀kan",
+  "ha": "Taɓa kowane numfashi",
+  "ig": "Metụ iku ume ọ bụla"
+ },
+ "br_start": {
+  "en": "Start",
+  "pcm": "Start",
+  "yo": "Bẹ̀rẹ̀",
+  "ha": "Fara",
+  "ig": "Malite"
+ },
+ "br_rate": {
+  "en": "breaths a minute",
+  "pcm": "breath for one minute",
+  "yo": "ìmí ní ìṣẹ́jú kan",
+  "ha": "numfashi a minti",
+  "ig": "iku ume n’otu nkeji"
+ },
+ "br_fast": {
+  "en": "Fast for this age",
+  "pcm": "E too fast for this age",
+  "yo": "Ó yára jù fún ọjọ́ orí yìí",
+  "ha": "Ya yi sauri ga wannan shekaru",
+  "ig": "Ọ dị ọsọ karịa maka afọ a"
+ },
+ "br_ok": {
+  "en": "Not fast for this age",
+  "pcm": "E no fast for this age",
+  "yo": "Kò yára jù fún ọjọ́ orí yìí",
+  "ha": "Bai yi sauri ga wannan shekaru ba",
+  "ig": "Ọ dịghị ọsọ maka afọ a"
+ },
+ "br_none": {
+  "en": "The cut-offs here are for children under 5. Tell a health worker this number.",
+  "pcm": "The numbers for here na for pikin under 5. Tell health worker this number.",
+  "yo": "Ìwọ̀n tó wà níbí jẹ́ fún ọmọ tí kò tó ọdún márùn-ún. Sọ nọ́ńbà yìí fún òṣìṣẹ́ ìlera.",
+  "ha": "Ma’aunin nan na yara ’yan ƙasa da shekara 5 ne. Gaya wa ma’aikacin lafiya wannan lamba.",
+  "ig": "Ọnụọgụ ndị a bụ maka ụmụaka na-erubeghị afọ 5. Gwa onye ọrụ ahụike nọmba a."
+ },
+ "br_limit": {
+  "en": "Fast from",
+  "pcm": "E fast from",
+  "yo": "Ó yára láti",
+  "ha": "Sauri daga",
+  "ig": "Ọsọ site na"
+ },
+ "br_again": {
+  "en": "Count again",
+  "pcm": "Count again",
+  "yo": "Tún kà",
+  "ha": "Sake ƙirga",
+  "ig": "Gụọ ọzọ"
+ },
+ "br_use": {
+  "en": "Add to a check",
+  "pcm": "Put am for check",
+  "yo": "Fi kún àyẹ̀wò",
+  "ha": "Saka a cikin dubawa",
+  "ig": "Tinye na nlele"
+ },
+ "vx_title": {
+  "en": "Vaccines",
+  "pcm": "Vaccine",
+  "yo": "Àjẹsára",
+  "ha": "Rigakafi",
+  "ig": "Ọgwụ mgbochi"
+ },
+ "vx_sub": {
+  "en": "Nigeria routine schedule",
+  "pcm": "Nigeria vaccine timetable",
+  "yo": "Ètò àjẹsára Nàìjíríà",
+  "ha": "Jadawalin rigakafi na Najeriya",
+  "ig": "Usoro ọgwụ mgbochi Naịjirịa"
+ },
+ "vx_given": {
+  "en": "Given",
+  "pcm": "Don take",
+  "yo": "A ti fún un",
+  "ha": "An yi",
+  "ig": "Enyela"
+ },
+ "vx_due": {
+  "en": "Due now",
+  "pcm": "E don reach",
+  "yo": "Ó tó àkókò",
+  "ha": "Lokaci ya yi",
+  "ig": "Oge eruola"
+ },
+ "vx_next": {
+  "en": "Coming up",
+  "pcm": "E dey come",
+  "yo": "Tó ń bọ̀",
+  "ha": "Mai zuwa",
+  "ig": "Na-abịa"
+ },
+ "vx_birth": {
+  "en": "At birth",
+  "pcm": "When dem born am",
+  "yo": "Nígbà ìbí",
+  "ha": "Lokacin haihuwa",
+  "ig": "Mgbe a mụrụ ya"
+ },
+ "vx_weeks": {
+  "en": "weeks",
+  "pcm": "weeks",
+  "yo": "ọ̀sẹ̀",
+  "ha": "makonni",
+  "ig": "izu"
+ },
+ "vx_dob": {
+  "en": "Date of birth",
+  "pcm": "Birthday",
+  "yo": "Ọjọ́ ìbí",
+  "ha": "Ranar haihuwa",
+  "ig": "Ụbọchị ọmụmụ"
+ },
+ "vx_need": {
+  "en": "Add a date of birth to see when each vaccine is due.",
+  "pcm": "Put birthday make you see when each vaccine go reach.",
+  "yo": "Fi ọjọ́ ìbí kún un láti rí ìgbà tí àjẹsára kọ̀ọ̀kan yẹ.",
+  "ha": "Saka ranar haihuwa don ganin lokacin kowane rigakafi.",
+  "ig": "Tinye ụbọchị ọmụmụ ka ị hụ mgbe ọgwụ mgbochi ọ bụla ruru."
+ },
+ "vx_note": {
+  "en": "Your child’s health card comes first. Routine vaccines are free at government health centres. Ask there about vitamin A drops and the malaria vaccine.",
+  "pcm": "Follow your pikin health card first. Routine vaccine na free for government health centre. Ask dem about vitamin A and malaria vaccine.",
+  "yo": "Káàdì ìlera ọmọ rẹ ló ṣáájú. Àjẹsára jẹ́ ọ̀fẹ́ ní ilé ìlera ìjọba. Béèrè níbẹ̀ nípa vitamin A àti àjẹsára ibà.",
+  "ha": "Katin lafiyar yaronka shi ne farko. Rigakafi kyauta ne a cibiyoyin lafiya na gwamnati. Tambayi game da bitamin A da rigakafin maleriya.",
+  "ig": "Kaadị ahụike nwa gị bu ụzọ. Ọgwụ mgbochi bụ n’efu n’ụlọ ọrụ ahụike gọọmentị. Jụọ ebe ahụ maka vitamin A na ọgwụ mgbochi ịba."
+ },
+ "vx_late": {
+  "en": "Missed one? Go to the nearest health centre and ask what can still be given.",
+  "pcm": "You miss one? Go nearest health centre, ask which one dem fit still give.",
+  "yo": "Ṣé o pàdánù ọ̀kan? Lọ sí ilé ìlera tó súnmọ́ kí o béèrè èyí tí wọ́n ṣì lè fún un.",
+  "ha": "Ka rasa ɗaya? Je cibiyar lafiya mafi kusa ka tambayi wanda za a iya bayarwa har yanzu.",
+  "ig": "Ị tụfuru otu? Gaa n’ụlọ ọrụ ahụike kacha nso jụọ nke a ka nwere ike inye."
+ },
+ "md_title": {
+  "en": "Medicines",
+  "pcm": "Medicine",
+  "yo": "Òògùn",
+  "ha": "Magunguna",
+  "ig": "Ọgwụ"
+ },
+ "md_add": {
+  "en": "Add medicine",
+  "pcm": "Add medicine",
+  "yo": "Fi òògùn kún un",
+  "ha": "Ƙara magani",
+  "ig": "Tinye ọgwụ"
+ },
+ "md_name": {
+  "en": "Medicine name",
+  "pcm": "Medicine name",
+  "yo": "Orúkọ òògùn",
+  "ha": "Sunan magani",
+  "ig": "Aha ọgwụ"
+ },
+ "md_dose": {
+  "en": "Dose on the pack or prescription",
+  "pcm": "Dose wey dey the pack or wey doctor write",
+  "yo": "Ìwọ̀n tó wà lórí páálí tàbí ìwé dókítà",
+  "ha": "Adadin da ke kan kwali ko takardar likita",
+  "ig": "Ọnụọgụ dị na igbe ma ọ bụ nke dọkịta dere"
+ },
+ "md_times": {
+  "en": "Times a day",
+  "pcm": "How many times for one day",
+  "yo": "Ìgbà mélòó lójúmọ́",
+  "ha": "Sau nawa a rana",
+  "ig": "Ugboro ole n’ụbọchị"
+ },
+ "md_days": {
+  "en": "Days",
+  "pcm": "Days",
+  "yo": "Ọjọ́",
+  "ha": "Kwanaki",
+  "ig": "Ụbọchị"
+ },
+ "md_day": {
+  "en": "Day",
+  "pcm": "Day",
+  "yo": "Ọjọ́",
+  "ha": "Rana",
+  "ig": "Ụbọchị"
+ },
+ "md_doses": {
+  "en": "doses",
+  "pcm": "doses",
+  "yo": "ìlò",
+  "ha": "sha",
+  "ig": "ọnụọgụ"
+ },
+ "md_taken": {
+  "en": "Taken",
+  "pcm": "Don take",
+  "yo": "Ti lò ó",
+  "ha": "An sha",
+  "ig": "Aṅụọla"
+ },
+ "md_none": {
+  "en": "No medicine being tracked",
+  "pcm": "No medicine dey here",
+  "yo": "Kò sí òògùn níbí",
+  "ha": "Babu maganin da ake bi",
+  "ig": "Enweghị ọgwụ a na-eso"
+ },
+ "md_rule": {
+  "en": "FirstSign never sets a dose. Use the one your pharmacist or doctor gave. Finish antibiotics and malaria medicine, even when they feel better.",
+  "pcm": "FirstSign no dey give dose. Use the one wey pharmacist or doctor give you. Finish antibiotic and malaria medicine, even if body don better.",
+  "yo": "FirstSign kì í yan ìwọ̀n òògùn. Lo èyí tí apòògùn tàbí dókítà fún ọ. Lo òògùn kòkòrò àti ti ibà tán, bí ara bá tilẹ̀ ti yá.",
+  "ha": "FirstSign ba ya ƙayyade adadin magani. Yi amfani da na likita ko mai magani. Kammala maganin ƙwayoyin cuta da na maleriya, ko da an ji sauƙi.",
+  "ig": "FirstSign anaghị ekpebi ọnụọgụ ọgwụ. Jiri nke ọkà ọgwụ ma ọ bụ dọkịta nyere. Ṅụchaa ọgwụ nje na nke ịba, ọ bụrụgodị na ahụ dị mma."
+ },
+ "md_left": {
+  "en": "left",
+  "pcm": "remain",
+  "yo": "ló kù",
+  "ha": "ya rage",
+  "ig": "fọdụrụ"
+ },
+ "md_complete": {
+  "en": "Course finished",
+  "pcm": "Medicine don finish",
+  "yo": "Òògùn ti parí",
+  "ha": "An gama magani",
+  "ig": "Ọgwụ agwụla"
+ },
+ "hc_title": {
+  "en": "Health card",
+  "pcm": "Health card",
+  "yo": "Káàdì ìlera",
+  "ha": "Katin lafiya",
+  "ig": "Kaadị ahụike"
+ },
+ "hc_blood": {
+  "en": "Blood group",
+  "pcm": "Blood group",
+  "yo": "Irú ẹ̀jẹ̀",
+  "ha": "Rukunin jini",
+  "ig": "Otu ọbara"
+ },
+ "hc_geno": {
+  "en": "Genotype",
+  "pcm": "Genotype",
+  "yo": "Genotype",
+  "ha": "Genotype",
+  "ig": "Genotype"
+ },
+ "hc_allergy": {
+  "en": "Allergies",
+  "pcm": "Wetin body no dey like",
+  "yo": "Ẹ̀hun",
+  "ha": "Rashin jituwa (allergy)",
+  "ig": "Ihe ahụ na-ajụ"
+ },
+ "hc_contact": {
+  "en": "Emergency contact",
+  "pcm": "Who to call for emergency",
+  "yo": "Ẹni tí a ó pè ní pàjáwìrì",
+  "ha": "Wanda za a kira a gaggawa",
+  "ig": "Onye a ga-akpọ na mberede"
+ },
+ "hc_unset": {
+  "en": "Not set",
+  "pcm": "Never put",
+  "yo": "Kò tíì sí",
+  "ha": "Ba a saka ba",
+  "ig": "Etinyebeghị"
+ },
+ "hc_scan": {
+  "en": "A health worker can scan this to read the card. Works without internet.",
+  "pcm": "Health worker fit scan am read the card. E dey work without internet.",
+  "yo": "Òṣìṣẹ́ ìlera lè ya èyí láti ka káàdì náà. Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.",
+  "ha": "Ma’aikacin lafiya zai iya duba wannan don karanta katin. Yana aiki ba tare da intanet ba.",
+  "ig": "Onye ọrụ ahụike nwere ike ịnyocha nke a iji gụọ kaadị ahụ. Ọ na-arụ ọrụ na-enweghị ịntanetị."
+ },
+ "hc_edit": {
+  "en": "Edit",
+  "pcm": "Change am",
+  "yo": "Ṣàtúnṣe",
+  "ha": "Gyara",
+  "ig": "Dezie"
+ },
+ "hc_scd": {
+  "en": "Sickle cell disease: any fever needs hospital care the same day.",
+  "pcm": "Sickle cell: any fever mean say make una go hospital same day.",
+  "yo": "Àìsàn sickle cell: ibà èyíkéyìí nílò ilé ìwòsàn lọ́jọ́ náà.",
+  "ha": "Ciwon sikila: kowane zazzaɓi na buƙatar asibiti a ranar.",
+  "ig": "Ọrịa sickle cell: ahụ ọkụ ọ bụla chọrọ ụlọ ọgwụ n’otu ụbọchị ahụ."
+ },
+ "sx": {
+  "en": "Sex",
+  "pcm": "Man or woman",
+  "yo": "Akọ tàbí abo",
+  "ha": "Jinsi",
+  "ig": "Nwoke ma ọ bụ nwanyị"
+ },
+ "sx_f": {
+  "en": "Female",
+  "pcm": "Woman",
+  "yo": "Obìnrin",
+  "ha": "Mace",
+  "ig": "Nwanyị"
+ },
+ "sx_m": {
+  "en": "Male",
+  "pcm": "Man",
+  "yo": "Ọkùnrin",
+  "ha": "Namiji",
+  "ig": "Nwoke"
+ },
+ "undo": {
+  "en": "Undo",
+  "pcm": "Undo",
+  "yo": "Dá a padà",
+  "ha": "Soke",
+  "ig": "Mebie"
+ },
+ "tap_confirm": {
+  "en": "Tap again to confirm",
+  "pcm": "Tap again if you sure",
+  "yo": "Tẹ̀ ẹ́ lẹ́ẹ̀kan sí i láti jẹ́rìí",
+  "ha": "Sake taɓawa don tabbatarwa",
+  "ig": "Metụ ọzọ iji kwado"
+ },
+ "now_word": {
+  "en": "now",
+  "pcm": "now",
+  "yo": "báyìí",
+  "ha": "yanzu",
+  "ig": "ugbu a"
+ },
+ "all_word": {
+  "en": "All",
+  "pcm": "All",
+  "yo": "Gbogbo",
+  "ha": "Duka",
+  "ig": "Ha niile"
+ },
+ "vx_ask": {
+  "en": "Ask the nurse",
+  "pcm": "Ask nurse",
+  "yo": "Béèrè lọ́wọ́ nọ́ọ̀sì",
+  "ha": "Tambayi ma’aikaciyar jinya",
+  "ig": "Jụọ nọọsụ"
+ },
+ "vx_girls": {
+  "en": "Girls",
+  "pcm": "Girls",
+  "yo": "Ọmọbìnrin",
+  "ha": "’Yan mata",
+  "ig": "Ụmụ agbọghọ"
+ },
+ "sm_try": {
+  "en": "Try with a sample family",
+  "pcm": "Try am with sample family",
+  "yo": "Gbìyànjú pẹ̀lú ẹbí àpẹẹrẹ",
+  "ha": "Gwada da iyalin misali",
+  "ig": "Jiri ezinụlọ ihe atụ nwalee"
+ },
+ "sm_tag": {
+  "en": "Sample family. Not real people.",
+  "pcm": "Sample family. No be real people.",
+  "yo": "Ẹbí àpẹẹrẹ. Kì í ṣe ènìyàn gidi.",
+  "ha": "Iyalin misali. Ba mutanen gaske ba ne.",
+  "ig": "Ezinụlọ ihe atụ. Ọ bụghị ezigbo mmadụ."
+ },
+ "sm_clear": {
+  "en": "Start fresh",
+  "pcm": "Start fresh",
+  "yo": "Bẹ̀rẹ̀ tuntun",
+  "ha": "Fara sabo",
+  "ig": "Malite ọhụrụ"
+ },
+ "br_60": {
+  "en": "A 60-second count",
+  "pcm": "Count for 60 seconds",
+  "yo": "Kíkà ìṣẹ́jú-àáyá 60",
+  "ha": "Ƙirga na daƙiƙa 60",
+  "ig": "Ọgụgụ sekọnd 60"
+ },
+ "ch_fever": {
+  "en": "fever",
+  "pcm": "fever",
+  "yo": "ibà",
+  "ha": "zazzaɓi",
+  "ig": "ahụ ọkụ"
+ },
+ "c_for": {
+  "en": "For",
+  "pcm": "For",
+  "yo": "Fún",
+  "ha": "Don",
+  "ig": "Maka"
  }
 }

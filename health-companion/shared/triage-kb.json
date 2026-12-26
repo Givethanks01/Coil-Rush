@@ -1,6 +1,6 @@
 {
- "version": "1.0.0",
- "note": "Safety-first rules engine. Danger signs are always asked first and always win. Levels: 0 home care, 1 pharmacist, 2 doctor today, 3 hospital now. Content follows WHO IMCI danger signs and common primary-care guidance; it must be reviewed and signed off by the medical partner before launch. Yoruba and Pidgin text needs native-speaker review.",
+ "version": "1.1.0",
+ "note": "Safety-first rules engine. Danger signs are always asked first and always win. Levels: 0 home care, 1 pharmacist, 2 doctor today, 3 hospital now. Content follows WHO IMCI danger signs and common primary-care guidance; it must be reviewed and signed off by the medical partner before launch. Pidgin, Yoruba, Hausa and Igbo text needs native-speaker review.",
  "levels": [
   {
    "id": 0,
@@ -455,6 +455,20 @@
    "yo": "Àmì àìsàn kò le, ó sì ṣẹ̀ṣẹ̀ bẹ̀rẹ̀.",
    "ha": "Alamomin ba su da tsanani kuma sababbi ne.",
    "ig": "Ihe mgbaàmà adịghị njọ ma ọ malitere nso nso a."
+  },
+  "r_scd_fever": {
+   "en": "Fever with sickle cell disease can become serious within hours. Go to hospital today.",
+   "pcm": "Fever plus sickle cell fit turn serious within hours. Go hospital today.",
+   "yo": "Ibà pẹ̀lú àìsàn sickle cell lè le gan-an láàárín wákàtí díẹ̀. Lọ sí ilé ìwòsàn lónìí.",
+   "ha": "Zazzaɓi tare da ciwon sikila na iya yin tsanani cikin sa’o’i. Je asibiti yau.",
+   "ig": "Ahụ ọkụ na ọrịa sickle cell nwere ike ịka njọ n’ime awa ole na ole. Gaa ụlọ ọgwụ taa."
+  },
+  "r_fast_breathing": {
+   "en": "The breath count is fast for this age. It can be a sign of pneumonia.",
+   "pcm": "The breath count too fast for this age. E fit be sign of pneumonia.",
+   "yo": "Ìmí tí a kà yára jù fún ọjọ́ orí yìí. Ó lè jẹ́ àmì òtútù àyà.",
+   "ha": "Numfashin da aka ƙirga ya yi sauri ga wannan shekaru. Yana iya zama alamar ciwon huhu.",
+   "ig": "Iku ume a gụrụ dị ọsọ maka afọ a. Ọ nwere ike ịbụ ihe ịrịba ama nke oyi baa."
   }
  },
  "globalRules": [
@@ -502,6 +516,37 @@
    },
    "level": 2,
    "why": "r_many"
+  },
+  {
+   "if": {
+    "scd": true,
+    "with": "fever"
+   },
+   "level": 3,
+   "why": "r_scd_fever"
+  },
+  {
+   "if": {
+    "scd": true,
+    "minTemp": 38
+   },
+   "level": 3,
+   "why": "r_scd_fever"
+  },
+  {
+   "if": {
+    "fastBreathing": true
+   },
+   "level": 2,
+   "why": "r_fast_breathing"
+  },
+  {
+   "if": {
+    "fastBreathing": true,
+    "maxAgeM": 1
+   },
+   "level": 3,
+   "why": "r_fast_breathing"
   }
  ],
  "symptoms": [
@@ -2438,6 +2483,20 @@
     }
    ],
    "currency": "৳"
+  }
+ ],
+ "breathing": [
+  {
+   "maxAgeM": 1,
+   "min": 60
+  },
+  {
+   "maxAgeM": 11,
+   "min": 50
+  },
+  {
+   "maxAgeM": 59,
+   "min": 40
   }
  ]
 }

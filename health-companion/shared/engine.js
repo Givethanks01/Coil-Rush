@@ -1,6 +1,6 @@
 /* FirstSign triage engine — safety-first, deterministic, explainable.
  * Same rules as ios/FirstSign/Triage/TriageEngine.swift. Keep them in step.
- * input: { ageM, pregnant, redFlags:[id], symptoms:[id], days, severity(1-3), temp(°C|null) }
+ * input: { ageM, pregnant, scd, redFlags:[id], symptoms:[id], days, severity(1-3), temp(°C|null), breaths(per minute|null) }
  * output: { level(0-3), levelKey, reasons:[key], flags:[id] }
  */
 (function (root) {
@@ -11,13 +11,27 @@
     if (c.minSeverity != null && !(x.severity >= c.minSeverity)) return false;
     if (c.minTemp != null && !(x.temp != null && x.temp >= c.minTemp)) return false;
     if (c.pregnant != null && !!x.pregnant !== c.pregnant) return false;
+    if (c.scd != null && !!x.scd !== c.scd) return false;
+    if (c.fastBreathing != null && !!x.fastBreathing !== c.fastBreathing) return false;
     if (c.with != null && !(x.symptoms || []).includes(c.with)) return false;
     if (c.minSymptoms != null && !((x.symptoms || []).length >= c.minSymptoms)) return false;
     return true;
   }
 
+  // WHO IMCI cut-offs, under-5s only. cutoff is null for older ages: the app shows the number and does not judge it.
+  function breathing(kb, ageM, rate) {
+    const band = (kb.breathing || []).find(b => ageM <= b.maxAgeM);
+    return { cutoff: band ? band.min : null, fast: !!band && rate != null && rate >= band.min };
+  }
+
+  // Sickle cell disease from the genotype field, or from what a person typed under long-term conditions.
+  function hasSCD(genotype, cond) {
+    return /^(SS|SC)$/.test(genotype || '') || /sickle\s*cell(?!\s*trait)|\b(Hb\s*)?(SS|SC)\b/.test((cond || '').replace(/sickle/i, 'sickle').replace(/cell/i, 'cell'));
+  }
+
   function evaluate(kb, x) {
-    x = Object.assign({ ageM: 360, pregnant: false, redFlags: [], symptoms: [], days: 0, severity: 1, temp: null }, x);
+    x = Object.assign({ ageM: 360, pregnant: false, scd: false, redFlags: [], symptoms: [], days: 0, severity: 1, temp: null, breaths: null }, x);
+    x.fastBreathing = breathing(kb, x.ageM, x.breaths).fast;
     const hits = []; // {level, why}
     if (x.redFlags.length) hits.push({ level: 3, why: 'r_redflag' });
     for (const id of x.symptoms) {
@@ -65,6 +79,6 @@
 
   function bucketDays(n) { if (n == null) return null; return n >= 14 ? 14 : n >= 7 ? 7 : n >= 3 ? 3 : n; }
 
-  const api = { evaluate, parse, holds, norm, bucketDays };
+  const api = { evaluate, breathing, hasSCD, parse, holds, norm, bucketDays };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FirstSignEngine = api;
 })(this);

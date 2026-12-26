@@ -8,15 +8,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>FirstSign — health first-answer companion</title>
-<meta name="claude:search" content="A mobile health first-answer companion app that looks and behaves like a native iPhone app: inset grouped lists, large titles that collapse on scroll, page sheets, a Dynamic Island with live activities and iOS-style notification banners, shown inside an iPhone frame on desktop. People describe symptoms in English, Pidgin or Yoruba, answer danger-sign questions, and get a triage level: home care, see a pharmacist, see a doctor today, or go to hospital now. Includes a family symptom diary with medicine reminders, a state and local-government picker for finding hospitals and doctors in Nigeria, a Discover tab with a weekly home remedy, health facts, medicine history and outbreak heroes, and a demo teleconsult with a countdown. Similar to a symptom checker or nurse triage line.">
+<meta name="claude:search" content="A mobile health first-answer companion that looks and behaves like a native iPhone app with Liquid Glass bars, a Dynamic Island and notification banners, shown inside an iPhone frame on desktop. People speak or type symptoms in English, Pidgin, Yoruba, Hausa or Igbo and get a triage level. It also has a breath counter, vaccine schedule, medicine tracker, health card, symptom diary, condition guides and a map of Nigerian states.">
 <style>
 /* VOICE   calm, clinical, kind: a nurse at the door, not a hospital form.
-   IDEA    it should be indistinguishable from a native iPhone app: system materials, inset grouped lists,
-           large titles, page sheets, Dynamic Island live activities and notification banners.
-   COLOUR  iOS system palette; teal tint (calm, never alarming); level colours green/blue/orange/red carry meaning only.
+   IDEA    a native iPhone app of the Liquid Glass generation: floating glass bars that bend what is behind them,
+           large round lists, page sheets, Dynamic Island live activities and notification banners.
+   MARK    a pulse line that draws the numeral 1, with one coral dot at its peak: the first sign. The dot is the voice button.
+   COLOUR  deep teal ink, teal tint, one coral accent; level colours green/blue/orange/red carry meaning only.
    TYPE    SF Pro via the system stack, iOS text styles (34/28/22/20/17/15/13/11). */
 :root{color-scheme:light dark;
- --tint:light-dark(#0B8F86,#35C4B7);--coral:#FF6B4A;
+ --tint:light-dark(#0A7F77,#3CCFC1);--on:light-dark(#FFF,#00211E);--coral:#FF6B4A;--ink:#053B38;
+ --glass:light-dark(rgba(255,255,255,.62),rgba(44,46,50,.55));--glassline:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.18));--glassdrop:light-dark(rgba(20,40,45,.16),rgba(0,0,0,.5));
  --green:light-dark(#34C759,#30D158);--blue:light-dark(#007AFF,#0A84FF);--orange:light-dark(#FF9500,#FF9F0A);--red:light-dark(#FF3B30,#FF453A);
  --purple:light-dark(#AF52DE,#BF5AF2);--pink:light-dark(#FF2D55,#FF375F);--indigo:light-dark(#5856D6,#5E5CE6);--teal:light-dark(#30B0C7,#40C8E0);
  --mint:light-dark(#00C7BE,#63E6E2);--yellow:light-dark(#FFCC00,#FFD60A);--brown:light-dark(#A2845E,#AC8E68);--gray:#8E8E93;
@@ -58,32 +60,46 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #side .grp button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;font-size:15px;position:relative}
 #side .grp button+button:before{content:"";position:absolute;left:55px;right:0;top:0;height:.5px;background:var(--sep)}
 #side .grp button:hover{background:var(--fill)}
-#side .cap{font-size:13px;color:var(--l2);text-transform:uppercase;margin:10px 14px -6px}
+#side .cap{font-size:14px;font-weight:600;color:var(--l2);margin:10px 14px -6px}
 
 /* ---------- app shell ---------- */
 #app{position:absolute;inset:0;background:var(--bg);overflow:hidden;transform-origin:50% 0;transition:transform .5s var(--spring),border-radius .5s var(--spring),filter .5s var(--spring)}
 .frame #app{border-radius:58px}
 .sheet-open:not(.sheet-half) #app{transform:translateY(calc(var(--sat) - 4px)) scale(.915);border-radius:14px;filter:brightness(.86)}
-#page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:calc(var(--sat) + 44px) 0 calc(var(--sab) + 49px + 28px)}
+#page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:calc(var(--sat) + 52px) 0 calc(var(--sab) + 104px);
+ background:radial-gradient(130% 300px at 12% -20px,light-dark(#BFEDE6,#0C4A45),transparent 72%) local,radial-gradient(90% 260px at 104% -10px,light-dark(#FFD9CB,#4A2219),transparent 70%) local}
 #page::-webkit-scrollbar{display:none}
-#nav{position:absolute;left:0;right:0;top:0;z-index:6;height:calc(var(--sat) + 44px);padding:var(--sat) 16px 0;display:flex;align-items:center;justify-content:flex-end;gap:18px;transition:background .2s,box-shadow .2s}
-#nav.solid{background:var(--navm);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 .5px 0 var(--sep)}
-#nav .it{position:absolute;left:90px;right:90px;bottom:0;height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#nav{position:absolute;left:0;right:0;top:0;z-index:6;height:calc(var(--sat) + 52px);padding:var(--sat) 16px 0;display:flex;align-items:center;justify-content:flex-end;gap:10px;pointer-events:none}
+#nav>*{pointer-events:auto}
+#nav:before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:linear-gradient(var(--bg) 20%,transparent);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+#nav.solid:before{opacity:1}
+#nav .it{position:absolute;left:20px;right:170px;bottom:0;height:52px;display:flex;align-items:center;font-weight:700;font-size:20px;letter-spacing:-.01em;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #nav.solid .it{opacity:1}
-#nav .nbtn{color:var(--tint);display:grid;place-items:center;min-width:30px;height:44px;position:relative}
-#nav .nbtn svg{width:24px;height:24px}
-.sos{background:var(--red);color:#fff;font:700 13px/1 var(--font);letter-spacing:.02em;padding:7px 11px;border-radius:14px;display:inline-flex;gap:4px;align-items:center}
-.sos svg{width:14px;height:14px;stroke-width:2.6}
+#nav .nbtn{color:var(--label);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;position:relative;flex:none}
+#nav .nbtn svg{width:22px;height:22px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);
+ box-shadow:inset 0 1px 1px var(--glassline),inset 0 0 0 .5px var(--glassline),inset 0 -6px 12px -8px var(--glassline),0 8px 28px var(--glassdrop)}
+.sos{background:linear-gradient(#FF5B50,#E8281C);color:#fff;font:700 15px/1 var(--font);padding:0 16px;height:44px;border-radius:22px;display:inline-flex;gap:6px;align-items:center;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 6px 18px rgba(232,40,28,.32)}
+.sos svg{width:16px;height:16px;stroke-width:2.6}
 .lt{padding:2px 16px 6px}
-.lt .eb{font:600 13px/18px var(--font);text-transform:uppercase;color:var(--l2);letter-spacing:0}
+.lt .eb{font:600 15px/20px var(--font);color:var(--l2)}
 .lt h1{font:700 34px/41px var(--font);margin:0;letter-spacing:-.02em}
 
-/* tab bar */
-#tabbar{position:absolute;left:0;right:0;bottom:0;z-index:6;height:calc(49px + var(--sab));padding-bottom:var(--sab);display:flex;background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 -.5px 0 var(--sep)}
-#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;gap:2px;font:500 10px/12px var(--font);letter-spacing:.01em;color:light-dark(#999,#8E8E93)}
-#tabbar svg{width:26px;height:26px;stroke-width:1.9}
-#tabbar .on{color:var(--tint)}
-#tabbar .on svg{fill:currentColor;fill-opacity:.22;stroke-width:2.1}
+/* tab bar: a floating glass capsule plus the voice dot */
+#app:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--sab) + 92px);z-index:5;pointer-events:none;background:linear-gradient(transparent,var(--bg) 88%)}
+#tabbar{position:absolute;left:14px;right:14px;bottom:max(14px,calc(var(--sab) - 10px));z-index:6;height:62px;display:flex;gap:8px}
+#tabbar .tb{position:relative;flex:1;display:flex;border-radius:31px;padding:4px;--n:5}
+#tabbar .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n));transform:translateX(calc(var(--i)*100%));transition:transform .5s var(--bounce)}
+#tabbar .pill:before{content:"";position:absolute;inset:0 -3px;border-radius:27px;background:light-dark(rgba(10,127,119,.14),rgba(60,207,193,.2))}
+#tabbar .tb button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 9.6px/12px var(--font);letter-spacing:-.025em;color:var(--label);overflow:hidden;border-radius:27px}
+#tabbar .tb span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabbar .tb svg{width:24px;height:24px;stroke-width:1.9;transition:transform .4s var(--bounce)}
+#tabbar .tb .on{color:var(--tint)}
+#tabbar .tb .on svg{fill:currentColor;fill-opacity:.24;stroke-width:2.1}
+#tabbar button:active svg{transform:scale(.86)}
+.dot3{border-radius:50%;color:#fff;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 32% 24%,#FFD9C9 0,#FF9A78 24%,#FF6B4A 56%,#DE4526 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 12px rgba(160,30,10,.28),0 8px 22px rgba(255,107,74,.42)}
+#tabbar .dot3{width:62px;height:62px;transition:transform .3s var(--bounce)}#tabbar .dot3:active{transform:scale(.9)}
+#tabbar .dot3 svg{width:26px;height:26px;stroke-width:2.2}
 
 /* status bar, island, home indicator */
 #status{display:none}
@@ -132,34 +148,34 @@ body:not(.frame) #island.idle{opacity:0;pointer-events:none}
 .frame #banner{top:56px}
 
 /* ---------- lists ---------- */
-.sh{font:400 13px/18px var(--font);text-transform:uppercase;color:var(--l2);padding:0 32px 7px;margin-top:24px;letter-spacing:0}
-.sf{font:400 13px/18px var(--font);color:var(--l2);padding:7px 32px 0;letter-spacing:0}
+.sh{font:600 15px/20px var(--font);color:var(--l2);padding:0 34px 8px;margin-top:26px}
+.sf{font:400 13px/18px var(--font);color:var(--l2);padding:9px 34px 0;letter-spacing:0}
 .h2{display:flex;align-items:baseline;padding:0 20px;margin:28px 0 10px}
 .h2 h2{flex:1;font:700 22px/28px var(--font);margin:0;letter-spacing:-.01em}
 .h2 button,.h2 a{color:var(--tint);font-size:17px}
-.list{margin:0 16px;background:var(--cell);border-radius:10px;overflow:hidden}
-.cell{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;position:relative;width:100%;color:var(--label);font-size:17px;line-height:22px;--inset:16px}
-.cell.ico{--inset:57px}.cell.lead{--inset:68px}
-.cell:not(:last-child):after{content:"";position:absolute;right:0;bottom:0;left:var(--inset);height:.5px;background:var(--sep)}
+.list{margin:0 16px;background:var(--cell);border-radius:26px;overflow:hidden}
+.cell{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 18px;position:relative;width:100%;color:var(--label);font-size:17px;line-height:22px;--inset:18px}
+.cell.ico{--inset:62px}.cell.lead{--inset:70px}
+.cell:not(:last-child):after{content:"";position:absolute;right:18px;bottom:0;left:var(--inset);height:.5px;background:var(--sep)}
 button.cell:active,a.cell:active,label.cell:active{background:var(--press)}
-.cell .tx{flex:1;padding:11px 0;display:flex;flex-direction:column;gap:1px}
+.cell .tx{flex:1;padding:13px 0;display:flex;flex-direction:column;gap:1px}
 .cell .tx small{font-size:15px;line-height:20px;color:var(--l2)}
 .cell .val{color:var(--l2);text-align:right;flex:none;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .chev{color:var(--l3);flex:none;margin-left:-2px}
 .cell .ck{color:var(--tint);flex:none}
 .cell.tintx{color:var(--tint)}.cell.redx{color:var(--red)}.cell.center{justify-content:center}
-.sq{width:29px;height:29px;border-radius:7px;display:grid;place-items:center;color:#fff;flex:none;background:var(--c,var(--gray))}
-.sq svg{width:18px;height:18px;stroke-width:2.2}
+.sq{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none;background:linear-gradient(color-mix(in srgb,var(--c,var(--gray)) 82%,#fff),var(--c,var(--gray)))}
+.sq svg{width:19px;height:19px;stroke-width:2.2}
 .ovsel{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
 .cell input[type=text],.cell input[type=number],.cell input[type=search]{border:0;background:none;outline:0;font-size:17px;flex:1;padding:11px 0;min-height:44px}
 .cell input.r{text-align:right;color:var(--l2)}
 .cell textarea,.ta{border:0;background:none;outline:0;width:100%;min-height:88px;resize:none;font-size:17px;line-height:22px;padding:11px 0}
 
 /* controls */
-.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;gap:0;position:relative}
-.seg button{flex:1;text-align:center;height:28px;border-radius:7px;font:500 13px var(--font);white-space:nowrap;padding:0 6px;transition:background .2s}
+.seg{display:flex;background:var(--fill);border-radius:20px;padding:3px;gap:0;position:relative}
+.seg button{flex:1;text-align:center;height:34px;border-radius:17px;font:500 14px var(--font);white-space:nowrap;padding:0 6px;transition:background .2s}
 .seg button.on{background:light-dark(#FFF,#636366);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
-.seg.lg button{height:32px;font-size:14px}
+.seg.lg button{height:36px;border-radius:18px}
 .segwrap{padding:0 16px}
 .sw{position:relative;width:51px;height:31px;flex:none;display:inline-block}
 .sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
@@ -167,11 +183,11 @@ button.cell:active,a.cell:active,label.cell:active{background:var(--press)}
 .sw i:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06);transition:transform .3s var(--spring)}
 .sw input:checked+i{background:var(--green)}
 .sw input:checked+i:after{transform:translateX(20px)}
-.stp{display:flex;background:var(--fill);border-radius:8px;height:32px;flex:none}
+.stp{display:flex;background:var(--fill);border-radius:18px;height:36px;flex:none}
 .stp button{width:47px;display:grid;place-items:center}
 .stp button+button{box-shadow:-.5px 0 0 var(--sep)}
 .stp svg{width:18px;height:18px}
-.search{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:10px;height:36px;padding:0 8px;margin:0 16px 8px;color:var(--l2)}
+.search{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:22px;height:44px;padding:0 14px;margin:0 16px 8px;color:var(--l2)}
 .search svg{width:17px;height:17px}
 .search input{flex:1;border:0;background:none;outline:0;font-size:17px;color:var(--label)}
 .search input::placeholder{color:var(--l2)}
@@ -182,44 +198,66 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--fill)}
 input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--tint)}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0;box-shadow:0 .5px 4px rgba(0,0,0,.12),0 6px 13px rgba(0,0,0,.12)}
-.btn{height:50px;border-radius:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:600 17px var(--font);background:var(--tint);color:#fff;transition:opacity .2s,transform .15s}
+.btn{height:54px;border-radius:27px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:600 17px var(--font);background:var(--tint);color:var(--on);box-shadow:inset 0 1px 1px rgba(255,255,255,.35);transition:opacity .2s,transform .15s}
 .btn:active{opacity:.75}.btn[disabled]{opacity:.35;pointer-events:none}
-.btn.gray{background:var(--fill);color:var(--tint)}
+.btn.gray{background:var(--fill);color:var(--tint);box-shadow:none}
 .btn svg{width:20px;height:20px;stroke-width:2.3}
-.pillbtn{background:var(--fill);color:var(--tint);font:600 15px var(--font);padding:6px 14px;border-radius:15px;flex:none}
-.pillbtn.solid{background:var(--tint);color:#fff}
+.pillbtn{background:var(--fill);color:var(--tint);font:600 15px var(--font);padding:8px 16px;border-radius:18px;flex:none}
+.pillbtn.solid{background:var(--tint);color:var(--on)}
 .mono{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none;background:linear-gradient(180deg,var(--a),var(--b))}
 
 /* cards */
-.card{margin:0 16px;background:var(--cell);border-radius:12px;padding:14px 16px 16px}
+.card{margin:0 16px;background:var(--cell);border-radius:26px;padding:17px 18px 19px}
 .ebr{display:flex;align-items:center;gap:6px;font:600 15px/20px var(--font);color:var(--c)}
 .ebr svg{width:19px;height:19px;stroke-width:2.4}
 .ebr .r{white-space:nowrap;margin-left:auto;color:var(--l2);font-weight:400;display:flex;align-items:center;gap:4px}
-.ask textarea{display:block;width:100%;min-height:84px;border:0;outline:0;resize:none;border-radius:10px;background:var(--cell2);padding:11px 12px;font-size:17px;line-height:22px;margin:10px 0 12px}
-.avs{display:flex;gap:16px;overflow-x:auto;padding:6px 20px 4px;scrollbar-width:none}
-.avs::-webkit-scrollbar{display:none}
-.av{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;flex:none;font-size:13px;color:var(--l2)}
-.av .mono{width:60px;height:60px;font-size:24px;box-shadow:0 0 0 0 var(--tint);transition:box-shadow .2s}
-.av.on .mono{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--tint)}
-.av.on{color:var(--label);font-weight:600}
-.av span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.av .add{background:var(--fill);color:var(--tint)}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 16px}
-.tile{background:var(--cell);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font:600 15px/19px var(--font);min-height:86px;text-align:left}
-.tile:active{background:var(--press)}
+/* home */
+.fam{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 14px;scrollbar-width:none}.fam::-webkit-scrollbar{display:none}
+.fam button{display:flex;align-items:center;gap:8px;height:46px;border-radius:23px;padding:0 16px 0 5px;font:500 16px var(--font);background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08));flex:none;color:var(--l2)}
+.fam .on{background:var(--cell);color:var(--label);font-weight:600;box-shadow:0 0 0 2px var(--tint),0 6px 16px light-dark(rgba(10,80,75,.16),transparent)}
+.fam .plus{padding:0;width:46px;justify-content:center;color:var(--tint)}
+.hero{margin:0 16px;border-radius:34px;padding:22px 18px 18px;color:#fff;position:relative;overflow:hidden;isolation:isolate;
+ background:radial-gradient(70% 62% at 104% -6%,rgba(255,128,92,.95),transparent 72%),radial-gradient(90% 80% at -10% 108%,#1BC2AF,transparent 70%),linear-gradient(160deg,#0B7D75,#04403C 80%);box-shadow:0 18px 40px -16px light-dark(rgba(4,64,60,.6),#000)}
+.hero .mk{position:absolute;right:-4px;top:4px;width:140px;height:92px;z-index:-1}
+.hero h2{font:700 27px/32px var(--font);letter-spacing:-.02em;margin:2px 104px 16px 4px;text-wrap:balance}
+.hero textarea{display:block;width:100%;min-height:76px;border:0;outline:0;resize:none;border-radius:22px;padding:13px 16px;font-size:17px;line-height:22px;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.25)}
+.hero textarea::placeholder{color:rgba(255,255,255,.78)}
+.hero textarea:focus{background:rgba(255,255,255,.2)}
+.hero .row{display:flex;gap:10px;margin-top:12px}
+.hero .btn{background:#fff;color:#04403C;flex:1.35}
+.hero .btn.say{flex:1;color:#fff;background:linear-gradient(#FF8562,#F2512F)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 16px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 15px 8px 12px;border-radius:21px;background:var(--cell);font:500 15px/19px var(--font)}
+.chip svg{width:18px;height:18px;color:var(--c);stroke-width:2.3}
+.chip:active{background:var(--press)}
+.chip.sel{background:color-mix(in srgb,var(--tint) 14%,var(--cell));color:var(--tint);font-weight:600}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 16px}
+.tool{background:var(--cell);border-radius:26px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:12px;min-height:132px}
+.tool:active{transform:scale(.97)}.tool{transition:transform .25s var(--spring)}
+.tool .sq{width:42px;height:42px;border-radius:14px}.tool .sq svg{width:24px;height:24px}
+.tool b{display:block;font:600 17px/21px var(--font)}.tool small{display:block;font-size:14px;line-height:18px;color:var(--l2);margin-top:2px}
+.tool .bar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:auto}.tool .bar i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.tick{width:32px;height:32px;border-radius:50%;border:2px solid var(--l3);display:grid;place-items:center;color:transparent;flex:none;transition:background .2s,border-color .2s,transform .3s var(--bounce)}
+.tick svg{width:17px;height:17px;stroke-width:3}
+.tick.on{background:var(--green);border-color:var(--green);color:#fff}
+.tick:active{transform:scale(.85)}
+.ticks{display:flex;gap:8px;flex:none}.ticks>span{display:grid;justify-items:center;gap:3px}.ticks small{font-size:12px;line-height:14px;color:var(--l2)}
+.minihero{display:block;width:calc(100% - 32px);margin:0 16px;border-radius:26px;padding:18px;color:#fff;text-align:left;position:relative;overflow:hidden}
+.minihero .wm{position:absolute;right:-14px;bottom:-22px;opacity:.22}.minihero .wm svg{width:130px;height:130px;stroke-width:1.4}
+.minihero b{display:block;font:700 22px/27px var(--font);margin:4px 70px 4px 0;letter-spacing:-.01em}.minihero small{font-size:15px;line-height:20px;opacity:.9;display:block;margin-right:70px}
 .hl{display:block;width:calc(100% - 32px);margin:0 16px;text-align:left}
 .hl .card{margin:0}
 .hl .t{font:600 17px/22px var(--font);margin:8px 0 2px}.hl .s{color:var(--l2);font-size:15px;line-height:20px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 16px 0}
-.stats div{background:var(--cell);border-radius:12px;padding:10px 12px}
+.stats div{background:var(--cell);border-radius:20px;padding:12px 14px}
 .stats small{display:block;font-size:13px;color:var(--l2)}.stats b{font:700 22px/28px var(--font)}
 .bigv{font:700 34px/1 var(--font);letter-spacing:-.02em;margin:8px 0 2px}.bigv small{font:600 17px var(--font);color:var(--l2);margin-left:3px}
 .fig{position:relative;height:150px;margin-top:8px;color:var(--l2)}.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.today{display:block;margin:0 16px;height:430px;border-radius:20px;overflow:hidden;position:relative;color:#fff;text-align:left;width:calc(100% - 32px);box-shadow:0 12px 30px -10px rgba(0,0,0,.35);transition:transform .25s var(--spring)}
+.today{display:block;margin:0 16px;height:430px;border-radius:34px;overflow:hidden;position:relative;color:#fff;text-align:left;width:calc(100% - 32px);box-shadow:0 12px 30px -10px rgba(0,0,0,.35);transition:transform .25s var(--spring)}
 .today:active{transform:scale(.97)}
 .today .wm{position:absolute;right:-40px;bottom:60px;opacity:.2}.today .wm svg{width:260px;height:260px;stroke-width:1.4}
 .today .tp{position:absolute;left:20px;right:20px;top:18px}
-.today .ey{font:600 13px/18px var(--font);text-transform:uppercase;opacity:.8;letter-spacing:.02em}
+.today .ey{font:600 15px/20px var(--font);opacity:.88}
 .today h3{font:800 30px/34px var(--font);margin:4px 0 0;letter-spacing:-.02em;text-wrap:balance}
 .today .bt{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.28));font-size:15px;line-height:20px}
 .today.short{height:300px}
@@ -228,31 +266,31 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .lvchip{display:inline-block;font:500 14px/18px var(--font);padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .lvchip::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px;box-shadow:0 0 0 2px #fff;vertical-align:1px}
 .prose ul{padding-left:22px;margin:0}
-.urgent,.know{display:flex;gap:12px;margin:22px 0 0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);--c:var(--red)}
+.urgent,.know{display:flex;gap:12px;margin:22px 0 0;padding:16px 18px;border-radius:22px;background:color-mix(in srgb,var(--c) 12%,transparent);--c:var(--red)}
 .know{--c:var(--purple)}
 .urgent>svg,.know>svg{flex:none;width:24px;height:24px;color:var(--c);margin-top:2px}
 .urgent b,.know b{color:var(--c);font-size:17px}.urgent p,.know p{margin:2px 0 0;font-size:16px;line-height:22px}
-.story{border-radius:16px;margin:0 16px;padding:16px;background:var(--cell)}
+.story{border-radius:26px;margin:0 16px;padding:16px;background:var(--cell)}
 .story p{margin:8px 0 0;font-size:17px;line-height:24px}
 .factq{font:700 22px/28px var(--font);margin:8px 0 10px;letter-spacing:-.01em}
 .year{font:800 44px/1 var(--font);color:var(--c,var(--blue));letter-spacing:-.03em}
-.meter{position:relative;margin:16px 0 6px}
-.meter .segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;height:8px}
-.meter .segs i{border-radius:2px;opacity:.28}.meter .segs i.on{opacity:1}
-.meter .segs i:first-child{border-radius:4px 2px 2px 4px}.meter .segs i:last-child{border-radius:2px 4px 4px 2px}
-.meter .mk{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:4px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.meter .lb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;font-size:11px;line-height:13px;color:var(--l2);margin-top:8px}
-.meter .lb span.on{color:var(--label);font-weight:600}
-.reshero{margin:0 16px;padding:20px 18px;border-radius:16px;background:var(--cell);text-align:center}
-.reshero .bub{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;background:var(--c)}
-.reshero .bub svg{width:32px;height:32px;stroke-width:2.2}
-.reshero h2{font:700 28px/34px var(--font);margin:0;color:var(--c);letter-spacing:-.01em}
-.reshero p{margin:6px 0 0;font-size:17px;line-height:22px;color:var(--l2)}
-.code{font:700 30px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-align:center;padding:22px;margin:0 16px;border-radius:12px;background:var(--cell)}
-pre.rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 16px;padding:14px;border-radius:12px;background:var(--cell);max-height:none}
+.res{padding:4px 20px 0;text-align:center;position:relative}
+.res:before{content:"";position:absolute;left:0;right:0;top:-110px;height:420px;background:radial-gradient(75% 60% at 50% 34%,color-mix(in srgb,var(--c) 34%,transparent),transparent);pointer-events:none}
+.res>*{position:relative}
+.gauge{width:276px;height:158px;margin:0 auto;display:block;overflow:visible}
+.gauge path{fill:none;stroke-width:17;stroke-linecap:round;opacity:.24}.gauge path.on{opacity:1}
+.gauge .kn{transform-origin:138px 142px;animation:sweep 1.1s var(--spring) both}
+@keyframes sweep{from{transform:rotate(-78deg)}}
+.res .ibub{width:74px;height:74px;border-radius:50%;margin:-78px auto 14px;display:grid;place-items:center;color:#fff;background:linear-gradient(color-mix(in srgb,var(--c) 80%,#fff),var(--c));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 10px 26px color-mix(in srgb,var(--c) 40%,transparent)}
+.res .ibub svg{width:36px;height:36px;stroke-width:2.1}
+.res h2{font:700 32px/36px var(--font);margin:0;letter-spacing:-.02em;text-wrap:balance}
+.res p{margin:8px auto 0;font-size:17px;line-height:23px;color:var(--l2);max-width:330px;text-wrap:pretty}
+.btn.lvl{background:var(--c);color:#fff}
+.code{font:700 30px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-align:center;padding:26px;margin:0 16px;border-radius:26px;background:var(--cell)}
+pre.rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 16px;padding:18px;border-radius:26px;background:var(--cell);max-height:none}
 .lv{font-size:13px;font-weight:600;color:var(--c)}
 .tag{font:600 12px/16px var(--font);padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--c,var(--tint)) 16%,transparent);color:var(--c,var(--tint));white-space:nowrap}
-.promo{margin:0 16px;border-radius:16px;padding:16px;color:#fff;background:linear-gradient(135deg,#0E9E93,#0B6F8F);display:flex;gap:14px;align-items:center}
+.promo{margin:0 16px;border-radius:26px;padding:18px;color:#fff;background:linear-gradient(135deg,#0E9E93,#0B6F8F);display:flex;gap:14px;align-items:center}
 .promo .sq{background:rgba(255,255,255,.22);width:44px;height:44px;border-radius:12px}.promo .sq svg{width:24px;height:24px}
 .promo b{display:block;font-size:17px}.promo small{opacity:.85;font-size:13px;line-height:18px;display:block}
 .promo .pillbtn{background:#fff;color:#0B7F77}
@@ -266,23 +304,23 @@ pre.rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,mon
 #scrim{position:absolute;inset:0;z-index:19;display:none}
 .sheet-open #scrim{display:block}
 .sheet-half #scrim{background:rgba(0,0,0,.28)}
-#sheet{position:absolute;z-index:20;left:0;right:0;bottom:0;top:calc(var(--sat) + 10px);display:flex;flex-direction:column;border-radius:12px 12px 0 0;overflow:hidden;
+#sheet{position:absolute;z-index:20;left:0;right:0;bottom:0;top:calc(var(--sat) + 10px);display:flex;flex-direction:column;border-radius:36px 36px 0 0;overflow:hidden;
  --bg:light-dark(#F2F2F7,#1C1C1E);--cell:light-dark(#FFF,#2C2C2E);--cell2:light-dark(#F2F2F7,#3A3A3C);background:var(--bg);transform:translateY(105%);transition:transform .5s var(--spring);box-shadow:0 -1px 0 rgba(0,0,0,.04)}
 .sheet-open #sheet{transform:none}
-#sheet.half{top:auto;max-height:calc(100% - var(--sat) - 40px);border-radius:14px 14px 0 0}
-.frame #sheet.half{border-radius:22px 22px 44px 44px;left:6px;right:6px;bottom:6px}
+#sheet.half{top:auto;max-height:calc(100% - var(--sat) - 40px);border-radius:36px 36px 0 0}
+.frame #sheet.half{border-radius:38px 38px 50px 50px;left:8px;right:8px;bottom:8px}
 #sheet.cover{top:0;border-radius:0;--bg:light-dark(#FFF,#000);--cell:light-dark(#F2F2F7,#1C1C1E)}
 .frame #sheet.cover{border-radius:58px}
 #sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--l3);margin:5px auto 0;flex:none}
-.snav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:50px;padding:0 16px;flex:none;touch-action:none;cursor:grab}
-.snav h3{margin:0;font:600 17px var(--font);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
-.snav h3 small{display:block;font:400 12px var(--font);color:var(--l2)}
-.snav .nb{color:var(--tint);font-size:17px;justify-self:start;display:flex;align-items:center;gap:2px;min-height:44px}
+.snav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;gap:8px;height:60px;padding:4px 16px 0;flex:none;touch-action:none;cursor:grab}
+.snav h3{margin:0;font:600 17px var(--font);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.snav h3 small{display:block;overflow:hidden;text-overflow:ellipsis;font:400 12px var(--font);color:var(--l2)}
+.snav .nb{color:var(--label);font:500 16px var(--font);justify-self:start;display:flex;align-items:center;gap:2px;height:42px;min-width:42px;justify-content:center;padding:0 15px;border-radius:21px;background:var(--cell);box-shadow:0 2px 10px light-dark(rgba(0,0,0,.06),transparent);white-space:nowrap}
 .snav .nb:last-child{justify-self:end}
-.snav .nb.b{font-weight:600}.snav .nb[disabled]{color:var(--l3);pointer-events:none}
+.snav .nb.b{font-weight:600;background:var(--tint);color:var(--on)}.snav .nb[disabled]{color:var(--l3);pointer-events:none}
 .snav .nb svg{width:22px;height:22px;stroke-width:2.4;margin-left:-6px}
-.snav .x{width:30px;height:30px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--l2);justify-self:end}
-.snav .x svg{width:16px;height:16px;margin:0;stroke-width:2.8}
+.snav .x{width:42px;height:42px;border-radius:50%;background:var(--cell);display:grid;place-items:center;color:var(--l2);justify-self:end}
+.snav .x svg{width:19px;height:19px;margin:0;stroke-width:2.5}
 .sbody{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(var(--sab) + 28px);scrollbar-width:none;overscroll-behavior:contain}
 .sbody::-webkit-scrollbar{display:none}
 .sfoot{flex:none;padding:10px 16px calc(var(--sab) + 12px);background:var(--bg)}
@@ -305,11 +343,53 @@ pre.rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,mon
 .storyhero{height:300px;position:relative;color:#fff;padding:calc(18px) 20px;display:flex;flex-direction:column;justify-content:flex-end}
 .storyhero .wm{position:absolute;right:-30px;top:20px;opacity:.2}.storyhero .wm svg{width:240px;height:240px;stroke-width:1.3}
 .storyhero h2{font:800 30px/34px var(--font);margin:4px 0 0;letter-spacing:-.02em;position:relative}
-.storyhero .x{position:absolute;right:16px;top:16px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px)}
-.storyhero .x svg{width:16px;height:16px;stroke-width:2.8}
+.storyhero .x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.storyhero .x svg{width:19px;height:19px;stroke-width:2.5}
 .prose{padding:6px 20px 0;font-size:17px;line-height:25px}
 .prose h4{font:700 20px/25px var(--font);margin:22px 0 6px}
 .prose ol{padding-left:22px;margin:0}.prose li{margin:6px 0}
+/* voice */
+.voice{text-align:center;padding:0 24px}
+.orbw{position:relative;width:230px;height:230px;margin:6px auto 0;display:grid;place-items:center}
+.orbw i{position:absolute;inset:50px;border-radius:50%;border:2px solid rgba(255,107,74,.55);opacity:0}
+.on-air .orbw i{animation:rip 2.4s linear infinite}.on-air .orbw i:nth-child(2){animation-delay:.8s}.on-air .orbw i:nth-child(3){animation-delay:1.6s}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.orbw .dot3{width:130px;height:130px;transition:transform .18s ease-out;transform:scale(var(--lv,1))}
+.orbw .dot3 svg{width:48px;height:48px;stroke-width:1.9}
+.on-air .orbw .dot3{animation:breathe 1.6s ease-in-out infinite alternate}@keyframes breathe{to{transform:scale(1.07)}}
+.heard{font:600 24px/31px var(--font);letter-spacing:-.01em;min-height:62px;margin:4px 0 0;text-wrap:balance}.heard.dim{color:var(--l3)}
+.ex{display:block;width:100%;text-align:left;background:var(--cell);border-radius:22px;padding:13px 18px;font-size:16px;line-height:21px;margin-top:8px}.ex:active{background:var(--press)}
+/* breath counter */
+.bcount{position:relative;width:268px;height:268px;margin:14px auto 0;display:block;border-radius:50%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bcount svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.bcount .disc{position:absolute;inset:26px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:radial-gradient(circle at 34% 24%,#5FE3D3,#12A294 46%,#07635D);box-shadow:inset 0 2px 2px rgba(255,255,255,.55),0 18px 40px -10px rgba(7,99,93,.6);transition:transform .12s ease-out}
+.bcount:active .disc{transform:scale(.95)}
+.bcount.beat .disc{animation:beat .32s var(--bounce)}@keyframes beat{40%{transform:scale(1.05)}}
+.bcount b{font:700 76px/1 var(--font);letter-spacing:-.04em}.bcount small{font:600 16px/20px var(--font);opacity:.92;margin-top:6px;max-width:150px;text-align:center}
+.scale{position:relative;height:12px;border-radius:6px;margin:34px 34px 8px;background:linear-gradient(90deg,var(--green) var(--cut),var(--orange) var(--cut))}
+.scale:before{content:"";position:absolute;left:var(--cut);top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--label)}
+.scale u{position:absolute;top:-7px;left:var(--p);width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 0 0 5px var(--c)}
+.scale span{position:absolute;left:var(--cut);bottom:22px;transform:translateX(-50%);font:600 13px var(--font);white-space:nowrap;color:var(--l2)}
+/* vaccines and courses */
+.ringh{display:flex;align-items:center;gap:18px;padding:6px 24px 4px}
+.ringh svg{width:92px;height:92px;flex:none;transform:rotate(-90deg)}.ringh .rw{position:relative;flex:none}.ringh .rw b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px var(--font)}
+.ringh h2{font:700 24px/28px var(--font);margin:0;letter-spacing:-.01em}.ringh p{margin:4px 0 0;color:var(--l2);font-size:15px;line-height:20px}
+.vh{display:flex;align-items:baseline;gap:8px;padding:0 34px 8px;margin-top:24px;font:600 17px/22px var(--font)}.vh span{margin-left:auto;font:400 15px/20px var(--font);color:var(--l2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;padding:4px 18px 18px}
+.grid button{border-radius:16px;padding:9px 4px 8px;text-align:center;background:var(--cell2);font:600 13px/16px var(--font);color:var(--l2)}
+.grid button small{display:block;font:400 12px/15px var(--font)}.grid .on{background:var(--green);color:#fff}.grid .now{box-shadow:0 0 0 2px var(--tint);color:var(--label)}
+/* health card */
+.pass{margin:8px 16px 0;border-radius:32px;color:#fff;overflow:hidden;position:relative;background:radial-gradient(80% 50% at 100% 0,rgba(255,128,92,.95),transparent 70%),linear-gradient(165deg,#0E968B,#04403C 70%);box-shadow:0 22px 44px -18px rgba(4,64,60,.7)}
+.pass .in{padding:20px 20px 6px}.pass .top{display:flex;align-items:center;gap:10px;font:600 16px var(--font)}.pass .top .appicon{width:30px;height:30px}
+.pass h2{font:700 30px/34px var(--font);margin:20px 0 2px;letter-spacing:-.02em}.pass .sub{opacity:.88;font-size:16px}
+.pass dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:20px 0 16px}.pass dt{font-size:14px;opacity:.82}.pass dd{margin:1px 0 0;font:600 20px/24px var(--font);overflow-wrap:anywhere}.pass dd.sm{font-size:17px;line-height:22px}.pass .w{grid-column:1/-1}
+.pass .qr{background:#fff;color:#04302D;margin:0 14px 14px;border-radius:22px;padding:14px;display:flex;gap:14px;align-items:center;font-size:14px;line-height:19px}.pass .qr svg{width:116px;height:116px;flex:none}
+/* map */
+.nmap{display:block;width:calc(100% - 32px);margin:0 16px}.nmap svg{width:100%;height:auto;display:block;overflow:visible}
+.nmap path{fill:light-dark(#CFE7E3,#12403C);stroke:var(--bg);stroke-width:2.4;stroke-linejoin:round;cursor:pointer;transition:fill .2s}.nmap path:hover{fill:light-dark(#A5D8D1,#1B5C56)}
+.nmap path.on{fill:var(--coral)}
+.nmap circle{fill:#fff;stroke:var(--coral);stroke-width:7}
+.sample{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:9px 16px;border-radius:20px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));font-size:14px;line-height:18px;color:var(--l2)}.sample button{margin-left:auto;color:var(--tint);font-weight:600;flex:none}
 #splash{position:absolute;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;transition:opacity .4s}
 #splash.out{opacity:0;pointer-events:none}
 #splash .appicon{width:108px;height:108px}
@@ -344,10 +424,13 @@ const S = /*__STRINGS__*/null;
 const LOC = /*__LOC__*/null;
 const DISC = /*__DISC__*/null;
 const COND = /*__COND__*/null;
+const VAX = /*__VAX__*/null;
+const MAP = /*__MAP__*/null;
 const ICONS = /*__ICONS__*/{};
-const E = window.FirstSignEngine;
+const E = window.FirstSignEngine, T = window.FirstSignTracker;
 const KEY = 'firstsign.v1';
 try { if (!localStorage.getItem(KEY) && localStorage.getItem('ilera.v1')) { localStorage.setItem(KEY, localStorage.getItem('ilera.v1')); localStorage.removeItem('ilera.v1'); } } catch (e) {} // data saved before the rename
+const LVB = ['#1B7F3B', '#0A66E0', '#B85600', '#D3261A']; // level buttons: dark enough for white text
 const LV = ['var(--green)', 'var(--blue)', 'var(--orange)', 'var(--red)'];
 const LANGS = [['en', 'English'], ['pcm', 'Pidgin'], ['yo', 'Yorùbá'], ['ha', 'Hausa'], ['ig', 'Igbo']];
 const DAYS = [[0, 'd_today'], [1, 'd_1'], [2, 'd_2'], [3, 'd_3'], [7, 'd_7'], [14, 'd_14']];
@@ -360,14 +443,15 @@ const SPEC_IC = { gp: ['stethoscope', 'blue'], paeds: ['baby', 'pink'], obgyn: [
 const DIR_IC = { nhfr: ['building', 'blue'], mdcn: ['badge-check', 'green'], ncdc: ['megaphone', 'orange'], nhia: ['shield-check', 'indigo'] };
 const uid = () => Math.random().toString(36).slice(2, 10);
 const defaults = () => ({ lang: 'en', country: 'NG', consent: false, plan: 'free', notifs: true,
-  profiles: [{ id: 'me', name: '', ageM: 360, pregnant: false, cond: '' }], entries: [], bookings: [], active: 'me', state: '', lga: '', live: [], reminders: [] });
+  profiles: [{ id: 'me', name: '', ageM: 360, pregnant: false, cond: '' }], entries: [], bookings: [], active: 'me', state: '', lga: '', live: [], reminders: [], meds: [], vax: {}, sample: false });
 let st;
 try { st = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { st = defaults(); }
-st.live = (st.live || []).filter(x => x.end > Date.now() - 6e4); st.reminders = st.reminders || [];
+st.live = (st.live || []).filter(x => x.end > Date.now() - 6e4); st.reminders = st.reminders || []; st.meds = st.meds || []; st.vax = st.vax || {};
+const syncAges = () => st.profiles.forEach(p => { if (p.dob) p.ageM = T.ageMonths(p.dob, new Date()); }); syncAges();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 let tab = (location.hash || '#check').slice(1); if (!TABS.some(x => x[0] === tab)) tab = 'check';
 if (location.hash === '#family') setTimeout(() => familySheet(), 700);
-let flow = null, lastResult = null, diaryFilter = 'all', sheetCtx = null, condGroup = 'women', condQ = '';
+let flow = null, lastResult = null, bc = null, vcs = null, medDraft = null, vaxPid = null, diaryFilter = 'all', sheetCtx = null, condGroup = 'women', condQ = '';
 
 const t = k => (S[k] && (S[k][st.lang] || S[k].en)) || k;
 const L = o => (o && (o[st.lang] || o.en)) || '';
@@ -377,11 +461,14 @@ const CHEV = `<svg class="chev" width="8" height="13" viewBox="0 0 8 13" aria-hi
 const CHECK = `<svg class="ck" width="17" height="14" viewBox="0 0 17 14" aria-hidden="true"><path d="M1.8 7.6 6.2 12 15.2 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const EXT = `<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let aiN = 0;
-const appIcon = (cls = 'appicon') => { const id = 'ai' + (++aiN); return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#2BC6B6"/><stop offset="1" stop-color="#0A7C75"/></linearGradient></defs><rect width="120" height="120" rx="27" fill="url(#${id})"/><circle cx="92" cy="28" r="9" fill="#FF6B4A"/><g transform="translate(26 28) scale(2.85)" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICONS['heart-pulse']}</g></svg>`; };
+// The mark: a pulse line that draws the numeral 1, with one coral dot at its peak.
+const PULSE = 'M14 80H40L63 35V90L74 72H106';
+const appIcon = (cls = 'appicon') => { const id = 'ai' + (++aiN); return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#15B3A4"/><stop offset="1" stop-color="#05413D"/></linearGradient><radialGradient id="${id}g" cx=".54" cy=".25" r=".42"><stop offset="0" stop-color="#FF8A66" stop-opacity=".6"/><stop offset="1" stop-color="#FF8A66" stop-opacity="0"/></radialGradient><radialGradient id="${id}d" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#FFD9C9"/><stop offset=".4" stop-color="#FF8A66"/><stop offset="1" stop-color="#F0502E"/></radialGradient></defs><rect width="120" height="120" rx="28" fill="url(#${id})"/><rect width="120" height="120" rx="28" fill="url(#${id}g)"/><path d="${PULSE}" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63" cy="30" r="11.5" fill="url(#${id}d)"/></svg>`; };
 const $ = s => document.querySelector(s);
 const prof = id => st.profiles.find(p => p.id === id) || st.profiles[0];
 const pname = p => p.name || t('me');
 const pidx = p => Math.max(0, st.profiles.indexOf(p));
+const isSCD = p => E.hasSCD(p.geno, p.cond);
 const mono = (p, size = 40) => { const [a, b] = MONO[pidx(p) % MONO.length]; return `<span class="mono" style="--a:${a};--b:${b};width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px">${esc(pname(p)[0].toUpperCase())}</span>`; };
 const ageText = m => m < 24 ? `${m} ${t('months')}` : `${Math.floor(m / 12)} ${t('years')}`;
 const sym = id => KB.symptoms.find(s => s.id === id);
@@ -422,39 +509,97 @@ const sw = (id, on, data = '') => `<label class="sw"><input type="checkbox" id="
 const lvTxt = l => `<span class="lv" style="--c:${LV[l]}">${esc(levelTitle(l))}</span>`;
 
 /* ---------- navigation chrome ---------- */
+const meBtn = () => `<button class="nbtn glass" data-act="settings" aria-label="${esc(t('settings'))}">${mono(prof(st.active), 36)}</button>`;
+const sosBtn = () => `<button class="sos" data-act="sos">${ic('phone')}${esc(t('sos'))}</button>`;
 const navCfg = () => ({
-  check: { title: t('app_name'), right: `<button class="sos" data-act="sos">${ic('phone')}${esc(t('sos'))}</button><button class="nbtn" data-act="settings" aria-label="${esc(t('settings'))}">${mono(prof(st.active), 32)}</button>` },
-  diary: { title: t('diary_title'), right: `<button class="nbtn" data-act="report" aria-label="${esc(t('doctor_report'))}">${ic('file-text')}</button><button class="nbtn" data-act="addEntry" aria-label="${esc(t('add_entry'))}">${ic('plus')}</button>` },
-  care: { title: t('care_title'), right: `<button class="sos" data-act="sos">${ic('phone')}${esc(t('sos'))}</button>` },
-  conditions: { title: t('cond_title'), right: `<button class="nbtn" data-act="settings" aria-label="${esc(t('settings'))}">${mono(prof(st.active), 32)}</button>` },
-  discover: { title: t('discover_title'), right: `<button class="nbtn" data-act="settings" aria-label="${esc(t('settings'))}">${mono(prof(st.active), 32)}</button>` }
+  check: { title: t('app_name'), right: sosBtn() + meBtn() },
+  diary: { title: t('diary_title'), right: `<button class="nbtn glass" data-act="report" aria-label="${esc(t('doctor_report'))}">${ic('file-text')}</button><button class="nbtn glass" data-act="addEntry" aria-label="${esc(t('add_entry'))}">${ic('plus')}</button>` },
+  care: { title: t('care_title'), right: sosBtn() },
+  conditions: { title: t('cond_title'), right: meBtn() },
+  discover: { title: t('discover_title'), right: meBtn() }
 }[tab]);
 const largeTitle = (title, eb) => `<div class="lt">${eb ? `<div class="eb">${esc(eb)}</div>` : ''}<h1>${esc(title)}</h1></div>`;
 
+// Built once per language so the selection pill can glide between tabs.
 function renderTabs() {
-  $('#tabbar').innerHTML = TABS.map(([k, i]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}" aria-current="${tab === k ? 'page' : 'false'}">${ic(i)}<span>${esc(t('tab_' + k))}</span></button>`).join('');
+  const el = $('#tabbar'), i = TABS.findIndex(x => x[0] === tab);
+  if (el.dataset.lang !== st.lang) {
+    el.dataset.lang = st.lang;
+    el.innerHTML = `<div class="tb glass"><i class="pill"></i>${TABS.map(([k, n]) => `<button data-tab="${k}">${ic(n)}<span>${esc(t('tab_' + k))}</span></button>`).join('')}</div><button class="dot3" data-act="voice" aria-label="${esc(t('vc_speak'))}">${ic('mic')}</button>`;
+    requestAnimationFrame(() => lens(el.querySelector('.tb'), 31));
+  }
+  el.querySelector('.tb').style.setProperty('--i', i);
+  el.querySelectorAll('[data-tab]').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i ? 'page' : 'false'); });
+}
+
+/* Liquid Glass: the rim of a bar bends what scrolls behind it. Chromium can run an SVG displacement map as a backdrop
+   filter; other browsers keep the plain frosted glass from the stylesheet. */
+const canLens = !!window.chrome && !/iPhone|iPad/.test(navigator.userAgent) && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
+const lensDone = {};
+function lens(el, r, depth = 17, scale = 46) {
+  if (!canLens || !el) return;
+  const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (!w || !h) return;
+  const id = `lens${w}x${h}`;
+  if (!lensDone[id]) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), im = g.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = x + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy), d = r - len - Math.min(Math.max(qx, qy), 0);
+      let nx = 0, ny = 0; if (len > 0) { nx = ox / len * Math.sign(px); ny = oy / len * Math.sign(py); } else if (qx > qy) nx = Math.sign(px); else ny = Math.sign(py);
+      const k = d < depth && d > 0 ? (1 - d / depth) ** 2 : 0, o = (y * w + x) * 4;
+      im.data[o] = 128 - nx * k * 127; im.data[o + 1] = 128 - ny * k * 127; im.data[o + 2] = 128; im.data[o + 3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feDisplacementMap in="b" in2="m" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+    lensDone[id] = 1;
+  }
+  el.style.backdropFilter = `url(#${id}) saturate(1.8)`;
 }
 
 /* ---------- views ---------- */
+const youngest = () => st.profiles.slice().sort((a, b) => a.ageM - b.ageM)[0];
+const vaxPlan = p => p.dob ? T.vaccinePlan(VAX, p.dob, st.vax[p.id], new Date(), p.sex) : null;
+const visitName = v => v.id === 'birth' ? t('vx_birth') : v.weeks ? `${v.weeks} ${t('vx_weeks')}` : v.years ? `${v.years} ${t('years')} · ${t('vx_girls')}` : `${v.months} ${t('months')}`;
+const medCourses = pid => st.meds.filter(m => !pid || m.pid === pid).map(m => ({ m, c: T.course(m, new Date()) }));
+const tick1 = (on, data, label) => `<button class="tick ${on ? 'on' : ''}" ${data} aria-pressed="${!!on}" aria-label="${esc(label)}">${ic('check')}</button>`;
+const shortDate = d => new Date(d).toLocaleDateString([], { day: 'numeric', month: 'short', ...(new Date(d).getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
+
+// What this person needs today, most urgent first.
+function todayCells(p) {
+  const out = [], now = new Date();
+  st.live.filter(l => l.pid === p.id || l.kind === 'consult').forEach(l => out.push(cell({ icon: l.kind === 'consult' ? 'video' : 'thermometer', c: l.kind === 'consult' ? 'green' : 'orange', title: l.kind === 'consult' ? t('live_consult') : t('recheck_title'), sub: l.label !== t('recheck_title') ? l.label : null, val: `<span class="num" data-cd="${l.id}">${cd(l.end - Date.now())}</span>`, valHtml: 1, act: 'island' })));
+  if (isSCD(p)) out.push(cell({ icon: 'dna', c: 'red', title: t('hc_geno') + ' ' + (p.geno || 'SS'), sub: t('hc_scd'), act: 'hcard', data: ` data-pid="${p.id}"`, chev: 1 }));
+  medCourses(p.id).forEach(({ m, c }) => { if (c.today.length) out.push(cell({ icon: 'pill', c: 'purple', title: m.name, sub: m.dose || `${t('md_day')} ${c.day}/${m.days}`, right: `<span class="ticks">${c.today.map(d => `<span>${tick1(d.taken, `data-dose="${m.id}|${d.key}"`, t('md_taken') + ' ' + m.name + ' ' + d.time)}<small class="num">${d.time}</small></span>`).join('')}</span>` })); });
+  if (p.dob && p.ageM < 132) { const s = T.vaccineSummary(vaxPlan(p)); if (s.due) out.push(cell({ icon: 'syringe', c: 'teal', title: t('vx_title'), sub: t('vx_due'), val: String(s.due), act: 'vax', data: ` data-pid="${p.id}"`, chev: 1 })); }
+  const last = st.entries.filter(e => e.type === 'check' && e.pid === p.id && now - e.ts < 7 * 864e5).slice(-1)[0];
+  if (last) out.push(cell({ icon: KB.levels[last.level].icon, c: ['green', 'blue', 'orange', 'red'][last.level], title: levelTitle(last.level), sub: `${t('hm_last')} · ${now - last.ts < 864e5 ? fmtDay(last.ts) : shortDate(last.ts)}`, data: ` data-entry="${last.id}"`, chev: 1 }));
+  return out;
+}
 function vCheck() {
-  const recent = st.entries.filter(e => e.type === 'check').slice(-3).reverse();
-  const r = weekly(DISC.remedies), live = st.live[0];
+  const p = prof(st.active), r = weekly(DISC.remedies), today = todayCells(p);
+  const kid = p.dob && p.ageM < 132 ? p : st.profiles.find(x => x.dob && x.ageM < 132), vs = kid && T.vaccineSummary(vaxPlan(kid)), mc = medCourses().filter(x => !x.c.complete && !x.c.over);
+  const tot = mc.reduce((n, x) => n + x.c.total, 0), tk = mc.reduce((n, x) => n + x.c.taken, 0);
+  const tool = (act, icon, c, title, sub, pct) => `<button class="tool" data-act="${act}" style="--c:var(--${c})"><span class="sq">${ic(icon)}</span><span><b>${esc(title)}</b><small>${esc(sub)}</small></span>${pct != null ? `<span class="bar"><i style="width:${pct}%"></i></span>` : ''}</button>`;
   return largeTitle(greet(), dateEb()) + `
-  <div class="gap"></div>
-  <section class="card ask"><div class="ebr" style="--c:var(--tint)">${ic('sparkles')}${esc(t('greeting'))}</div>
-    <textarea id="ask" aria-label="${esc(t('ask_placeholder'))}" placeholder="${esc(t('ask_examples'))}"></textarea>
-    <button class="btn" data-act="ask">${esc(t('ask_go'))}</button></section>
-  ${live ? `<div class="gap"></div><button class="hl" data-act="island"><div class="card"><div class="ebr" style="--c:var(--${live.kind === 'consult' ? 'green' : 'orange'})">${ic(live.kind === 'consult' ? 'video' : 'thermometer')}${esc(live.kind === 'consult' ? t('live_consult') : t('recheck_title'))}<span class="r num" data-cd="${live.id}">${cd(live.end - Date.now())}</span></div><div class="s" style="margin-top:4px">${esc(live.label)} · ${esc(pname(prof(live.pid)))}</div></div></button>` : ''}
+  <div class="fam" role="group" aria-label="${esc(t('who_is_sick'))}">${st.profiles.map(q => `<button class="${st.active === q.id ? 'on' : ''}" data-pick="${q.id}" aria-pressed="${st.active === q.id}">${mono(q, 36)}${esc(pname(q))}</button>`).join('')}<button class="plus" data-act="addPerson" aria-label="${esc(t('add_person'))}">${ic('plus')}</button></div>
+  ${st.sample ? `<div class="sample">${esc(t('sm_tag'))}<button data-act="sampleOff">${esc(t('sm_clear'))}</button></div>` : ''}
+  <section class="hero"><svg class="mk" viewBox="0 0 140 92" aria-hidden="true"><path d="M34 70H56L80 30V80L91 62H150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="25" r="10" fill="#FFE6DB"/><circle cx="80" cy="25" r="18" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></svg>
+    <h2>${esc(t('greeting'))}</h2>
+    <textarea id="ask" rows="2" aria-label="${esc(t('ask_placeholder'))}" placeholder="${esc(t('ask_examples'))}"></textarea>
+    <div class="row"><button class="btn say" data-act="voice">${ic('mic')}${esc(t('vc_speak'))}</button><button class="btn" data-act="ask">${esc(t('ask_go'))}</button></div></section>
+  ${h2(`${t('hm_today')} · ${pname(p)}`)}
+  <div class="list">${today.length ? today.join('') : cell({ icon: 'circle-check', c: 'green', title: t('hm_clear') })}</div>
   ${st.country === 'NG' && !st.state ? list([cell({ icon: 'map-pinned', c: 'blue', title: t('set_area'), sub: '37 ' + t('states').toLowerCase() + ' · 774 LGAs', act: 'area', chev: 1 })]) : ''}
-  ${h2(t('who_is_sick'))}
-  <div class="avs">${st.profiles.map(p => `<button class="av ${st.active === p.id ? 'on' : ''}" data-pick="${p.id}" aria-pressed="${st.active === p.id}">${mono(p, 60)}<span>${esc(pname(p))}</span></button>`).join('')}
-    <button class="av" data-act="addPerson"><span class="mono add" style="width:60px;height:60px">${ic('plus')}</span><span>${esc(t('add'))}</span></button></div>
+  ${h2(t('hm_tools'))}
+  <div class="tools">${tool('breath', 'wind', 'blue', t('br_title'), t('br_60'))}
+    ${tool('vax', 'syringe', 'teal', t('vx_title'), vs ? `${pname(kid)} · ${vs.given}/${vs.total}` : t('vx_sub'), vs ? vs.given / vs.total * 100 : null)}
+    ${tool('meds', 'pill', 'purple', t('md_title'), mc.length ? `${tk}/${tot} ${t('md_doses')}` : t('md_add'), mc.length ? tk / tot * 100 : null)}
+    ${tool('hcard', 'id-card', 'coral', t('hc_title'), p.geno || p.blood ? [p.geno, p.blood].filter(Boolean).join(' · ') : `${t('hc_geno')}, ${t('hc_blood').toLowerCase()}`)}</div>
   ${h2(t('common_symptoms'), `<button data-act="allSymptoms">${esc(t('see_all'))}</button>`)}
-  <div class="tiles">${QUICK.map(id => { const s = sym(id); return `<button class="tile" data-quick="${id}"><span class="sq" style="--c:var(--${SYM_C[id]})">${ic(s.icon)}</span>${esc(L(s.name))}</button>`; }).join('')}</div>
+  <div class="chips">${QUICK.map(id => { const x = sym(id); return `<button class="chip" data-quick="${id}" style="--c:var(--${SYM_C[id]})">${ic(x.icon)}${esc(L(x.name).split(' / ')[0])}</button>`; }).join('')}</div>
   ${h2(t('remedy_week'))}
-  <button class="hl" data-act="remedy" data-rid="${r.id}"><div class="card"><div class="ebr" style="--c:var(--green)">${ic(r.icon)}${esc(t('week_n'))} ${isoWeek(new Date())}<span class="r">${CHEV}</span></div>
-    <div class="t">${esc(L(r.title))}</div><div class="s">${esc(t('good_for'))}: ${esc(r.for)}</div></div></button>
-  ${recent.length ? h2(t('recent'), `<button data-tab="diary">${esc(t('see_all'))}</button>`) + `<div class="list">${recent.map(e => entryCell(e)).join('')}</div>` : ''}
+  <button class="minihero" data-act="remedy" data-rid="${r.id}" style="background:linear-gradient(140deg,#2FA36B,#0C5A3C)"><span class="wm">${ic(r.icon)}</span><small>${esc(t('week_n'))} ${isoWeek(new Date())}</small><b>${esc(L(r.title))}</b><small>${esc(t('good_for'))}: ${esc(r.for)}</small></button>
   <div class="sf" style="margin-top:22px">${esc(t('disclaimer'))}</div>`;
 }
 
@@ -465,11 +610,13 @@ function entryCell(e, swipe) {
   let icon, c, title;
   if (e.type === 'check') { icon = KB.levels[e.level].icon; c = ['green', 'blue', 'orange', 'red'][e.level]; title = flags || syms || t('new_check'); }
   else if (e.temp != null) { icon = 'thermometer'; c = e.temp >= 38 ? 'red' : 'orange'; title = e.temp.toFixed(1) + ' °C'; }
+  else if (e.breaths) { icon = 'wind'; c = 'blue'; title = `${e.breaths} ${t('br_rate')}`; }
   else if (e.meds) { icon = 'pill'; c = 'green'; title = e.meds; }
   else { icon = 'notebook-pen'; c = 'gray'; title = e.note; }
   const bits = [esc(pname(p))];
   if (e.type === 'check') bits.push(lvTxt(e.level));
   if (e.type === 'check' && e.temp != null) bits.push(`<span class="num">${e.temp.toFixed(1)} °C</span>`);
+  if (e.breaths && e.type === 'check') bits.push(`<span class="num">${e.breaths}/min</span>`);
   if (e.type !== 'check' && e.temp != null && e.meds) bits.push(esc(e.meds));
   if (e.note && title !== e.note) bits.push(esc(e.note.length > 60 ? e.note.slice(0, 60) + '…' : e.note));
   const c0 = cell({ icon, c, title, sub: bits.join(' · '), subHtml: 1, val: fmtTime(e.ts), cls: swipe ? 'fg' : '' });
@@ -479,51 +626,66 @@ function entryCell(e, swipe) {
 function vDiary() {
   const list0 = st.entries.filter(e => diaryFilter === 'all' || e.pid === diaryFilter).slice().reverse();
   const byDay = {}; list0.forEach(e => (byDay[fmtDay(e.ts)] ||= []).push(e));
-  const temps = list0.filter(e => e.temp != null), latest = temps[0];
-  const opts = [['all', 'All'], ...st.profiles.map(p => [p.id, pname(p)])];
+  const temps = list0.filter(e => e.temp != null), latest = temps[0], cp = latest && prof(latest.pid);
+  const opts = [['all', t('all_word')], ...st.profiles.map(p => [p.id, pname(p)])];
   const rem = st.reminders.filter(r => diaryFilter === 'all' || r.pid === diaryFilter);
   return largeTitle(t('diary_title')) + `
   <div class="segwrap" style="margin:4px 0 14px">${seg(opts, diaryFilter, 'data-filter', 'lg')}</div>
-  <section class="card"><div class="ebr" style="--c:var(--orange)">${ic('thermometer')}${esc(t('temp').replace(/\s*\(.*\)\s*/, ''))}<span class="r">${latest ? esc(t('latest')) + ' · ' + fmtTime(latest.ts) : esc(t('last14'))}</span></div>
-    ${latest ? `<div class="bigv num" style="${latest.temp >= 38 ? 'color:var(--red)' : ''}">${latest.temp.toFixed(1)}<small>°C</small></div>` : ''}
+  <section class="card"><div class="ebr" style="--c:var(--orange)">${ic('thermometer')}${esc(t('temp').replace(/\s*\(.*\)\s*/, ''))}<span class="r">${latest ? esc(pname(cp)) + ' · ' + esc(fmtDay(latest.ts).split(',')[0]) : esc(t('last14'))}</span></div>
+    ${latest ? `<div class="bigv num">${latest.temp.toFixed(1)}<small>°C</small>${latest.temp >= 38 ? ` <span class="tag" style="--c:var(--red);font-size:14px;padding:4px 10px;border-radius:12px;vertical-align:6px;letter-spacing:0">${esc(t('ch_fever'))}</span>` : ''}</div>` : ''}
     <div class="fig" id="chart"><svg></svg></div></section>
   <div class="stats"><div><small>${esc(t('checks_word'))}</small><b class="num">${list0.filter(e => e.type === 'check').length}</b></div>
     <div><small>${esc(t('max_temp'))}</small><b class="num">${temps.length ? Math.max(...temps.map(e => e.temp)).toFixed(1) + '°' : '—'}</b></div>
     <div><small>${esc(t('entries_word'))}</small><b class="num">${list0.length}</b></div></div>
-  ${list([cell({ icon: 'file-text', c: 'blue', title: t('doctor_report'), act: 'report', chev: 1 }), cell({ icon: 'plus', c: 'tint', title: t('add_entry'), act: 'addEntry', chev: 1 })])}
+  ${list([cell({ icon: 'file-text', c: 'blue', title: t('doctor_report'), act: 'report', chev: 1 }), cell({ icon: 'plus', c: 'tint', title: t('add_entry'), act: 'addEntry', chev: 1 }), cell({ icon: 'pill', c: 'purple', title: t('md_title'), act: 'meds', chev: 1 }), cell({ icon: 'syringe', c: 'teal', title: t('vx_title'), act: 'vax', chev: 1 })])}
   ${rem.length ? list(rem.map(r => cell({ icon: 'bell-ring', c: 'purple', title: r.med, sub: `${pname(prof(r.pid))} · ${r.every < 6e4 ? '10 s' : r.every / 36e5 + ' h'} · ${fmtTime(r.next)}`, right: `<button class="pillbtn" data-remoff="${r.id}">${esc(t('off'))}</button>` })), t('reminders')) : ''}
   ${list0.length ? Object.entries(byDay).map(([d, es]) => `<div class="sh">${esc(d)}</div><div class="list">${es.map(e => entryCell(e, true)).join('')}</div>`).join('')
     : `<div class="sf" style="text-align:center;margin-top:30px;font-size:15px">${esc(t('diary_empty'))}</div>`}`;
 }
 
+// One person per chart: with "All" selected it follows whoever was measured last.
 function drawChart() {
   const fig = $('#chart'); if (!fig) return;
-  const s = fig.querySelector('svg');
+  const s = fig.querySelector('svg'), mine = st.entries.filter(e => e.temp != null && (diaryFilter === 'all' || e.pid === diaryFilter)).sort((a, b) => a.ts - b.ts);
+  const pid = mine.length ? mine[mine.length - 1].pid : null, now = Date.now();
+  const pts = mine.filter(e => e.pid === pid && now - e.ts < 14 * 864e5);
+  let hit = pts.length - 1;
   const draw = () => {
-    const W = fig.clientWidth, H = fig.clientHeight; if (W < 80 || H < 60) return; const now = Date.now(), span = 14 * 864e5;
-    const pts = st.entries.filter(e => e.temp != null && now - e.ts < span && (diaryFilter === 'all' || e.pid === diaryFilter)).sort((a, b) => a.ts - b.ts);
-    const lo = 35.5, hi = 41, x = ts => 4 + (W - 34) * (1 - (now - ts) / span), y = v => 8 + (H - 30) * (1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo));
-    let g = `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--orange);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--orange);stop-opacity:0"/></linearGradient></defs>`;
-    g += [37, 38, 39, 40].map(v => `<line x1="0" x2="${W - 28}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity="${v === 38 ? .5 : .2}" stroke-dasharray="${v === 38 ? '4 4' : '2 3'}"/><text x="${W}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor">${v}°</text>`).join('');
-    if (!pts.length) g += `<text x="${(W - 28) / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="currentColor">${esc(t('temp_unknown'))}</text>`;
+    const W = fig.clientWidth, H = fig.clientHeight; if (W < 80 || H < 60) return;
+    const span = Math.min(14, Math.max(4, pts.length ? Math.ceil((now - pts[0].ts) / 864e5) + 1 : 7)) * 864e5, R0 = 32;
+    const hiT = Math.max(39.5, ...pts.map(p => p.temp)) + .4, lo = Math.min(36.5, ...pts.map(p => p.temp)) - .3;
+    const x = ts => 8 + (W - R0 - 16) * (1 - (now - ts) / span), y = v => 10 + (H - 36) * (1 - (v - lo) / (hiT - lo));
+    let g = `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--orange);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--orange);stop-opacity:0"/></linearGradient></defs>`;
+    for (let v = Math.ceil(lo); v <= hiT; v++) g += `<line x1="0" x2="${W - R0}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity="${v === 38 ? .55 : .16}"/><text x="${W}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="currentColor">${v}°</text>`;
+    g += `<text x="2" y="${y(38) - 6}" font-size="12" fill="currentColor">${esc(t('ch_fever'))}</text>`;
+    if (!pts.length) g += `<text x="${(W - R0) / 2}" y="${y(38) + 26}" text-anchor="middle" font-size="13" fill="currentColor">${esc(t('temp_unknown'))}</text>`;
     else {
-      const line = pts.map(p => x(p.ts) + ',' + y(p.temp)).join(' ');
-      if (pts.length > 1) g += `<polygon fill="url(#tg)" points="${x(pts[0].ts)},${H - 22} ${line} ${x(pts[pts.length - 1].ts)},${H - 22}"/>`;
-      g += `<polyline fill="none" style="stroke:var(--orange)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${line}"/>` +
-        pts.map(p => `<circle cx="${x(p.ts)}" cy="${y(p.temp)}" r="4" style="fill:${p.temp >= 38 ? 'var(--red)' : 'var(--orange)'};stroke:var(--cell)" stroke-width="2"><title>${p.temp.toFixed(1)} °C</title></circle>`).join('');
+      const P = pts.map(p => [x(p.ts), y(p.temp)]);
+      const line = P.map(([a, b], i) => { if (!i) return `M${a} ${b}`; const [c, d] = P[i - 1], m = (a + c) / 2; return `C${m} ${d} ${m} ${b} ${a} ${b}`; }).join('');
+      if (P.length > 1) g += `<path fill="url(#tg)" d="${line}L${P[P.length - 1][0]} ${H - 22}L${P[0][0]} ${H - 22}Z"/>`;
+      g += `<path fill="none" d="${line}" style="stroke:var(--orange)" stroke-width="2.5" stroke-linecap="round"/>` + P.map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="${i === hit ? 6 : 4.5}" style="fill:var(--orange);stroke:var(--cell)" stroke-width="2"/>`).join('');
+      const [a, b] = P[hit], lab = `${pts[hit].temp.toFixed(1)}°`, up = b > 34;
+      g += `<text x="${Math.min(W - R0 - 18, Math.max(18, a))}" y="${up ? b - 13 : b + 22}" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--label)">${lab}</text>`;
+      g += `<text x="2" y="${H - 3}" font-size="12" fill="currentColor">${esc(shortDate(now - span))}</text><text x="${W - R0}" y="${H - 3}" font-size="12" text-anchor="end" fill="currentColor">${esc(hit === pts.length - 1 ? t('d_today') : shortDate(pts[hit].ts) + ' ' + fmtTime(pts[hit].ts))}</text>`;
+      fig.onpointermove = fig.onpointerdown = e => { const k = fig.getBoundingClientRect(), px = (e.clientX - k.left) / k.width * W; let best = 0; P.forEach((q, i) => { if (Math.abs(q[0] - px) < Math.abs(P[best][0] - px)) best = i; }); if (best !== hit) { hit = best; draw(); } };
+      fig.onpointerleave = () => { if (hit !== pts.length - 1) { hit = pts.length - 1; draw(); } };
     }
-    g += `<text x="0" y="${H - 4}" font-size="11" fill="currentColor">-14d</text><text x="${W - 28}" y="${H - 4}" font-size="11" text-anchor="end" fill="currentColor">${esc(t('d_today'))}</text>`;
     s.innerHTML = g;
   };
   drawChart.ro?.disconnect(); drawChart.ro = new ResizeObserver(draw); drawChart.ro.observe(fig);
+}
+
+function mapSvg() {
+  const so = stateOf(), k = Object.entries(MAP.paths).map(([n, d]) => [n, d]).sort((a, b) => (a[0] === st.state) - (b[0] === st.state));
+  return `<div class="nmap"><svg viewBox="${MAP.viewBox}" role="img" aria-label="Nigeria${so ? ', ' + esc(stateLabel(so.name)) : ''}">${k.map(([n, d]) => `<path d="${d}" data-mapstate="${esc(n)}" class="${n === st.state ? 'on' : ''}"><title>${esc(stateLabel(n))}</title></path>`).join('')}</svg></div>`;
 }
 
 function vCare() {
   const c = country(), so = st.country === 'NG' ? stateOf() : null, live = st.live.find(x => x.kind === 'consult');
   const near = [['find_hospital', 'hospital', 'red', 'hospital'], ['find_clinic', 'building-2', 'blue', 'clinic'], ['find_pharmacy', 'pill', 'green', 'pharmacy'], ['primary_care', 'house-plus', 'brown', 'primary health centre']];
   return largeTitle(t('care_title')) +
+    (st.country === 'NG' ? `<div style="height:6px"></div>${mapSvg()}` + list([cell({ icon: 'map-pinned', c: so ? 'coral' : 'blue', title: so ? areaText() : t('set_area'), sub: so ? LOC.zones[so.zone] + ' · ' + so.capital : '37 ' + t('states').toLowerCase() + ' · 774 LGAs', val: so ? t('change') : null, act: 'area', chev: 1 })]) : '') +
     list(c.numbers.map(n => cell({ icon: 'phone', c: 'red', title: n.label, val: `<b class="num" style="color:var(--red)">${n.n}</b>`, valHtml: 1, href: 'tel:' + n.n })), t('emergency') + ' · ' + c.name) +
-    (st.country === 'NG' ? list([cell({ icon: 'map-pinned', c: 'blue', title: so ? areaText() : t('set_area'), sub: so ? LOC.zones[so.zone] + ' · ' + so.capital : '37 ' + t('states').toLowerCase() + ' · 774 LGAs', val: so ? t('change') : null, act: 'area', chev: 1 })], t('your_area')) : '') +
     list(near.map(([k, i, col, q]) => cell({ icon: i, c: col, title: t(k), href: maps(q), ext: 1 })), t('nearby'), inNG() ? t('search_in') + ' ' + areaText() : null) +
     `<div class="gap" style="height:20px"></div><div class="promo">${'<span class="sq">' + ic('video') + '</span>'}<div style="flex:1"><b>${esc(live ? t('live_consult') : t('telemed'))}</b><small>${live ? esc(t('starts_in')) + ' <span class="num" data-cd="' + live.id + '">' + cd(live.end - Date.now()) + '</span>' : esc(t('telemed_sub'))}</small></div><button class="pillbtn" data-act="${live ? 'island' : 'book'}">${esc(live ? t('join') : t('book'))}</button></div>` +
     list(LOC.specialties.map(sp => cell({ icon: SPEC_IC[sp.id]?.[0] || 'stethoscope', c: SPEC_IC[sp.id]?.[1] || 'blue', title: sp.name, data: ` data-spec="${sp.id}"`, chev: 1 })), t('find_doctor')) +
@@ -555,7 +717,7 @@ function vDiscover() {
   const so = st.country === 'NG' ? stateOf() : null, m = now.getMonth() + 1;
   const seas = DISC.seasonal.filter(x => x.months.includes(m) && (!so || x.regions.includes(so.region)));
   return largeTitle(t('discover_title'), dateEb()) + `<div class="gap"></div>
-  <button class="today" data-act="remedy" data-rid="${rem.id}" style="background:linear-gradient(160deg,#18B3A4,#0B6F68 60%,#083F3B)">
+  <button class="today short" data-act="remedy" data-rid="${rem.id}" style="background:linear-gradient(160deg,#18B3A4,#0B6F68 60%,#083F3B)">
     <span class="wm">${ic(rem.icon)}</span><div class="tp"><div class="ey">${esc(t('remedy_week'))} · ${esc(t('week_n'))} ${isoWeek(now)}</div><h3>${esc(L(rem.title))}</h3></div>
     <div class="bt"><b>${esc(t('good_for'))}</b> ${esc(rem.for)}</div></button>
   ${h2(t('history_day'))}
@@ -598,7 +760,7 @@ function condSheet(id) {
   const ul = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   openSheet({ bare: 1, body: `<div class="storyhero" style="background:linear-gradient(160deg,${GRP_BG[c.groups[0]]})"><span class="wm">${ic(c.icon)}</span>
       <button class="x" data-act="close" aria-label="${esc(t('cancel'))}">${ic('x')}</button>
-      <div style="font:600 13px var(--font);text-transform:uppercase;opacity:.85;position:relative">${c.groups.map(x => esc(t('grp_' + x))).join(' · ')}</div><h2>${esc(L(c.name))}</h2>
+      <div style="font:600 15px var(--font);opacity:.88;position:relative">${c.groups.map(x => esc(t('grp_' + x))).join(' · ')}</div><h2>${esc(L(c.name))}</h2>
       ${st.lang !== 'en' && L(c.name) !== c.name.en ? `<div style="opacity:.85;position:relative;margin-top:2px">${esc(c.name.en)}</div>` : ''}
       <div style="position:relative;margin-top:12px"><span class="lvchip" style="--c:${LV[c.level]}">${esc(t('c_usually'))}: <b>${esc(levelTitle(c.level))}</b></span></div></div>
     <div class="prose">
@@ -626,6 +788,7 @@ function familySheet() {
 }
 
 /* ---------- render ---------- */
+const showOn = root => { const f = root.querySelector('.fam'), b = f?.querySelector('.on'); if (b) f.scrollLeft = Math.max(0, b.offsetLeft - f.offsetLeft - 60); };
 function render(keepScroll = true) {
   document.documentElement.lang = st.lang === 'pcm' ? 'en' : st.lang;
   const pg = $('#page'), y = keepScroll && render.tab === tab ? pg.scrollTop : 0;
@@ -633,7 +796,7 @@ function render(keepScroll = true) {
   const nc = navCfg();
   $('#nav').innerHTML = `<div class="it">${esc(nc.title)}</div>${nc.right}`;
   pg.innerHTML = v();
-  pg.scrollTop = y; render.tab = tab; onScroll();
+  pg.scrollTop = y; render.tab = tab; onScroll(); showOn(pg);
   renderTabs();
   if (tab === 'diary') drawChart();
   renderSide();
@@ -660,6 +823,7 @@ function closeSheet() {
   const b = document.body; if (!b.classList.contains('sheet-open')) return;
   if (sheetCtx?.cover) return;
   b.classList.remove('sheet-open', 'sheet-half'); flow = null; sheetCtx = null; $('#sheet').style.transform = '';
+  stopListening(); vcs = null; if (bc) { clearInterval(bc.iv); bc = null; }
 }
 
 function openWelcome() {
@@ -668,12 +832,12 @@ function openWelcome() {
     ${[['feat1', 'stethoscope', 'tint'], ['feat2', 'languages', 'blue'], ['feat3', 'notebook-pen', 'orange']].map(([k, i, col]) => `<div class="feat" style="--c:var(--${col})">${ic(i)}<div><b>${esc(t(k + '_t'))}</b><span>${esc(t(k + '_s'))}</span></div></div>`).join('')}
     <div style="padding:28px 36px 0">${seg(LANGS, st.lang, 'data-lang', 'lg')}</div>
     <div class="sf" style="padding:18px 36px 0;text-align:center">${esc(t('disclaimer'))} ${esc(t('emergency'))}: ${c.numbers.map(n => esc(n.label) + ' ' + n.n).join(' · ')}.</div></div>`,
-    foot: `<div style="text-align:center;color:var(--l2);font-size:13px;line-height:18px;margin:0 20px 12px">${ic('lock').replace('class="i"', 'class="i" style="width:14px;height:14px;vertical-align:-2px"')} ${esc(t('privacy'))}</div><button class="btn" data-act="consent">${esc(t('continue'))}</button>` });
+    foot: `<div style="text-align:center;color:var(--l2);font-size:13px;line-height:18px;margin:0 20px 12px">${ic('lock').replace('class="i"', 'class="i" style="width:14px;height:14px;vertical-align:-2px"')} ${esc(t('privacy'))}</div><button class="btn" data-act="consent">${esc(t('continue'))}</button><button class="btn gray" style="margin-top:8px;background:none;height:44px" data-act="sampleOn">${esc(t('sm_try'))}</button>` });
 }
 
 /* triage flow */
 function openFlow(pre = {}) {
-  flow = Object.assign({ step: 0, pid: st.active, flags: [], symptoms: [], days: 0, sev: 1, temp: null, note: '', q: '' }, pre);
+  flow = Object.assign({ step: 0, pid: st.active, flags: [], symptoms: [], days: 0, sev: 1, temp: null, breaths: null, note: '', q: '' }, pre);
   renderFlow('');
 }
 function flowFlags() { const p = prof(flow.pid); return KB.redFlags.filter(r => !r.show || (r.show.pregnant && p.pregnant) || (r.show.maxAgeM != null && p.ageM <= r.show.maxAgeM)); }
@@ -686,11 +850,13 @@ function flowNext() {
 }
 function renderFlow(anim = 'push') {
   const f = flow, p = prof(f.pid);
+  const picked = f.picked?.length && f.step < 2 ? `<div class="sh" style="margin-top:12px">${esc(t('matched'))}</div><div class="chips">${f.picked.map(id => `<span class="chip sel">${ic(sym(id).icon)}${esc(L(sym(id).name).split(' / ')[0])}</span>`).join('')}</div>` : '';
   let body = '';
   if (f.step === 0) body = `<div class="qh"><h2>${esc(t('who_is_sick'))}</h2></div>` +
     list(st.profiles.map(q => cell({ lead: mono(q, 36), title: pname(q), sub: ageText(q.ageM) + (q.pregnant ? ' · ' + t('pregnant') : ''), data: ` data-fp="${q.id}"`, check: f.pid === q.id }))
       .concat(cell({ icon: 'user-plus', c: 'tint', title: t('add_person'), act: 'addPerson', cls: 'tintx' })));
   if (f.step === 1) body = `<div class="qh"><h2>${esc(t('danger_title'))}</h2><p>${esc(t('danger_sub'))}</p></div>` +
+    (p.ageM < 60 && (f.symptoms.includes('cough') || f.symptoms.includes('breathing') || f.breaths) ? list([cell({ icon: 'wind', c: 'blue', title: t('br_title'), sub: f.breaths ? `${f.breaths} ${t('br_rate')}` : t('br_sub'), act: 'breath', chev: 1 })]) : '') +
     list(flowFlags().map(r => cell({ icon: r.icon, c: 'red', title: L(r.name), data: ` data-flag="${r.id}" aria-pressed="${f.flags.includes(r.id)}"`, check: f.flags.includes(r.id) })));
   if (f.step === 2) body = `<div class="qh" style="padding-bottom:12px"><h2>${esc(t('symptoms_title'))}</h2><p>${esc(t('symptoms_sub'))}</p></div>
     <div class="search">${ic('search')}<input type="search" id="symQ" placeholder="${esc(t('search'))}" value="${esc(f.q)}" autocomplete="off" aria-label="${esc(t('search'))}"></div>` +
@@ -705,10 +871,11 @@ function renderFlow(anim = 'push') {
       <div id="tBox" ${f.temp == null ? 'hidden' : ''} style="padding:0 16px 14px"><div class="tbig num ${tv >= 38 ? 'hot' : ''}" id="tVal">${tv.toFixed(1)}<small> °C</small></div>
       <input type="range" id="tRange" min="35" max="42" step="0.1" value="${tv}" aria-label="°C" style="--p:${(tv - 35) / 7 * 100}%">
       <div style="display:flex;justify-content:space-between;color:var(--l2);font-size:13px"><span>35°</span><span>38°</span><span>42°</span></div></div></div>
-    <div class="sh">${esc(t('notes'))}</div><div class="list" style="padding:0 16px"><textarea class="ta" id="noteIn" aria-label="${esc(t('notes'))}">${esc(f.note)}</textarea></div>`; }
+    ${p.ageM < 60 ? list([cell({ icon: 'wind', c: 'blue', title: t('br_title'), sub: f.breaths ? `${f.breaths} ${t('br_rate')}` : t('br_60'), act: 'breath', chev: 1 })]) : ''}
+    <div class="sh">${esc(t('notes'))}</div><div class="list" style="padding:0 18px"><textarea class="ta" id="noteIn" aria-label="${esc(t('notes'))}">${esc(f.note)}</textarea></div>`; }
   const nx = flowNext();
   openSheet({ title: t('new_check'), subtitle: `${f.step + 1} ${t('step_of')} 4 · ${pname(p)}`, left: f.step ? { label: t('back'), icon: 'chevron-left', act: 'fback' } : { label: t('cancel'), act: 'close' },
-    right: null, anim, body: `<div class="prog">${[0, 1, 2, 3].map(i => `<i class="${i <= f.step ? 'on' : ''}"></i>`).join('')}</div>` + body,
+    right: null, anim, body: `<div class="prog">${[0, 1, 2, 3].map(i => `<i class="${i <= f.step ? 'on' : ''}"></i>`).join('')}</div>` + (picked ? body.replace(/<div class="qh">.*?<\/div>/s, m => m + picked) : body),
     foot: `<button class="btn" id="fnext" data-act="fnext" ${nx.dis ? 'disabled' : ''}>${esc(nx.label)}</button>` });
   if (f.step === 2) filterSyms();
 }
@@ -718,12 +885,12 @@ function toggleCheck(btn, on) { btn.setAttribute('aria-pressed', on); const ck =
 
 function finishFlow() {
   const f = flow, p = prof(f.pid);
-  const r = E.evaluate(KB, { ageM: p.ageM, pregnant: p.pregnant, redFlags: f.flags, symptoms: f.symptoms, days: f.days, severity: f.sev, temp: f.temp });
-  const entry = { id: uid(), type: 'check', pid: p.id, ts: Date.now(), symptoms: f.symptoms, flags: f.flags, days: f.days, sev: f.sev, temp: f.temp, note: f.note, level: r.level, reasons: r.reasons };
+  const r = E.evaluate(KB, { ageM: p.ageM, pregnant: p.pregnant, scd: isSCD(p), redFlags: f.flags, symptoms: f.symptoms, days: f.days, severity: f.sev, temp: f.temp, breaths: f.breaths });
+  const entry = { id: uid(), type: 'check', pid: p.id, ts: Date.now(), symptoms: f.symptoms, flags: f.flags, days: f.days, sev: f.sev, temp: f.temp, breaths: f.breaths, note: f.note, level: r.level, reasons: r.reasons };
   st.entries.push(entry); st.active = p.id; save();
   lastResult = { r, entry, p }; flow = null;
   showResult(); render();
-  island.flash({ icon: 'notebook-pen', color: LV[r.level], title: t('saved_diary'), sub: levelTitle(r.level), action: 'Undo', onAction: () => { st.entries = st.entries.filter(e => e.id !== entry.id); save(); render(); } });
+  island.flash({ icon: 'notebook-pen', color: LV[r.level], title: t('saved_diary'), sub: levelTitle(r.level), action: t('undo'), ms: 2600, onAction: () => { st.entries = st.entries.filter(e => e.id !== entry.id); save(); render(); } });
   if (r.level === 3) try { navigator.vibrate?.([30, 60, 30]); } catch (e) {}
 }
 function careSteps(entry) { const out = []; entry.symptoms.forEach(id => (L(sym(id).care) || []).forEach(c => out.includes(c) || out.push(c))); return out.slice(0, 9); }
@@ -733,50 +900,221 @@ function resultText() {
     (r.flags.length ? '\n' + r.flags.map(id => '! ' + L(flagOf(id).name)).join('\n') : '') +
     `\n\n${t('what_to_do')}:\n` + careSteps(entry).map(c => '- ' + c).join('\n') + `\n\n${t('watch_for')}:\n` + L(KB.watchFor).map(w => '- ' + w).join('\n') + `\n\n${t('disclaimer')}`;
 }
-function showResult() {
+const gauge = lv => { // four arcs from calm to urgent; the coral dot settles on this answer
+  const pt = (a, r = 112) => [138 + r * Math.cos(a * Math.PI / 180), 142 + r * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
+  const mid = 180 + lv * 45 + 22.5;
+  return `<svg class="gauge" viewBox="0 0 276 158" aria-hidden="true">${LV.map((c, i) => `<path d="M${pt(180 + i * 45 + 6)}A112 112 0 0 1 ${pt(180 + (i + 1) * 45 - 6)}" class="${i === lv ? 'on' : ''}" style="stroke:${c}"/>`).join('')}<g class="kn"><circle cx="${pt(mid).split(' ')[0]}" cy="${pt(mid).split(' ')[1]}" r="16" fill="#fff" style="filter:drop-shadow(0 3px 6px rgba(0,0,0,.28))"/><circle cx="${pt(mid).split(' ')[0]}" cy="${pt(mid).split(' ')[1]}" r="8" style="fill:${LV[lv]}"/></g></svg>`;
+};
+function showResult(saved) {
   const { r, entry, p } = lastResult, lt = KB.levelText[r.levelKey], col = LV[r.level], c = country();
   const fever = entry.symptoms.includes('fever') || entry.temp != null;
+  const big = (icon, title, o) => o.href ? `<a class="btn lvl" style="--c:${LVB[r.level]}" href="${o.href}" ${o.ext ? 'target="_blank" rel="noopener"' : ''}>${ic(icon)}${esc(title)}</a>` : `<button class="btn lvl" style="--c:${LVB[r.level]}" data-act="${o.act}">${ic(icon)}${esc(title)}</button>`;
+  const main = [big('volume-2', t('read_aloud'), { act: 'speak' }), big('map-pin', t('find_pharmacy'), { href: maps('pharmacy'), ext: 1 }), big('video', t('talk_doctor'), { act: 'book' }), big('phone', `${t('call_emergency')} · ${c.numbers[0].n}`, { href: 'tel:' + c.numbers[0].n })][r.level];
   const acts = {
-    3: [cell({ icon: 'phone', c: 'red', title: t('call_emergency'), val: c.numbers[0].n, href: 'tel:' + c.numbers[0].n, cls: 'redx' }), cell({ icon: 'hospital', c: 'red', title: t('find_hospital'), href: maps('hospital emergency'), ext: 1 })],
-    2: [cell({ icon: 'video', c: 'green', title: t('talk_doctor'), act: 'book', chev: 1 }), cell({ icon: 'building-2', c: 'blue', title: t('find_clinic'), href: maps('clinic'), ext: 1 })],
-    1: [cell({ icon: 'pill', c: 'green', title: t('find_pharmacy'), href: maps('pharmacy'), ext: 1 }), cell({ icon: 'ticket', c: 'teal', title: t('pharmacy_ref'), act: 'pharmRef', chev: 1 })],
+    3: [cell({ icon: 'hospital', c: 'red', title: t('find_hospital'), href: maps('hospital emergency'), ext: 1 }), cell({ icon: 'id-card', c: 'coral', title: t('hc_title'), sub: t('hc_scan'), act: 'hcard', data: ` data-pid="${p.id}"`, chev: 1 })],
+    2: [cell({ icon: 'building-2', c: 'blue', title: t('find_clinic'), href: maps('clinic'), ext: 1 })],
+    1: [cell({ icon: 'ticket', c: 'teal', title: t('pharmacy_ref'), act: 'pharmRef', chev: 1 })],
     0: [cell({ icon: 'video', c: 'green', title: t('talk_doctor'), act: 'book', chev: 1 })]
   }[r.level];
   if (fever && r.level < 3) acts.push(cell({ icon: 'timer', c: 'orange', title: t('recheck_temp'), sub: '4 h · Live Activity', act: 'recheck', chev: 1 }));
-  openSheet({ title: t('result_for') + ' ' + pname(p), left: { label: t('new_check'), act: 'newCheck' }, right: { label: t('done'), act: 'close', bold: 1 }, body: `
-    <div class="gap"></div><div class="reshero" style="--c:${col}"><div class="bub">${ic(KB.levels[r.level].icon)}</div><h2>${esc(L(lt.title))}</h2><p>${esc(L(lt.summary))}</p>
-      <div class="meter" style="--c:${col}"><div class="segs">${LV.map((x, i) => `<i class="${i <= r.level ? 'on' : ''}" style="background:${x}"></i>`).join('')}</div><span class="mk" style="left:${12.5 + r.level * 25}%"></span>
-      <div class="lb">${KB.levels.map(l => `<span class="${l.id === r.level ? 'on' : ''}">${esc(levelTitle(l.id))}</span>`).join('')}</div></div></div>
-    ${list(acts)}
-    ${list(r.reasons.map(k => cell({ icon: 'info', c: 'blue', title: L(KB.reasons[k]) })).concat(r.flags.map(id => cell({ icon: 'triangle-alert', c: 'red', title: L(flagOf(id).name) }))), t('why'))}
+  openSheet({ title: t('result_for') + ' ' + pname(p), left: saved ? null : { icon: 'rotate-ccw', aria: t('new_check'), act: 'newCheck' }, right: { label: t('done'), act: 'close', bold: 1 }, foot: main, body: `
+    <div class="res" style="--c:${col}"><div style="height:14px"></div>${gauge(r.level)}<div class="ibub">${ic(KB.levels[r.level].icon)}</div><h2>${esc(L(lt.title))}</h2><p>${esc(L(lt.summary))}</p></div>
+    ${list(r.reasons.map(k => cell({ icon: k === 'r_fast_breathing' ? 'wind' : k === 'r_scd_fever' ? 'dna' : 'info', c: k === 'r_scd_fever' ? 'red' : 'blue', title: L(KB.reasons[k]), sub: k === 'r_fast_breathing' && entry.breaths ? `${entry.breaths} ${t('br_rate')}` : null })).concat(r.flags.map(id => cell({ icon: 'triangle-alert', c: 'red', title: L(flagOf(id).name) }))), t('why'))}
     ${entry.symptoms.length ? list(careSteps(entry).map((x, i) => cell({ lead: `<span class="sq" style="--c:var(--tint);font:600 15px var(--font)">${i + 1}</span>`, title: x, cls: 'ico' })), t('what_to_do')) : ''}
+    ${list(acts)}
     ${list(L(KB.watchFor).map(w => cell({ icon: 'triangle-alert', c: 'orange', title: w })), t('watch_for'))}
-    ${list([cell({ icon: 'volume-2', c: 'indigo', title: t('read_aloud'), act: 'speak' }), cell({ icon: 'share', c: 'blue', title: t('share'), act: 'shareResult' })])}
+    ${list([r.level ? cell({ icon: 'volume-2', c: 'indigo', title: t('read_aloud'), act: 'speak' }) : '', cell({ icon: 'share', c: 'blue', title: t('share'), act: 'shareResult' })].filter(Boolean))}
     <div class="sf" style="margin-top:14px">${esc(t('disclaimer'))}</div>` });
 }
 
+/* ---------- voice ---------- */
+const VC_LANG = { en: 'en-NG', pcm: 'en-NG', yo: 'yo-NG', ha: 'ha-NG', ig: 'ig-NG' };
+const VC_TRY = { en: ['My son has had a fever and cough for 2 days', 'My mum has chest pain'], pcm: ['My pikin body dey hot and e dey cough since 2 days', 'Belle dey pain me since yesterday'],
+  yo: ['Ọmọ mi ní ibà àti ikọ́ fún ọjọ́ 2', 'Orí ń fọ́ mi láti àná'], ha: ['Ɗana yana da zazzaɓi da tari tsawon kwana 2', 'Ina ciwon kai da amai tun jiya'], ig: ['Nwa m nwere ahụ ọkụ na ụkwara ụbọchị 2', 'Isi na-awa m kemgbe unyaahụ'] };
+function voiceSheet(start) {
+  vcs = { text: '', on: false, off: false };
+  openSheet({ title: t('vc_title'), left: { label: t('cancel'), act: 'close' }, right: null, body: `<div id="vcBody"></div>`, foot: `<div id="vcFoot"></div>` });
+  drawVoice(); if (start) setTimeout(() => sheetCtx && vcs && listen(), 420);
+}
+function drawVoice() {
+  if (!vcs || !$('#vcBody')) return;
+  const v = vcs, found = v.text ? E.parse(KB, v.text).symptoms : [];
+  $('#vcBody').innerHTML = `<div class="segwrap" style="margin:4px 0 0">${seg(LANGS, st.lang, 'data-vlang', 'lg')}</div>
+    <div class="voice ${v.on ? 'on-air' : ''}"><div class="orbw"><i></i><i></i><i></i><button class="dot3" data-act="vcToggle" aria-label="${esc(t(v.on ? 'vc_listening' : 'vc_tap'))}">${ic('mic')}</button></div>
+    <div class="heard ${v.text ? '' : 'dim'}" id="heard" aria-live="polite">${esc(v.text || t(v.on ? 'vc_listening' : v.off ? 'vc_off' : 'vc_tap'))}</div></div>
+    ${v.text && found.length ? `<div class="chips" style="justify-content:center;margin-top:18px">${found.map(id => `<span class="chip sel">${ic(sym(id).icon)}${esc(L(sym(id).name).split(' / ')[0])}</span>`).join('')}</div>` : ''}
+    ${v.text ? '' : `<div class="sh">${esc(t('vc_try'))}</div><div style="padding:0 16px">${VC_TRY[st.lang].map((x, i) => `<button class="ex" data-vex="${i}">“${esc(x)}”</button>`).join('')}</div>`}
+    <div class="sf">${esc(t('vc_priv'))}</div>`;
+  $('#vcFoot').innerHTML = v.text ? `<button class="btn" data-act="vcUse">${esc(t('continue'))}</button>` : `<button class="btn gray" data-act="vcType">${ic('keyboard')}${esc(t('vc_type'))}</button>`;
+}
+function stopListening() { try { vcs?.rec?.abort(); } catch (e) {} }
+function listen() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const fail = () => { if (!vcs) return; vcs.on = false; vcs.off = !vcs.text; drawVoice(); };
+  if (vcs.on) { try { vcs.rec.stop(); } catch (e) {} vcs.on = false; return drawVoice(); }
+  if (!SR) return fail();
+  try {
+    const r = vcs.rec = new SR(); r.lang = VC_LANG[st.lang]; r.interimResults = true; r.continuous = false;
+    r.onresult = e => { if (!vcs) return; vcs.text = [...e.results].map(x => x[0].transcript).join(' ').trim(); const h = $('#heard'); if (h) { h.textContent = vcs.text; h.classList.remove('dim'); } };
+    r.onerror = fail; r.onend = () => { if (!vcs) return; vcs.on = false; drawVoice(); };
+    r.start(); vcs.on = true; vcs.off = false; vcs.text = ''; haptic(); drawVoice();
+  } catch (e) { fail(); }
+}
+// Free text (typed or spoken) -> a pre-filled check for the right person.
+function askText(txt) {
+  const pr = E.parse(KB, txt);
+  let pid = st.active;
+  if (pr.hint === 'child' && prof(pid).ageM >= 216) pid = (st.profiles.find(p => p.ageM < 216) || prof(pid)).id;
+  if (pr.hint === 'elder' && prof(pid).ageM < 600) pid = (st.profiles.find(p => p.ageM >= 600) || prof(pid)).id;
+  openFlow({ pid, symptoms: pr.symptoms, picked: pr.symptoms.slice(), days: E.bucketDays(pr.days) ?? 0, temp: pr.temp, note: txt.slice(0, 400), step: st.profiles.length > 1 ? 0 : 1 });
+}
+
+/* ---------- breath counter: one full minute, WHO IMCI cut-offs under 5 years ---------- */
+const BC_MS = 60000;
+function breathSheet() {
+  const kid = flow ? prof(flow.pid) : prof(st.active).ageM < 60 ? prof(st.active) : youngest();
+  bc = { pid: kid.id, n: 0, t0: 0, done: false, flow: !!flow }; drawBreath();
+}
+function drawBreath() {
+  const p = prof(bc.pid), b = E.breathing(KB, p.ageM, bc.n);
+  const left = bc.flow ? { label: t('back'), act: 'toFlow' } : { label: t('cancel'), act: 'close' };
+  if (bc.done) {
+    const c = b.cutoff == null ? 'var(--blue)' : b.fast ? 'var(--orange)' : 'var(--green)', max = (b.cutoff || 40) * 1.7;
+    return openSheet({ title: t('br_title'), left, right: null, body: `<div class="res" style="--c:${c}"><div style="font:700 96px/1 var(--font);letter-spacing:-.05em;padding-top:22px" class="num">${bc.n}</div><p style="margin-top:2px">${esc(t('br_rate'))} · ${esc(pname(p))}, ${esc(ageText(p.ageM))}</p>
+        <h2 style="margin-top:20px">${esc(b.cutoff == null ? '' : t(b.fast ? 'br_fast' : 'br_ok'))}</h2>${b.fast ? `<p>${esc(t('br_sub'))}</p>` : ''}${b.cutoff == null ? `<p>${esc(t('br_none'))}</p>` : ''}</div>
+      ${b.cutoff == null ? '' : `<div class="scale" style="--cut:${(b.cutoff / max * 100).toFixed(1)}%;--p:${Math.min(96, bc.n / max * 100).toFixed(1)}%;--c:${c};margin-top:58px"><u></u><span>${esc(t('br_limit'))} ${b.cutoff}</span></div>`}
+      ${list([cell({ icon: 'rotate-ccw', c: 'blue', title: t('br_again'), act: 'brAgain' })])}<div class="sf">${esc(t('source'))}: WHO IMCI. ${esc(t('disclaimer'))}</div>`,
+      foot: `<button class="btn ${b.fast ? 'lvl' : ''}" style="--c:${LVB[2]}" data-act="brUse">${esc(t('br_use'))}</button>` });
+  }
+  openSheet({ title: t('br_title'), left, right: null, body: `
+    ${bc.flow || bc.t0 ? '' : `<div class="segwrap" style="margin:4px 0 6px">${seg(st.profiles.slice().sort((a, b) => a.ageM - b.ageM).slice(0, 4).map(q => [q.id, pname(q)]), bc.pid, 'data-bcp', 'lg')}</div>`}
+    <button class="bcount" id="bcBtn" data-act="brTap" aria-label="${esc(t('br_tap'))}"><svg class="ring" viewBox="0 0 268 268"><circle cx="134" cy="134" r="124" fill="none" stroke-width="12" style="stroke:var(--fill)"/><circle id="bcRing" cx="134" cy="134" r="124" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="779.1" stroke-dashoffset="779.1" style="stroke:var(--coral)"/></svg>
+      <span class="disc"><b class="num" id="bcN">${bc.t0 ? bc.n : ic('hand').replace('class="i"', 'class="i" style="width:60px;height:60px;stroke-width:1.6"')}</b><small id="bcS">${esc(t('br_tap'))}</small></span></button>
+    <div class="voice" style="margin-top:18px"><div class="num" id="bcT" style="font:700 28px var(--font)">1:00</div><p style="color:var(--l2);margin:8px auto 0;max-width:320px;line-height:22px">${esc(t('br_how'))}</p></div>
+    <div class="sf" style="text-align:center;margin-top:8px">${esc(ageText(p.ageM))}${b.cutoff ? ` · ${esc(t('br_limit'))} ${b.cutoff} ${esc(t('br_rate'))}` : ''}</div>` });
+}
+function breathTap() {
+  if (!bc || bc.done) return;
+  if (!bc.t0) { bc.t0 = Date.now(); clearInterval(bc.iv); bc.iv = setInterval(breathTick, 100); }
+  bc.n++; $('#bcN').textContent = bc.n; const b = $('#bcBtn'); b.classList.remove('beat'); void b.offsetWidth; b.classList.add('beat'); haptic(); breathTick();
+}
+function breathTick() {
+  if (!bc || !bc.t0 || !$('#bcRing')) { if (bc) clearInterval(bc.iv); return; }
+  const el = Date.now() - bc.t0; $('#bcRing').setAttribute('stroke-dashoffset', 779.1 * (1 - Math.min(1, el / BC_MS))); $('#bcT').textContent = cd(BC_MS - el);
+  if (el >= BC_MS) { clearInterval(bc.iv); bc.done = true; try { navigator.vibrate?.([30, 60, 30]); } catch (e) {} drawBreath(); }
+}
+
+/* ---------- vaccines ---------- */
+const ring = (pct, c, r = 38) => `<svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="${r}" fill="none" stroke-width="10" style="stroke:var(--fill)"/><circle cx="46" cy="46" r="${r}" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${2 * Math.PI * r}" stroke-dashoffset="${2 * Math.PI * r * (1 - pct)}" style="stroke:${c};transition:stroke-dashoffset .6s"/></svg>`;
+function vaxSheet(pid, keep) {
+  const kids = st.profiles.filter(p => p.ageM < 132);
+  vaxPid = pid && prof(pid).id === pid ? pid : (prof(st.active).ageM < 132 ? st.active : (kids[0] || youngest()).id);
+  const p = prof(vaxPid), plan = vaxPlan(p), y = keep ? $('#sheet .sbody')?.scrollTop : 0;
+  const pick = kids.length > 1 ? `<div class="segwrap" style="margin:4px 0 14px">${seg(kids.slice(0, 4).map(q => [q.id, pname(q)]), p.id, 'data-vaxp', 'lg')}</div>` : '';
+  let body;
+  if (!plan) body = `${pick}<div class="qh"><h2>${esc(pname(p))}</h2><p>${esc(t('vx_need'))}</p></div>${list([cell({ icon: 'cake', c: 'pink', title: t('vx_dob'), right: `<input type="date" id="vxDob" max="${T.iso(new Date())}" aria-label="${esc(t('vx_dob'))}" style="border:0;background:none;color:var(--tint);font-size:17px">` })], null, t('vx_note'))}`;
+  else {
+    const sm = T.vaccineSummary(plan);
+    body = `${pick}<div class="ringh"><div class="rw">${ring(sm.given / sm.total, 'var(--teal)')}<b class="num">${sm.given}/${sm.total}</b></div><div><h2>${esc(pname(p))}</h2><p>${esc(ageText(p.ageM))}<br>${sm.due ? `<b style="color:var(--label)">${sm.due} · ${esc(t('vx_due'))}</b>` : sm.next ? `${esc(t('vx_next'))}: ${esc(shortDate(sm.next.due))}` : ''}</p></div></div>` +
+      plan.map(v => `<div class="vh">${esc(visitName(v.visit))}<span class="num">${esc(shortDate(v.due))}</span></div><div class="list">${v.doses.map(d => cell({ title: d.name, sub: `${esc(L(VAX.diseases[d.for]))}${d.state === 'due' ? ` · <b style="color:light-dark(#A85B00,var(--orange))">${esc(t('vx_due'))}</b>` : d.state === 'ask' ? ` · ${esc(t('vx_ask'))}` : ''}`, subHtml: 1, right: tick1(d.state === 'given', `data-vax="${d.id}"`, d.name) })).join('')}</div>`).join('') +
+      `<div class="sf" style="margin-top:8px">${esc(t('vx_late'))}</div><div class="sf">${esc(t('vx_note'))}</div>`;
+  }
+  openSheet({ title: t('vx_title'), subtitle: t('vx_sub'), left: null, right: { label: t('done'), act: 'close', bold: 1 }, body });
+  if (keep) $('#sheet .sbody').scrollTop = y;
+}
+
+/* ---------- medicines ---------- */
+function medsSheet(anim = '') {
+  const all = medCourses();
+  openSheet({ title: t('md_title'), left: null, right: { label: t('done'), act: 'close', bold: 1 }, anim, body: (all.length ? all.map(({ m, c }) => `
+    <div class="gap"></div><section class="card" style="padding:0"><div class="cell ico" style="padding-top:4px"><span class="sq" style="--c:var(--purple)">${ic('pill')}</span><span class="tx"><b style="font-weight:600">${esc(m.name)}</b><small>${esc(pname(prof(m.pid)))}${m.dose ? ' · ' + esc(m.dose) : ''}</small></span><button data-meddel="${m.id}" aria-label="${esc(t('delete'))}" style="color:var(--l2);min-width:44px;min-height:44px;display:grid;place-items:center">${ic('trash-2')}</button></div>
+      <div style="padding:8px 18px 12px;font-size:15px;color:var(--l2)">${c.complete ? `<b style="color:var(--green)">${esc(t('md_complete'))}</b>` : `${esc(t('md_day'))} ${c.day}/${m.days} · <b class="num" style="color:var(--label)">${c.taken}/${c.total}</b> ${esc(t('md_doses'))}`}</div>
+      <div class="grid">${(c.all.length > 20 ? c.all.slice(Math.max(0, Math.min(c.all.length - 8, (c.day - 2) * m.times.length))).slice(0, 8) : c.all).map(d => `<button class="${d.taken ? 'on' : c.next?.key === d.key ? 'now' : ''}" data-dose="${m.id}|${d.key}|m" aria-pressed="${d.taken}">${d.time}<small>${esc(t('md_day'))} ${d.day}</small></button>`).join('')}</div></section>`).join('')
+      : `<div class="qh" style="text-align:center;padding-top:50px"><span class="sq" style="--c:var(--purple);width:72px;height:72px;border-radius:24px;margin:0 auto 16px">${ic('pill').replace('class="i"', 'class="i" style="width:38px;height:38px"')}</span><h2>${esc(t('md_none'))}</h2></div>`) + `<div class="sf" style="margin-top:8px">${esc(t('md_rule'))}</div>`,
+    foot: `<button class="btn" data-act="medAdd">${ic('plus')}${esc(t('md_add'))}</button>` });
+}
+function medAddSheet() {
+  medDraft = { pid: st.active, times: 2, days: 3 };
+  openSheet({ title: t('md_add'), left: { label: t('cancel'), act: 'meds' }, right: { label: t('add'), act: 'medSave', bold: 1 }, anim: 'push', body: `
+    <div class="chips" style="margin:6px 16px 4px" id="mdWho">${st.profiles.map(p => `<button class="chip ${p.id === medDraft.pid ? 'sel' : ''}" data-mdp="${p.id}" style="padding-left:6px">${mono(p, 30)}${esc(pname(p))}</button>`).join('')}</div>
+    ${list([cell({ html: `<input type="text" id="mdName" placeholder="${esc(t('md_name'))}" autocomplete="off" aria-label="${esc(t('md_name'))}">` }), cell({ html: `<input type="text" id="mdDose" placeholder="${esc(t('md_dose'))}" autocomplete="off" aria-label="${esc(t('md_dose'))}">` })])}
+    <div class="sh">${esc(t('md_times'))}</div><div class="segwrap">${seg(['1', '2', '3', '4'].map(x => [x, x]), '2', 'data-mdt', 'lg')}</div><div class="sf num" id="mdTimes">${T.TIMES[2].join(' · ')}</div>
+    ${list([cell({ title: t('md_days'), right: `<b class="num" id="mdDays" style="font-weight:400;margin-right:10px">3</b><span class="stp"><button data-mdd="-1" aria-label="-">${ic('minus')}</button><button data-mdd="1" aria-label="+">${ic('plus')}</button></span>` })], null, t('md_rule'))}` });
+}
+function saveMed() {
+  const name = $('#mdName').value.trim().slice(0, 60); if (!name) return $('#mdName').focus();
+  const now = new Date(), start = T.iso(now), times = T.TIMES[medDraft.times];
+  st.meds.push({ id: uid(), pid: medDraft.pid, name, dose: $('#mdDose').value.trim().slice(0, 80), times, days: medDraft.days, start, skip: T.skipPast(start, times, now), taken: {} });
+  save(); render(); medsSheet('pop'); island.flash({ icon: 'bell-ring', color: 'var(--purple)', title: name, sub: times.join(' · '), ms: 2200 });
+}
+function toggleDose(id, key) { const m = st.meds.find(x => x.id === id); if (!m) return; if (m.taken[key]) delete m.taken[key]; else m.taken[key] = Date.now(); save(); haptic(); if (T.course(m, new Date()).complete) island.flash({ icon: 'circle-check', color: 'var(--green)', title: t('md_complete'), sub: `${m.name} · ${pname(prof(m.pid))}` }); }
+
+/* ---------- health card ---------- */
+function cardText(p) {
+  const L1 = ['FirstSign health card', `Name: ${pname(p)}`, p.dob ? `Born: ${p.dob}` : `Age: ${Math.floor(p.ageM / 12)}y ${p.ageM % 12}m`];
+  if (p.sex) L1.push(`Sex: ${p.sex === 'f' ? 'Female' : 'Male'}`);
+  L1.push(`Genotype: ${p.geno || 'not set'}`, `Blood group: ${p.blood || 'not set'}`, `Allergies: ${p.allergy || 'not set'}`);
+  if (p.cond) L1.push(`Conditions: ${p.cond}`); if (p.pregnant) L1.push('Pregnant: yes'); if (p.contact) L1.push(`Emergency contact: ${p.contact}`);
+  L1.push('Entered by the owner, not verified.'); return L1.join('\n');
+}
+function qrSvg(text) { const q = FSQR.encode(text, { ecc: 'L', border: 0 }), n = q.size; let d = ''; q.data.forEach((row, y) => row.forEach((on, x) => { if (on) d += `M${x} ${y}h1v1h-1z`; })); return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR"><path d="${d}" fill="#04302D"/></svg>`; }
+function hcardSheet(pid) {
+  const p = prof(pid || st.active), un = `<span style="opacity:.6">${esc(t('hc_unset'))}</span>`, v = x => x ? esc(x) : un;
+  openSheet({ title: t('hc_title'), left: { label: t('hc_edit'), act: 'editP' }, right: { label: t('done'), act: 'close', bold: 1 }, body: `
+    ${st.profiles.length > 1 ? `<div class="fam" style="padding-top:4px">${st.profiles.map(q => `<button class="${q.id === p.id ? 'on' : ''}" data-hc="${q.id}">${mono(q, 36)}${esc(pname(q))}</button>`).join('')}</div>` : ''}
+    <div class="pass"><div class="in"><div class="top">${appIcon()}FirstSign</div><h2>${esc(pname(p))}</h2><div class="sub">${esc(ageText(p.ageM))}${p.sex ? ' · ' + esc(t('sx_' + p.sex)) : ''}${p.pregnant ? ' · ' + esc(t('pregnant')) : ''}</div>
+      <dl><div><dt>${esc(t('hc_geno'))}</dt><dd>${v(p.geno)}</dd></div><div><dt>${esc(t('hc_blood'))}</dt><dd>${v(p.blood)}</dd></div><div class="w"><dt>${esc(t('hc_allergy'))}</dt><dd class="sm">${v(p.allergy)}</dd></div>${p.cond ? `<div class="w"><dt>${esc(t('conditions'))}</dt><dd class="sm">${esc(p.cond)}</dd></div>` : ''}<div class="w"><dt>${esc(t('hc_contact'))}</dt><dd class="sm">${v(p.contact)}</dd></div></dl></div>
+      <div class="qr">${qrSvg(cardText(p))}<span>${esc(t('hc_scan'))}</span></div></div>
+    ${isSCD(p) ? `<div style="padding:0 16px"><div class="urgent" style="margin-top:14px">${ic('dna')}<div><b>${esc(t('hc_geno'))} ${esc(p.geno || 'SS')}</b><p>${esc(t('hc_scd'))}</p></div></div></div>` : ''}
+    <div class="sf">${esc(t('privacy'))}</div>` });
+  hcardSheet.id = p.id; showOn($('#sheet'));
+}
+
+/* ---------- sample family for a first look ---------- */
+function sampleFamily() {
+  const now = Date.now(), D = 864e5, n = new Date(), ago = m => T.iso(T.addMonths(n, -m)), dAgo = d => T.iso(T.addDays(n, -d));
+  const given = (dob, ids) => Object.fromEntries(ids.map(i => [i, dob]));
+  const V = VAX.visits, ids = k => V.slice(0, k).flatMap(v => v.doses.map(d => d.id)), ada = dAgo(101), tobi = ago(38), s0 = dAgo(1);
+  return Object.assign(defaults(), { lang: st.lang, consent: true, plan: 'family', sample: true, state: 'Lagos', lga: 'Ikeja', active: 's_tobi',
+    profiles: [{ id: 'me', name: 'Amaka', dob: ago(410), sex: 'f', cond: '', geno: 'AS', blood: 'O+', allergy: 'Penicillin' }, { id: 's_tobi', name: 'Tobi', dob: tobi, sex: 'm', cond: '', geno: 'AA', blood: 'O+', allergy: '' },
+      { id: 's_ada', name: 'Ada', dob: ada, sex: 'f', cond: '' }, { id: 's_kunle', name: 'Kunle', dob: ago(151), sex: 'm', cond: '', geno: 'SS', blood: 'B+', allergy: '' }, { id: 's_gp', name: 'Grandpa', dob: ago(880), sex: 'm', cond: 'High blood pressure', geno: 'AA', blood: 'A+' }].map(p => ({ pregnant: false, ageM: 360, ...p })),
+    vax: { s_tobi: given(tobi, ids(5)), s_ada: given(ada, ids(3)) },
+    meds: [{ id: 'sm1', pid: 's_tobi', name: 'Amoxicillin', dose: 'As the clinic wrote', times: T.TIMES[2], days: 5, start: s0, skip: [], taken: { [s0 + '@08:00']: 1, [s0 + '@20:00']: 1 } }, { id: 'sm2', pid: 's_gp', name: 'Amlodipine', dose: 'As prescribed', times: T.TIMES[1], days: 30, start: dAgo(12), skip: [], taken: Object.fromEntries([...Array(12)].map((_, i) => [dAgo(12 - i) + '@08:00', 1])) }],
+    entries: [{ id: 'se1', type: 'note', pid: 's_tobi', ts: now - 3 * D - 36e5, temp: 38.2, meds: '', note: '' }, { id: 'se2', type: 'check', pid: 's_tobi', ts: now - 2 * D, symptoms: ['fever', 'cough'], flags: [], days: 2, sev: 2, temp: 38.9, breaths: null, note: '', level: 2, reasons: ['r_child_under5'] },
+      { id: 'se3', type: 'note', pid: 's_tobi', ts: now - D - 4 * 36e5, temp: 38.3, meds: '', note: 'Malaria test: negative' }, { id: 'se4', type: 'note', pid: 's_tobi', ts: now - 3 * 36e5, temp: 37.4, meds: '', note: 'Eating better' }] });
+}
+
 /* people */
-function personSheet(id) {
+const GENO = ['AA', 'AS', 'SS', 'SC', 'AC'], BLOOD = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
+function personSheet(id, back) {
   const p = id ? prof(id) : { id: '', name: '', ageM: 120, pregnant: false, cond: '' };
-  const fromFlow = !!flow;
-  personSheet.draft = { y: Math.floor(p.ageM / 12), m: p.ageM % 12 };
-  openSheet({ title: id ? pname(p) : t('add_person'), left: { label: t('cancel'), act: fromFlow ? 'toFlow' : 'close' }, right: { label: t('done'), act: 'savePerson', bold: 1 }, anim: fromFlow ? 'push' : '', body: `
+  const fromFlow = !!flow, d = personSheet.draft = { y: Math.floor(p.ageM / 12), m: p.ageM % 12, sex: p.sex || '' };
+  const sel = (k, opts, cur, label) => cell({ title: label, tag: 'label', val: cur || t('hc_unset'), chev: 1, right: `<select class="ovsel" id="${k}" aria-label="${esc(label)}"><option value="">${esc(t('hc_unset'))}</option>${opts.map(o => `<option ${o === cur ? 'selected' : ''}>${o}</option>`).join('')}</select>` });
+  const step = (k, label, v) => cell({ title: cap(label), right: `<b class="num" id="p${k}" style="font-weight:400;margin-right:10px">${v}</b><span class="stp"><button data-step="${k},-1" aria-label="-">${ic('minus')}</button><button data-step="${k},1" aria-label="+">${ic('plus')}</button></span>` });
+  openSheet({ title: id ? pname(p) : t('add_person'), left: { label: t('cancel'), act: fromFlow ? 'toFlow' : back ? 'hcBack' : 'close' }, right: { label: t('done'), act: 'savePerson', bold: 1 }, anim: fromFlow || back ? 'push' : '', body: `
     <div style="display:grid;place-items:center;padding:14px 0 2px">${id ? mono(p, 84) : `<span class="mono" style="--a:#C7C7CC;--b:#A1A1A6;width:84px;height:84px">${ic('user')}</span>`}</div>
     ${list([cell({ html: `<input type="text" id="pn" value="${esc(p.name)}" placeholder="${esc(t('name'))}" autocomplete="off" ${id ? '' : 'autofocus'} aria-label="${esc(t('name'))}">` })])}
-    ${list([cell({ title: cap(t('years')), right: `<b class="num" id="py" style="font-weight:400;margin-right:10px">${personSheet.draft.y}</b><span class="stp"><button data-step="y,-1" aria-label="-">${ic('minus')}</button><button data-step="y,1" aria-label="+">${ic('plus')}</button></span>` }),
-      cell({ title: cap(t('months')), right: `<b class="num" id="pm" style="font-weight:400;margin-right:10px">${personSheet.draft.m}</b><span class="stp"><button data-step="m,-1" aria-label="-">${ic('minus')}</button><button data-step="m,1" aria-label="+">${ic('plus')}</button></span>` })], t('age'))}
-    ${list([cell({ title: t('pregnant'), right: sw('pp', p.pregnant) })])}
-    ${list([cell({ html: `<input type="text" id="pc" value="${esc(p.cond)}" placeholder="asthma, sickle cell, penicillin allergy…" aria-label="${esc(t('conditions'))}">` })], t('conditions'))}
+    ${list([cell({ title: t('vx_dob'), right: `<input type="date" id="pdob" value="${esc(p.dob || '')}" max="${T.iso(new Date())}" aria-label="${esc(t('vx_dob'))}" style="border:0;background:none;color:var(--tint);font-size:17px">` })])}
+    <div id="pAge" ${p.dob ? 'hidden' : ''}>${list([step('y', t('years'), d.y), step('m', t('months'), d.m)], t('age'))}</div>
+    <div class="sh">${esc(t('sx'))}</div><div class="segwrap">${seg([['f', t('sx_f')], ['m', t('sx_m')]], d.sex, 'data-psex', 'lg')}</div>
+    <div id="pPreg" ${d.sex === 'm' ? 'hidden' : ''}>${list([cell({ title: t('pregnant'), right: sw('pp', p.pregnant) })])}</div>
+    ${list([sel('pgeno', GENO, p.geno, t('hc_geno')), sel('pblood', BLOOD, p.blood, t('hc_blood')),
+      cell({ html: `<input type="text" id="pal" value="${esc(p.allergy || '')}" placeholder="${esc(t('hc_allergy'))}" autocomplete="off" aria-label="${esc(t('hc_allergy'))}">` }),
+      cell({ html: `<input type="text" id="pc" value="${esc(p.cond)}" placeholder="${esc(t('conditions'))}" autocomplete="off" aria-label="${esc(t('conditions'))}">` }),
+      cell({ html: `<input type="text" id="pct" value="${esc(p.contact || '')}" placeholder="${esc(t('hc_contact'))}" autocomplete="off" aria-label="${esc(t('hc_contact'))}">` })], t('hc_title'), t('privacy'))}
     ${id && st.profiles.length > 1 ? list([cell({ title: t('delete'), cls: 'redx center', data: ` data-delperson="${id}"` })]) : ''}` });
-  personSheet.id = id;
+  personSheet.id = id; personSheet.back = back;
+  ['pgeno', 'pblood'].forEach(k => { $('#' + k).onchange = e => { e.target.closest('.cell').querySelector('.val').textContent = e.target.value || t('hc_unset'); }; });
+  $('#pdob').onchange = e => { $('#pAge').hidden = !!e.target.value; };
 }
 function savePerson() {
-  const id = personSheet.id, d = personSheet.draft;
-  const ageM = Math.max(0, Math.min(1440, d.y * 12 + d.m));
-  const data = { name: $('#pn').value.trim().slice(0, 40), ageM, pregnant: $('#pp').checked, cond: $('#pc').value.trim().slice(0, 120) };
+  const id = personSheet.id, d = personSheet.draft, val = k => $(k).value.trim();
+  let dob = val('#pdob'); if (!/^\d{4}-\d{2}-\d{2}$/.test(dob) || dob > T.iso(new Date()) || dob < '1900') dob = '';
+  const ageM = dob ? T.ageMonths(dob, new Date()) : Math.max(0, Math.min(1440, d.y * 12 + d.m));
+  const data = { name: val('#pn').slice(0, 40), dob, ageM, sex: d.sex, pregnant: d.sex !== 'm' && $('#pp').checked, cond: val('#pc').slice(0, 120), geno: val('#pgeno'), blood: val('#pblood'), allergy: val('#pal').slice(0, 120), contact: val('#pct').slice(0, 80) };
   if (id) Object.assign(prof(id), data); else { const np = { id: uid(), ...data }; st.profiles.push(np); st.active = np.id; if (flow) flow.pid = np.id; }
   save(); render();
-  if (flow) renderFlow('pop'); else closeSheet();
+  if (flow) renderFlow('pop'); else if (personSheet.back) hcardSheet(id); else closeSheet();
 }
 
 /* diary entry + reminders */
@@ -807,7 +1145,10 @@ function saveEntry() {
 function reportText(pid) {
   const p = prof(pid), es = st.entries.filter(e => e.pid === pid).sort((a, b) => a.ts - b.ts);
   const lines = [`${t('doctor_report')} — ${pname(p)} (${ageText(p.ageM)}${p.pregnant ? ', ' + t('pregnant') : ''})`];
+  if (p.geno) lines.push(`${t('hc_geno')}: ${p.geno}`);
+  if (p.allergy) lines.push(`${t('hc_allergy')}: ${p.allergy}`);
   if (p.cond) lines.push(`${t('conditions')}: ${p.cond}`);
+  st.meds.filter(m => m.pid === pid).forEach(m => { const c = T.course(m, new Date()); lines.push(`${t('md_title')}: ${m.name}${m.dose ? ' (' + m.dose + ')' : ''}, ${c.taken}/${c.total} ${t('md_doses')}`); });
   const temps = es.filter(e => e.temp != null).map(e => e.temp);
   if (temps.length) lines.push(`Max temperature: ${Math.max(...temps).toFixed(1)} °C over ${temps.length} readings`);
   lines.push('');
@@ -816,6 +1157,7 @@ function reportText(pid) {
     if (e.flags?.length) bits.push('DANGER: ' + e.flags.map(id => flagOf(id).name.en).join('; '));
     if (e.symptoms?.length) bits.push(e.symptoms.map(id => sym(id).name.en).join(', ') + (e.days != null ? ` (${e.days}d, severity ${e.sev}/3)` : ''));
     if (e.temp != null) bits.push(e.temp.toFixed(1) + ' °C');
+    if (e.breaths) bits.push(`Breathing ${e.breaths}/min${e.type === 'check' && e.reasons?.includes('r_fast_breathing') ? ' (fast for age)' : ''}`);
     if (e.meds) bits.push('Meds: ' + e.meds);
     if (e.note) bits.push('Note: ' + e.note);
     if (e.level != null) bits.push('FirstSign advice: ' + KB.levelText[KB.levels[e.level].key].title.en);
@@ -856,7 +1198,7 @@ function startRecheck(secs) {
 }
 function pharmSheet() {
   const last = st.entries.filter(e => e.type === 'check').slice(-1)[0];
-  const code = last ? 'ILR-' + last.id.slice(0, 4).toUpperCase() : null;
+  const code = last ? 'FS-' + last.id.slice(0, 4).toUpperCase() : null;
   openSheet({ title: t('pharmacy_ref'), half: 1, left: null, body: `<div class="qh"><p style="margin-top:0">${esc(t('pharmacy_ref_sub'))}</p></div>` +
     (code ? `<div class="code num">${code}</div><div class="sf" style="text-align:center">${esc(pname(prof(last.pid)))} · ${lvTxt(last.level)}</div>` : `<div class="sf">${esc(t('diary_empty'))}</div>`) +
     list([cell({ icon: 'map-pin', c: 'green', title: t('find_pharmacy'), href: maps('pharmacy'), ext: 1 })], null, t('demo_note')) });
@@ -867,7 +1209,7 @@ function plansSheet() {
   openSheet({ title: t('plans_title'), left: null, body: `
     <div class="qh" style="text-align:center">${appIcon('appicon" style="width:64px;height:64px;margin:6px auto 8px;display:block')}<h2>${esc(t('plan_family'))}</h2><p><b class="num" style="color:var(--label);font-size:22px">${cur}1,500</b> ${esc(t('per_month'))}</p></div>
     ${list(feats(['Up to 8 people: children, parents, grandparents', '20% off every teleconsult', 'Share diary with your doctor or HMO', 'Medicine and check-up reminders']), t('plan_family'))}
-    ${list(feats(['Unlimited triage checks in 3 languages', 'Symptom diary + doctor summary', 'Up to 2 people', 'Emergency numbers and nearby care']), t('plan_free') + (st.plan === 'free' ? ' · ' + t('current_plan') : ''), t('demo_note') + ' No payment is taken in this MVP.')}`,
+    ${list(feats(['Unlimited checks in 5 languages, by voice or text', 'Breath counter, vaccines and medicines', 'Symptom diary + doctor summary', 'Up to 2 people', 'Emergency numbers and nearby care']), t('plan_free') + (st.plan === 'free' ? ' · ' + t('current_plan') : ''), t('demo_note') + ' No payment is taken in this MVP.')}`,
     foot: `<button class="btn" data-act="upgrade" ${st.plan === 'family' ? 'disabled' : ''}>${esc(st.plan === 'family' ? t('current_plan') : t('upgrade'))}</button>` });
 }
 function doctorSheet(id) {
@@ -904,7 +1246,7 @@ function remedySheet(rid) {
   const r = DISC.remedies.find(x => x.id === rid) || weekly(DISC.remedies);
   openSheet({ bare: 1, body: `<div class="storyhero" style="background:linear-gradient(160deg,#18B3A4,#0B6F68 60%,#083F3B)"><span class="wm">${ic(r.icon)}</span>
       <button class="x" data-act="close" aria-label="${esc(t('cancel'))}">${ic('x')}</button>
-      <div style="font:600 13px var(--font);text-transform:uppercase;opacity:.85;position:relative">${esc(t('remedy_week'))}</div><h2>${esc(L(r.title))}</h2>
+      <div style="font:600 15px var(--font);opacity:.88;position:relative">${esc(t('remedy_week'))}</div><h2>${esc(L(r.title))}</h2>
       <div style="opacity:.9;position:relative;margin-top:6px">${esc(t('good_for'))}: ${esc(r.for)}</div></div>
     <div class="prose">${remedyProse(r)}</div>
     <div class="sf" style="margin-top:20px">${esc(t('disclaimer'))}</div>` });
@@ -931,9 +1273,9 @@ function settingsSheet() {
       cell({ icon: 'megaphone', c: 'orange', title: t('preview_alert'), act: 'demoAlert', chev: 1 }),
       cell({ icon: 'video', c: 'green', title: t('preview_live'), act: 'demoConsult', chev: 1 }),
       cell({ icon: 'timer', c: 'orange', title: t('preview_recheck'), act: 'demoRecheck', chev: 1 })], t('notifications'), t('notif_preview') + ' · ' + t('demo_short'))}
-    ${list([cell({ icon: 'users', c: 'teal', title: t('family_title'), val: String(st.profiles.length), act: 'family', chev: 1 }), cell({ icon: 'crown', c: 'orange', title: t('plans_title'), val: t(st.plan === 'family' ? 'plan_family' : 'plan_free'), act: 'plans', chev: 1 })])}
+    ${list([cell({ icon: 'users', c: 'teal', title: t('family_title'), val: String(st.profiles.length), act: 'family', chev: 1 }), cell({ icon: 'id-card', c: 'coral', title: t('hc_title'), act: 'hcard', chev: 1 }), cell({ icon: 'crown', c: 'orange', title: t('plans_title'), val: t(st.plan === 'family' ? 'plan_family' : 'plan_free'), act: 'plans', chev: 1 })])}
     ${list([cell({ title: t('clear_data'), cls: 'redx center', act: 'wipe' })], null, t('privacy'))}
-    <div class="sf" style="text-align:center;margin-top:18px">FirstSign MVP · triage rules v${KB.version}<br>${esc(t('disclaimer'))}</div>` });
+    <div class="sf" style="text-align:center;margin-top:18px">FirstSign MVP · triage rules v${KB.version}<br>${esc(MAP.credit)}<br>${esc(t('disclaimer'))}</div>` });
   $('#cty').onchange = e => { st.country = e.target.value; save(); render(); settingsSheet(); };
 }
 
@@ -969,7 +1311,7 @@ const banner = {
   next() {
     const o = this.q.shift(), el = $('#banner'); if (!o) { this.on = false; return; }
     this.on = true; this.cur = o;
-    el.innerHTML = `${appIcon()}<div style="flex:1;min-width:0"><div class="h"><b>ILERA</b><span>${esc(t('d_today') === 'Today' ? 'now' : fmtTime(Date.now()))}</span></div><div class="tt">${esc(o.title)}</div><div class="bd">${esc(o.body)}</div></div>`;
+    el.innerHTML = `${appIcon()}<div style="flex:1;min-width:0"><div class="h"><b>FirstSign</b><span>${esc(t('now_word'))}</span></div><div class="tt">${esc(o.title)}</div><div class="bd">${esc(o.body)}</div></div>`;
     requestAnimationFrame(() => el.classList.add('show')); haptic();
     clearTimeout(this.t); this.t = setTimeout(() => this.hide(), o.ms || 6000);
   },
@@ -987,6 +1329,7 @@ function tick() {
     if (lv.kind === 'consult') { if (notifyOn()) banner.show({ title: t('doctor_ready'), body: `${lv.label} · ${pname(prof(lv.pid))}. ${t('demo_note')}`, act: 'joinDemo' }); island.flash({ icon: 'video', color: 'var(--green)', title: t('doctor_ready'), sub: lv.label, ms: 4000, action: t('join'), onAction: joinDemo }); }
     else { if (notifyOn()) banner.show({ title: t('recheck_title'), body: `${pname(prof(lv.pid))} · ${t('add_entry')}`, act: 'addEntry' }); }
   });
+  if (notifyOn()) st.meds.forEach(m => { const d = T.doses(m).find(x => !x.taken && x.at <= now && now - x.at < 15 * 6e4); if (d && m.told !== d.key) { m.told = d.key; changed = true; banner.show({ title: t('reminder_title'), body: `${m.name}${m.dose ? ', ' + m.dose : ''} · ${pname(prof(m.pid))}`, act: 'meds' }); } });
   st.reminders.forEach(r => {
     if (r.next > now) return;
     r.next = now + r.every; changed = true;
@@ -1082,13 +1425,28 @@ document.addEventListener('click', ev => {
     return;
   }
   if (island.exp) { island.exp = false; island.update(true); }
-  if (ev.target.closest('#banner')) { const o = banner.cur; banner.hide(); if (o?.act === 'discover') { closeSheet(); tab = 'discover'; render(false); } else if (o?.act === 'addEntry') entrySheet(); else if (o?.act === 'joinDemo') joinDemo(); return; }
+  if (ev.target.closest('#banner')) { const o = banner.cur; banner.hide(); if (o?.act === 'discover') { closeSheet(); tab = 'discover'; render(false); } else if (o?.act === 'addEntry') entrySheet(); else if (o?.act === 'joinDemo') joinDemo(); else if (o?.act === 'meds') medsSheet(); return; }
+  const ms = ev.target.closest('[data-mapstate]'); if (ms) return lgaSheet(ms.dataset.mapstate);
   const b = ev.target.closest('button,[data-tab]'); if (!b) return;
   const d = b.dataset;
+  const segOn = () => b.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
   if (d.tab) { if (tab === d.tab) { $('#page').scrollTo({ top: 0, behavior: 'smooth' }); return; } tab = d.tab; history.replaceState(null, '', '#' + tab); closeSheet(); render(false); haptic(); return; }
+  if (d.dose) { const [id, key, m] = d.dose.split('|'); toggleDose(id, key); if (m) { const y = $('#sheet .sbody').scrollTop; medsSheet(); $('#sheet .sbody').scrollTop = y; } render(); return; }
+  if (d.vax) { const g = st.vax[vaxPid] ||= {}; if (g[d.vax]) delete g[d.vax]; else g[d.vax] = T.iso(new Date()); save(); haptic(); vaxSheet(vaxPid, 1); render(); return; }
+  if (d.vaxp) return vaxSheet(d.vaxp);
+  if (d.hc) return hcardSheet(d.hc);
+  if (d.bcp) { bc.pid = d.bcp; bc.n = 0; bc.t0 = 0; return drawBreath(); }
+  if (d.vlang) { st.lang = d.vlang; save(); stopListening(); vcs = { text: '', on: false, off: false }; render(); $('#sheet h3').textContent = t('vc_title'); return drawVoice(); }
+  if (d.vex) { vcs.text = VC_TRY[st.lang][+d.vex]; stopListening(); return drawVoice(); }
+  if (d.mdp) { medDraft.pid = d.mdp; $('#mdWho').querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === b)); return; }
+  if (d.mdt) { medDraft.times = +d.mdt; segOn(); $('#mdTimes').textContent = T.TIMES[medDraft.times].join(' · '); return; }
+  if (d.mdd) { medDraft.days = Math.max(1, Math.min(180, medDraft.days + +d.mdd)); $('#mdDays').textContent = medDraft.days; return; }
+  if (d.meddel) { const old = st.meds.slice(); st.meds = st.meds.filter(m => m.id !== d.meddel); save(); render(); medsSheet(); island.flash({ icon: 'trash-2', color: 'var(--red)', title: t('delete'), action: t('undo'), onAction: () => { st.meds = old; save(); render(); if (sheetCtx) medsSheet(); } }); return; }
+  if (d.psex) { personSheet.draft.sex = d.psex; segOn(); $('#pPreg').hidden = d.psex === 'm'; return; }
+  if (d.entry) { const e = st.entries.find(x => x.id === d.entry); if (e) { lastResult = { entry: e, p: prof(e.pid), r: { level: e.level, levelKey: KB.levels[e.level].key, reasons: e.reasons || [], flags: e.flags || [] } }; showResult(true); } return; }
   if (d.pick) { st.active = d.pick; save(); render(); haptic(); return; }
   if (d.quick) return openFlow({ symptoms: [d.quick], step: st.profiles.length > 1 ? 0 : 1 });
-  if (d.del) { const old = st.entries.slice(); st.entries = st.entries.filter(e => e.id !== d.del); save(); render(); island.flash({ icon: 'trash-2', color: 'var(--red)', title: t('delete'), action: 'Undo', onAction: () => { st.entries = old; save(); render(); } }); return; }
+  if (d.del) { const old = st.entries.slice(); st.entries = st.entries.filter(e => e.id !== d.del); save(); render(); island.flash({ icon: 'trash-2', color: 'var(--red)', title: t('delete'), action: t('undo'), onAction: () => { st.entries = old; save(); render(); } }); return; }
   if (d.filter) { diaryFilter = d.filter; render(); return; }
   if (d.state) return lgaSheet(d.state);
   if (d.lga !== undefined && d.st) { st.state = d.st; st.lga = d.lga; save(); closeSheet(); render(); island.flash({ icon: 'map-pinned', color: 'var(--blue)', title: t('your_area'), sub: areaText() }); return; }
@@ -1114,18 +1472,18 @@ document.addEventListener('click', ev => {
   const A = {
     close: closeSheet, settings: settingsSheet, sos: sosSheet, island: () => { island.exp = true; island.update(true); },
     addPerson: () => { if (st.profiles.length >= (st.plan === 'family' ? 8 : 2)) return plansSheet(); personSheet(); },
-    toFlow: () => renderFlow('pop'), savePerson,
+    toFlow: () => { if (bc) { clearInterval(bc.iv); bc = null; } renderFlow('pop'); }, savePerson,
     lang: () => { const i = LANGS.findIndex(l => l[0] === st.lang); st.lang = LANGS[(i + 1) % LANGS.length][0]; save(); render(); if (!st.consent) openWelcome(); },
     theme: () => { const r = document.documentElement, dark = r.dataset.theme === 'dark' || (!r.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); r.dataset.theme = dark ? 'light' : 'dark'; renderSide(); if (tab === 'diary') drawChart(); },
     consent: () => { st.consent = true; save(); sheetCtx = null; closeSheet(); render(); },
-    ask: () => {
-      const txt = $('#ask').value, pr = E.parse(KB, txt);
-      let pid = st.active;
-      if (pr.hint === 'child') pid = (st.profiles.find(p => p.ageM < 216) || prof(pid)).id;
-      if (pr.hint === 'elder') pid = (st.profiles.find(p => p.ageM >= 780) || prof(pid)).id;
-      openFlow({ pid, symptoms: pr.symptoms, days: E.bucketDays(pr.days) ?? 0, temp: pr.temp, note: txt.slice(0, 400), step: st.profiles.length > 1 ? 0 : 1 });
-      if (pr.symptoms.length) island.flash({ icon: 'sparkles', color: 'var(--tint)', title: t('matched'), sub: pr.symptoms.map(id => L(sym(id).name)).join(', '), ms: 2800 });
-    },
+    ask: () => { const x = $('#ask').value.trim(); if (!x) return voiceSheet(); askText(x); },
+    voice: () => voiceSheet(true), vcToggle: listen, vcUse: () => { const x = vcs.text; stopListening(); vcs = null; askText(x); },
+    vcType: () => { closeSheet(); tab = 'check'; render(false); setTimeout(() => $('#ask')?.focus(), 450); },
+    breath: breathSheet, brTap: breathTap, brAgain: () => { bc = { pid: bc.pid, n: 0, t0: 0, done: false, flow: bc.flow }; drawBreath(); },
+    brUse: () => { const n = bc.n, pid = bc.pid; if (bc.flow) { flow.breaths = n; bc = null; return renderFlow('pop'); } bc = null; st.active = pid; openFlow({ pid, breaths: n, step: 1 }); },
+    vax: () => vaxSheet(d.pid), meds: () => medsSheet(), medAdd: medAddSheet, medSave: saveMed, hcard: () => hcardSheet(d.pid), hcBack: () => hcardSheet(personSheet.id), editP: () => personSheet(hcardSheet.id, true),
+    sampleOn: () => { st = sampleFamily(); syncAges(); save(); sheetCtx = null; closeSheet(); render(false); },
+    sampleOff: () => { const lang = st.lang; st = Object.assign(defaults(), { lang, consent: true }); diaryFilter = 'all'; save(); render(false); },
     allSymptoms: () => openFlow({ step: 2 }),
     fback: () => { flow.step = Math.max(0, flow.step - 1); renderFlow('pop'); },
     fnext: () => {
@@ -1140,7 +1498,7 @@ document.addEventListener('click', ev => {
     remedy: () => remedySheet(d.rid), arch: () => archSheet(d.arch),
     addEntry: entrySheet, saveEntry, report: reportSheet, book: bookSheet, pharmRef: pharmSheet, plans: plansSheet,
     upgrade: () => { st.plan = 'family'; save(); render(); closeSheet(); island.flash({ icon: 'crown', color: 'var(--orange)', title: t('plan_family'), sub: '✓' }); },
-    wipe: () => { if (b.dataset.sure) { try { localStorage.removeItem(KEY); } catch (e) {} st = defaults(); sheetCtx = null; closeSheet(); render(); openWelcome(); } else { b.dataset.sure = 1; b.querySelector('.tx span').textContent = t('clear_data') + ' — tap again to confirm'; } },
+    wipe: () => { if (b.dataset.sure) { try { localStorage.removeItem(KEY); } catch (e) {} st = defaults(); sheetCtx = null; closeSheet(); render(); openWelcome(); } else { b.dataset.sure = 1; b.querySelector('.tx span').textContent = t('tap_confirm'); } },
     speak: () => speak(resultText()), shareResult: () => share(resultText()),
     copyRep: () => copy($('#repText').textContent), shareRep: () => share($('#repText').textContent),
     newCheck: () => { closeSheet(); tab = 'check'; render(false); setTimeout(() => $('#ask')?.focus(), 450); },
@@ -1159,6 +1517,7 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('change', ev => {
   const id = ev.target.id;
+  if (id === 'vxDob' && ev.target.value && ev.target.value <= T.iso(new Date())) { const p = prof(vaxPid); p.dob = ev.target.value; syncAges(); save(); render(); return vaxSheet(p.id); }
   if (id === 'tMeasured' && flow) { const on = ev.target.checked; flow.temp = on ? +$('#tRange').value : null; $('#tBox').hidden = !on; haptic(); }
   if (id === 'notifSw') { st.notifs = ev.target.checked; save(); haptic(); try { if (st.notifs && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} }
 });
