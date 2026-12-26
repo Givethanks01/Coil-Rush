@@ -13,6 +13,7 @@ struct KnowledgeBase: Decodable, Sendable {
     let redFlags: [RedFlag]
     let reasons: [String: Localized]
     let globalRules: [Rule]
+    let breathing: [BreathingBand]
     let symptoms: [Symptom]
     let emergencyNumbers: [CountryNumbers]
 
@@ -52,11 +53,19 @@ struct Condition: Decodable, Sendable {
     var pregnant: Bool?
     var withSymptom: String?
     var minSymptoms: Int?
+    var scd: Bool?
+    var fastBreathing: Bool?
 
     enum CodingKeys: String, CodingKey {
-        case minAgeM, maxAgeM, minDays, minSeverity, minTemp, pregnant, minSymptoms
+        case minAgeM, maxAgeM, minDays, minSeverity, minTemp, pregnant, minSymptoms, scd, fastBreathing
         case withSymptom = "with"
     }
+}
+
+/// WHO IMCI fast-breathing cut-off for one age band (under 5 only).
+struct BreathingBand: Decodable, Sendable {
+    let maxAgeM: Int
+    let min: Int
 }
 
 struct Rule: Decodable, Sendable {

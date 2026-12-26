@@ -48,7 +48,7 @@ struct ConditionsView: View {
                             Text(app.t("c_none")).foregroundStyle(.secondary).padding(.vertical, 12)
                         }
                     }
-                    .glassCard(radius: 24, padding: 12)
+                    .card(radius: 24, padding: 12)
 
                     Text(app.t("c_note")).font(.footnote).foregroundStyle(.secondary)
                 }
@@ -237,6 +237,6 @@ struct ConditionDetail: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassCard(tint: color.opacity(0.12), radius: 22, padding: 16)
+        .card(tint: color.opacity(0.12), radius: 22, padding: 16)
     }
 }

@@ -32,12 +32,12 @@ struct DiscoverView: View {
                         Text(fact.text).font(.title3.weight(.semibold))
                         Text("\(app.t("source")): \(fact.source)").font(.caption).foregroundStyle(.secondary)
                     }
-                    .glassCard()
+                    .card()
 
                     SectionTitle(text: app.t("season_watch") + (state.map { " · \($0.label)" } ?? ""))
                     if app.inNigeria && state == nil { AreaCard { showArea = true } }
                     if seasons.isEmpty {
-                        Text(app.t("season_none")).glassCard()
+                        Text(app.t("season_none")).card()
                     }
                     ForEach(seasons) { s in SeasonCard(season: s, stateName: state?.name) }
                     HStack(spacing: 4) {
@@ -60,7 +60,7 @@ struct DiscoverView: View {
                             }
                         }
                         .tint(.primary)
-                        .glassCard(radius: 22, padding: 14)
+                        .card(radius: 22, padding: 14)
                     }
 
                     Text(app.t("disclaimer")).font(.footnote).foregroundStyle(.secondary).padding(.top, 8)
@@ -147,7 +147,7 @@ struct SeasonCard: View {
                 (Text("\(app.t("prevent")): ").bold() + Text(season.prevent)).font(.subheadline)
             }
         }
-        .glassCard()
+        .card()
     }
 }
 
@@ -160,7 +160,7 @@ struct InventionCard: View {
             Text(app.t("invention_week")).font(.caption).foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 14) {
                 Text(String(invention.year))
-                    .font(.system(size: 44, weight: .heavy, design: .rounded)).foregroundStyle(Color.brandCoral)
+                    .font(.system(size: 44, weight: .heavy, design: .rounded)).foregroundStyle(Color.brandTeal)
                 VStack(alignment: .leading) {
                     Text(invention.title).font(.headline)
                     Text(invention.by).font(.subheadline).foregroundStyle(.secondary)
@@ -169,7 +169,7 @@ struct InventionCard: View {
             Text(invention.story)
             Label(app.t("new_tomorrow"), systemImage: "calendar").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
         }
-        .glassCard()
+        .card()
     }
 }
 
@@ -184,7 +184,7 @@ struct HeroCard: View {
                 Text(hero.initial)
                     .font(.system(size: 24, weight: .bold, design: .rounded)).foregroundStyle(.white)
                     .frame(width: 56, height: 56)
-                    .background(LinearGradient(colors: [.brandCoral, Color(hex: "#C2410C")], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+                    .background(LinearGradient(colors: [.brandTeal, Color(hex: "#C2410C")], startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
                 VStack(alignment: .leading) {
                     Text(hero.name).font(.headline)
                     Text("\(hero.country) · \(hero.outbreak)").font(.subheadline).foregroundStyle(.secondary)
@@ -193,6 +193,6 @@ struct HeroCard: View {
             Text(hero.story)
             Label(app.t("new_tomorrow"), systemImage: "calendar").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
         }
-        .glassCard()
+        .card()
     }
 }

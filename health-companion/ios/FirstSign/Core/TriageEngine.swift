@@ -10,6 +10,10 @@ struct TriageInput: Sendable {
     var days: Int = 0
     var severity: Int = 1
     var temperature: Double? = nil
+    /// Sickle cell disease (SS or SC), not the trait.
+    var scd: Bool = false
+    /// Breaths counted over one minute.
+    var breaths: Int? = nil
 }
 
 struct TriageResult: Sendable, Equatable {
@@ -28,27 +32,42 @@ struct ParsedText: Sendable {
 }
 
 enum TriageEngine {
-    static func holds(_ c: Condition, _ x: TriageInput) -> Bool {
+    static func holds(_ c: Condition, _ x: TriageInput, fastBreathing: Bool = false) -> Bool {
         if let v = c.minAgeM, !(x.ageMonths >= v) { return false }
         if let v = c.maxAgeM, !(x.ageMonths <= v) { return false }
         if let v = c.minDays, !(x.days >= v) { return false }
         if let v = c.minSeverity, !(x.severity >= v) { return false }
         if let v = c.minTemp { guard let t = x.temperature, t >= v else { return false } }
         if let v = c.pregnant, x.pregnant != v { return false }
+        if let v = c.scd, x.scd != v { return false }
+        if let v = c.fastBreathing, fastBreathing != v { return false }
         if let v = c.withSymptom, !x.symptoms.contains(v) { return false }
         if let v = c.minSymptoms, !(x.symptoms.count >= v) { return false }
         return true
     }
 
+    /// WHO IMCI cut-offs, under-5s only. No cut-off for older ages: the app shows the number and does not judge it.
+    static func breathing(_ kb: KnowledgeBase, ageMonths: Int, rate: Int?) -> (cutoff: Int?, fast: Bool) {
+        guard let band = kb.breathing.first(where: { ageMonths <= $0.maxAgeM }) else { return (nil, false) }
+        return (band.min, (rate ?? 0) >= band.min)
+    }
+
+    /// Sickle cell disease from the genotype field, or from what a person typed under long-term conditions.
+    static func hasSCD(genotype: String, conditions: String) -> Bool {
+        if ["SS", "SC"].contains(genotype) { return true }
+        return conditions.range(of: #"(?i:sickle\s*cell(?!\s*trait))|\b(Hb\s*)?(SS|SC)\b"#, options: .regularExpression) != nil
+    }
+
     static func evaluate(_ kb: KnowledgeBase, _ x: TriageInput) -> TriageResult {
+        let fast = breathing(kb, ageMonths: x.ageMonths, rate: x.breaths).fast
         var hits: [(level: Int, why: String)] = []
         if !x.redFlags.isEmpty { hits.append((3, "r_redflag")) }
         for id in x.symptoms {
             guard let s = kb.symptom(id) else { continue }
             hits.append((s.base, s.baseWhy))
-            for r in s.rules where holds(r.condition, x) { hits.append((r.level, r.why)) }
+            for r in s.rules where holds(r.condition, x, fastBreathing: fast) { hits.append((r.level, r.why)) }
         }
-        for r in kb.globalRules where holds(r.condition, x) { hits.append((r.level, r.why)) }
+        for r in kb.globalRules where holds(r.condition, x, fastBreathing: fast) { hits.append((r.level, r.why)) }
         let level = hits.map(\.level).max() ?? 0
         var reasons: [String] = []
         for h in hits where h.level == level && !reasons.contains(h.why) { reasons.append(h.why) }

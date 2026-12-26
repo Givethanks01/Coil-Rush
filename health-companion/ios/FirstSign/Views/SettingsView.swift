@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var app
@@ -58,6 +59,8 @@ struct SettingsView: View {
             .confirmationDialog(app.t("clear_data"), isPresented: $confirmWipe, titleVisibility: .visible) {
                 Button(app.t("delete"), role: .destructive) {
                     try? context.delete(model: DiaryEntry.self)
+                    try? context.delete(model: Medicine.self)
+                    UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
                     try? context.delete(model: Person.self)
                     let me = Person(name: "", ageMonths: 360)
                     context.insert(me)
@@ -79,13 +82,7 @@ struct ConsentView: View {
         @Bindable var app = app
         ScrollView {
             VStack(spacing: 18) {
-                Image(systemName: "heart.text.square.fill")
-                    .font(.system(size: 44, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 84, height: 84)
-                    .background(LinearGradient(colors: [.brandCoral, Color(hex: "#FFB199")], startPoint: .topLeading, endPoint: .bottomTrailing),
-                                in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-                    .padding(.top, 40)
+                BrandMark(size: 92).padding(.top, 40)
                 Text(app.t("app_name")).font(.system(size: 40, weight: .heavy, design: .rounded))
                 Text(app.t("tagline")).font(.title3).multilineTextAlignment(.center).foregroundStyle(.secondary)
 
@@ -99,14 +96,14 @@ struct ConsentView: View {
                     Text(app.t("disclaimer"))
                     Label(app.t("privacy"), systemImage: "lock.shield.fill").font(.footnote).foregroundStyle(.secondary)
                 }
-                .glassCard()
+                .card()
 
                 HStack {
                     Image(systemName: "phone.fill").foregroundStyle(Color.level(3))
                     Text("\(app.t("emergency")): " + app.country.numbers.map { "\($0.label) \($0.n)" }.joined(separator: " · "))
                         .font(.subheadline.weight(.semibold))
                 }
-                .glassCard(tint: Color.level(3).opacity(0.15))
+                .card(tint: Color.level(3).opacity(0.15))
 
                 Button { app.consented = true } label: {
                     Text(app.t("consent_ok")).frame(maxWidth: .infinity)

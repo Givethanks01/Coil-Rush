@@ -58,6 +58,7 @@ struct EntryRow: View {
                 if !syms.isEmpty { Text(syms.joined(separator: ", ")).font(.subheadline) }
                 let extra = [
                     entry.temperature.map { String(format: "%.1f °C", $0) },
+                    entry.breaths.map { "\($0) \(app.t("br_rate"))" },
                     entry.meds.isEmpty ? nil : "\(app.t("entry_meds")): \(entry.meds)",
                     entry.note.isEmpty ? nil : entry.note
                 ].compactMap { $0 }
@@ -65,7 +66,7 @@ struct EntryRow: View {
             }
             Spacer(minLength: 0)
         }
-        .glassCard(radius: 22, padding: 14)
+        .card(radius: 22, padding: 14)
         .accessibilityElement(children: .combine)
     }
 }
@@ -110,7 +111,7 @@ struct Chip: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(selected ? Color.white : Color.primary)
-        .glassEffect(selected ? Glass.regular.tint(.brandCoral).interactive() : Glass.regular.interactive(), in: Capsule())
+        .glassEffect(selected ? Glass.regular.tint(.brandTeal).interactive() : Glass.regular.interactive(), in: Capsule())
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

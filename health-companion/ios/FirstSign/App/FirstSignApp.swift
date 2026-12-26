@@ -9,9 +9,9 @@ struct FirstSignApp: App {
         WindowGroup {
             RootView()
                 .environment(app)
-                .tint(.brandCoral)
+                .tint(.brandTeal)
         }
-        .modelContainer(for: [Person.self, DiaryEntry.self])
+        .modelContainer(for: [Person.self, DiaryEntry.self, Medicine.self])
     }
 }
 
@@ -23,10 +23,11 @@ struct RootView: View {
     @Query(sort: \Person.createdAt) private var people: [Person]
     @State private var tab: AppTab = .check
     @State private var showEmergency = false
+    @State private var voice = false
 
     var body: some View {
         TabView(selection: $tab) {
-            Tab(app.t("tab_check"), systemImage: "stethoscope", value: AppTab.check) { CheckHomeView() }
+            Tab(app.t("tab_check"), systemImage: "stethoscope", value: AppTab.check) { CheckHomeView(voice: $voice) }
             Tab(app.t("tab_diary"), systemImage: "list.bullet.clipboard", value: AppTab.diary) { DiaryView() }
             Tab(app.t("tab_conditions"), systemImage: "book.pages", value: AppTab.conditions) { ConditionsView() }
             Tab(app.t("tab_care"), systemImage: "cross.case", value: AppTab.care) { CareView() }
@@ -34,17 +35,21 @@ struct RootView: View {
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory {
-            // Emergency is one tap away on every screen, riding on the glass tab bar.
-            Button { showEmergency = true } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: "light.beacon.max.fill").foregroundStyle(Color.level(3)).symbolEffect(.pulse)
-                    Text(app.t("emergency")).fontWeight(.semibold)
-                    Spacer()
-                    Text(app.country.numbers.first?.n ?? "112").monospacedDigit().fontWeight(.bold)
+            // Two things are one tap away on every screen, riding on the glass tab bar: say what's wrong, or call for help.
+            HStack(spacing: 0) {
+                Button { tab = .check; voice = true } label: {
+                    Label { Text(app.t("vc_title")).fontWeight(.semibold).lineLimit(1) } icon: { Image(systemName: "mic.fill").foregroundStyle(Color.brandCoral) }
+                        .frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
                 }
-                .padding(.horizontal, 16)
+                Divider().padding(.vertical, 10)
+                Button { showEmergency = true } label: {
+                    Label { Text(app.country.numbers.first?.n ?? "112").monospacedDigit().fontWeight(.bold) } icon: { Image(systemName: "phone.fill") }
+                        .foregroundStyle(Color.level(3)).padding(.leading, 14).contentShape(.rect)
+                }
+                .accessibilityLabel("\(app.t("emergency")) \(app.country.numbers.first?.n ?? "112")")
             }
-            .accessibilityLabel("\(app.t("emergency")) \(app.country.numbers.first?.n ?? "112")")
+            .buttonStyle(.plain)
+            .padding(.horizontal, 16)
         }
         .sheet(isPresented: $showEmergency) { EmergencySheet() }
         .fullScreenCover(isPresented: .constant(!app.consented)) { ConsentView() }

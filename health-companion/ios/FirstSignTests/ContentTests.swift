@@ -34,7 +34,7 @@ struct ContentTests {
     @Test func conditionsCoverEveryGroup() {
         for g in ConditionsContent.groupOrder { #expect(cond.inGroup(g).count >= 5) }
         for id in ["hpylori", "yeast", "cramps", "gono"] { #expect(cond.conditions.contains { $0.id == id }) }
-        #expect(cond.conditions.allSatisfy { ["en", "pcm", "yo", "ha", "ig"].allSatisfy { l in $0.name[l] != nil } })
+        #expect(cond.conditions.allSatisfy { c in ["en", "pcm", "yo", "ha", "ig"].allSatisfy { c.name[$0] != nil } })
     }
 
     @Test func oneHistoryItemAndSpotlightPerDay() {

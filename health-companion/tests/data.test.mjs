@@ -6,6 +6,8 @@ const disc = require('../shared/discover.json');
 const strings = require('../shared/strings.json');
 const kb = require('../shared/triage-kb.json');
 const cond = require('../shared/conditions.json');
+const vax = require('../shared/vaccines.json');
+const map = require('../shared/nigeria-map.json');
 const icons = require('../mvp/src/icons.json');
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };
 // Official per-state LGA counts (INEC): 774 in total.
@@ -42,5 +44,24 @@ for (const c of cond.conditions) {
   ok(c.about && c.signs.length >= 2 && c.care.length >= 2 && c.doctor.length >= 1 && c.urgent && c.prevent.length >= 1 && c.know && c.source, `condition ${c.id} complete`);
 }
 for (const id of ['hpylori', 'yeast', 'cramps', 'gono']) ok(cond.conditions.some(c => c.id === id), `condition ${id} present`);
-console.log(fail ? `${fail} failed` : `data OK: ${loc.states.length} states, 774 LGAs, ${disc.remedies.length} remedies, ${disc.facts.length} facts, ${disc.inventions.length} milestones, ${disc.heroes.length} heroes, ${cond.conditions.length} conditions`);
+// Vaccines: the Nigeria routine schedule
+const doses = vax.visits.flatMap(v => v.doses);
+ok(new Set(doses.map(d => d.id)).size === doses.length, 'vaccine dose ids unique');
+ok(doses.every(d => vax.diseases[d.for]) && Object.values(vax.diseases).every(d => LANGS.every(l => d[l])), 'every vaccine names its disease in every language');
+const due = v => v.days ?? v.months * 30.44;
+ok(vax.visits.every((v, i) => (v.days === undefined) !== (v.months === undefined) && (!i || due(v) > due(vax.visits[i - 1]))), 'vaccine visits in date order');
+for (const id of ['bcg', 'opv0', 'hepb0', 'penta1', 'penta2', 'penta3', 'hpv']) ok(doses.some(d => d.id === id), `vaccine ${id} present`);
+ok(vax.source, 'vaccine schedule has a source');
+// Breathing cut-offs: WHO IMCI, under 5 only
+ok(JSON.stringify(kb.breathing.map(b => [b.maxAgeM, b.min])) === '[[1,60],[11,50],[59,40]]', 'breathing cut-offs are WHO IMCI');
+ok(kb.reasons.r_scd_fever && kb.reasons.r_fast_breathing, 'reasons for the new rules');
+// Map
+ok(Object.keys(map.paths).length === 37 && loc.states.every(x => map.paths[x.name]), 'every state is on the map');
+ok(map.credit, 'map credit');
+// Every string the apps ask for exists
+import { readFileSync, readdirSync } from 'fs';
+const here = new URL('..', import.meta.url).pathname, swift = readdirSync(here + 'ios/FirstSign', { recursive: true }).filter(f => f.endsWith('.swift')).map(f => readFileSync(here + 'ios/FirstSign/' + f, 'utf8')).join('\n');
+const used = [...swift.matchAll(/\bt\("([a-z0-9_]+)"\)/g), ...readFileSync(here + 'mvp/src/app.html', 'utf8').matchAll(/\bt\('([a-z0-9_]+)'\)/g)].map(m => m[1]);
+for (const k of new Set(used)) ok(strings[k], `string ${k} is used but missing`);
+console.log(fail ? `${fail} failed` : `data OK: ${loc.states.length} states, 774 LGAs, ${disc.remedies.length} remedies, ${disc.facts.length} facts, ${disc.inventions.length} milestones, ${disc.heroes.length} heroes, ${cond.conditions.length} conditions, ${doses.length} vaccine doses, ${Object.keys(strings).length} strings`);
 process.exit(fail ? 1 : 0);

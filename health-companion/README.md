@@ -11,7 +11,25 @@ When someone in the family feels sick, FirstSign gives a fast, safe first answer
 
 It's built for families in Nigeria, the rest of Africa and South Asia, especially **parents of young children and carers of elderly relatives**. Age and pregnancy are part of every check, so the same symptom triages differently for a 2-month-old, a pregnant woman or a grandparent.
 
-## New in v2 (investor / partner build)
+## New in v6
+
+**Seven new things the app can do**
+- **Say what's wrong.** A big coral mic button turns speech into a pre-filled check: "my son has had a fever and cough for 2 days" picks the child, the symptoms and the days. It works where the phone or browser has speech recognition for the language. English is widely covered; Yoruba, Hausa and Igbo often are not. When it isn't available the screen says so and offers typing.
+- **Count breaths.** Tap each time the chest rises for a full minute. For under-5s the number is compared with the **WHO IMCI fast-breathing cut-offs** (60 under 2 months, 50 from 2 to 11 months, 40 from 1 to 4 years). Fast breathing raises the answer to "see a doctor today", or "hospital now" for babies under 2 months. Over 5, it shows the number and doesn't judge it.
+- **Vaccines.** Nigeria's routine schedule worked out from the child's birthday: what's given, due now or coming up. Birth doses past their usual window say "ask the nurse".
+- **Medicines.** Courses with a tick for each dose and reminders. The dose is copied from the pack or prescription. FirstSign never sets one.
+- **Health card.** Genotype, blood group, allergies, medicines and an emergency contact, with a QR code a health worker can read without internet.
+- **Sickle cell safety rule.** Any fever in someone with SS or SC goes straight to "Go to hospital now".
+- **A map of Nigeria** in Care, with your state lit up.
+
+**New look.** A new logo (a pulse that draws a 1, with the first sign glowing above it), a teal and coral colour system, solid cards with glass kept for controls, a home screen that follows the person you pick, and a result gauge in place of the old ladder. **Try with a sample family**, on the welcome screen, fills the app with a clearly labelled demo family for showing it to people.
+
+**Sources for the new clinical content**
+- Schedule: [PAN immunization page](https://pan-ng.org/immunization-page/) and the [NPHCDA Immunization FHIR guide](https://build.fhir.org/ig/Nigeria-FHIR-Community/NPHCDA-ImmunizationIG/health-interventions-recommendations.html).
+- Breathing cut-offs: [WHO IMCI chart booklet](https://platform.who.int/docs/default-source/mca-documents/policy-documents/operational-guidance/eri-ch-14-01-operationalguidance-2015-imnci-chart-booklet.pdf).
+- Sickle cell fever: [CHOP pathway](https://www.chop.edu/clinical-pathway/sickle-cell-disease-with-fever-clinical-pathway). Hospital pathways start at 38.3 to 38.5 °C. FirstSign uses 38 °C, which is more cautious.
+
+## Added in v2 (investor / partner build)
 
 - **All 36 states + FCT and all 774 LGAs.** Users set their state and LGA once, and every search is scoped to it: "pharmacy in Ibadan North, Oyo State, Nigeria" or "primary health centre in Bwari, FCT". The data comes from an open dataset whose per-state counts match INEC's official 774. It's checked by `tests/data.test.mjs`, and the slips in it (e.g. "Kastina", "Sagba/Sagbama") were corrected.
 - **Main public hospitals for every state:** teaching hospitals and federal medical centres (e.g. UCH Ibadan, LUTH, AKTH, UMTH, National Hospital Abuja), each one tap from a map.
@@ -35,18 +53,24 @@ health-companion/
 │   ├── nigeria-locations.json  37 states, 774 LGAs, zones, capitals, main public hospitals, specialties, directories
 │   ├── discover.json       weekly remedies, facts, medicine milestones, outbreak heroes, seasonal outbreak watch
 │   ├── conditions.json     Conditions tab: 24 common illnesses for women, men, kids and adults
-│   └── engine.js           triage engine + free-text parser (web)
+│   ├── vaccines.json       Nigeria routine immunisation schedule
+│   ├── nigeria-map.json    state outlines for the Care map
+│   ├── engine.js           triage engine + free-text parser (web)
+│   └── tracker.js          vaccine due dates + medicine courses (web)
 ├── mvp/
 │   ├── firstsign-mvp.html      ← THE MVP: one self-contained file, works offline, open in any browser
 │   └── src/                template + inlined icon set (Lucide, ISC licence)
 ├── ios/                    ← native iOS 26 app, SwiftUI + Liquid Glass
 │   ├── project.yml         XcodeGen spec (bundles shared/*.json into the app)
-│   ├── FirstSign/              App, Core (engine, models), Design (glass system), Views
+│   ├── FirstSign/              App, Core (engine, tracker, models), Design, Views
 │   └── FirstSignTests/         Swift Testing suite, mirrors the JS tests
 ├── tools/i18n/            Hausa + Igbo source tables; `python3 tools/i18n/apply.py` merges them into shared/*.json
 ├── tools/content/          conditions.py → shared/conditions.json (edit the text here, then run it)
 ├── tests/engine.test.mjs   50 rule and language tests for the engine (incl. Hausa/Igbo parsing and false-positive checks)
-├── tests/data.test.mjs     checks 774 LGAs vs INEC counts, remedies, facts, conditions, 5-language strings
+├── tests/tracker.test.mjs  52 tests: vaccine dates, medicine courses, breathing cut-offs, sickle cell rule
+├── tests/app.e2e.js        40 checks of the real app in a browser
+├── tests/data.test.mjs     checks 774 LGAs vs INEC counts, remedies, facts, conditions, vaccines, map, 5-language strings
+├── promo/                  the 3D promo video
 └── tools/build-mvp.mjs     rebuilds mvp/firstsign-mvp.html from shared/ + src/
 ```
 
@@ -58,7 +82,7 @@ health-companion/
 - **Ask in your own words.** "my pikin body dey hot and e dey purge", "Ara mi gbóná, orí ń fọ́ mi" or "my son has had a fever and cough for 2 days" pre-fill the check with the symptoms, duration, temperature and probable family member.
 - **Danger signs first.** WHO IMCI-style red flags are always asked before symptoms. Any red flag goes straight to "Go to hospital now". Pregnancy and newborn signs appear only when they apply.
 - **20 common symptoms** with age-, duration-, severity- and temperature-aware rules.
-- **Result screen:** level hero card and 4-step ladder, *why* (every rule that fired), *what to do now*, *go to hospital at once if…*, read-aloud for low-literacy users, share/copy.
+- **Result screen:** level gauge with four arcs, *why* (every rule that fired), *what to do now*, *go to hospital at once if…*, read-aloud for low-literacy users, share/copy.
 - **Conditions tab:** plain-language guides to 24 common illnesses, grouped **Women · Men · Kids · Adults**, with search. Includes H. pylori and stomach ulcer, vaginal yeast infection, menstrual cramps, UTI, bacterial vaginosis, fibroids, gonorrhoea and chlamydia, jock itch, enlarged prostate, groin hernia, erection problems, malaria, diarrhoea, pneumonia, measles, chickenpox, worms, ringworm, typhoid, high blood pressure, diabetes, hepatitis B and piles. Each guide covers what it is, common signs, what helps, when to see a doctor, when to go to hospital now, prevention, a myth-buster and its sources, with the usual first answer (home care → hospital) and a *Check symptoms now* button that opens the triage with the right symptoms. One condition is in the spotlight each day.
 - **Family profiles** (age in years and months, pregnancy, long-term conditions and allergies), now under Settings › Family.
 - **Symptom diary:** checks are saved automatically (with undo). You can also add notes such as temperature, medicine given or observations. There's a 14-day temperature chart and a **doctor summary** to copy or share.
@@ -74,7 +98,7 @@ health-companion/
 - **Dynamic Island:** short alerts (saved to diary, with Undo; area set; consult booked) and **Live Activities** with a countdown: a booked video consult and a "recheck temperature" timer. Tap the island to expand it (Cancel / Join).
 - **Notification banners** in the iOS style: medicine reminders (set when you log a medicine: 4 h, 6 h, 8 h or a 10-second demo), outbreak alerts for your state and season, "your doctor is ready" and "recheck temperature". With browser permission they are also sent as system notifications when the page is in the background.
 
-**Rebuild after editing rules or text:** `node tools/build-mvp.mjs`. **Test:** `node tests/engine.test.mjs && node tests/data.test.mjs`.
+**Rebuild after editing rules or text:** `node tools/build-mvp.mjs`. **Test:** `node tests/engine.test.mjs && node tests/tracker.test.mjs && node tests/data.test.mjs`, then `node tests/app.e2e.js` for the browser checks (needs Playwright).
 
 ## 2. The iOS app (SwiftUI, iOS 26 Liquid Glass)
 
@@ -87,23 +111,22 @@ open FirstSign.xcodeproj  # pick your team under Signing, then Run (⌘R). Tests
 ```
 
 **Design.** The app follows Apple's iOS 26 design language:
-- Real **Liquid Glass** everywhere: `glassEffect` cards and tiles, `.interactive()` glass that reacts to touch, `GlassEffectContainer` so neighbouring glass shapes blend, `.glass` / `.glassProminent` button styles, and Tint used only for meaning.
-- Floating glass **tab bar** that minimises on scroll (`tabBarMinimizeBehavior`). An **Emergency** accessory rides on it on every screen (`tabViewBottomAccessory`).
+- **Liquid Glass for controls, solid cards for content.** The tab bar, toolbars, chips and buttons use the system glass (`.glass`, `.glassProminent`, `glassEffect`). Text sits on solid cards, so it stays readable.
+- Floating glass **tab bar** that minimises on scroll (`tabBarMinimizeBehavior`). Two actions ride on it on every screen (`tabViewBottomAccessory`): **Tell me what's wrong** and the **emergency number**.
 - Glass toolbars with `ToolbarSpacer` groups, `Button(role: .close)`, and sheets with detents that get the system glass background.
-- A slowly breathing `MeshGradient` (coral dawn / deep teal) behind content. It stops when Reduce Motion is on.
 - SF Symbols with `symbolEffect`, haptics via `sensoryFeedback` (a warning haptic on "hospital now"), Dynamic Type, VoiceOver labels.
 - A Maps-style **nearby care** screen: full-bleed `Map`, glass category switcher, glass result cards with distance, Directions and Call.
 
-**Native extras beyond the MVP:** SwiftData storage on the device, MapKit search for real nearby hospitals, clinics and pharmacies, a Swift Charts temperature chart, a **PDF doctor summary** (A4, ShareLink), a **QR referral code** for pharmacies, and spoken advice with `AVSpeechSynthesizer`.
+**Native extras beyond the MVP:** SwiftData storage on the device, MapKit search for real nearby hospitals, clinics and pharmacies, a Swift Charts temperature chart, a **PDF doctor summary** (A4, ShareLink), a **QR referral code** for pharmacies, spoken advice with `AVSpeechSynthesizer`, speech input with the Speech framework, and local notifications for medicine doses.
 
-> ⚠️ The Swift code was written against the iOS 26 SDK but **hasn't been compiled yet** (this was built on Linux, with no Xcode). Expect to fix a few small compiler errors on the first build. The triage engine logic is identical to the JS engine, which passes all tests.
+> ⚠️ **Not yet built in Xcode.** This was made on Linux, where Apple's UI frameworks don't exist. What has been checked: the triage engine, tracker and content code compile with Swift 6.4 and pass all 15 tests, and every screen type-checks against a hand-written stand-in for SwiftUI. That finds wrong names, types and arguments, but not layout problems or a mistake in the stand-in itself, so expect a few small fixes on the first build.
 
 ## Safety design
 
 1. **Deterministic rules, not a free-running chatbot, make the triage decision.** Every answer can be traced to named rules in `triage-kb.json`, and each rule is shown to the user as "Why this advice".
 2. **Danger signs always win** and are asked first.
 3. **The highest level wins.** Every symptom, age, pregnancy, duration, severity and temperature rule is checked, and the most cautious result is used.
-4. **High-risk groups escalate:** babies under 3 months with any fever, children under 5, adults 65+ and pregnancy.
+4. **High-risk groups escalate:** babies under 3 months with any fever, anyone with sickle cell disease and a fever, children under 5, adults 65+ and pregnancy.
 5. **No drug doses.** The app says "follow the pack dose for age", "no aspirin for children", "test for malaria before antimalarials" and "don't start leftover antibiotics".
 6. **Privacy:** health data stays on the device, with no account needed. Sharing is always a user action.
 
@@ -111,7 +134,8 @@ An LLM layer should come **after** the medical partner signs off. It would rephr
 
 ## Before launch (honest checklist)
 
-- [ ] **Clinical sign-off.** A medical partner must review every rule and care line in `triage-kb.json` and own its version. Run a validation study against nurse triage.
+- [ ] **Clinical sign-off.** A medical partner must review every rule and care line in `triage-kb.json`, including the new breathing and sickle cell rules, and own its version. Run a validation study against nurse triage.
+- [ ] **Check the vaccine schedule** against the current NPHCDA card. It was taken from published copies of the schedule, not from NPHCDA directly. Vitamin A and the malaria vaccine aren't in it; the app tells parents to ask.
 - [ ] **Native-speaker review** of all Pidgin, Yoruba, Hausa and Igbo text. Hausa and Igbo were machine-drafted and must be reviewed by native speakers with clinical knowledge before launch (marked in-app as under review).
 - [ ] **Regulation:** NAFDAC/NHIA position on software as a medical device, NDPA 2023 data protection, and the equivalents in each market. Terms and medical disclaimer reviewed by counsel.
 - [ ] Confirm the **emergency numbers** with local authorities. Lagos uses 767/112; other states differ.

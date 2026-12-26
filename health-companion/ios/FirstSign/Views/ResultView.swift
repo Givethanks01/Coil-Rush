@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The answer: one level on the ladder, why, what to do now, and when to escalate.
+/// The answer: one level on the gauge, why, what to do now, and when to escalate.
 struct ResultView: View {
     @Environment(AppModel.self) private var app
     let result: TriageResult
@@ -18,14 +18,13 @@ struct ResultView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 hero
-                ladderLabels
                 actions
-                card(app.t("why"), items: result.reasons.map { app.L(app.kb.reasons[$0] ?? [:]) }
+                list(app.t("why"), items: result.reasons.map { app.L(app.kb.reasons[$0] ?? [:]) }
                      + result.flags.compactMap { app.kb.redFlag($0) }.map { "⚠︎ " + app.L($0.name) }, dot: .brandTeal)
                 if !entry.symptoms.isEmpty {
-                    card(app.t("what_to_do"), items: app.careSteps(for: entry.symptoms), dot: .brandTeal)
+                    list(app.t("what_to_do"), items: app.careSteps(for: entry.symptoms), dot: .brandTeal)
                 }
-                card(app.t("watch_for"), items: app.L(app.kb.watchFor), dot: Color.level(3))
+                list(app.t("watch_for"), items: app.L(app.kb.watchFor), dot: Color.level(3))
 
                 GlassEffectContainer(spacing: 10) {
                     HStack(spacing: 10) {
@@ -52,41 +51,23 @@ struct ResultView: View {
     }
 
     private var hero: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Image(systemName: app.kb.level(result.level).sf)
-                .font(.system(size: 28, weight: .semibold))
-                .frame(width: 56, height: 56)
-                .background(.white.opacity(0.22), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .symbolEffect(.bounce, value: result.level)
+        VStack(spacing: 10) {
+            TriageGauge(level: result.level)
             Text(app.levelTitle(result.level))
-                .font(.system(size: 34, weight: .heavy, design: .rounded))
+                .font(.largeTitle.bold()).multilineTextAlignment(.center)
                 .lineLimit(3).minimumScaleFactor(0.8)
-            Text(app.levelSummary(result.level)).font(.body)
-            TriageLadder(level: result.level).padding(.top, 6)
+            Text(app.levelSummary(result.level)).multilineTextAlignment(.center).foregroundStyle(.secondary)
+            Text([app.displayName(person), app.ageText(person?.ageNow ?? 360)].joined(separator: " · ")).font(.subheadline).foregroundStyle(.secondary)
         }
-        .foregroundStyle(.white)
-        .padding(22)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 8)
         .background {
-            RoundedRectangle(cornerRadius: 32, style: .continuous)
-                .fill(LinearGradient(colors: [color, color.mix(with: .black, by: 0.3)], startPoint: .topLeading, endPoint: .bottomTrailing))
+            RadialGradient(colors: [color.opacity(0.35), .clear], center: .top, startRadius: 10, endRadius: 330)
+                .frame(width: 700, height: 420).offset(y: -60).allowsHitTesting(false)
         }
-        .glassEffect(.clear, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
-    }
-
-    private var ladderLabels: some View {
-        HStack(spacing: 6) {
-            ForEach(app.kb.levels) { l in
-                Text(app.levelTitle(l.id))
-                    .font(.caption2.weight(l.id == result.level ? .bold : .regular))
-                    .foregroundStyle(l.id == result.level ? .primary : .secondary)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
-            }
-        }
-        .accessibilityHidden(true)
+        .accessibilityValue("\(result.level + 1) / 4")
     }
 
     @ViewBuilder private var actions: some View {
@@ -98,7 +79,7 @@ struct ResultView: View {
                     Link(destination: url) {
                         Label("\(app.t("call_emergency")) \(n.n)", systemImage: "phone.fill").frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.glassProminent).tint(Color.level(3)).controlSize(.large)
+                    .buttonStyle(.glassProminent).tint(Color.levelButton(3)).controlSize(.extraLarge)
                 }
                 NavigationLink { CareMapView(category: .hospital) } label: {
                     Label(app.t("find_hospital"), systemImage: "cross.fill").frame(maxWidth: .infinity)
@@ -108,7 +89,7 @@ struct ResultView: View {
                 Button { showTeleconsult = true } label: {
                     Label(app.t("talk_doctor"), systemImage: "video.fill").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.glassProminent).controlSize(.large)
+                .buttonStyle(.glassProminent).tint(Color.levelButton(result.level)).controlSize(.extraLarge)
                 NavigationLink { CareMapView(category: .clinic) } label: {
                     Label(app.t("find_clinic"), systemImage: "building.2.fill").frame(maxWidth: .infinity)
                 }
@@ -117,7 +98,7 @@ struct ResultView: View {
                 NavigationLink { CareMapView(category: .pharmacy) } label: {
                     Label(app.t("find_pharmacy"), systemImage: "pills.fill").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.glassProminent).controlSize(.large)
+                .buttonStyle(.glassProminent).tint(Color.levelButton(result.level)).controlSize(.extraLarge)
                 Button { showReferral = true } label: {
                     Label(app.t("pharmacy_ref"), systemImage: "ticket.fill").frame(maxWidth: .infinity)
                 }
@@ -131,7 +112,7 @@ struct ResultView: View {
         }
     }
 
-    private func card(_ title: String, items: [String], dot: Color) -> some View {
+    private func list(_ title: String, items: [String], dot: Color) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).font(.headline)
             ForEach(Array(items.enumerated()), id: \.offset) { _, line in
@@ -141,6 +122,6 @@ struct ResultView: View {
                 }
             }
         }
-        .glassCard()
+        .card()
     }
 }

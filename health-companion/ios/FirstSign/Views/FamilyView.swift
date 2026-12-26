@@ -19,7 +19,7 @@ struct FamilyView: View {
                                 Avatar(initial: String(app.displayName(p).prefix(1)).uppercased(), selected: app.activePersonID == p.id, size: 56)
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(app.displayName(p)).font(.headline)
-                                    Text([app.ageText(p.ageMonths), p.pregnant ? app.t("pregnant") : nil, "\(p.entries.count) \(app.t("tab_diary").lowercased())"]
+                                    Text([app.ageText(p.ageNow), p.pregnant ? app.t("pregnant") : nil, "\(p.entries.count) \(app.t("tab_diary").lowercased())"]
                                         .compactMap { $0 }.joined(separator: " · "))
                                         .font(.subheadline).foregroundStyle(.secondary)
                                     if !p.conditions.isEmpty { Text(p.conditions).font(.footnote).foregroundStyle(.secondary) }
@@ -27,7 +27,7 @@ struct FamilyView: View {
                                 Spacer()
                                 Image(systemName: "chevron.right").foregroundStyle(.tertiary)
                             }
-                            .glassTile(selected: false, radius: 24)
+                            .tile(selected: false, radius: 24)
                         }
                         .buttonStyle(.plain)
                     }
@@ -66,21 +66,48 @@ struct PersonEditor: View {
     @State private var name = ""
     @State private var years = 30
     @State private var months = 0
+    @State private var knowsBirthday = false
+    @State private var birthday = Date()
+    @State private var sex = ""
     @State private var pregnant = false
     @State private var conditions = ""
+    @State private var genotype = ""
+    @State private var blood = ""
+    @State private var allergies = ""
+    @State private var contact = ""
     @State private var confirmDelete = false
+
+    private static let genotypes = ["AA", "AS", "SS", "SC", "AC"]
+    private static let bloodGroups = ["O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"]
+    private var age: Int { knowsBirthday ? Tracker.ageMonths(birth: birthday) : years * 12 + (years < 2 ? months : 0) }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
                     TextField(app.t("name"), text: $name).textContentType(.givenName)
-                    Stepper("\(app.t("age")): \(years) \(app.t("years"))", value: $years, in: 0...120)
-                    if years < 2 { Stepper("+ \(months) \(app.t("months"))", value: $months, in: 0...11) }
-                    if years >= 10 && years <= 55 { Toggle(app.t("pregnant"), isOn: $pregnant) }
+                    // A birthday keeps the age right as the child grows, and gives the vaccine dates.
+                    Toggle(app.t("vx_dob"), isOn: $knowsBirthday)
+                    if knowsBirthday {
+                        DatePicker(app.t("vx_dob"), selection: $birthday, in: ...Date(), displayedComponents: .date)
+                    } else {
+                        Stepper("\(app.t("age")): \(years) \(app.t("years"))", value: $years, in: 0...120)
+                        if years < 2 { Stepper("+ \(months) \(app.t("months"))", value: $months, in: 0...11) }
+                    }
+                    Picker(app.t("sx"), selection: $sex) {
+                        Text(app.t("hc_unset")).tag("")
+                        ForEach(["f", "m"], id: \.self) { Text(app.t("sx_\($0)")).tag($0) }
+                    }
+                    if sex != "m" && age >= 120 && age <= 660 { Toggle(app.t("pregnant"), isOn: $pregnant) }
+                }
+                Section(app.t("hc_title")) {
+                    Picker(app.t("hc_geno"), selection: $genotype) { Text(app.t("hc_unset")).tag(""); ForEach(Self.genotypes, id: \.self) { Text($0).tag($0) } }
+                    Picker(app.t("hc_blood"), selection: $blood) { Text(app.t("hc_unset")).tag(""); ForEach(Self.bloodGroups, id: \.self) { Text($0).tag($0) } }
+                    TextField(app.t("hc_allergy"), text: $allergies)
+                    TextField(app.t("hc_contact"), text: $contact)
                 }
                 Section(app.t("conditions")) {
-                    TextField("Asthma, sickle cell, penicillin allergy…", text: $conditions, axis: .vertical)
+                    TextField("Asthma, diabetes, high blood pressure…", text: $conditions, axis: .vertical)
                 }
                 if let person, people.count > 1 {
                     Section {
@@ -106,16 +133,23 @@ struct PersonEditor: View {
                 guard let person else { return }
                 name = person.name; years = person.ageMonths / 12; months = person.ageMonths % 12
                 pregnant = person.pregnant; conditions = person.conditions
+                knowsBirthday = person.birthDate != nil; birthday = person.birthDate ?? .now; sex = person.sex
+                genotype = person.genotype; blood = person.bloodGroup; allergies = person.allergies; contact = person.contact
             }
         }
     }
 
     private func save() {
-        let ageM = years * 12 + (years < 2 ? months : 0)
-        let p = person ?? Person(name: "", ageMonths: ageM)
+        let p = person ?? Person(name: "", ageMonths: age)
         p.name = String(name.trimmingCharacters(in: .whitespaces).prefix(40))
-        p.ageMonths = ageM
-        p.pregnant = pregnant && years >= 10
+        p.ageMonths = age
+        p.birthDate = knowsBirthday ? birthday : nil
+        p.sex = sex
+        p.pregnant = pregnant && sex != "m" && age >= 120
+        p.genotype = genotype
+        p.bloodGroup = blood
+        p.allergies = String(allergies.prefix(120))
+        p.contact = String(contact.prefix(80))
         p.conditions = String(conditions.prefix(120))
         if person == nil { context.insert(p); app.activePersonID = p.id }
         onSave?(p)
@@ -133,7 +167,7 @@ struct PlansView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     plan(title: app.t("plan_free"), price: nil, features: [
-                        "Unlimited triage checks in 3 languages", "Symptom diary + doctor summary",
+                        "Unlimited triage checks in 5 languages", "Symptom diary + doctor summary",
                         "Up to 2 people", "Emergency numbers and nearby care"], current: app.plan == .free)
                     plan(title: app.t("plan_family"), price: "\(app.country.currency)1,500\(app.t("per_month"))", features: [
                         "Up to 8 people: children, parents, grandparents", "20% off every teleconsult",
@@ -162,10 +196,10 @@ struct PlansView: View {
                 Text(title).font(.title3.bold())
                 Spacer()
                 if let price { Text(price).font(.headline).monospacedDigit() }
-                if current { Text(app.t("current_plan")).font(.caption.bold()).foregroundStyle(Color.brandCoral) }
+                if current { Text(app.t("current_plan")).font(.caption.bold()).foregroundStyle(Color.brandTeal) }
             }
             ForEach(features, id: \.self) { f in Label(f, systemImage: "checkmark.circle.fill").symbolRenderingMode(.hierarchical) }
         }
-        .glassCard(tint: price != nil ? Color.brandCoral.opacity(0.12) : nil)
+        .card(tint: price != nil ? Color.brandTeal.opacity(0.12) : nil)
     }
 }

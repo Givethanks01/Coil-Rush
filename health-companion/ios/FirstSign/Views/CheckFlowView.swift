@@ -13,6 +13,7 @@ struct CheckFlowView: View {
     @State private var result: TriageResult?
     @State private var entry: DiaryEntry?
     @State private var addingPerson = false
+    @State private var counting = false
     @State private var tempText = ""
 
     private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
@@ -67,6 +68,7 @@ struct CheckFlowView: View {
                     Button(role: .close) { dismiss() }
                 }
             }
+            .sheet(isPresented: $counting) { BreathCounterView(fixed: person) { _, n in draft.breaths = n } }
             .sheet(isPresented: $addingPerson) { PersonEditor(person: nil) { draft.personID = $0.id } }
         }
         .sensoryFeedback(trigger: result) { _, new in
@@ -78,7 +80,7 @@ struct CheckFlowView: View {
     private var progress: some View {
         HStack(spacing: 6) {
             ForEach(0..<4) { i in
-                Capsule().fill(i == step ? Color.brandCoral : Color.secondary.opacity(0.25))
+                Capsule().fill(i == step ? Color.brandTeal : Color.secondary.opacity(0.25))
                     .frame(width: i == step ? 22 : 7, height: 7)
             }
         }
@@ -96,13 +98,13 @@ struct CheckFlowView: View {
                 ForEach(people) { p in
                     Button { draft.personID = p.id } label: {
                         HStack(spacing: 10) {
-                            SymbolBadge(systemName: p.ageMonths < 60 ? "figure.and.child.holdinghands" : "person.fill", filled: draft.personID == p.id)
+                            SymbolBadge(systemName: p.ageNow < 60 ? "figure.and.child.holdinghands" : "person.fill", filled: draft.personID == p.id)
                             VStack(alignment: .leading) {
                                 Text(app.displayName(p)).font(.subheadline.weight(.semibold))
-                                Text(app.ageText(p.ageMonths)).font(.caption).foregroundStyle(.secondary)
+                                Text(app.ageText(p.ageNow)).font(.caption).foregroundStyle(.secondary)
                             }
                         }
-                        .glassTile(selected: draft.personID == p.id)
+                        .tile(selected: draft.personID == p.id)
                     }
                     .buttonStyle(.plain)
                 }
@@ -118,14 +120,14 @@ struct CheckFlowView: View {
         VStack(alignment: .leading, spacing: 10) {
             SectionTitle(text: app.t("danger_title"))
             Text(app.t("danger_sub")).font(.subheadline).foregroundStyle(.secondary)
-            ForEach(app.kb.redFlags.filter { $0.applies(ageMonths: person?.ageMonths ?? 360, pregnant: person?.pregnant ?? false) }) { f in
+            ForEach(app.kb.redFlags.filter { $0.applies(ageMonths: person?.ageNow ?? 360, pregnant: person?.pregnant ?? false) }) { f in
                 let on = draft.flags.contains(f.id)
                 Button { toggle(&draft.flags, f.id) } label: {
                     HStack(spacing: 12) {
                         SymbolBadge(systemName: f.sf, color: Color.level(3), filled: on)
                         Text(app.L(f.name)).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                     }
-                    .glassTile(selected: on, tint: Color.level(3))
+                    .tile(selected: on, tint: Color.level(3))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? .isSelected : [])
@@ -143,10 +145,10 @@ struct CheckFlowView: View {
                     let on = draft.symptoms.contains(s.id)
                     Button { toggle(&draft.symptoms, s.id) } label: {
                         HStack(spacing: 10) {
-                            SymbolBadge(systemName: s.sf, color: on ? .brandCoral : .brandTeal, filled: on)
+                            SymbolBadge(systemName: s.sf, filled: on)
                             Text(app.L(s.name)).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                         }
-                        .glassTile(selected: on)
+                        .tile(selected: on)
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(on ? .isSelected : [])
@@ -167,7 +169,7 @@ struct CheckFlowView: View {
                     }
                 }
             }
-            .glassCard()
+            .card()
 
             VStack(alignment: .leading, spacing: 10) {
                 Text(app.t("severity")).font(.headline)
@@ -178,13 +180,13 @@ struct CheckFlowView: View {
                                 Text(app.t("sev_\(n)")).font(.subheadline.weight(.semibold))
                                 Text(app.t("sev_\(n)_sub")).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.leading)
                             }
-                            .glassTile(selected: draft.severity == n, radius: 18)
+                            .tile(selected: draft.severity == n, radius: 18)
                         }
                         .buttonStyle(.plain)
                     }
                 }
             }
-            .glassCard()
+            .card()
 
             VStack(alignment: .leading, spacing: 10) {
                 Text(app.t("temp")).font(.headline)
@@ -206,7 +208,24 @@ struct CheckFlowView: View {
                         if let v, (34...43).contains(v) { draft.temperature = v } else if new.isEmpty { draft.temperature = nil }
                     }
             }
-            .glassCard()
+            .card()
+
+            // Worth the minute for a small child: fast breathing is an early sign of pneumonia.
+            if (person?.ageNow ?? 360) < 60 {
+                Button { counting = true } label: {
+                    HStack(spacing: 12) {
+                        IconSquare(systemName: "wind", color: .blue, size: 42)
+                        VStack(alignment: .leading) {
+                            Text(app.t("br_title")).font(.headline)
+                            Text(draft.breaths.map { "\($0) \(app.t("br_rate"))" } ?? app.t("br_60")).font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+                        }
+                        Spacer()
+                        Image(systemName: draft.breaths == nil ? "chevron.right" : "checkmark.circle.fill").foregroundStyle(draft.breaths == nil ? Color.secondary : Color.brandTeal)
+                    }
+                    .card()
+                }
+                .buttonStyle(.plain)
+            }
 
             VStack(alignment: .leading, spacing: 10) {
                 Text(app.t("notes")).font(.headline)
@@ -214,7 +233,7 @@ struct CheckFlowView: View {
                     .padding(12)
                     .background(.background.opacity(0.5), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
-            .glassCard()
+            .card()
         }
     }
 
@@ -231,8 +250,8 @@ struct CheckFlowView: View {
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.glassProminent)
-        .tint(step == 1 && !draft.flags.isEmpty ? Color.level(3) : .brandCoral)
-        .controlSize(.large)
+        .tint(step == 1 && !draft.flags.isEmpty ? Color.levelButton(3) : .brandTeal)
+        .controlSize(.extraLarge)
         .disabled(disabled)
         .padding(.horizontal)
         .padding(.bottom, 8)
@@ -250,6 +269,7 @@ struct CheckFlowView: View {
         e.days = draft.days
         e.severity = draft.severity
         e.temperature = draft.temperature
+        e.breaths = draft.breaths
         e.note = draft.note
         e.level = r.level
         e.reasons = r.reasons

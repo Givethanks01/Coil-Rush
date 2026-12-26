@@ -101,7 +101,7 @@ struct TemperatureChart: View {
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     ForEach(points) { e in
                         LineMark(x: .value("Time", e.date), y: .value("°C", e.temperature ?? 0))
-                            .foregroundStyle(Color.brandCoral)
+                            .foregroundStyle(Color.brandTeal)
                             .interpolationMethod(.monotone)
                         PointMark(x: .value("Time", e.date), y: .value("°C", e.temperature ?? 0))
                             .foregroundStyle((e.temperature ?? 0) >= 38 ? Color.level(3) : Color.brandTeal)
@@ -113,7 +113,7 @@ struct TemperatureChart: View {
                 .accessibilityLabel(app.t("temp_trend"))
             }
         }
-        .glassCard()
+        .card()
     }
 }
 
@@ -182,7 +182,7 @@ struct DoctorReportView: View {
                 Text(report)
                     .font(.system(.footnote, design: .monospaced))
                     .textSelection(.enabled)
-                    .glassCard()
+                    .card()
                     .padding()
             }
             .brandScreen()

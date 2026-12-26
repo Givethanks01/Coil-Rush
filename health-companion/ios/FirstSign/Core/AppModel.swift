@@ -16,6 +16,7 @@ final class AppModel {
     let locations: NigeriaLocations
     let discover: DiscoverContent
     let conditions: ConditionsContent
+    let vaccines: VaccineSchedule
     private let defaults = UserDefaults.standard
     private let speech = AVSpeechSynthesizer()
 
@@ -34,6 +35,7 @@ final class AppModel {
         locations = NigeriaLocations.load(from: bundle)
         discover = DiscoverContent.load(from: bundle)
         conditions = ConditionsContent.load(from: bundle)
+        vaccines = VaccineSchedule.load(from: bundle)
         stateName = defaults.string(forKey: "state") ?? ""
         lga = defaults.string(forKey: "lga") ?? ""
         lang = Lang(rawValue: defaults.string(forKey: "lang") ?? "") ?? .en
@@ -74,9 +76,49 @@ final class AppModel {
     // MARK: Triage
     func evaluate(person: Person?, draft: CheckDraft) -> TriageResult {
         TriageEngine.evaluate(kb, TriageInput(
-            ageMonths: person?.ageMonths ?? 360, pregnant: person?.pregnant ?? false,
+            ageMonths: person?.ageNow ?? 360, pregnant: person?.pregnant ?? false,
             redFlags: draft.flags, symptoms: draft.symptoms, days: draft.days,
-            severity: draft.severity, temperature: draft.temperature))
+            severity: draft.severity, temperature: draft.temperature,
+            scd: person?.hasSCD ?? false, breaths: draft.breaths))
+    }
+
+    /// The youngest person first: they are the ones a breath count is for.
+    func breathing(_ p: Person?, _ rate: Int?) -> (cutoff: Int?, fast: Bool) {
+        TriageEngine.breathing(kb, ageMonths: p?.ageNow ?? 360, rate: rate)
+    }
+
+    func vaccinePlan(_ p: Person) -> [Tracker.PlannedVisit] {
+        guard let b = p.birthDate else { return [] }
+        return Tracker.vaccinePlan(vaccines, birth: b, given: p.vaccines, sex: p.sex)
+    }
+
+    /// Free text (typed or spoken) becomes a pre-filled check for the right person.
+    func draft(from text: String, people: [Person]) -> CheckDraft {
+        let parsed = TriageEngine.parse(kb, text)
+        let active = people.first { $0.id == activePersonID }
+        var pid = activePersonID
+        if parsed.hint == .child, active?.isChild != true, let c = people.first(where: \.isChild) { pid = c.id }
+        if parsed.hint == .elder, (active?.ageNow ?? 0) < 600, let e = people.first(where: { $0.ageNow >= 600 }) { pid = e.id }
+        var d = CheckDraft(personID: pid, symptoms: parsed.symptoms)
+        d.days = parsed.days.map(TriageEngine.bucketDays) ?? 0
+        d.temperature = parsed.temperature
+        d.note = String(text.prefix(400))
+        return d
+    }
+
+    /// What a health worker reads after scanning the card. Plain text, so it works offline in any scanner.
+    func cardText(_ p: Person) -> String {
+        func v(_ s: String) -> String { s.isEmpty ? "not set" : s }
+        var out = ["FirstSign health card", "Name: \(displayName(p))"]
+        if let b = p.birthDate { out.append("Born: \(Tracker.iso(b))") } else { out.append("Age: \(p.ageNow / 12) years") }
+        if !p.sex.isEmpty { out.append("Sex: \(p.sex == "f" ? "Female" : "Male")") }
+        if p.pregnant { out.append("Pregnant: yes") }
+        out += ["Genotype: \(v(p.genotype))", "Blood group: \(v(p.bloodGroup))", "Allergies: \(v(p.allergies))"]
+        if !p.conditions.isEmpty { out.append("Conditions: \(p.conditions)") }
+        let meds = p.medicines.filter { !$0.state.over && !$0.state.complete }
+        if !meds.isEmpty { out.append("Medicines: " + meds.map { "\($0.name) (\($0.dose))" }.joined(separator: "; ")) }
+        if !p.contact.isEmpty { out.append("Emergency contact: \(p.contact)") }
+        return (out + ["Entered by the owner, not verified."]).joined(separator: "\n")
     }
 
     func careSteps(for symptoms: [String]) -> [String] {
@@ -107,8 +149,11 @@ final class AppModel {
     // MARK: Doctor summary
     func doctorReport(for p: Person) -> String {
         let entries = p.entries.sorted { $0.date < $1.date }
-        var lines = ["\(t("doctor_report")) — \(displayName(p)) (\(ageText(p.ageMonths))\(p.pregnant ? ", " + t("pregnant") : ""))"]
+        var lines = ["\(t("doctor_report")) — \(displayName(p)) (\(ageText(p.ageNow))\(p.pregnant ? ", " + t("pregnant") : ""))"]
         if !p.conditions.isEmpty { lines.append("\(t("conditions")): \(p.conditions)") }
+        if !p.genotype.isEmpty || !p.bloodGroup.isEmpty || !p.allergies.isEmpty {
+            lines.append("Genotype: \(p.genotype.isEmpty ? "?" : p.genotype) · Blood group: \(p.bloodGroup.isEmpty ? "?" : p.bloodGroup) · Allergies: \(p.allergies.isEmpty ? "none recorded" : p.allergies)")
+        }
         let temps = entries.compactMap(\.temperature)
         if let mx = temps.max() { lines.append(String(format: "Max temperature: %.1f °C over %d readings", mx, temps.count)) }
         lines.append("")
@@ -119,6 +164,7 @@ final class AppModel {
                 bits.append(e.symptoms.compactMap { kb.symptom($0)?.name["en"] }.joined(separator: ", ") + (e.isCheck ? " (\(e.days)d, severity \(e.severity)/3)" : ""))
             }
             if let temp = e.temperature { bits.append(String(format: "%.1f °C", temp)) }
+            if let b = e.breaths { bits.append("\(b) breaths/min") }
             if !e.meds.isEmpty { bits.append("Meds: " + e.meds) }
             if !e.note.isEmpty { bits.append("Note: " + e.note) }
             if let l = e.level { bits.append("FirstSign advice: " + (kb.levelText[kb.level(l).key]?.title["en"] ?? "")) }
@@ -138,5 +184,6 @@ struct CheckDraft: Equatable {
     var days: Int = 0
     var severity: Int = 1
     var temperature: Double? = nil
+    var breaths: Int? = nil
     var note: String = ""
 }

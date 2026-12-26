@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "2"
     DEVELOPMENT_TEAM: ""
 targets:
   FirstSign:
@@ -27,6 +27,8 @@ targets:
         buildPhase: resources
       - path: ../shared/conditions.json
         buildPhase: resources
+      - path: ../shared/vaccines.json
+        buildPhase: resources
     info:
       path: FirstSign/Info.plist
       properties:
@@ -38,6 +40,8 @@ targets:
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, yo, ha, ig]
         NSLocationWhenInUseUsageDescription: FirstSign uses your location only to find the nearest hospital, clinic or pharmacy. It is never stored or shared.
+        NSMicrophoneUsageDescription: FirstSign listens only while the voice screen is open, so you can say what is wrong instead of typing.
+        NSSpeechRecognitionUsageDescription: Your words are turned into text to start a health check. FirstSign does not keep the recording.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.firstsign.companion

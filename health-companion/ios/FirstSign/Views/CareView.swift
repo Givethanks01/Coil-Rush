@@ -59,7 +59,7 @@ struct CareView: View {
                                         SymbolBadge(systemName: c.sf, color: c.color)
                                         Text(app.t(c.titleKey)).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                                     }
-                                    .glassTile(selected: false)
+                                    .tile(selected: false)
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -79,7 +79,7 @@ struct CareView: View {
                                     Spacer()
                                     Image(systemName: "map").foregroundStyle(.secondary)
                                 }
-                                .glassTile(selected: false)
+                                .tile(selected: false)
                             }
                             .buttonStyle(.plain)
                         }
@@ -94,7 +94,7 @@ struct CareView: View {
                                     SymbolBadge(systemName: Self.specialtySymbol[sp.id] ?? "stethoscope")
                                     Text(sp.name).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                                 }
-                                .glassTile(selected: false)
+                                .tile(selected: false)
                             }
                             .buttonStyle(.plain)
                         }
@@ -111,7 +111,7 @@ struct CareView: View {
                             .buttonStyle(.glassProminent).controlSize(.large).padding(.top, 6)
                         }
                     }
-                    .glassCard()
+                    .card()
 
                     Button { showReferral = true } label: {
                         HStack(spacing: 12) {
@@ -121,7 +121,7 @@ struct CareView: View {
                                 Text(app.t("pharmacy_ref_sub")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading)
                             }
                         }
-                        .glassTile(selected: false)
+                        .tile(selected: false)
                     }
                     .buttonStyle(.plain)
                     .disabled(checks.isEmpty)
@@ -140,7 +140,7 @@ struct CareView: View {
                                         Spacer()
                                         Image(systemName: "arrow.up.right").foregroundStyle(.secondary)
                                     }
-                                    .glassTile(selected: false)
+                                    .tile(selected: false)
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -149,15 +149,15 @@ struct CareView: View {
 
                     Button { showPlans = true } label: {
                         HStack(spacing: 12) {
-                            SymbolBadge(systemName: "crown.fill", color: .brandCoral, size: 44)
+                            SymbolBadge(systemName: "crown.fill", color: .brandTeal, size: 44)
                             VStack(alignment: .leading) {
                                 Text(app.t("plans_title")).font(.headline)
                                 Text("\(app.t("current_plan")): \(app.t(app.plan == .family ? "plan_family" : "plan_free"))").font(.footnote).foregroundStyle(.secondary)
                             }
                             Spacer()
-                            Text(app.t("upgrade")).font(.subheadline.weight(.semibold)).foregroundStyle(Color.brandCoral)
+                            Text(app.t("upgrade")).font(.subheadline.weight(.semibold)).foregroundStyle(Color.brandTeal)
                         }
-                        .glassTile(selected: false)
+                        .tile(selected: false)
                     }
                     .buttonStyle(.plain)
                 }
@@ -200,10 +200,10 @@ struct AreaCard: View {
                     }
                 }
                 Spacer()
-                Text(app.hasArea ? app.t("change") : "").font(.subheadline.weight(.semibold)).foregroundStyle(Color.brandCoral)
+                Text(app.hasArea ? app.t("change") : "").font(.subheadline.weight(.semibold)).foregroundStyle(Color.brandTeal)
                 Image(systemName: "chevron.right").foregroundStyle(.tertiary)
             }
-            .glassTile(selected: false, radius: 24)
+            .tile(selected: false, radius: 24)
         }
         .buttonStyle(.plain)
     }
@@ -227,7 +227,7 @@ struct AreaPickerView: View {
                         Text("\(app.locations.zones[s.zone] ?? "") · \(s.capital)")
                     }
                 }
-                .listRowBackground(app.stateName == s.name ? Color.brandCoral.opacity(0.12) : nil)
+                .listRowBackground(app.stateName == s.name ? Color.brandTeal.opacity(0.12) : nil)
             }
             .navigationTitle(app.t("state"))
             .navigationBarTitleDisplayMode(.inline)
@@ -257,7 +257,7 @@ struct LGAListView: View {
                     HStack {
                         Text(lga).foregroundStyle(.primary)
                         Spacer()
-                        if app.stateName == state.name && app.lga == lga { Image(systemName: "checkmark").foregroundStyle(Color.brandCoral) }
+                        if app.stateName == state.name && app.lga == lga { Image(systemName: "checkmark").foregroundStyle(Color.brandTeal) }
                     }
                 }
             }
@@ -298,7 +298,7 @@ struct DoctorFinderView: View {
                             Text(mdcn.what).font(.subheadline).foregroundStyle(.secondary)
                             Link("mdcn.gov.ng", destination: url)
                         }
-                        .glassCard()
+                        .card()
                     }
                     Text(app.t("demo_note")).font(.footnote).foregroundStyle(.secondary)
                 }
@@ -338,7 +338,7 @@ struct EmergencyNumbersCard: View {
                 }
             }
         }
-        .glassCard()
+        .card()
     }
 }
 
@@ -505,7 +505,7 @@ struct TeleconsultView: View {
                             Text(app.t("booked")).font(.title2.bold())
                             Text("\(booked) · \(app.t("doctor_report")) ✓").foregroundStyle(.secondary)
                         }
-                        .frame(maxWidth: .infinity).glassCard()
+                        .frame(maxWidth: .infinity).card()
                     } else {
                         Text(app.t("telemed_sub")).foregroundStyle(.secondary)
                         ForEach(options) { o in
@@ -516,7 +516,7 @@ struct TeleconsultView: View {
                                     HStack(spacing: 6) {
                                         Text("Next: \(o.wait) ·")
                                         Text(price(o.price)).monospacedDigit()
-                                        if app.plan == .family { Text("−20%").font(.caption.bold()).foregroundStyle(Color.brandCoral) }
+                                        if app.plan == .family { Text("−20%").font(.caption.bold()).foregroundStyle(Color.brandTeal) }
                                     }
                                     .font(.subheadline).foregroundStyle(.secondary)
                                 }
@@ -524,7 +524,7 @@ struct TeleconsultView: View {
                                 Button(app.t("book")) { withAnimation(.smooth) { booked = o.name } }
                                     .buttonStyle(.glassProminent)
                             }
-                            .glassCard(radius: 22, padding: 14)
+                            .card(radius: 22, padding: 14)
                         }
                     }
                     Text(app.t("demo_note")).font(.footnote).foregroundStyle(.secondary)
@@ -570,7 +570,7 @@ struct ReferralView: View {
                 Text(app.t("demo_note")).font(.footnote).foregroundStyle(.secondary)
             }
             .padding()
-            .glassCard()
+            .card()
             .padding()
             .frame(maxHeight: .infinity, alignment: .top)
             .brandScreen()
@@ -609,7 +609,7 @@ struct EmergencySheet: View {
                             Label(app.L(f.name), systemImage: f.sf).foregroundStyle(.primary)
                         }
                     }
-                    .glassCard()
+                    .card()
                 }
                 .padding()
             }
