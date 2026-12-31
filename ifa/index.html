@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ewé àti Ifá</title>
+<meta name="claude:search" content="A Yoruba tradition app: a herbal guide with safety checks, a study tray for the 256 Odù of Ifá, a guide to Òrúnmìlà and the òrìṣà, and a consultation request form that opens in WhatsApp. Palm green and yellow, with a carved divination tray. Also: Ifa app, herbal medicine guide, orisha guide, babalawo booking.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c4a2d">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wdth,wght@75..100,400..850&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a12);--ink:light-dark(#14231a,#eaf3ea);--soft:light-dark(#4b5c51,#a9bcae);--line:light-dark(#dbe5dc,#26402f);--tint:light-dark(#eaf3e4,#13291c);--field:light-dark(#0c4a2d,#08301d);--gold:#f5c02c;--link:light-dark(#0c5a35,#8fd6a6);--warn:light-dark(#a32014,#ff9d8c);--warnbg:light-dark(#fde9e4,#3a1711)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-stretch:78%;font-weight:800;line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px;margin-bottom:12px}h3{font-size:20px}
+p{margin:8px 0;max-width:68ch}a{color:var(--link)}ul{padding-left:20px;margin:8px 0}li{margin:5px 0;max-width:66ch}small,.sub{color:var(--soft);font-size:14px}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1120px)/2))}.field{background:var(--field);color:#f3f8ee}.field .sub{color:#c4d9c5}.tint{background:var(--tint)}
+.two{display:grid;gap:28px 48px}
+@media(min-width:680px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.two.top{align-items:start}}
+button,.btn{font:inherit;font-weight:700;min-height:46px;border-radius:12px;border:0;padding:10px 18px;cursor:pointer;background:var(--gold);color:#1f1a05;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:fixed;z-index:9;inset:auto 0 0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav a{flex:1;max-width:130px;display:grid;justify-items:center;gap:2px;padding:9px 2px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none}nav a[aria-current]{color:var(--link)}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current] svg{stroke-width:2.6}
+input,textarea,select{font:inherit;width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}label{font-weight:600;display:block}label input,label textarea,label select{margin-top:5px;font-weight:400}
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:14px 0}.pick legend{font-weight:600;padding:0;margin-bottom:8px}
+.pick label{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:22px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;font-size:15px}.pick input{position:absolute;opacity:0;width:1px;min-height:1px;height:1px;padding:0}.pick label:has(:checked){background:var(--field);color:#fff;box-shadow:none}.pick label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.list{display:grid;gap:0 40px;margin-top:10px}@media(min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.item b{font-size:18px;display:block;line-height:1.3}.item span{display:block}.item svg{width:64px;height:64px}.flag{color:var(--warn);font-weight:700;font-size:14px}
+.warn{background:var(--warnbg);border-radius:14px;padding:14px 18px;margin:16px 0}.warn h3{color:var(--warn)}
+.odus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:680px){.odus{grid-template-columns:repeat(4,minmax(0,1fr))}}.odus button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;justify-content:stretch;background:var(--bg);color:var(--ink);padding:10px;box-shadow:inset 0 0 0 1.5px var(--line)}.odus svg{width:34px;height:52px}
+.tray{width:100%;max-width:440px;display:block;margin:auto}.tray [role=button]{cursor:pointer}.tray [role=button]:hover rect{fill:#0001}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:inherit}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:2px 0;max-width:66ch}
+form{display:grid;gap:14px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+#msg{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.big svg{width:min(100%,280px);display:block;margin:auto}
+</style></head><body>
+<main id="views">
+<section id="v-home">
+ <div class="band field two"><div><h1>Ewé àti Ifá</h1><p>Ẹ káàbọ̀. Learn the herbs, the Odù and the òrìṣà of the Yorùbá, and ask to see a practitioner.</p><p class="sub">Today’s Odù to study</p><h2 id="hName"></h2><p id="hTheme"></p><div class="row"><a class="btn" href="#ifa" id="hStudy">Open the study tray</a><a class="btn ghost" href="#consult">Request a consultation</a></div></div><div id="hTray"></div></div>
+ <div class="band"><label for="q">Search herbs, Odù and òrìṣà</label><input id="q" type="search" placeholder="Try ewuro, Osun or fever" autocomplete="off"><div id="found" class="list"></div>
+ <div id="daily"><h2 style="margin-top:28px">Also for today</h2><div id="hItems" class="list"></div></div></div>
+</section>
+<section id="v-ifa" hidden>
+ <div class="band field two"><div id="tray"></div><div><h1 id="oName" aria-live="polite"></h1><p id="oTheme"></p><p class="sub">Tap any mark on the tray to change it. The right side is named first.</p><div class="row"><button id="rand">Show another Odù</button><button id="meji" class="ghost">Match both sides</button></div><p class="sub">This tray is for study. It is not divination: only a trained babaláwo or ìyánífá can cast for you and recite the verses.</p></div></div>
+ <div class="band"><h2>The sixteen principal Odù</h2><p>Each has a pattern of four single or double marks. Paired right and left, sixteen signs make 256 Odù. The order here is widely used; some lineages differ.</p><div class="odus" id="odus"></div></div>
+ <div class="band tint two top"><div><h2>Test yourself</h2><p id="qzAsk">Which Odù is this?</p><div id="qzSign" style="width:90px"></div><div class="row" id="qzOpts"></div><p id="qzOut" aria-live="polite"><small>Choose an answer.</small></p></div>
+ <div><h2>Ọ̀rúnmìlà and Ifá</h2><p>Ọ̀rúnmìlà is the òrìṣà of wisdom. He is called <i>Ẹlẹ́rìí Ìpín</i>, witness of destiny, because tradition says he was present when each person’s destiny was chosen. Ifá is both a name for him and the body of knowledge he left.</p><p>Each Odù holds many verses, called ẹsẹ, which priests learn by heart over years. The verses tell what others faced, what they did and what followed. The Ifá divination system is on UNESCO’s list of the Intangible Cultural Heritage of Humanity.</p></div></div>
+ <div class="band"><h2>What happens in a consultation</h2><div class="two top"><ol style="margin:0;padding-left:22px"><li>You bring your question, sometimes whispered to money or an object and not told to the priest.</li><li>The babaláwo casts with sixteen palm nuts (ikin) or the divining chain (ọ̀pẹ̀lẹ̀).</li><li>The marks that appear name one of the 256 Odù.</li><li>The priest recites verses of that Odù. You say which one speaks to your matter.</li><li>You receive advice, any taboo to keep, and any offering (ẹbọ) prescribed.</li></ol>
+ <dl><dt>Ọpọ́n Ifá</dt><dd>The carved tray. Èṣù’s face usually looks out from its rim.</dd><dt>Ìyẹ̀ròsùn</dt><dd>The pale wood powder in which the marks are made.</dd><dt>Ìrọ́kẹ́ Ifá</dt><dd>The tapper, used to call on Ọ̀rúnmìlà.</dd><dt>Ìwà pẹ̀lẹ́</dt><dd>Gentle, good character. Ifá teaches that it matters more than wealth.</dd></dl></div></div>
+</section>
+<section id="v-orisa" hidden><div class="band field"><h1>The òrìṣà</h1><p>Olódùmarè is the supreme being, source of life and of àṣẹ. The òrìṣà are the divine powers through whom people approach that source. Stories, colours and customs differ between towns and in Cuba, Brazil and Trinidad.</p></div><div class="band"><div class="list" id="oris" style="margin:0"></div></div></section>
+<section id="v-ewe" hidden><div class="band field"><h1>Herbs and their safety</h1><p>What each plant is traditionally used for, what research supports, and who should keep away from it. No doses are given: a practitioner who has seen you must set those.</p></div>
+ <div class="band tint"><fieldset class="pick" id="me" style="margin:0"><legend>Tick what applies to you, and herbs with a known concern are marked</legend></fieldset><small>Kept only on this device. A herb with no mark is not proven safe for you.</small></div>
+ <div class="band"><label for="hq">Find a herb or use</label><input id="hq" type="search" placeholder="Name, English name or use" autocomplete="off"><div class="list" id="herbs"></div><p id="hNone" hidden>No herb matches that. Try a shorter word.</p></div></section>
+<section id="v-consult" hidden><div class="band field"><h1>Request a consultation</h1><p>Fill this in and the app writes the message. You send it on WhatsApp to your practitioner. Nothing leaves this device until you do.</p></div>
+ <div class="band"><div class="warn" style="margin-top:0"><h3>Go to hospital first</h3><p>For chest pain, trouble breathing, heavy bleeding, fits, fainting, sudden weakness on one side, suspected poisoning, a very sick baby, or thoughts of ending your life. In Nigeria call 112.</p></div>
+ <div class="two top"><form id="f"><fieldset class="pick" style="margin:0"><legend>What do you need?</legend><label><input type="radio" name="kind" id="k1" value="Ifá consultation" checked>Ifá consultation</label><label><input type="radio" name="kind" id="k2" value="Herbal consultation">Herbal consultation</label><label><input type="radio" name="kind" id="k3" value="Naming or family rite">Naming or family rite</label><label><input type="radio" name="kind" id="k4" value="Learning and questions">Learning and questions</label></fieldset>
+ <fieldset class="pick" style="margin:0"><legend>How would you like to meet?</legend><label><input type="radio" name="how" id="w1" value="In person" checked>In person</label><label><input type="radio" name="how" id="w2" value="Phone call">Phone call</label><label><input type="radio" name="how" id="w3" value="Video call">Video call</label></fieldset>
+ <div class="pair"><label>Preferred date<input type="date" id="date" required></label><label>Time<select id="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
+ <div class="pair"><label>Your name<input id="name" required autocomplete="name"></label><label>Phone number<input id="phone" type="tel" required autocomplete="tel"></label></div>
+ <label>What is it about?<textarea id="about" rows="3" placeholder="For Ifá you may leave this private"></textarea></label>
+ <div id="health" hidden><label>Medicines, conditions, allergies or pregnancy<textarea id="meds" rows="2"></textarea></label><small>The practitioner needs this to avoid harmful mixtures.</small></div>
+ <button>Write my message</button></form>
+ <div><div id="out" class="tint" style="border-radius:16px;padding:18px" hidden><h3>Your message</h3><p id="msg"></p><div class="row"><a class="btn" id="wa" target="_blank" rel="noopener">Open in WhatsApp</a><button type="button" class="ghost" id="copy">Copy message</button></div><p id="said" aria-live="polite"><small id="waNote"></small></p></div>
+ <h2 style="margin-top:20px">Your requests</h2><div id="reqs"></div></div></div></div>
+ <div class="band tint"><h2>Choosing a practitioner you can trust</h2><div class="two top"><ul style="margin:0"><li>Ask who trained them, for how long, and who in their community knows their work.</li><li>Agree the full cost before anything begins.</li><li>Ask what is in any mixture. Packaged herbal products sold in Nigeria should carry a NAFDAC number.</li><li>Tell your doctor about the herbs, and the herbalist about your medicines.</li></ul><ul style="margin:0"><li>Do not stop prescribed medicine because someone tells you to.</li><li>Walk away from promises to cure HIV, cancer, diabetes or sickle cell.</li><li>Walk away from threats, growing demands for money, or any request for sex or private photos.</li><li>Fever needs a malaria test, not a guess.</li></ul></div></div></section>
+<section id="v-detail" hidden></section>
+</main>
+<nav aria-label="Main"><a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#ifa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8v3M9 13v3M14 8v3M16 8v3M15 13v3"/></svg>Ifá</a><a href="#orisa"><svg viewBox="0 0 24 24"><path d="M5 4c0 20 14 20 14 0"/><circle cx="12" cy="19" r="2"/></svg>Òrìṣà</a><a href="#ewe"><svg viewBox="0 0 24 24"><path d="M5 20C4 9 10 4 20 4c0 10-5 16-13 13M5 20c2-6 5-9 9-11"/></svg>Herbs</a><a href="#consult"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Consult</a></nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>

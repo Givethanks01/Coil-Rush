@@ -66,3 +66,7 @@ sw.js, manifest.webmanifest   PWA
 
 ## Going to production — what's simulated today
 Payments (Paystack/Flutterwave escrow), SMS/OTP (e.g. Termii), NIN (NIMC/Prembly/Dojah), CAC lookup, VIN history provider, masked calling, push notifications, image hosting, and a real backend and database. Town lists and "auto hub" labels should be verified locally before launch. Photos are from Unsplash.
+
+## Also in this repository
+
+- [`ifa/`](ifa/README.md): Ewé àti Ifá, a separate app for Yoruba herbs, Ifá, the òrìṣà and consultation requests.
