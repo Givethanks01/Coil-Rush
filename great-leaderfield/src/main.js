@@ -49,8 +49,14 @@ $('#form').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target), v = (k) => String(f.get(k)).trim();
   const body = [`Hello,`, ``, `I would like to register my child for ${v('level')}.`, ``, `Name: ${v('parent')}`, `Phone: ${v('phone')}`, ...(v('note') ? [``, v('note')] : [])].join('\r\n');
-  $('#status').textContent = 'Your message is ready in your email app. Press send there to finish. If nothing opened, call +234 703 519 4567.';
+  $('#status').textContent = 'Not sent yet. Press send in your email app. If it did not open, copy this message and email it to greatleaderfieldschools@gmail.com.';
+  $('#message').value = body; $('#ready').hidden = false; $('#copy').textContent = 'Copy message';
   location.href = `mailto:greatleaderfieldschools@gmail.com?subject=${encodeURIComponent('Registration: ' + v('level'))}&body=${encodeURIComponent(body)}`;
+});
+
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#message').value); $('#copy').textContent = 'Copied'; }
+  catch { $('#message').select(); $('#copy').textContent = 'Press and hold the message to copy'; }
 });
 
 addEventListener('scroll', onScroll, { passive: true });
