@@ -29,6 +29,8 @@ function onScroll() {
   }
   const inStory = story.getBoundingClientRect().bottom > 76;
   header.classList.toggle('night', inStory && s === LAST);
+  // The name steps aside on wide screens while the form scrolls beneath it
+  header.classList.toggle('tuck', wide.matches && s === LAST && $('#register h2').getBoundingClientRect().top < 66);
   header.style.visibility = !inStory ? 'hidden' : '';
 }
 function refresh() { measure(); onScroll(); }
