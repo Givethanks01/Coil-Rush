@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
-const C = { navy: '#123a5a', red: '#d5322a', green: '#0b9a4a', yellow: '#ffc91a', white: '#fffaf0', orange: '#ee7436', grass: '#7cc243', leaf: '#3f9d3c', wood: '#e8bd85', bark: '#9a623a', sand: '#f1d9ae', sky: '#8fd3f2', dark: '#1a2530' };
+const C = { blue: '#2c63cf', navy: '#123a5a', red: '#d5322a', green: '#0b9a4a', yellow: '#ffc91a', white: '#fffaf0', orange: '#ee7436', grass: '#7cc243', leaf: '#3f9d3c', wood: '#e8bd85', bark: '#9a623a', sand: '#f1d9ae', sky: '#8fd3f2', dark: '#1a2530' };
 const mats = {};
 const mat = (c, rough = 0.62) => (mats[c + rough] ??= new THREE.MeshStandardMaterial({ color: C[c] ?? c, roughness: rough }));
 const V2 = (a) => a.map(([x, y]) => new THREE.Vector2(x, y));
@@ -56,7 +56,7 @@ function lighthouseIsland() {
   const L = group(g, -1.15, 0, -0.55);
   add(L, lathe([[0, 0], [0.98, 0], [0.98, 0.16], [0.9, 0.22], [0, 0.22]]), 'sand');
   const rad = (y) => 0.72 - 0.085 * y; // tower tapers as it rises
-  [['white', 0.22, 1.05], ['red', 1.05, 1.75], ['white', 1.75, 2.45], ['red', 2.45, 3.05], ['white', 3.05, 3.5]].forEach(([c, a, b]) => add(L, cyl(rad(b), rad(a), b - a, 56), c, 0, (a + b) / 2, 0));
+  [['white', 0.22, 1.05], ['blue', 1.05, 1.75], ['white', 1.75, 2.45], ['blue', 2.45, 3.05], ['white', 3.05, 3.5]].forEach(([c, a, b]) => add(L, cyl(rad(b), rad(a), b - a, 56), c, 0, (a + b) / 2, 0));
   add(L, lathe([[0, 3.5], [0.44, 3.5], [0.62, 3.62], [0.62, 3.7], [0, 3.7]]), 'navy');
   const rail = add(L, new THREE.TorusGeometry(0.57, 0.022, 10, 56), 'navy', 0, 3.94, 0); rail.rotation.x = Math.PI / 2;
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; add(L, cyl(0.015, 0.015, 0.26, 8), 'navy', Math.cos(a) * 0.57, 3.82, Math.sin(a) * 0.57); }
